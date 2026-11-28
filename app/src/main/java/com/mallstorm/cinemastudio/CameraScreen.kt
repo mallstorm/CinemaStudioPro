@@ -106,6 +106,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
  BoxWithConstraints(Modifier.fillMaxSize()) {
  val railWidth=maxWidth*0.053f
  val tileHeight=maxHeight*0.113f
+ val captureBottomPadding=maxHeight*0.065f
  val controlWidth=maxWidth*0.245f
  Row(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(5.dp),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
  Column(Modifier.width(railWidth).fillMaxHeight(),verticalArrangement=Arrangement.spacedBy(4.dp)){
@@ -164,7 +165,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
    CameraTile(if(silent)"Без звука" else "Звук",silent,!busy){silent=!silent}
    }},confirmButton={TextButton(onClick={toolsOpen=false}){Text("Готово")}})
   }
-  Row(Modifier.fillMaxWidth().padding(bottom=maxHeight*0.065f),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
+  Row(Modifier.fillMaxWidth().padding(bottom=captureBottomPadding),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
    CinemaTool("camera",Modifier.size(44.dp),false,false,round=true){}
    val enabled=recording!=null||(!busy&&capture!=null&&(audio||silent))
    Box(Modifier.size(68.dp).border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape).background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438)).clickable(enabled=enabled){
