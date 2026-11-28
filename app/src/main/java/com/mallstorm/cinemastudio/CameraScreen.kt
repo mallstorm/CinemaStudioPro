@@ -1,0 +1,102 @@
+package com.mallstorm.cinemastudio
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.video.*
+import androidx.camera.view.PreviewView
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import java.io.File
+
+@Composable
+fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
+ val context=LocalContext.current
+ val owner=LocalLifecycleOwner.current
+ val executor=remember { ContextCompat.getMainExecutor(context) }
+ var permitted by remember { mutableStateOf(ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED) }
+ var audio by remember { mutableStateOf(ContextCompat.checkSelfPermission(context,Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED) }
+ val permissions=rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+ permitted=ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED
+ audio=ContextCompat.checkSelfPermission(context,Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
+ }
+ var silent by remember { mutableStateOf(false) }
+ var status by remember { mutableStateOf("Подготовка камеры") }
+ var capture by remember { mutableStateOf<VideoCapture<Recorder>?>(null) }
+ var recording by remember { mutableStateOf<Recording?>(null) }
+ var busy by remember { mutableStateOf(false) }
+ val tracks=remember(project.id){store.videoTracks(project.id)}
+ var track by remember(project.id){mutableStateOf(tracks.firstOrNull()?.first)}
+ val view=remember { PreviewView(context) }
+ if(!permitted) {
+ Button(onClick={permissions.launch(arrayOf(Manifest.permission.CAMERA,Manifest.permission.RECORD_AUDIO))}){Text("Разрешить камеру и микрофон")}
+ return
+ }
+ DisposableEffect(owner,view) {
+  val future=ProcessCameraProvider.getInstance(context)
+  var disposed=false
+  var provider:ProcessCameraProvider?=null
+  future.addListener({
+   if(!disposed) try {
+    provider=future.get()
+    val preview=Preview.Builder().build().also { it.setSurfaceProvider(view.surfaceProvider) }
+    val recorder=Recorder.Builder().setQualitySelector(QualitySelector.from(Quality.FHD,FallbackStrategy.lowerQualityOrHigherThan(Quality.FHD))).build()
+    val video=VideoCapture.withOutput(recorder)
+    provider!!.bindToLifecycle(owner,CameraSelector.DEFAULT_BACK_CAMERA,preview,video)
+    capture=video
+    status="Готово • FHD или доступная замена"
+   } catch(e:Exception){status=e.message ?: "Ошибка камеры"}
+  },executor)
+  onDispose { disposed=true; recording?.stop(); provider?.unbindAll(); capture=null }
+ }
+ Column(Modifier.fillMaxSize()) {
+ AndroidView(factory={view},modifier=Modifier.weight(1f).fillMaxWidth())
+ Text(status)
+ Row {
+ tracks.forEach { (id,name)-> TextButton(enabled=!busy,onClick={track=id}){Text(if(track==id)"● "+name else name)} }
+ TextButton(enabled=!busy,onClick={track=null}){Text("Только медиатека")}
+ }
+ Row {
+ if(!audio) {
+ TextButton(onClick={permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}){Text("Микрофон")}
+ Checkbox(checked=silent,onCheckedChange={silent=it},enabled=!busy)
+ Text("Без звука")
+ }
+ Button(enabled=recording!=null || (!busy && capture!=null && (audio||silent)),onClick={
+ val active=recording
+ if(active!=null){active.stop();recording=null;status="Сохранение…"}
+ else {
+ val file=store.newTake(project.id)
+ val destination=track
+ if(file.parentFile!!.usableSpace<100L*1024*1024){status="Недостаточно места";return@Button}
+ try {
+ busy=true
+ var pending=capture!!.output.prepareRecording(context,FileOutputOptions.Builder(file).build())
+ if(audio&&!silent) pending=pending.withAudioEnabled()
+ recording=pending.start(executor){event ->
+ when(event){
+ is VideoRecordEvent.Start -> status="● REC"
+ is VideoRecordEvent.Finalize -> {
+ recording=null;busy=false
+ if(event.hasError()) status="Ошибка записи: "+event.error
+ else try {store.register(project.id,file,destination);status="Дубль сохранён";onSaved()} catch(e:Exception){status="Ошибка регистрации: "+e.message}
+ }
+ }
+ }
+ }catch(e:Exception){busy=false;status=e.message ?: "Ошибка записи"}
+ }
+ }){Text(if(recording!=null)"СТОП" else "REC")}
+ }
+ }
+}
