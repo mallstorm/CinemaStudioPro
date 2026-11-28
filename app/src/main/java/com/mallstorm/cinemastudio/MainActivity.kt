@@ -71,6 +71,9 @@ class MainActivity : ComponentActivity() {
  OutlinedTextField(name,{name=it},label={Text("Название")},singleLine=true,modifier=Modifier.fillMaxWidth())
  Row { listOf("Фильм","Шоу").forEach { m -> FilterChip(selected=mode==m,onClick={mode=m},label={Text(m)},modifier=Modifier.padding(end=6.dp)) } }
  Button(enabled=name.isNotBlank(),onClick={project=store.create(name,mode);projects=store.projects();takes=emptyList();name=""}){Text("Создать проект")}
+ var showDiagnostics by remember { mutableStateOf(false) }
+ TextButton(onClick={showDiagnostics=!showDiagnostics}){Text("Диагностика камер")}
+ if(showDiagnostics) diagnostics.forEach{Text(it,fontSize=11.sp)}
  Text("Проекты • "+projects.size,fontSize=12.sp)
  projects.forEach { p -> TextButton(onClick={project=p;takes=store.takes(p.id)}){Text((if(project==p)"● " else "")+p.name+" / "+p.mode)} }
  }
@@ -83,6 +86,7 @@ class MainActivity : ComponentActivity() {
  }
  1 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { CameraScreen(store,current){takes=store.takes(current.id)} } }
  2 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { EditorScreen(store,current){selected=1} } }
+ 5 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id){LightingScreen(current)} }
  6 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { ExportScreen(store,current) } }
  7 -> Text("Cinema 3D • Движок ещё не подключён")
  else -> Text(modules[selected]+" • Модуль пока недоступен")
