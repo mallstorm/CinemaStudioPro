@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity() {
  var takes by remember { mutableStateOf(project?.let { store.takes(it.id) } ?: emptyList()) }
  Surface(Modifier.fillMaxSize()) {
  Column(Modifier.fillMaxSize()) {
- if(selected!=1) Row(Modifier.fillMaxWidth().height(38.dp).background(Color(0xFF101318)).padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically) {
+ if(false) Row(Modifier.fillMaxWidth().height(38.dp).background(Color(0xFF101318)).padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically) {
  Text("CINEMA",fontSize=14.sp,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.primary)
  Text(" / STUDIO",fontSize=12.sp,color=Color.LightGray)
  Spacer(Modifier.width(16.dp))
@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
  Text(project?.mode ?: "LOCAL",fontSize=11.sp,color=Color.LightGray)
  }
  Row(Modifier.fillMaxWidth().height(42.dp).background(Color(0xFF20262E)).horizontalScroll(rememberScrollState()),verticalAlignment=Alignment.CenterVertically) {
- if(selected==1) Text("Cinema Studio Pro",fontSize=13.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(horizontal=8.dp))
+ Text("Cinema Studio Pro",fontSize=13.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(horizontal=8.dp))
  modules.forEachIndexed { index,label ->
  Box(Modifier.height(42.dp).background(if(selected==index)Color(0xFF344957) else Color.Transparent).clickable{selected=index}.padding(horizontal=13.dp),contentAlignment=Alignment.Center) {
  Text(if(index==1)"CAM" else label,fontSize=12.sp,color=if(selected==index)MaterialTheme.colorScheme.primary else Color.LightGray)
@@ -87,6 +87,8 @@ class MainActivity : ComponentActivity() {
  }
  1 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { CameraScreen(store,current){takes=store.takes(current.id)} } }
  2 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { EditorScreen(store,current){selected=1} } }
+ 3 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id){SoundScreen(store,current)} }
+ 4 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id){LaboratoryScreen(store,current)} }
  5 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id){LightingScreen(current)} }
  6 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { ExportScreen(store,current) } }
  7 -> Text("Cinema 3D • Движок ещё не подключён")
