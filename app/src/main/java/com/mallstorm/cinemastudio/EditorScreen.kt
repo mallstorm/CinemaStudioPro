@@ -72,12 +72,12 @@ fun EditorScreen(store:ProjectStore,project:Project,onCamera:()->Unit) {
  } else Box(Modifier.weight(1f).fillMaxWidth().background(Color.Black))
  Text("Исходник • "+status,fontSize=10.sp)
  Slider(value=(cursor.toDouble()/end).toFloat().coerceIn(0f,1f),onValueChange={cursor=(it*end).toLong()},modifier=Modifier.height(26.dp))
- Row(Modifier.height(28.dp),verticalAlignment=Alignment.CenterVertically) { Text("TIMELINE",fontSize=11.sp); Spacer(Modifier.weight(1f)); Text("Масштаб",fontSize=11.sp); Slider(value=zoom,onValueChange={zoom=it},valueRange=8f..100f,modifier=Modifier.width(105.dp).height(30.dp),contentPadding=PaddingValues(2.dp).height(26.dp)) }
+ Row(Modifier.height(28.dp),verticalAlignment=Alignment.CenterVertically) { Text("TIMELINE",fontSize=11.sp); Spacer(Modifier.weight(1f)); Text("Масштаб",fontSize=11.sp); Slider(value=zoom,onValueChange={zoom=it},valueRange=8f..100f,modifier=Modifier.width(130.dp).height(26.dp)) }
  val scroll=rememberScrollState()
  Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
  tracks.forEach { track ->
  Row(Modifier.height(30.dp),verticalAlignment=Alignment.CenterVertically) {
- TextButton(onClick={store.lockTrack(track.id,!track.locked);tracks=store.tracks(project.id)},modifier=Modifier.width(130.dp)){Text((if(track.locked)"🔒 " else "")+track.name,maxLines=1,fontSize=10.sp)}
+ TextButton(onClick={store.lockTrack(track.id,!track.locked);tracks=store.tracks(project.id)},modifier=Modifier.width(105.dp).height(30.dp),contentPadding=PaddingValues(2.dp)){Text((if(track.locked)"🔒 " else "")+track.name,maxLines=1,fontSize=10.sp)}
  Row(Modifier.weight(1f).horizontalScroll(scroll)) {
  Box(Modifier.width((end/1000000.0*zoom).toFloat().coerceIn(100f,100000f).dp).height(28.dp).background(Color(0xFF272B30))) {
  clips.filter{it.track==track.id}.forEach { c ->
