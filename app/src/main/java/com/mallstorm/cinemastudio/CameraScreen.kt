@@ -10,6 +10,12 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.video.*
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -38,7 +44,8 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
  var busy by remember { mutableStateOf(false) }
  val tracks=remember(project.id){store.videoTracks(project.id)}
  var track by remember(project.id){mutableStateOf(tracks.firstOrNull()?.first)}
- val view=remember { PreviewView(context) }
+ var grid by remember { mutableStateOf(true) }
+ val view=remember { PreviewView(context).apply { implementationMode=PreviewView.ImplementationMode.COMPATIBLE; scaleType=PreviewView.ScaleType.FIT_CENTER } }
  if(!permitted) {
  Button(onClick={permissions.launch(arrayOf(Manifest.permission.CAMERA,Manifest.permission.RECORD_AUDIO))}){Text("Разрешить камеру и микрофон")}
  return
@@ -60,14 +67,20 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
   },executor)
   onDispose { disposed=true; recording?.stop(); provider?.unbindAll(); capture=null }
  }
- Column(Modifier.fillMaxSize()) {
- AndroidView(factory={view},modifier=Modifier.weight(1f).fillMaxWidth())
- Text(status)
- Row {
+ Row(Modifier.fillMaxSize().background(Color.Black)) {
+ Box(Modifier.weight(1f).fillMaxHeight()) {
+ AndroidView(factory={view},modifier=Modifier.fillMaxSize())
+ if(grid) Canvas(Modifier.fillMaxSize()) { for(i in 1..2) { val x=size.width*i/3; val y=size.height*i/3; drawLine(Color.White.copy(alpha=.35f),Offset(x,0f),Offset(x,size.height)); drawLine(Color.White.copy(alpha=.35f),Offset(0f,y),Offset(size.width,y)) } }
+ Text(status,modifier=Modifier.align(Alignment.TopStart).background(Color.Black.copy(alpha=.7f)).padding(8.dp),fontSize=12.sp,color=Color.White)
+ }
+ Column(Modifier.width(150.dp).fillMaxHeight().background(Color(0xFF171B21)).padding(6.dp),horizontalAlignment=Alignment.CenterHorizontally) {
+ Text("СЪЁМКА",fontSize=11.sp,color=Color.LightGray)
+ TextButton(onClick={grid=!grid}){Text(if(grid)"Сетка: ВКЛ" else "Сетка: ВЫКЛ",fontSize=11.sp)}
+ Column {
  tracks.forEach { (id,name)-> TextButton(enabled=!busy,onClick={track=id}){Text(if(track==id)"● "+name else name)} }
  TextButton(enabled=!busy,onClick={track=null}){Text("Только медиатека")}
  }
- Row {
+ Column(horizontalAlignment=Alignment.CenterHorizontally) {
  if(!audio) {
  TextButton(onClick={permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}){Text("Микрофон")}
  Checkbox(checked=silent,onCheckedChange={silent=it},enabled=!busy)
@@ -96,7 +109,8 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
  }
  }catch(e:Exception){busy=false;status=e.message ?: "Ошибка записи"}
  }
- }){Text(if(recording!=null)"СТОП" else "REC")}
+ },colors=ButtonDefaults.buttonColors(containerColor=Color(0xFFC83D42),contentColor=Color.White)){Text(if(recording!=null)"СТОП" else "REC")}
  }
  }
+}
 }
