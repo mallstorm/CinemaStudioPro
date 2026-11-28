@@ -73,7 +73,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
  var toolsOpen by remember { mutableStateOf(false) }
  var evOpen by remember { mutableStateOf(false) }
  var grid by remember { mutableStateOf(true) }
- val view=remember { PreviewView(context).apply { implementationMode=PreviewView.ImplementationMode.COMPATIBLE; scaleType=PreviewView.ScaleType.FIT_CENTER } }
+ val view=remember { PreviewView(context).apply { implementationMode=PreviewView.ImplementationMode.COMPATIBLE; scaleType=PreviewView.ScaleType.FILL_CENTER } }
  if(!permitted) {
  Button(onClick={permissions.launch(arrayOf(Manifest.permission.CAMERA,Manifest.permission.RECORD_AUDIO))}){Text("Разрешить камеру и микрофон")}
  return
@@ -85,7 +85,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
   future.addListener({
    if(!disposed) try {
     provider=future.get()
-    val preview=Preview.Builder().build().also { it.setSurfaceProvider(view.surfaceProvider) }
+    val preview=Preview.Builder().setTargetAspectRatio(androidx.camera.core.AspectRatio.RATIO_16_9).build().also { it.setSurfaceProvider(view.surfaceProvider) }
     val recorder=Recorder.Builder().setQualitySelector(QualitySelector.from(quality)).build()
     val video=VideoCapture.withOutput(recorder)
     boundCamera=provider!!.bindToLifecycle(owner,if(front)CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA,preview,video)
@@ -97,38 +97,40 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
   },executor)
   onDispose { disposed=true; recording?.stop(); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false }
  }
- val panel=Color(0xFF10161E)
+ val panel=Color(0xFF0B1118)
  val accent=Color(0xFF38BCEB)
  val battery=remember { context.getSystemService(BatteryManager::class.java)?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1 }
  val free=remember(busy){context.filesDir.usableSpace/1073741824.0}
  val qLabel=when(quality){Quality.UHD->"4K";Quality.FHD->"1080";Quality.HD->"720";else->"SD"}
  val expState=boundCamera?.cameraInfo?.exposureState
  BoxWithConstraints(Modifier.fillMaxSize()) {
- val railWidth=maxWidth*0.055f
+ val railWidth=maxWidth*0.053f
+ val tileHeight=maxHeight*0.113f
  val controlWidth=maxWidth*0.245f
  Row(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(5.dp),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
  Column(Modifier.width(railWidth).fillMaxHeight(),verticalArrangement=Arrangement.spacedBy(4.dp)){
-  CinemaTool("camera",Modifier.fillMaxWidth().weight(1f),front,!busy){front=!front}
-  CameraTile(qLabel+"\n"+when(quality){Quality.UHD->"3840×2160";Quality.FHD->"1920×1080";Quality.HD->"1280×720";else->"SD"},true,!busy&&available.isNotEmpty()){quality=available[(available.indexOf(quality)+1)%available.size]}
-  CameraTile("AUTO\nFPS",false,false){}
-  CameraTile("LOG",false,false){}
-  CameraTile("HDR",false,false){}
-  CinemaTool("audio",Modifier.fillMaxWidth().weight(1f),false,true){toolsOpen=true}
-  CinemaTool("histogram",Modifier.fillMaxWidth().weight(1f),false,false){}
+  CinemaTool("camera",Modifier.fillMaxWidth().height(tileHeight),front,!busy){front=!front}
+  CameraTile(qLabel+"\n"+when(quality){Quality.UHD->"3840×2160";Quality.FHD->"1920×1080";Quality.HD->"1280×720";else->"SD"},true,!busy&&available.isNotEmpty(),tileHeight){quality=available[(available.indexOf(quality)+1)%available.size]}
+  CameraTile("AUTO\nFPS",false,false,tileHeight){}
+  CameraTile("LOG",false,false,tileHeight){}
+  CameraTile("HDR",false,false,tileHeight){}
+  CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true){toolsOpen=true}
+  CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),false,false){}
  }
  Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(Color.Black)){
   AndroidView(factory={view},modifier=Modifier.fillMaxSize())
   Canvas(Modifier.fillMaxSize().pointerInput(boundCamera){detectTapGestures{p->focusPoint=p;boundCamera?.cameraControl?.startFocusAndMetering(FocusMeteringAction.Builder(view.meteringPointFactory.createPoint(p.x,p.y)).build())}}){
    if(grid)for(i in 1..2){val x=size.width*i/3;val y=size.height*i/3;drawLine(Color.White.copy(alpha=.35f),Offset(x,0f),Offset(x,size.height));drawLine(Color.White.copy(alpha=.35f),Offset(0f,y),Offset(size.width,y))}
-   val p=focusPoint?:center
-   drawLine(Color.White.copy(alpha=.7f),Offset(p.x-9,p.y),Offset(p.x+9,p.y))
-   drawLine(Color.White.copy(alpha=.7f),Offset(p.x,p.y-9),Offset(p.x,p.y+9))
+   val p=center; val d=10.dp.toPx()
+   drawLine(Color.White.copy(alpha=.8f),Offset(p.x-d,p.y),Offset(p.x+d,p.y))
+   drawLine(Color.White.copy(alpha=.8f),Offset(p.x,p.y-d),Offset(p.x,p.y+d))
+   focusPoint?.let{f->val a=22.dp.toPx();val k=8.dp.toPx();for(x in listOf(-1,1))for(y in listOf(-1,1)){val corner=Offset(f.x+x*a,f.y+y*a);drawLine(Color(0xFFFFC447),corner,Offset(corner.x-x*k,corner.y),2.dp.toPx());drawLine(Color(0xFFFFC447),corner,Offset(corner.x,corner.y-y*k),2.dp.toPx())}}
   }
   Row(Modifier.align(Alignment.TopStart).padding(5.dp).background(Color.Black.copy(alpha=.65f),RoundedCornerShape(12.dp)).padding(horizontal=8.dp,vertical=4.dp),horizontalArrangement=Arrangement.spacedBy(6.dp)){
    Text(if(recording!=null)"● REC" else status,color=if(recording!=null)Color.Red else Color.White,fontSize=11.sp)
-   Text(String.format(Locale.US,"%02d:%02d:%02d",elapsed/3600,elapsed/60%60,elapsed%60),fontSize=11.sp,color=Color.White)
+   Text(String.format(Locale.US,"%02d:%02d:%02d",elapsed/3600,elapsed/60%60,elapsed%60),fontSize=13.sp,color=Color.White,fontWeight=FontWeight.Bold)
   }
-  Text(String.format(Locale.US,"%.1f ГБ  •  %d%%",free,battery),modifier=Modifier.align(Alignment.TopEnd).padding(5.dp).background(Color.Black.copy(alpha=.65f),RoundedCornerShape(12.dp)).padding(5.dp),fontSize=10.sp,color=Color.White)
+  Row(Modifier.align(Alignment.TopEnd).padding(7.dp),horizontalArrangement=Arrangement.spacedBy(7.dp)){CinemaPill("disk",String.format(Locale.US,"%.1f ГБ",free));CinemaPill("battery",if(battery>=0)"$battery%" else "—")}
   Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().background(Color.Black.copy(alpha=.65f)).padding(5.dp),verticalAlignment=Alignment.CenterVertically){
    Text("MIC",fontSize=9.sp,color=Color.White)
    Row(Modifier.padding(horizontal=4.dp),horizontalArrangement=Arrangement.spacedBy(2.dp)){repeat(12){i->Box(Modifier.size(5.dp,10.dp).background(if(amplitude*12>i)if(i<8)Color(0xFF8BD94A) else Color(0xFFFFC34D) else Color(0xFF40464C)))}}
@@ -162,8 +164,8 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
    CameraTile(if(silent)"Без звука" else "Звук",silent,!busy){silent=!silent}
    }},confirmButton={TextButton(onClick={toolsOpen=false}){Text("Готово")}})
   }
-  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-   CinemaTool("camera",Modifier.size(36.dp),false,false){}
+  Row(Modifier.fillMaxWidth().padding(bottom=maxHeight*0.065f),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
+   CinemaTool("camera",Modifier.size(44.dp),false,false,round=true){}
    val enabled=recording!=null||(!busy&&capture!=null&&(audio||silent))
    Box(Modifier.size(68.dp).border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape).background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438)).clickable(enabled=enabled){
  val active=recording
@@ -191,15 +193,15 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
  }
 
    },contentAlignment=Alignment.Center){if(recording!=null)Box(Modifier.size(19.dp).background(Color.White,RoundedCornerShape(3.dp))) else Box(Modifier.size(8.dp).background(Color.White.copy(alpha=.8f),CircleShape))}
-   CinemaTool("film",Modifier.size(36.dp),false,!busy){onEditor()}
+   CinemaTool("film",Modifier.size(44.dp),false,!busy,round=true){onEditor()}
   }
  }
  }
 }
 }
-@Composable private fun CameraTile(label:String,active:Boolean,enabled:Boolean,onClick:()->Unit){
- Box(Modifier.fillMaxWidth().height(if(label.contains("\n"))40.dp else 34.dp).clip(RoundedCornerShape(5.dp)).background(if(active)Color(0xFF163747) else Color(0xFF141C25)).border(1.dp,if(active)Color(0xFF38BCEB) else Color(0xFF26323E),RoundedCornerShape(5.dp)).clickable(enabled=enabled,onClick=onClick).padding(2.dp),contentAlignment=Alignment.Center){
- Column(horizontalAlignment=Alignment.CenterHorizontally){Text(label.substringBefore("\n"),fontSize=if(label.contains("\n"))15.sp else 11.sp,fontWeight=FontWeight.Bold,color=if(!enabled)Color.Gray else Color.White,maxLines=1);if(label.contains("\n"))Text(label.substringAfter("\n"),fontSize=7.sp,color=Color.LightGray,maxLines=1)}
+@Composable private fun CameraTile(label:String,active:Boolean,enabled:Boolean,height:androidx.compose.ui.unit.Dp=28.dp,onClick:()->Unit){
+ Box(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(5.dp)).background(if(active)Color(0xFF163747) else Color(0xFF141C25)).border(1.dp,if(active)Color(0xFF38BCEB) else Color(0xFF26323E),RoundedCornerShape(5.dp)).clickable(enabled=enabled,onClick=onClick).padding(2.dp),contentAlignment=Alignment.Center){
+ Column(horizontalAlignment=Alignment.CenterHorizontally){Text(label.substringBefore("\n"),fontSize=if(label.contains("\n"))15.sp else 12.sp,fontWeight=FontWeight.Bold,color=if(!enabled)Color.Gray else Color.White,maxLines=1);if(label.contains("\n"))Text(label.substringAfter("\n"),fontSize=8.sp,color=Color.LightGray,maxLines=1)}
  }
 }
 
@@ -212,3 +214,5 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
   drawCircle(Color.White,5.dp.toPx(),Offset(x,center.y))
  }
 }
+
+@Composable private fun CinemaPill(icon:String,label:String){Row(Modifier.background(Color.Black.copy(alpha=.58f),RoundedCornerShape(20.dp)).padding(horizontal=8.dp,vertical=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){CinemaIcon(icon,Modifier.size(13.dp));Text(label,fontSize=11.sp,color=Color.White)}}
