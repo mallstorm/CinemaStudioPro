@@ -14,3 +14,5 @@ dependencies {
  implementation("androidx.camera:camera-view:1.4.2")
  implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
 }
+
+dependencies { implementation("androidx.media3:media3-transformer:1.5.1"); implementation("androidx.media3:media3-effect:1.5.1") }
