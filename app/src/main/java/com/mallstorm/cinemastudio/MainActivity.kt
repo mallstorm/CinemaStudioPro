@@ -55,6 +55,7 @@ class MainActivity : ComponentActivity() {
  }
  1 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { CameraScreen(store,current){takes=store.takes(current.id)} } }
  2 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { EditorScreen(store,current){selected=1} } }
+ 6 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { ExportScreen(store,current) } }
  7 -> Text("Павильон / Конструктор 3D-фильмов\nДвижок ещё не подключён.")
  else -> Text("Модуль в разработке. Функциональность пока недоступна.")
  }
