@@ -37,13 +37,13 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
  fun takes(project:String):List<Take> = readableDatabase.rawQuery("SELECT id,path,duration FROM source WHERE project=? ORDER BY rowid DESC",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Take(c.getString(0),c.getString(1),c.getLong(2))) } }
  fun videoTracks(project:String):List<Pair<String,String>> = readableDatabase.rawQuery("SELECT id,name FROM track WHERE project=? AND kind='video' AND locked=0 ORDER BY rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(c.getString(0) to c.getString(1)) } }
  fun newTake(project:String):File = File(context.filesDir,"projects/$project").apply { mkdirs() }.resolve(UUID.randomUUID().toString()+".mp4")
- fun register(project:String,file:File,track:String?):Take {
+ fun register(project:String,file:File,track:String?,kind:String="video"):Take {
   val extractor=MediaExtractor()
   val duration=try {
    extractor.setDataSource(file.absolutePath)
-   (0 until extractor.trackCount).map { extractor.getTrackFormat(it) }.filter { it.getString(MediaFormat.KEY_MIME)?.startsWith("video/")==true }.maxOfOrNull { if(it.containsKey(MediaFormat.KEY_DURATION)) it.getLong(MediaFormat.KEY_DURATION) else 0L } ?: 0L
+   (0 until extractor.trackCount).map { extractor.getTrackFormat(it) }.filter { it.getString(MediaFormat.KEY_MIME)?.startsWith(kind+"/")==true }.maxOfOrNull { if(it.containsKey(MediaFormat.KEY_DURATION)) it.getLong(MediaFormat.KEY_DURATION) else 0L } ?: 0L
   } finally { extractor.release() }
-  require(duration>0) { "Нет читаемого видеопотока" }
+  require(duration>0) { "Нет читаемого медиапотока" }
   val id=file.nameWithoutExtension
   val db=writableDatabase
   db.beginTransaction()
@@ -51,7 +51,7 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
    val values=ContentValues().apply { put("id",id);put("project",project);put("path",file.absolutePath);put("duration",duration) }
    val inserted=db.insertWithOnConflict("source",null,values,SQLiteDatabase.CONFLICT_IGNORE)
    if(inserted!=-1L && track!=null) {
-    val valid=db.rawQuery("SELECT id FROM track WHERE id=? AND project=? AND kind='video' AND locked=0",arrayOf(track,project)).use { it.moveToFirst() }
+    val valid=db.rawQuery("SELECT id FROM track WHERE id=? AND project=? AND kind=? AND locked=0",arrayOf(track,project,kind)).use { it.moveToFirst() }
     if(valid) {
      val end=db.rawQuery("SELECT COALESCE(MAX(start+duration),0) FROM clip WHERE track=?",arrayOf(track)).use { it.moveToFirst();it.getLong(0) }
      db.execSQL("INSERT INTO clip(id,source,track,start,duration) VALUES(?,?,?,?,?)",arrayOf(id,id,track,end,duration))
@@ -107,5 +107,14 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
  fun renameTrack(id:String,name:String) {
   require(name.isNotBlank())
   writableDatabase.execSQL("UPDATE track SET name=? WHERE id=?",arrayOf(name.trim(),id))
+ }
+
+ fun importMedia(project:String,uri:android.net.Uri,track:String?,kind:String):Take {
+  require(kind=="video"||kind=="audio")
+  val file=newTake(project).let{if(kind=="audio")File(it.parentFile,it.nameWithoutExtension+".audio") else it}
+  try {
+   context.contentResolver.openInputStream(uri).use { input -> requireNotNull(input); file.outputStream().use { output -> input.copyTo(output) } }
+   return register(project,file,track,kind)
+  } catch(e:Exception){file.delete();throw e}
  }
 }
