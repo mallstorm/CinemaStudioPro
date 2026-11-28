@@ -161,7 +161,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
  val destination=track
  if(file.parentFile!!.usableSpace<100L*1024*1024){status="Недостаточно места";return@clickable}
  try {
- busy=true;elapsed=0;amplitude=0
+ busy=true;elapsed=0;amplitude=0f
  var pending=capture!!.output.prepareRecording(context,FileOutputOptions.Builder(file).build())
  if(audio&&!silent) pending=pending.withAudioEnabled()
  recording=pending.start(executor){event ->
