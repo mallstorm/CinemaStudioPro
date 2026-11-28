@@ -1,5 +1,10 @@
 package com.mallstorm.cinemastudio
 import android.widget.VideoView
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -19,6 +24,30 @@ fun EditorScreen(store:ProjectStore,project:Project,onCamera:()->Unit) {
  var cursor by remember(project.id){mutableStateOf(0L)}
  var zoom by remember{mutableStateOf(32f)}
  var status by remember{mutableStateOf("")}
+ val scope=rememberCoroutineScope()
+ var importing by remember { mutableStateOf(false) }
+ var importTrack by remember { mutableStateOf<ProjectStore.Track?>(null) }
+ var importDialog by remember { mutableStateOf(false) }
+ val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
+  val target=importTrack
+  if(uri!=null && target!=null){
+   importing=true
+   scope.launch {
+    try {
+     withContext(Dispatchers.IO){store.importMedia(project.id,uri,target.id,target.kind)}
+     clips=store.timeline(project.id);status="Материал добавлен"
+    }catch(e:Exception){status=e.message?:"Ошибка импорта"}
+    finally{importing=false}
+   }
+  }
+ }
+ if(importDialog) AlertDialog(onDismissRequest={importDialog=false},title={Text("Импорт на дорожку")},text={
+  Column(Modifier.heightIn(max=220.dp).verticalScroll(rememberScrollState())){
+   tracks.filter{!it.locked && it.kind in listOf("audio","video")}.forEach{t->
+    TextButton(onClick={importTrack=t;importDialog=false;picker.launch(arrayOf(t.kind+"/*"))}){Text(t.name)}
+   }
+  }
+ },confirmButton={TextButton(onClick={importDialog=false}){Text("Отмена")}})
  var inspector by remember { mutableStateOf(false) }
  var trackDialog by remember { mutableStateOf(false) }
  val clip=clips.firstOrNull{it.id==selected}
@@ -59,6 +88,7 @@ fun EditorScreen(store:ProjectStore,project:Project,onCamera:()->Unit) {
  Column(Modifier.fillMaxSize()) {
  Row(Modifier.fillMaxWidth().height(40.dp).horizontalScroll(rememberScrollState()),verticalAlignment=Alignment.CenterVertically) {
  Button(onClick=onCamera){Text("Снять")}
+ TextButton(enabled=!importing,onClick={importDialog=true}){Text(if(importing)"Импорт…" else "Импорт")}
  TextButton(enabled=clip!=null,onClick={
  runCatching{store.split(clip!!.id,cursor)}.onSuccess{clips=store.timeline(project.id)}.onFailure{status="Разрез невозможен: "+it.message}
  }){Text("Разрез")}
