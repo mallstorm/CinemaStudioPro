@@ -80,4 +80,32 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
  }
  fun deleteClip(id:String) { writableDatabase.execSQL("DELETE FROM clip WHERE id=? AND track IN (SELECT id FROM track WHERE locked=0)",arrayOf(id)) }
  fun lockTrack(id:String,locked:Boolean) { writableDatabase.execSQL("UPDATE track SET locked=? WHERE id=?",arrayOf(if(locked)1 else 0,id)) }
+
+ fun editClip(id:String,target:String,start:Long,offset:Long,duration:Long,duplicate:Boolean=false):String {
+  require(start>=0 && offset>=0 && duration>0 && start<=Long.MAX_VALUE-duration)
+  val db=writableDatabase
+  db.beginTransaction()
+  try {
+   val source=db.rawQuery("SELECT c.source,t.project,t.kind,s.duration FROM clip c JOIN track t ON t.id=c.track JOIN source s ON s.id=c.source WHERE c.id=? AND t.locked=0",arrayOf(id)).use { r ->
+    require(r.moveToFirst()) {"Клип или дорожка заблокированы"}
+    listOf(r.getString(0),r.getString(1),r.getString(2),r.getLong(3))
+   }
+   require(offset<=(source[3] as Long) && duration<=(source[3] as Long)-offset) {"За пределами исходника"}
+   require(db.rawQuery("SELECT id FROM track WHERE id=? AND project=? AND kind=? AND locked=0",arrayOf(target,source[1] as String,source[2] as String)).use{it.moveToFirst()}) {"Несовместимая или заблокированная дорожка"}
+   require(!db.rawQuery("SELECT id FROM clip WHERE track=? AND id<>? AND start<? AND start+duration>?",arrayOf(target,if(duplicate) "" else id,(start+duration).toString(),start.toString())).use{it.moveToFirst()}) {"Интервал занят"}
+   val result=if(duplicate) UUID.randomUUID().toString() else id
+   if(duplicate) db.execSQL("INSERT INTO clip(id,source,track,start,duration,offset) VALUES(?,?,?,?,?,?)",arrayOf(result,source[0],target,start,duration,offset))
+   else db.execSQL("UPDATE clip SET track=?,start=?,duration=?,offset=? WHERE id=?",arrayOf(target,start,duration,offset,id))
+   db.setTransactionSuccessful()
+   return result
+  } finally {db.endTransaction()}
+ }
+ fun addTrack(project:String,name:String,kind:String) {
+  require(name.isNotBlank() && kind in listOf("video","graphic","audio"))
+  writableDatabase.execSQL("INSERT INTO track(id,project,name,kind) VALUES(?,?,?,?)",arrayOf(UUID.randomUUID().toString(),project,name.trim(),kind))
+ }
+ fun renameTrack(id:String,name:String) {
+  require(name.isNotBlank())
+  writableDatabase.execSQL("UPDATE track SET name=? WHERE id=?",arrayOf(name.trim(),id))
+ }
 }
