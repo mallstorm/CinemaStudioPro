@@ -3,6 +3,12 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -24,6 +30,19 @@ import androidx.compose.ui.text.font.FontWeight
   fun line(x:Float,y:Float,a:Float,b:Float)=drawLine(tint,p(x,y),p(a,b),1.6f*u,StrokeCap.Round)
   fun rect(x:Float,y:Float,w:Float,h:Float)=drawRect(tint,p(x,y),Size(w*u,h*u),style=Stroke(1.6f*u))
   when(name){
+   "brand"->{
+    rect(2f,9f,20f,13f);line(2f,9f,21f,4f);line(2f,5f,20f,0.5f)
+    for(i in 0..3)line(3f+i*5,4.8f-i*1.2f,6f+i*5,7.8f-i*1.2f)
+    drawCircle(tint,3f*u,p(12f,15.5f),style=Stroke(1.6f*u))
+    line(2f,12f,5f,12f);line(19f,12f,22f,12f)
+   }
+   "play"->{val path=Path().apply{moveTo(7f*u,4f*u);lineTo(20f*u,12f*u);lineTo(7f*u,20f*u);close()};drawPath(path,tint)}
+   "pause"->{line(8f,5f,8f,19f);line(16f,5f,16f,19f)}
+   "split"->{line(3f,4f,21f,20f);line(3f,20f,21f,4f);drawCircle(tint,2.5f*u,p(4f,5f),style=Stroke(1.5f*u));drawCircle(tint,2.5f*u,p(4f,19f),style=Stroke(1.5f*u))}
+   "trash"->{line(4f,6f,20f,6f);line(9f,3f,15f,3f);line(6f,6f,7f,21f);line(18f,6f,17f,21f);line(7f,21f,17f,21f);line(10f,10f,10f,17f);line(14f,10f,14f,17f)}
+   "plus"->{line(5f,12f,19f,12f);line(12f,5f,12f,19f)}
+   "lock"->{rect(5f,10f,14f,11f);drawArc(tint,180f,180f,false,p(8f,4f),Size(8f*u,10f*u),style=Stroke(1.6f*u))}
+   "download"->{line(12f,3f,12f,16f);line(7f,11f,12f,16f);line(12f,16f,17f,11f);line(4f,20f,20f,20f)}
    "camera"->{rect(2f,7f,20f,14f);line(7f,7f,9f,3f);line(9f,3f,15f,3f);line(15f,3f,17f,7f);drawCircle(tint,4f*u,p(12f,14f),style=Stroke(1.6f*u))}
    "film"->{rect(2f,9f,20f,13f);line(2f,9f,21f,3f);line(2f,5f,20f,0f);for(i in 0..3)line(4f+i*5,4f-i,7f+i*5,7f-i)}
    "folder"->{line(2f,5f,9f,5f);line(9f,5f,12f,8f);line(12f,8f,22f,8f);line(22f,8f,22f,20f);line(22f,20f,2f,20f);line(2f,20f,2f,5f)}
@@ -39,21 +58,74 @@ import androidx.compose.ui.text.font.FontWeight
   }
  }
 }
-@Composable fun CinemaTool(icon:String,modifier:Modifier=Modifier,active:Boolean=false,enabled:Boolean=true,round:Boolean=false,action:()->Unit){
- val shape=RoundedCornerShape(if(round)50 else 12)
- Box(modifier.background(Color(0xFF0B1118),shape).border(1.dp,if(active)Color(0xFF38BCEB) else Color(0xFF202C37),shape).clickable(enabled=enabled,onClick=action),contentAlignment=Alignment.Center){CinemaIcon(icon,tint=if(!enabled)Color.Gray else if(active)Color(0xFF38BCEB) else Color.White)}
+@Composable
+internal fun CinemaTool(
+    icon: String, modifier: Modifier = Modifier, active: Boolean = false, enabled: Boolean = true,
+    round: Boolean = false, label: String = icon, action: () -> Unit,
+) {
+    val shape = if (round) RoundedCornerShape(50) else CinemaPalette.Shape
+    Box(
+        modifier.clip(shape).background(if (active && enabled) CinemaPalette.Active else CinemaPalette.Panel)
+            .border(1.dp, if (active && enabled) CinemaPalette.Accent else CinemaPalette.Border, shape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = action)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        CinemaIcon(icon, tint = when {
+            !enabled -> CinemaPalette.Disabled
+            active -> CinemaPalette.Accent
+            else -> CinemaPalette.Text
+        })
+    }
 }
-@Composable fun CinemaTopBar(selected:Int,onSelect:(Int)->Unit){
 
- Row(Modifier.fillMaxWidth().height(35.dp).background(Color(0xFF0B1118)).padding(horizontal=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
- CinemaIcon("film",Modifier.size(23.dp),Color(0xFF38BCEB))
- Text("Cinema Studio Pro",fontSize=16.sp,fontWeight=FontWeight.Bold,color=Color.White)
- Spacer(Modifier.weight(.35f))
- listOf("CAM","МОНТАЖ","ЗВУК","ЛАБОРАТОРИЯ","СВЕТ","ЭКСПОРТ").forEachIndexed{i,label->
- Box(Modifier.weight(listOf(.48f,.75f,.55f,1.05f,.55f,.75f)[i]).height(27.dp).background(if(selected==i+1)Brush.verticalGradient(listOf(Color(0xFF285D78),Color(0xFF123347))) else Brush.verticalGradient(listOf(Color.Transparent,Color.Transparent)),RoundedCornerShape(5.dp)).clickable{onSelect(i+1)},contentAlignment=Alignment.Center){Text(label,fontSize=10.sp,fontWeight=FontWeight.Medium,color=Color.White,maxLines=1)}
- }
- Spacer(Modifier.weight(.65f))
- Box(Modifier.size(30.dp).clickable{onSelect(0)},contentAlignment=Alignment.Center){CinemaIcon("folder")}
- Box(Modifier.size(30.dp).clickable{onSelect(7)},contentAlignment=Alignment.Center){CinemaIcon("film")}
- }
+internal enum class StudioSection(val label: String, val icon: String? = null) {
+    Camera("CAM"), Editor("МОНТАЖ"), Sound("ЗВУК"), Laboratory("ЛАБОРАТОРИЯ"),
+    Lighting("СВЕТ"), Export("ЭКСПОРТ"), Projects("Проекты", "folder"),
+    Media("Медиатека", "film"), Settings("Настройки", "settings"),
+}
+
+@Composable
+internal fun CinemaTopBar(
+    selected: StudioSection, navigationEnabled: Boolean, onSelect: (StudioSection) -> Unit,
+) {
+    BoxWithConstraints(Modifier.fillMaxWidth().background(CinemaPalette.Panel)) {
+        val wide = maxWidth >= 660.dp
+        Row(
+            Modifier.fillMaxWidth().height(35.dp).padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            CinemaIcon("brand", Modifier.size(23.dp), CinemaPalette.Accent)
+            if (wide) Text("Cinema Studio Pro", fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                color = CinemaPalette.Text, maxLines = 1)
+            Row(
+                Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(if (wide) 5.dp else 3.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                StudioSection.entries.takeWhile { it.icon == null }.forEach { section ->
+                    val active = section == selected
+                    Box(
+                        Modifier.height(29.dp).widthIn(min = if (wide) 54.dp else 40.dp)
+                            .clip(CinemaPalette.Shape)
+                            .background(if (active) Brush.verticalGradient(listOf(
+                                Color(0xFF275A73), Color(0xFF123142),
+                            )) else Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent)))
+                            .clickable(enabled = navigationEnabled, role = Role.Tab) { onSelect(section) }
+                            .padding(horizontal = if (wide) 7.dp else 5.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(section.label, fontSize = if (wide) 10.sp else 9.sp,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                            color = if (active) CinemaPalette.Text else Color(0xFFD9E1E8), maxLines = 1)
+                    }
+                }
+            }
+            StudioSection.entries.filter { it.icon != null }.forEach { section ->
+                CinemaTool(section.icon.orEmpty(), Modifier.size(32.dp), active = section == selected,
+                    label = section.label, enabled = navigationEnabled) { onSelect(section) }
+            }
+        }
+    }
 }

@@ -1,86 +1,151 @@
 package com.mallstorm.cinemastudio
-import android.os.Bundle
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
-import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-import android.hardware.camera2.CameraManager
+
 import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
+import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : ComponentActivity() {
- override fun onCreate(savedInstanceState: Bundle?) {
- super.onCreate(savedInstanceState)
- if(android.os.Build.VERSION.SDK_INT>=28){window.attributes=window.attributes.apply{layoutInDisplayCutoutMode=android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES}}
- WindowCompat.setDecorFitsSystemWindows(window,false)
- WindowInsetsControllerCompat(window,window.decorView).apply { systemBarsBehavior=WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE; hide(WindowInsetsCompat.Type.systemBars()) }
- val manager = getSystemService(CameraManager::class.java)
- val diagnostics = runCatching { manager.cameraIdList.map { id ->
- val c = manager.getCameraCharacteristics(id)
- val fps = c.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)?.joinToString() ?: "—"
- val iso = c.get(CameraCharacteristics.SENSOR_INFO_SENSITIVITY_RANGE)
- val exposure = c.get(CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE)
- "Камера $id | FPS: $fps\nISO: $iso | Выдержка (нс): $exposure | Свет: ${c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE)}"
- } }.getOrElse { listOf("Диагностика недоступна: ${it.message}") }
- setContent { MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF76C9E8), background = Color(0xFF141619), surface = Color(0xFF171B21))) { Studio(diagnostics, remember { ProjectStore(applicationContext) }) } }
- }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
+        }
+        setContent {
+            MaterialTheme(colorScheme = darkColorScheme(
+                primary = CinemaPalette.Accent, background = CinemaPalette.Background,
+                surface = CinemaPalette.Panel, onSurface = CinemaPalette.Text,
+                onSurfaceVariant = CinemaPalette.Muted, outline = CinemaPalette.Border,
+            )) {
+                Studio(remember { ProjectStore(applicationContext) }, ::cameraDiagnostics)
+            }
+        }
+    }
+
+    private fun cameraDiagnostics(): List<String> = runCatching {
+        val manager = getSystemService(CameraManager::class.java)
+        manager.cameraIdList.map { id ->
+            val camera = manager.getCameraCharacteristics(id)
+            val fps = camera.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)?.joinToString() ?: "—"
+            val iso = camera.get(CameraCharacteristics.SENSOR_INFO_SENSITIVITY_RANGE) ?: "—"
+            val exposure = camera.get(CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE) ?: "—"
+            val torch = camera.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+            "Камера $id\nFPS $fps\nISO $iso  ·  Выдержка $exposure нс  ·  Подсветка ${if (torch) "есть" else "нет"}"
+        }
+    }.getOrElse { listOf("Диагностика недоступна. ${it.message.orEmpty()}") }
 }
-@Composable fun Studio(diagnostics: List<String>, store: ProjectStore) {
- val modules = listOf("Проекты","Камера","Монтаж","Звук","Лаборатория","Свет","Экспорт","Cinema 3D")
- var selected by remember { mutableStateOf(0) }
- var projects by remember { mutableStateOf(store.projects()) }
- var project by remember { mutableStateOf(projects.firstOrNull()) }
- var name by remember { mutableStateOf("") }
- var mode by remember { mutableStateOf("Фильм") }
- var takes by remember { mutableStateOf(project?.let { store.takes(it.id) } ?: emptyList()) }
- Surface(Modifier.fillMaxSize()) {
- Column(Modifier.fillMaxSize()) {
- CinemaTopBar(selected){selected=it}
- Column(Modifier.weight(1f).fillMaxWidth().padding(if(selected==1)0.dp else 8.dp).then(if(selected==1||selected==2)Modifier else Modifier.verticalScroll(rememberScrollState()))) {
- when(selected) {
- 0 -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
- Column(Modifier.weight(1f)) {
- Text("Новый проект",style=MaterialTheme.typography.titleMedium)
- OutlinedTextField(name,{name=it},label={Text("Название")},singleLine=true,modifier=Modifier.fillMaxWidth())
- Row { listOf("Фильм","Шоу").forEach { m -> FilterChip(selected=mode==m,onClick={mode=m},label={Text(m)},modifier=Modifier.padding(end=6.dp)) } }
- Button(enabled=name.isNotBlank(),onClick={project=store.create(name,mode);projects=store.projects();takes=emptyList();name=""}){Text("Создать проект")}
- var showDiagnostics by remember { mutableStateOf(false) }
- TextButton(onClick={showDiagnostics=!showDiagnostics}){Text("Диагностика камер")}
- if(showDiagnostics) diagnostics.forEach{Text(it,fontSize=11.sp)}
- Text("Проекты • "+projects.size,fontSize=12.sp)
- projects.forEach { p -> TextButton(onClick={project=p;takes=store.takes(p.id)}){Text((if(project==p)"● " else "")+p.name+" / "+p.mode)} }
- }
- Column(Modifier.weight(1f)) {
- Text("Медиатека",style=MaterialTheme.typography.titleMedium)
- Text("${takes.size} дублей",fontSize=12.sp,color=Color.LightGray)
- takes.forEachIndexed { i,t -> Card(Modifier.fillMaxWidth().padding(vertical=3.dp)){Row(Modifier.padding(8.dp)){Text("Дубль "+(i+1));Spacer(Modifier.weight(1f));Text("${t.durationUs/1000000} с")}} }
- if(takes.isEmpty()) Text("Снимите первый дубль в разделе Камера",fontSize=12.sp)
- }
- }
- 1 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { CameraScreen(store,current,onEditor={selected=2}){takes=store.takes(current.id)} } }
- 2 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { EditorScreen(store,current){selected=1} } }
- 3 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id){SoundScreen(store,current)} }
- 4 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id){LaboratoryScreen(store,current)} }
- 5 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id){LightingScreen(current)} }
- 6 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { ExportScreen(store,current) } }
- 7 -> Text("Cinema 3D • Движок ещё не подключён")
- else -> Text(modules[selected]+" • Модуль пока недоступен")
- }
- }
- }
- }
+
+@Composable
+private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
+    val viewState = rememberSaveableStateHolder()
+    var section by rememberSaveable { mutableStateOf(StudioSection.Projects) }
+    var projects by remember { mutableStateOf(store.projects()) }
+    var projectId by rememberSaveable { mutableStateOf(projects.firstOrNull()?.id) }
+    var cameraBusy by remember { mutableStateOf(false) }
+    var exportBusy by remember { mutableStateOf(false) }
+    var mediaId by rememberSaveable { mutableStateOf<String?>(null) }
+    var editorMediaId by rememberSaveable { mutableStateOf<String?>(null) }
+    val project = projects.firstOrNull { it.id == projectId }
+    fun openProject(id: String) {
+        projectId = id
+        mediaId = null
+        editorMediaId = null
+    }
+    BackHandler(section != StudioSection.Projects) {
+        if (!exportBusy && !cameraBusy) section = StudioSection.Projects
+    }
+
+    Column(Modifier.fillMaxSize().background(CinemaPalette.Background)
+        .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))) {
+        CinemaTopBar(section, navigationEnabled = !exportBusy && !cameraBusy) {
+            if (it != StudioSection.Editor) editorMediaId = null
+            section = it
+        }
+        Box(Modifier.weight(1f).fillMaxWidth().padding(if (section == StudioSection.Camera) 0.dp else 7.dp)) {
+            when {
+                section == StudioSection.Settings -> SettingsScreen(readDiagnostics)
+                section == StudioSection.Projects -> ProjectsScreen(
+                    projects = projects, selected = project,
+                    onCreate = { name, mode ->
+                        val created = store.create(name, mode)
+                        projects = store.projects()
+                        openProject(created.id)
+                        section = StudioSection.Camera
+                    },
+                    onSelect = { openProject(it.id) },
+                    onCamera = { section = StudioSection.Camera },
+                    onEditor = { section = StudioSection.Editor },
+                    onMedia = { section = StudioSection.Media },
+                )
+                project == null -> WorkspaceEmpty("Сначала создайте проект", "Проекты") {
+                    section = StudioSection.Projects
+                }
+                else -> viewState.SaveableStateProvider("${project.id}:${section.name}") {
+                    when (section) {
+                        StudioSection.Camera -> CameraScreen(store, project, onEditor = {
+                            editorMediaId = null
+                            section = StudioSection.Editor
+                        }, onBusy = { cameraBusy = it })
+                        StudioSection.Editor -> EditorScreen(store, project, editorMediaId,
+                            onCamera = { section = StudioSection.Camera },
+                            onMedia = { section = StudioSection.Media })
+                        StudioSection.Sound -> SoundScreen(store, project)
+                        StudioSection.Laboratory -> LaboratoryScreen(store, project)
+                        StudioSection.Lighting -> LightingScreen(project)
+                        StudioSection.Export -> ExportScreen(store, project) { exportBusy = it }
+                        StudioSection.Media -> MediaScreen(store, project, mediaId,
+                            onSelect = { mediaId = it },
+                            onEditor = { sourceId -> editorMediaId = sourceId; section = StudioSection.Editor },
+                            onCamera = { section = StudioSection.Camera })
+                        else -> Unit
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsScreen(readDiagnostics: () -> List<String>) {
+    val cameras = remember { readDiagnostics() }
+    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        WorkspacePanel(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+            WorkspaceHeading("Диагностика камер", cameras.size.toString())
+            cameras.forEach {
+                WorkspaceDivider()
+                WorkspaceText(it, color = CinemaPalette.Text)
+            }
+        }
+        WorkspacePanel(Modifier.weight(.55f).fillMaxHeight()) {
+            WorkspaceHeading("О студии")
+            WorkspaceText("Cinema Studio Pro")
+            WorkspaceText("Проекты и медиа хранятся на устройстве.")
+            WorkspaceDivider()
+            WorkspaceText("Cinema 3D · движок ещё не подключён")
+        }
+    }
 }

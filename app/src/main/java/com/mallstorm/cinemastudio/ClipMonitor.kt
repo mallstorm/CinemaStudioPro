@@ -1,0 +1,114 @@
+package com.mallstorm.cinemastudio
+
+import android.net.Uri
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.media3.common.Effect
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
+import kotlinx.coroutines.delay
+import java.io.File
+
+internal data class MonitorSource(val path: String, val offsetUs: Long = 0, val durationUs: Long? = null)
+internal data class MonitorSeek(val positionUs: Long)
+
+@androidx.annotation.OptIn(UnstableApi::class)
+@Composable
+internal fun ClipMonitor(
+    source: MonitorSource?,
+    modifier: Modifier = Modifier,
+    effects: List<Effect> = emptyList(),
+    seek: MonitorSeek? = null,
+    audioOnly: Boolean = false,
+    onPosition: ((Long) -> Unit)? = null,
+) {
+    if (source == null) {
+        Box(modifier.background(CinemaPalette.Background), contentAlignment = Alignment.Center) {
+            WorkspaceText("Материал не выбран")
+        }
+        return
+    }
+
+    val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val reportPosition by rememberUpdatedState(onPosition)
+    val player = remember(context, source) { ExoPlayer.Builder(context).build() }
+    var playing by remember(player) { mutableStateOf(false) }
+    var error by remember(player) { mutableStateOf<String?>(null) }
+    DisposableEffect(player, lifecycle) {
+        val listener = object : Player.Listener {
+            override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
+            override fun onPlayerError(failure: PlaybackException) {
+                error = failure.localizedMessage ?: "Ошибка воспроизведения"
+            }
+        }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) player.pause()
+        }
+        lifecycle.addObserver(observer)
+        player.addListener(listener)
+        val media = MediaItem.Builder().setUri(Uri.fromFile(File(source.path)))
+        if (source.durationUs != null) {
+            val startMs = source.offsetUs / 1000
+            val endMs = ((source.offsetUs + source.durationUs) / 1000).coerceAtLeast(startMs + 1)
+            media.setClippingConfiguration(MediaItem.ClippingConfiguration.Builder()
+                .setStartPositionMs(startMs).setEndPositionMs(endMs).build())
+        }
+        if (!audioOnly && effects.isNotEmpty()) player.setVideoEffects(effects)
+        player.setMediaItem(media.build())
+        player.prepare()
+        onDispose {
+            lifecycle.removeObserver(observer)
+            player.removeListener(listener)
+            player.release()
+        }
+    }
+
+    LaunchedEffect(player, effects) { if (!audioOnly) player.setVideoEffects(effects) }
+    LaunchedEffect(player, seek) { if (seek != null) player.seekTo(seek.positionUs / 1000) }
+    LaunchedEffect(player, playing) {
+        while (playing) {
+            reportPosition?.invoke(player.currentPosition * 1000)
+            delay(80)
+        }
+    }
+
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        if (audioOnly) {
+            Box(Modifier.weight(1f).fillMaxWidth().background(CinemaPalette.Background),
+                contentAlignment = Alignment.Center) {
+                CinemaIcon("audio", Modifier.size(36.dp), CinemaPalette.Accent)
+            }
+        } else key(player) {
+            AndroidView(
+                factory = { PlayerView(it).apply {
+                    useController = false
+                    this.player = player
+                } },
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                onRelease = { it.player = null },
+            )
+        }
+        if (error != null) WorkspaceText(error.orEmpty(), color = CinemaPalette.Danger)
+        WorkspaceAction(if (playing) "Пауза" else "Воспроизвести",
+            icon = if (playing) "pause" else "play", enabled = error == null) {
+            if (playing) player.pause() else {
+                if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+                player.play()
+            }
+        }
+    }
+}

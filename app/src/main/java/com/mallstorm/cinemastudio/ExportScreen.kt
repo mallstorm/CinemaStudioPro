@@ -1,83 +1,211 @@
 package com.mallstorm.cinemastudio
+
 import android.content.ContentValues
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
-import android.net.Uri
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.media3.common.MediaItem
+import androidx.compose.ui.unit.dp
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.effect.Presentation
-import androidx.media3.transformer.*
 import androidx.media3.transformer.Composition
-import kotlinx.coroutines.delay
+import androidx.media3.transformer.ExportException
+import androidx.media3.transformer.ExportResult
+import androidx.media3.transformer.ProgressHolder
+import androidx.media3.transformer.Transformer
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
 
+private data class ExportResultFile(val name: String, val uri: Uri?, val path: String)
+
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
-fun ExportScreen(store:ProjectStore,project:Project) {
- val context=LocalContext.current
- var height by remember{mutableStateOf(1080)}
- var status by remember{mutableStateOf("MP4 • H.264 / AAC • параллельные дорожки")}
- var progress by remember{mutableStateOf(0)}
- var transformer by remember{mutableStateOf<Transformer?>(null)}
- var output by remember{mutableStateOf<File?>(null)}
- var completed by remember{mutableStateOf<File?>(null)}
- var publishing by remember{mutableStateOf(false)}
- DisposableEffect(Unit){onDispose{transformer?.cancel();output?.delete()}}
- LaunchedEffect(transformer){
- val holder=ProgressHolder()
- while(transformer!=null){if(transformer?.getProgress(holder)==Transformer.PROGRESS_STATE_AVAILABLE)progress=holder.progress;delay(300)}
- }
- LaunchedEffect(completed){
- val file=completed ?: return@LaunchedEffect
- publishing=true
- try {
- val result=withContext(Dispatchers.IO){
- if(Build.VERSION.SDK_INT<29) {
- val dest=File(context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES) ?: context.filesDir,file.name)
- file.copyTo(dest,overwrite=false)
- dest.absolutePath
- } else {
- val values=ContentValues().apply{put(MediaStore.Video.Media.DISPLAY_NAME,file.name);put(MediaStore.Video.Media.MIME_TYPE,"video/mp4");put(MediaStore.Video.Media.RELATIVE_PATH,"Movies/CinemaStudioPro");put(MediaStore.Video.Media.IS_PENDING,1)}
- val resolver=context.contentResolver
- val uri=resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI,values)?:error("MediaStore")
- try{
- resolver.openOutputStream(uri)?.use{out->file.inputStream().use{it.copyTo(out)}}?:error("Output")
- resolver.update(uri,ContentValues().apply{put(MediaStore.Video.Media.IS_PENDING,0)},null,null)
- uri.toString()
- }catch(e:Exception){resolver.delete(uri,null,null);throw e}
- }
- }
- status="Сохранено: "+result
- file.delete()
- }catch(e:Exception){status="Ошибка публикации: "+e.message+"; файл: "+file.absolutePath}
- finally{publishing=false;completed=null}
- }
- Column {
- Text(status)
- Row{listOf(720,1080).forEach{h->TextButton(enabled=transformer==null&&!publishing,onClick={height=h}){Text(if(height==h)"● "+h+"p" else h.toString()+"p")}}}
- LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth())
- Button(enabled=transformer==null&&!publishing&&completed==null,onClick={
- try{
- val composition=MediaCompositionEngine.build(CompositionPlan.from(store,project.id),height,StudioSettings.prefs(context,project.id))
- val file=File(context.cacheDir,"Cinema-"+UUID.randomUUID()+".mp4")
- output=file
- val t=Transformer.Builder(context).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(object:Transformer.Listener{
- override fun onCompleted(composition:Composition,exportResult:ExportResult){transformer=null;output=null;progress=100;completed=file;status="Публикация…"}
- override fun onError(composition:Composition,exportResult:ExportResult,exportException:ExportException){transformer=null;output=null;file.delete();status="Ошибка: "+exportException.message}
- }).build()
- transformer=t;progress=0;status="Экспорт…";t.start(composition,file.absolutePath)
- }catch(e:Exception){transformer?.cancel();transformer=null;output?.delete();output=null;status=e.message?:"Ошибка"}
- }){Text("Экспортировать MP4")}
- TextButton(enabled=transformer!=null,onClick={transformer?.cancel();transformer=null;output?.delete();output=null;status="Отменено"}){Text("Отмена")}
- Text("Экспериментальный многодорожечный экспорт. Графика и разрывы пока не поддерживаются.")
- }
+internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolean) -> Unit) {
+    val context = LocalContext.current
+    val plan = remember(project.id) { CompositionPlan.from(store, project.id) }
+    val videoCount = plan.tracks.filter { it.kind == "video" }.sumOf { it.clips.size }
+    var height by rememberSaveable { mutableIntStateOf(1080) }
+    var name by rememberSaveable { mutableStateOf(project.name) }
+    var status by remember { mutableStateOf("Готов к экспорту") }
+    var failed by remember { mutableStateOf(false) }
+    var progress by remember { mutableIntStateOf(0) }
+    var progressKnown by remember { mutableStateOf(false) }
+    var transformer by remember { mutableStateOf<Transformer?>(null) }
+    var output by remember { mutableStateOf<File?>(null) }
+    var completed by remember { mutableStateOf<File?>(null) }
+    var result by remember { mutableStateOf<ExportResultFile?>(null) }
+    val busy = transformer != null || completed != null
+    val latestBusy by rememberUpdatedState(onBusy)
+    SideEffect { latestBusy(busy) }
+    DisposableEffect(Unit) {
+        onDispose {
+            transformer?.cancel()
+            output?.delete()
+            completed?.delete()
+            latestBusy(false)
+        }
+    }
+    LaunchedEffect(transformer) {
+        val running = transformer ?: return@LaunchedEffect
+        val holder = ProgressHolder()
+        while (transformer === running) {
+            if (running.getProgress(holder) == Transformer.PROGRESS_STATE_AVAILABLE) {
+                progressKnown = true
+                progress = holder.progress
+            }
+            delay(250)
+        }
+    }
+    LaunchedEffect(completed) {
+        val file = completed ?: return@LaunchedEffect
+        try {
+            result = withContext(Dispatchers.IO) { publishVideo(context, file) }
+            status = if (result?.uri != null) "Сохранено в галерею" else "Сохранено на устройстве"
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            failed = true
+            status = "Ошибка сохранения. ${error.message.orEmpty()}"
+        } finally {
+            file.delete()
+            completed = null
+        }
+    }
+
+    fun startExport() {
+        failed = false
+        result = null
+        progress = 0
+        progressKnown = false
+        try {
+            val composition = MediaCompositionEngine.build(plan, height, StudioSettings.prefs(context, project.id))
+            val safeName = name.trim().replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), "_").take(60).ifBlank { "Cinema" }
+            val file = File(context.cacheDir, "$safeName-${UUID.randomUUID().toString().take(8)}.mp4")
+            output = file
+            val renderer = Transformer.Builder(context)
+                .setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC)
+                .addListener(object : Transformer.Listener {
+                    override fun onCompleted(composition: Composition, exportResult: ExportResult) {
+                        transformer = null
+                        output = null
+                        completed = file
+                        progress = 100
+                        progressKnown = true
+                        status = "Сохранение…"
+                    }
+
+                    override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
+                        transformer = null
+                        output = null
+                        file.delete()
+                        failed = true
+                        status = "Ошибка экспорта. ${exportException.message.orEmpty()}"
+                    }
+                }).build()
+            transformer = renderer
+            status = "Экспорт…"
+            renderer.start(composition, file.absolutePath)
+        } catch (error: Exception) {
+            transformer?.cancel()
+            transformer = null
+            output?.delete()
+            output = null
+            failed = true
+            status = error.message ?: "Ошибка экспорта"
+        }
+    }
+
+    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        WorkspaceRail(Modifier.width(94.dp)) {
+            listOf(720, 1080).forEach { preset ->
+                WorkspaceAction("${preset}p", Modifier.fillMaxWidth(), icon = "film", enabled = !busy,
+                    active = height == preset) { height = preset }
+            }
+        }
+        WorkspacePanel(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+            WorkspaceHeading(project.name, "MP4")
+            WorkspaceText("${videoCount} видеоклипов  ·  ${cinemaTimeUs(plan.durationUs)}")
+            WorkspaceDivider()
+            WorkspaceHeading("Экспорт", if (progressKnown) "$progress%" else null)
+            if (progressKnown) WorkspaceProgress(progress / 100f, Modifier.fillMaxWidth())
+            WorkspaceText(if (videoCount == 0) "Добавьте видеоклип в монтаж" else status,
+                color = if (failed) CinemaPalette.Danger else CinemaPalette.Text)
+            result?.let { file ->
+                WorkspaceText(file.name, color = CinemaPalette.Success)
+                if (file.uri == null) WorkspaceText(file.path)
+                else Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    WorkspaceAction("Открыть", icon = "play") {
+                        if (!openExport(context, file.uri, share = false)) status = "Нет приложения для открытия видео"
+                    }
+                    WorkspaceAction("Поделиться") {
+                        if (!openExport(context, file.uri, share = true)) status = "Нет приложения для отправки видео"
+                    }
+                }
+            }
+        }
+        WorkspacePanel(Modifier.weight(.7f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+            WorkspaceHeading("Параметры файла")
+            if (!busy) WorkspaceField(name, "Имя файла", { name = it }, Modifier.fillMaxWidth())
+            else WorkspaceText(name)
+            WorkspaceValue("${height}p  ·  H.264 / AAC")
+            WorkspaceText("Размер по ширине зависит от пропорций исходника.")
+            WorkspaceText("На шкале поддерживаются видео и звук без разрывов на дорожках.")
+            WorkspaceAction("Экспорт MP4", Modifier.fillMaxWidth(), icon = "download",
+                active = true, enabled = !busy && videoCount > 0) { startExport() }
+            if (transformer != null) WorkspaceAction("Отменить", Modifier.fillMaxWidth(), danger = true) {
+                transformer?.cancel()
+                transformer = null
+                output?.delete()
+                output = null
+                progressKnown = false
+                status = "Экспорт отменён"
+            }
+        }
+    }
 }
+
+private fun publishVideo(context: Context, file: File): ExportResultFile {
+    if (Build.VERSION.SDK_INT < 29) {
+        val destination = File(context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES) ?: context.filesDir, file.name)
+        file.copyTo(destination, overwrite = false)
+        return ExportResultFile(file.name, null, destination.absolutePath)
+    }
+    val values = ContentValues().apply {
+        put(MediaStore.Video.Media.DISPLAY_NAME, file.name)
+        put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
+        put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/CinemaStudioPro")
+        put(MediaStore.Video.Media.IS_PENDING, 1)
+    }
+    val resolver = context.contentResolver
+    val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values) ?: error("Недоступна галерея")
+    try {
+        requireNotNull(resolver.openOutputStream(uri)) { "Не удалось открыть файл назначения" }
+            .use { out -> file.inputStream().use { it.copyTo(out) } }
+        resolver.update(uri, ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }, null, null)
+        return ExportResultFile(file.name, uri, uri.toString())
+    } catch (error: Exception) {
+        resolver.delete(uri, null, null)
+        throw error
+    }
+}
+
+private fun openExport(context: Context, uri: Uri, share: Boolean): Boolean = runCatching {
+    val intent = if (share) Intent(Intent.ACTION_SEND).apply {
+        type = "video/mp4"
+        putExtra(Intent.EXTRA_STREAM, uri)
+    } else Intent(Intent.ACTION_VIEW).setDataAndType(uri, "video/mp4")
+    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    context.startActivity(if (share) Intent.createChooser(intent, "Поделиться видео") else intent)
+}.isSuccess

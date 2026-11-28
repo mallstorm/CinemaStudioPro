@@ -1,122 +1,389 @@
 package com.mallstorm.cinemastudio
-import android.widget.VideoView
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.foundation.*
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
+import kotlin.math.roundToInt
 
 @Composable
-fun EditorScreen(store:ProjectStore,project:Project,onCamera:()->Unit) {
- var clips by remember(project.id){mutableStateOf(store.timeline(project.id))}
- var tracks by remember(project.id){mutableStateOf(store.tracks(project.id))}
- var selected by remember(project.id){mutableStateOf<String?>(null)}
- var cursor by remember(project.id){mutableStateOf(0L)}
- var zoom by remember{mutableStateOf(32f)}
- var status by remember{mutableStateOf("")}
- val scope=rememberCoroutineScope()
- var importing by remember { mutableStateOf(false) }
- var importTrack by remember { mutableStateOf<ProjectStore.Track?>(null) }
- var importDialog by remember { mutableStateOf(false) }
- val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
-  val target=importTrack
-  if(uri!=null && target!=null){
-   importing=true
-   scope.launch {
-    try {
-     withContext(Dispatchers.IO){store.importMedia(project.id,uri,target.id,target.kind)}
-     clips=store.timeline(project.id);status="Материал добавлен"
-    }catch(e:Exception){status=e.message?:"Ошибка импорта"}
-    finally{importing=false}
-   }
-  }
- }
- if(importDialog) AlertDialog(onDismissRequest={importDialog=false},title={Text("Импорт на дорожку")},text={
-  Column(Modifier.heightIn(max=220.dp).verticalScroll(rememberScrollState())){
-   tracks.filter{!it.locked && it.kind in listOf("audio","video")}.forEach{t->
-    TextButton(onClick={importTrack=t;importDialog=false;picker.launch(arrayOf(t.kind+"/*"))}){Text(t.name)}
-   }
-  }
- },confirmButton={TextButton(onClick={importDialog=false}){Text("Отмена")}})
- var inspector by remember { mutableStateOf(false) }
- var trackDialog by remember { mutableStateOf(false) }
- val clip=clips.firstOrNull{it.id==selected}
- val end=(clips.maxOfOrNull{it.start+it.duration}?:0L).coerceAtLeast(1000000L)
- if(inspector && clip!=null) {
-  var start by remember(clip.id){mutableStateOf((clip.start/1000).toString())}
-  var offset by remember(clip.id){mutableStateOf((clip.offset/1000).toString())}
-  var duration by remember(clip.id){mutableStateOf((clip.duration/1000).toString())}
-  var target by remember(clip.id){mutableStateOf(clip.track)}
-  val kind=tracks.firstOrNull{it.id==clip.track}?.kind
-  fun applyEdit(duplicate:Boolean) {
-   runCatching { store.editClip(clip.id,target,Math.multiplyExact(start.toLong(),1000L),Math.multiplyExact(offset.toLong(),1000L),Math.multiplyExact(duration.toLong(),1000L),duplicate) }
-    .onSuccess{selected=it;clips=store.timeline(project.id);inspector=false;status="Сохранено"}
-    .onFailure{status=it.message?:"Ошибка"}
-  }
-  AlertDialog(onDismissRequest={inspector=false},title={Text("Параметры клипа")},text={
-   Column(Modifier.heightIn(max=260.dp).verticalScroll(rememberScrollState())) {
-    OutlinedTextField(start,{start=it},label={Text("Позиция, мс")},singleLine=true)
-    OutlinedTextField(offset,{offset=it},label={Text("Начало исходника, мс")},singleLine=true)
-    OutlinedTextField(duration,{duration=it},label={Text("Длительность, мс")},singleLine=true)
-    tracks.filter{it.kind==kind&&!it.locked}.forEach{t->TextButton(onClick={target=t.id}){Text((if(target==t.id)"● " else "")+t.name)}}
-    Text(status)
-   }
-  },confirmButton={TextButton(onClick={applyEdit(false)}){Text("Сохранить")}},dismissButton={TextButton(onClick={applyEdit(true)}){Text("Дублировать")}})
- }
- if(trackDialog) {
-  var name by remember{mutableStateOf("")}
-  var kind by remember{mutableStateOf("video")}
-  var rename by remember{mutableStateOf<String?>(null)}
-  AlertDialog(onDismissRequest={trackDialog=false},title={Text("Дорожки")},text={
-   Column(Modifier.heightIn(max=260.dp).verticalScroll(rememberScrollState())){
-    OutlinedTextField(name,{name=it},label={Text("Название")})
-    Row{listOf("video" to "Видео","graphic" to "Графика","audio" to "Звук").forEach{(k,n)->TextButton(onClick={kind=k;rename=null}){Text((if(kind==k&&rename==null)"● " else "")+n)}}}
-    tracks.forEach{t->TextButton(onClick={rename=t.id;name=t.name}){Text("Переименовать: "+t.name)}}
-   }
-  },confirmButton={TextButton(enabled=name.isNotBlank(),onClick={val id=rename;if(id==null)store.addTrack(project.id,name,kind) else store.renameTrack(id,name);tracks=store.tracks(project.id);trackDialog=false}){Text("Сохранить")}},dismissButton={TextButton(onClick={trackDialog=false}){Text("Отмена")}})
- }
- Column(Modifier.fillMaxSize()) {
- Row(Modifier.fillMaxWidth().height(40.dp).horizontalScroll(rememberScrollState()),verticalAlignment=Alignment.CenterVertically) {
- Button(onClick=onCamera){Text("Снять")}
- TextButton(enabled=!importing,onClick={importDialog=true}){Text(if(importing)"Импорт…" else "Импорт")}
- TextButton(enabled=clip!=null,onClick={
- runCatching{store.split(clip!!.id,cursor)}.onSuccess{clips=store.timeline(project.id)}.onFailure{status="Разрез невозможен: "+it.message}
- }){Text("Разрез")}
- TextButton(enabled=clip!=null,onClick={store.deleteClip(clip!!.id);clips=store.timeline(project.id);selected=null}){Text("Удалить")}
- TextButton(enabled=clip!=null,onClick={inspector=true}){Text("Клип")}
- TextButton(onClick={trackDialog=true}){Text("+ Дорожка")}
- Text(" ${cursor/1000} мс")
- }
- if(clip!=null) key(clip.id) {
- AndroidView(factory={ctx->VideoView(ctx).apply{setVideoPath(clip.path);setOnPreparedListener{seekTo((clip.offset/1000).toInt());start()}}},modifier=Modifier.weight(1f).fillMaxWidth(),onRelease={it.stopPlayback()})
- } else Box(Modifier.weight(1f).fillMaxWidth().background(Color.Black))
- Text("Исходник • "+status,fontSize=10.sp)
- Slider(value=(cursor.toDouble()/end).toFloat().coerceIn(0f,1f),onValueChange={cursor=(it*end).toLong()},modifier=Modifier.height(26.dp))
- Row(Modifier.height(28.dp),verticalAlignment=Alignment.CenterVertically) { Text("TIMELINE",fontSize=11.sp); Spacer(Modifier.weight(1f)); Text("Масштаб",fontSize=11.sp); Slider(value=zoom,onValueChange={zoom=it},valueRange=8f..100f,modifier=Modifier.width(130.dp).height(26.dp)) }
- val scroll=rememberScrollState()
- Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
- tracks.forEach { track ->
- Row(Modifier.height(30.dp),verticalAlignment=Alignment.CenterVertically) {
- TextButton(onClick={store.lockTrack(track.id,!track.locked);tracks=store.tracks(project.id)},modifier=Modifier.width(105.dp).height(30.dp),contentPadding=PaddingValues(2.dp)){Text((if(track.locked)"🔒 " else "")+track.name,maxLines=1,fontSize=10.sp)}
- Row(Modifier.weight(1f).horizontalScroll(scroll)) {
- Box(Modifier.width((end/1000000.0*zoom).toFloat().coerceIn(100f,100000f).dp).height(28.dp).background(Color(0xFF272B30))) {
- clips.filter{it.track==track.id}.forEach { c ->
- Box(Modifier.offset(x=(c.start/1000000.0*zoom).toFloat().coerceAtMost(100000f).dp).width((c.duration/1000000.0*zoom).toFloat().coerceIn(1f,100000f).dp).fillMaxHeight().background(if(selected==c.id)Color(0xFF438EAF) else if(track.kind=="audio")Color(0xFF326C55) else if(track.kind=="graphic")Color(0xFF76568C) else Color(0xFF355D72)).clickable{selected=c.id;cursor=c.start}) { Text("Дубль",maxLines=1,fontSize=10.sp) }
- }
- }
- }
- }
- }
- }
- }
+internal fun EditorScreen(
+    store: ProjectStore,
+    project: Project,
+    sourceId: String?,
+    onCamera: () -> Unit,
+    onMedia: () -> Unit,
+) {
+    var clips by remember { mutableStateOf(store.timeline(project.id)) }
+    var tracks by remember { mutableStateOf(store.tracks(project.id)) }
+    val initialClip = remember(sourceId) { clips.firstOrNull { it.source == sourceId } }
+    var selected by rememberSaveable { mutableStateOf(initialClip?.id) }
+    var cursor by rememberSaveable { mutableLongStateOf(initialClip?.start ?: 0L) }
+    var seek by remember {
+        val selectedClip = clips.firstOrNull { it.id == selected }
+        mutableStateOf(selectedClip?.let { MonitorSeek((cursor - it.start).coerceIn(0L, it.duration)) },
+            neverEqualPolicy())
+    }
+    LaunchedEffect(sourceId) {
+        if (initialClip != null) {
+            selected = initialClip.id
+            cursor = initialClip.start
+            seek = MonitorSeek(0)
+        }
+    }
+    var zoom by rememberSaveable { mutableFloatStateOf(52f) }
+    var status by remember { mutableStateOf("") }
+    var importing by remember { mutableStateOf(false) }
+    var importTrackId by rememberSaveable { mutableStateOf<String?>(null) }
+    var importDialog by rememberSaveable { mutableStateOf(false) }
+    var inspector by rememberSaveable { mutableStateOf(false) }
+    var trackDialog by rememberSaveable { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val target = tracks.firstOrNull { it.id == importTrackId }
+        importTrackId = null
+        if (uri != null && target != null) {
+            importing = true
+            scope.launch {
+                try {
+                    val take = withContext(Dispatchers.IO) { store.importMedia(project.id, uri, target.id, target.kind) }
+                    clips = store.timeline(project.id)
+                    clips.firstOrNull { it.source == take.id }?.let {
+                        selected = it.id
+                        cursor = it.start
+                        seek = MonitorSeek(0)
+                    }
+                    status = "Материал добавлен"
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    status = error.message ?: "Ошибка импорта"
+                } finally {
+                    importing = false
+                }
+            }
+        }
+    }
+
+    if (importDialog) AlertDialog(
+        onDismissRequest = { importDialog = false },
+        title = { Text("Импорт на дорожку") },
+        text = {
+            Column(
+                Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                val destinations = tracks.filter { !it.locked && it.kind in listOf("audio", "video") }
+                if (destinations.isEmpty()) WorkspaceText("Нет доступных видео- или аудиодорожек")
+                destinations.forEach { track ->
+                    WorkspaceAction(track.name, Modifier.fillMaxWidth(), icon = if (track.kind == "audio") "audio" else "film") {
+                        importTrackId = track.id
+                        importDialog = false
+                        picker.launch(arrayOf("${track.kind}/*"))
+                    }
+                }
+            }
+        },
+        confirmButton = { WorkspaceAction("Закрыть") { importDialog = false } },
+    )
+    if (trackDialog) TrackDialog(store, project, tracks, onDismiss = { trackDialog = false }) {
+        tracks = store.tracks(project.id)
+        trackDialog = false
+    }
+
+    val clip = clips.firstOrNull { it.id == selected }
+    val track = tracks.firstOrNull { it.id == clip?.track }
+    val end = (clips.maxOfOrNull { it.start + it.duration } ?: 0L).coerceAtLeast(1_000_000L)
+    fun moveCursor(time: Long) {
+        cursor = time.coerceIn(0L, end)
+        if (clip != null && cursor >= clip.start && cursor < clip.start + clip.duration) {
+            seek = MonitorSeek(cursor - clip.start)
+        }
+    }
+
+    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        WorkspaceRail(Modifier.width(88.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
+            WorkspaceAction("Снять", Modifier.fillMaxWidth(), icon = "camera", active = true, onClick = onCamera)
+            WorkspaceAction(if (importing) "Импорт…" else "Импорт", Modifier.fillMaxWidth(), icon = "folder",
+                enabled = !importing) { importDialog = true }
+            WorkspaceAction("Медиа", Modifier.fillMaxWidth(), icon = "film", onClick = onMedia)
+            WorkspaceDivider()
+            WorkspaceAction("Разрез", Modifier.fillMaxWidth(), icon = "split",
+                enabled = clip != null && track?.locked == false && cursor > clip.start && cursor < clip.start + clip.duration) {
+                val current = clip ?: return@WorkspaceAction
+                runCatching { store.split(current.id, cursor) }
+                    .onSuccess { clips = store.timeline(project.id); status = "Клип разрезан" }
+                    .onFailure { status = it.message ?: "Разрез невозможен" }
+            }
+            WorkspaceAction("Клип", Modifier.fillMaxWidth(), icon = "settings", enabled = clip != null,
+                active = inspector && clip != null) { inspector = !inspector }
+            WorkspaceAction("Дорожки", Modifier.fillMaxWidth(), icon = "plus") { trackDialog = true }
+            WorkspaceAction("Удалить", Modifier.fillMaxWidth(), icon = "trash", danger = true,
+                enabled = clip != null && track?.locked == false) {
+                clip?.let { store.deleteClip(it.id) }
+                clips = store.timeline(project.id)
+                selected = null
+                status = "Клип удалён"
+            }
+        }
+        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
+                WorkspaceHeading(track?.name ?: project.name, cinemaTimeUs(cursor))
+                ClipMonitor(
+                    clip?.let { MonitorSource(it.path, it.offset, it.duration) },
+                    Modifier.weight(1f).fillMaxWidth(), seek = seek, audioOnly = track?.kind == "audio",
+                    onPosition = { position ->
+                        if (clip != null) cursor = clip.start + position.coerceIn(0L, clip.duration)
+                    },
+                )
+            }
+            WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    WorkspaceText("Шкала времени", Modifier.weight(1f), CinemaPalette.Text)
+                    if (status.isNotEmpty()) {
+                        Text(status, Modifier.weight(1f), fontSize = 10.sp, color = CinemaPalette.Muted,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    WorkspaceText("Масштаб")
+                    CinemaSlider(zoom, 12f, 120f, Modifier.width(78.dp), label = "Масштаб шкалы") { zoom = it }
+                }
+                Timeline(
+                    tracks, clips, end, cursor, zoom, selected, Modifier.fillMaxWidth().weight(1f),
+                    onSeek = ::moveCursor,
+                    onClip = {
+                        selected = it.id
+                        cursor = it.start
+                        seek = MonitorSeek(0)
+                    },
+                    onLock = { store.lockTrack(it.id, !it.locked); tracks = store.tracks(project.id) },
+                )
+            }
+        }
+        if (inspector && clip != null && track != null) {
+            key(clip.id) {
+                ClipInspector(clip, track, tracks, Modifier.weight(.48f).fillMaxHeight()) { target, start, offset, duration, duplicate ->
+                    val id = store.editClip(clip.id, target, start, offset, duration, duplicate)
+                    clips = store.timeline(project.id)
+                    selected = id
+                    cursor = start
+                    seek = MonitorSeek(0)
+                    status = if (duplicate) "Клип дублирован" else "Клип сохранён"
+                    inspector = false
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Timeline(
+    tracks: List<ProjectStore.Track>,
+    clips: List<ProjectStore.TimelineClip>,
+    end: Long,
+    cursor: Long,
+    zoom: Float,
+    selected: String?,
+    modifier: Modifier,
+    onSeek: (Long) -> Unit,
+    onClip: (ProjectStore.TimelineClip) -> Unit,
+    onLock: (ProjectStore.Track) -> Unit,
+) {
+    val height = 29.dp
+    val latestSeek by rememberUpdatedState(onSeek)
+    val grouped = remember(clips) { clips.groupBy { it.track } }
+    BoxWithConstraints(modifier) {
+        val labelWidth = if (maxWidth < 300.dp) 87.dp else 114.dp
+        val plotWidth = (end / 1_000_000.0 * zoom).coerceIn(
+            (maxWidth - labelWidth).value.toDouble().coerceAtLeast(56.0), 20_000.0,
+        ).toFloat()
+        fun x(time: Long) = (time.toDouble() / end * plotWidth).toFloat()
+        val tickSeconds = ((end / 1_000_000.0) / (plotWidth / 60)).roundToInt().coerceAtLeast(1)
+        val tickUs = tickSeconds.toLong() * 1_000_000L
+        val horizontal = rememberScrollState()
+        Row(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            Column(Modifier.width(labelWidth)) {
+                Box(Modifier.height(23.dp).padding(start = 4.dp), contentAlignment = Alignment.CenterStart) {
+                    WorkspaceText("Дорожки")
+                }
+                tracks.forEach { track ->
+                    Row(
+                        Modifier.fillMaxWidth().height(height).clickable(onClickLabel =
+                            if (track.locked) "Разблокировать дорожку" else "Заблокировать дорожку") { onLock(track) }
+                            .padding(horizontal = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    ) {
+                        CinemaIcon(when {
+                            track.locked -> "lock"
+                            track.kind == "audio" -> "audio"
+                            track.kind == "graphic" -> "grid"
+                            else -> "film"
+                        }, Modifier.size(13.dp), if (track.locked) CinemaPalette.Muted else CinemaPalette.Accent)
+                        Text(track.name, fontSize = 10.sp, color = CinemaPalette.Text, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+            Box(Modifier.weight(1f).horizontalScroll(horizontal)) {
+                Column(Modifier.width(plotWidth.dp)) {
+                    Box(Modifier.fillMaxWidth().height(23.dp).background(CinemaPalette.Control)
+                        .pointerInput(end) {
+                            detectTapGestures { point -> latestSeek((end * (point.x / size.width).toDouble()).toLong()) }
+                        }) {
+                        val ticks = (end / tickUs).coerceAtMost(350).toInt()
+                        repeat(ticks + 1) { index ->
+                            val time = index.toLong() * tickUs
+                            val position = x(time)
+                            if (position < plotWidth - 30f) {
+                                Box(Modifier.offset(x = position.dp).width(1.dp).fillMaxHeight()
+                                    .background(CinemaPalette.Border))
+                                Text(cinemaTimeUs(time).substringBefore('.'), Modifier.offset(x = (position + 4).dp),
+                                    fontSize = 9.sp, color = CinemaPalette.Muted, maxLines = 1)
+                            }
+                        }
+                    }
+                    tracks.forEach { track ->
+                        Box(Modifier.fillMaxWidth().height(height).padding(bottom = 1.dp)
+                            .background(CinemaPalette.Control).pointerInput(end) {
+                                detectTapGestures { point -> latestSeek((end * (point.x / size.width).toDouble()).toLong()) }
+                            }) {
+                            grouped[track.id].orEmpty().forEach { clip ->
+                                val tint = when (track.kind) {
+                                    "audio" -> Color(0xFF235747)
+                                    "graphic" -> Color(0xFF553B6C)
+                                    else -> Color(0xFF204962)
+                                }
+                                val chosen = clip.id == selected
+                                Box(
+                                    Modifier.offset(x = x(clip.start).dp).width(x(clip.duration).coerceAtLeast(2f).dp)
+                                        .fillMaxHeight().clip(CinemaPalette.Shape).background(tint)
+                                        .border(1.dp, if (chosen) CinemaPalette.Accent else tint, CinemaPalette.Shape)
+                                        .clickable { onClip(clip) }.padding(horizontal = 5.dp),
+                                    contentAlignment = Alignment.CenterStart,
+                                ) {
+                                    Text(if (track.kind == "audio") "Аудио" else "Клип", fontSize = 10.sp,
+                                        color = CinemaPalette.Text, maxLines = 1, overflow = TextOverflow.Clip)
+                                }
+                            }
+                        }
+                    }
+                }
+                Canvas(Modifier.matchParentSize()) {
+                    val position = x(cursor).dp.toPx().coerceIn(0f, (size.width - 1f).coerceAtLeast(0f))
+                    drawLine(CinemaPalette.Accent, Offset(position, 0f), Offset(position, size.height), 1.dp.toPx())
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ClipInspector(
+    clip: ProjectStore.TimelineClip,
+    track: ProjectStore.Track,
+    tracks: List<ProjectStore.Track>,
+    modifier: Modifier,
+    onApply: (target: String, start: Long, offset: Long, duration: Long, duplicate: Boolean) -> Unit,
+) {
+    var start by rememberSaveable { mutableStateOf((clip.start / 1000).toString()) }
+    var offset by rememberSaveable { mutableStateOf((clip.offset / 1000).toString()) }
+    var duration by rememberSaveable { mutableStateOf((clip.duration / 1000).toString()) }
+    var target by rememberSaveable { mutableStateOf(clip.track) }
+    var error by remember { mutableStateOf("") }
+    fun apply(duplicate: Boolean) {
+        runCatching {
+            val values = listOf(start to clip.start, offset to clip.offset, duration to clip.duration).map { (text, original) ->
+                val milliseconds = text.toLongOrNull() ?: error("Введите целое число миллисекунд")
+                if (milliseconds == original / 1000) original else Math.multiplyExact(milliseconds, 1000L)
+            }
+            onApply(target, values[0], values[1], values[2], duplicate)
+        }.onFailure { error = it.message ?: "Ошибка сохранения" }
+    }
+    WorkspacePanel(modifier.verticalScroll(rememberScrollState())) {
+        WorkspaceHeading("Параметры клипа")
+        if (track.locked) {
+            WorkspaceText("Дорожка заблокирована")
+        } else {
+            WorkspaceField(start, "Позиция, мс", { start = it }, Modifier.fillMaxWidth())
+            WorkspaceField(offset, "Начало исходника, мс", { offset = it }, Modifier.fillMaxWidth())
+            WorkspaceField(duration, "Длительность, мс", { duration = it }, Modifier.fillMaxWidth())
+            WorkspaceText("Дорожка")
+            tracks.filter { it.kind == track.kind && !it.locked }.forEach {
+                WorkspaceAction(it.name, Modifier.fillMaxWidth(), active = target == it.id) { target = it.id }
+            }
+            if (error.isNotEmpty()) WorkspaceText(error, color = CinemaPalette.Danger)
+            WorkspaceAction("Сохранить", Modifier.fillMaxWidth(), active = true) { apply(false) }
+            WorkspaceAction("Дублировать", Modifier.fillMaxWidth(), icon = "plus") { apply(true) }
+        }
+    }
+}
+
+@Composable
+private fun TrackDialog(
+    store: ProjectStore,
+    project: Project,
+    tracks: List<ProjectStore.Track>,
+    onDismiss: () -> Unit,
+    onSaved: () -> Unit,
+) {
+    var name by rememberSaveable { mutableStateOf("") }
+    var kind by rememberSaveable { mutableStateOf("video") }
+    var rename by rememberSaveable { mutableStateOf<String?>(null) }
+    AlertDialog(
+        onDismissRequest = onDismiss, title = { Text("Дорожки") },
+        text = {
+            Column(Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                WorkspaceField(name, "Название", { name = it }, Modifier.fillMaxWidth())
+                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    listOf("video" to "Видео", "graphic" to "Графика", "audio" to "Звук").forEach { (value, label) ->
+                        WorkspaceAction(label, Modifier.weight(1f), active = rename == null && kind == value) {
+                            kind = value
+                            rename = null
+                        }
+                    }
+                }
+                WorkspaceText("Переименовать дорожку")
+                tracks.forEach { track ->
+                    WorkspaceAction(track.name, Modifier.fillMaxWidth(), active = rename == track.id) {
+                        rename = track.id
+                        name = track.name
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            WorkspaceAction("Сохранить", active = true, enabled = name.isNotBlank()) {
+                val id = rename
+                if (id == null) store.addTrack(project.id, name, kind) else store.renameTrack(id, name)
+                onSaved()
+            }
+        },
+        dismissButton = { WorkspaceAction("Отмена", onClick = onDismiss) },
+    )
 }

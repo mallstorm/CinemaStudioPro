@@ -1,7 +1,20 @@
 package com.mallstorm.cinemastudio
 
 import android.Manifest
-import androidx.compose.foundation.gestures.detectDragGestures
+import android.hardware.camera2.CameraCaptureSession
+import android.hardware.camera2.CaptureRequest
+import android.hardware.camera2.CaptureResult
+import android.hardware.camera2.TotalCaptureResult
+import android.os.SystemClock
+import androidx.camera.camera2.interop.Camera2Interop
+import androidx.camera.camera2.interop.ExperimentalCamera2Interop
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.foundation.border
@@ -40,10 +53,13 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import java.io.File
+import kotlin.math.roundToInt
 
+private data class CameraReadings(val iso: Int?, val exposureNs: Long?)
+
+@androidx.annotation.OptIn(ExperimentalCamera2Interop::class)
 @Composable
-fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved:()->Unit) {
+fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onBusy:(Boolean)->Unit) {
  val context=LocalContext.current
  val owner=LocalLifecycleOwner.current
  val executor=remember { ContextCompat.getMainExecutor(context) }
@@ -67,7 +83,14 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
  var elapsed by remember { mutableStateOf(0L) }
  var amplitude by remember { mutableStateOf(0f) }
  var quality by remember { mutableStateOf(Quality.FHD) }
- var available by remember { mutableStateOf(listOf(Quality.FHD)) }
+ var available by remember { mutableStateOf(emptyList<Quality>()) }
+ var actualQuality by remember { mutableStateOf<Quality?>(null) }
+ var profileSize by remember { mutableStateOf<android.util.Size?>(null) }
+ var canSwitch by remember { mutableStateOf(false) }
+ var readings by remember { mutableStateOf<CameraReadings?>(null) }
+ val latestBusy by rememberUpdatedState(onBusy)
+ SideEffect { latestBusy(busy) }
+ DisposableEffect(Unit) { onDispose { latestBusy(false) } }
  var exposure by remember { mutableStateOf(0) }
  var focusPoint by remember { mutableStateOf<Offset?>(null) }
  var trackMenu by remember { mutableStateOf(false) }
@@ -76,7 +99,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
  var grid by remember { mutableStateOf(true) }
  val view=remember { PreviewView(context).apply { implementationMode=PreviewView.ImplementationMode.COMPATIBLE; scaleType=PreviewView.ScaleType.FILL_CENTER } }
  if(!permitted) {
- Button(onClick={permissions.launch(arrayOf(Manifest.permission.CAMERA,Manifest.permission.RECORD_AUDIO))}){Text("Разрешить камеру и микрофон")}
+ WorkspaceEmpty("Разрешите доступ к камере для съёмки", "Разрешить камеру") { permissions.launch(arrayOf(Manifest.permission.CAMERA)) }
  return
  }
  DisposableEffect(owner,view,front,quality) {
@@ -86,23 +109,41 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
   future.addListener({
    if(!disposed) try {
     provider=future.get()
-    val preview=Preview.Builder().setTargetAspectRatio(androidx.camera.core.AspectRatio.RATIO_16_9).build().also { it.setSurfaceProvider(view.surfaceProvider) }
-    val recorder=Recorder.Builder().setQualitySelector(QualitySelector.from(quality)).build()
+    val selector=if(front) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
+    canSwitch=provider!!.hasCamera(if(front) CameraSelector.DEFAULT_BACK_CAMERA else CameraSelector.DEFAULT_FRONT_CAMERA)
+    val info=selector.filter(provider!!.availableCameraInfos).firstOrNull() ?: error("Камера недоступна")
+    available=QualitySelector.getSupportedQualities(info)
+    val effective=quality.takeIf { it in available } ?: available.firstOrNull { it==Quality.FHD }
+      ?: available.firstOrNull() ?: error("Нет поддерживаемых режимов записи")
+    val builder=Preview.Builder().setTargetAspectRatio(androidx.camera.core.AspectRatio.RATIO_16_9)
+    Camera2Interop.Extender(builder).setSessionCaptureCallback(object : CameraCaptureSession.CaptureCallback() {
+      override fun onCaptureCompleted(session: CameraCaptureSession, request: CaptureRequest, result: TotalCaptureResult) {
+        val now=SystemClock.elapsedRealtime()
+        if (now-lastReadAt < 250L) return
+        lastReadAt=now
+        val values=CameraReadings(result.get(CaptureResult.SENSOR_SENSITIVITY), result.get(CaptureResult.SENSOR_EXPOSURE_TIME))
+        executor.execute { if(!disposed) readings=values }
+      }
+      private var lastReadAt=0L
+    })
+    val preview=builder.build().also { it.setSurfaceProvider(view.surfaceProvider) }
+    val recorder=Recorder.Builder().setQualitySelector(QualitySelector.from(effective)).build()
     val video=VideoCapture.withOutput(recorder)
-    boundCamera=provider!!.bindToLifecycle(owner,if(front)CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA,preview,video)
+    boundCamera=provider!!.bindToLifecycle(owner,selector,preview,video)
     capture=video
-    available=QualitySelector.getSupportedQualities(boundCamera!!.cameraInfo)
+    actualQuality=effective
+    profileSize=QualitySelector.getResolution(info,effective)
     exposure=boundCamera!!.cameraInfo.exposureState.exposureCompensationIndex
     status="Готово"
    } catch(e:Exception){status=e.message ?: "Ошибка камеры"}
   },executor)
-  onDispose { disposed=true; recording?.stop(); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false }
+  onDispose { disposed=true; recording?.stop(); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false; readings=null; actualQuality=null; profileSize=null; focusPoint=null }
  }
- val panel=Color(0xFF0B1118)
- val accent=Color(0xFF38BCEB)
+ val panel=CinemaPalette.Panel
  val battery=remember { context.getSystemService(BatteryManager::class.java)?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1 }
  val free=remember(busy){context.filesDir.usableSpace/1073741824.0}
- val qLabel=when(quality){Quality.UHD->"4K";Quality.FHD->"1080";Quality.HD->"720";else->"SD"}
+ val qLabel=when(actualQuality){Quality.UHD->"4K";Quality.FHD->"1080";Quality.HD->"720";Quality.SD->"SD";else->"—"}
+ val resolutionLabel=profileSize?.let { "${it.width}×${it.height}" } ?: "РАЗМЕР"
  val expState=boundCamera?.cameraInfo?.exposureState
  BoxWithConstraints(Modifier.fillMaxSize()) {
  val railWidth=maxWidth*0.053f
@@ -111,13 +152,16 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
  val controlWidth=maxWidth*0.245f
  Row(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(start=7.dp,end=6.dp,top=5.dp,bottom=10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
  Column(Modifier.width(railWidth).fillMaxHeight(),verticalArrangement=Arrangement.spacedBy(4.dp)){
-  CinemaTool("camera",Modifier.fillMaxWidth().height(tileHeight),front,!busy){front=!front}
-  CameraTile(qLabel+"\n"+when(quality){Quality.UHD->"3840×2160";Quality.FHD->"1920×1080";Quality.HD->"1280×720";else->"SD"},true,!busy&&available.isNotEmpty(),tileHeight){quality=available[(available.indexOf(quality)+1)%available.size]}
+  CinemaTool("camera",Modifier.fillMaxWidth().height(tileHeight),front,!busy&&canSwitch,
+    label="Переключить камеру"){front=!front;focusPoint=null}
+  CameraTile(qLabel+"\n"+resolutionLabel,actualQuality!=null,!busy&&available.size>1,tileHeight){
+    quality=available[((actualQuality?.let(available::indexOf) ?: -1)+1)%available.size]
+  }
   CameraTile("AUTO\nFPS",false,false,tileHeight){}
   CameraTile("LOG",false,false,tileHeight){}
   CameraTile("HDR",false,false,tileHeight){}
-  CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true){toolsOpen=true}
-  CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),false,false){}
+  CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true,label="Параметры записи"){toolsOpen=true}
+  CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),false,false,label="RGB-гистограмма"){}
  }
  Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(Color.Black)){
   AndroidView(factory={view},modifier=Modifier.fillMaxSize())
@@ -129,7 +173,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
    focusPoint?.let{f->val a=22.dp.toPx();val k=8.dp.toPx();for(x in listOf(-1,1))for(y in listOf(-1,1)){val corner=Offset(f.x+x*a,f.y+y*a);drawLine(Color(0xFFFFC447),corner,Offset(corner.x-x*k,corner.y),2.dp.toPx());drawLine(Color(0xFFFFC447),corner,Offset(corner.x,corner.y-y*k),2.dp.toPx())}}
   }
   Row(Modifier.align(Alignment.TopStart).padding(5.dp).background(Color.Black.copy(alpha=.65f),RoundedCornerShape(12.dp)).padding(horizontal=8.dp,vertical=4.dp),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-   Text(if(recording!=null)"● REC" else status,color=if(recording!=null)Color.Red else Color.White,fontSize=11.sp)
+   Text(if(recording!=null)"● REC" else status,Modifier.widthIn(max=105.dp),color=if(recording!=null)CinemaPalette.Danger else Color.White,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
    Text(String.format(Locale.US,"%02d:%02d:%02d",elapsed/3600,elapsed/60%60,elapsed%60),fontSize=13.sp,color=Color.White,fontWeight=FontWeight.Bold)
   }
   Row(Modifier.align(Alignment.TopEnd).padding(7.dp),horizontalArrangement=Arrangement.spacedBy(7.dp)){CinemaPill("disk",String.format(Locale.US,"%.1f ГБ",free));CinemaPill("battery",if(battery>=0)"$battery%" else "—")}
@@ -143,23 +187,47 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
    CinemaPill("clock",if(elapsed>0&&recording!=null&&bytesRecorded>0)formatCinemaTime((free*1073741824.0*elapsed/bytesRecorded).toLong()) else "—:—:—")
   }
  }
- Column(Modifier.width(controlWidth).fillMaxHeight().background(panel,RoundedCornerShape(5.dp)).padding(5.dp)){
+ Column(Modifier.width(controlWidth).fillMaxHeight().clip(CinemaPalette.Shape)
+   .background(panel).border(1.dp,CinemaPalette.Border,CinemaPalette.Shape).padding(5.dp),
+   verticalArrangement=Arrangement.spacedBy(5.dp)){
   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)){
    Box(Modifier.weight(1f)){CameraTile("Ручной",false,false){}}
    Box(Modifier.weight(1f)){CameraTile("Авто",true,true){}}
    Box(Modifier.weight(1f)){CameraTile("Профи",false,false){}}
   }
   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(6.dp)){
-   listOf("ISO","Выдержка","Баланс белого").forEach{label->
-    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text(label,fontSize=12.sp);Spacer(Modifier.weight(1f));Text("AUTO",fontSize=11.sp,color=Color.Gray)}
-    Canvas(Modifier.fillMaxWidth().padding(start=if(label=="Баланс белого")0.dp else 58.dp).height(15.dp)){drawLine(if(label=="Баланс белого")Brush.horizontalGradient(listOf(Color(0xFF234BCB),Color.White,Color(0xFFE84621))) else Brush.horizontalGradient(listOf(Color(0xFF303943),Color(0xFF303943))),Offset(0f,center.y),Offset(size.width,center.y),strokeWidth=3.dp.toPx(),cap=StrokeCap.Round)}
+   val shutter=readings?.exposureNs?.takeIf { it>0 }?.let {
+     if(it<1_000_000_000L) "1/"+(1_000_000_000.0/it).roundToInt()
+     else String.format(Locale.ROOT,"%.1f с",it/1_000_000_000.0)
    }
-   Row(verticalAlignment=Alignment.CenterVertically){Text("Фокус",fontSize=12.sp);Spacer(Modifier.weight(1f));Box(Modifier.width(44.dp)){CameraTile("AF",true,true){}};Spacer(Modifier.width(4.dp));Box(Modifier.width(44.dp)){CameraTile("MF",false,false){}}}
-   Row(Modifier.fillMaxWidth().height(40.dp).border(1.dp,Color(0xFF26323E),RoundedCornerShape(6.dp)).padding(3.dp),horizontalArrangement=Arrangement.spacedBy(4.dp)){Box(Modifier.weight(1f)){CameraTile("EV "+exposure,evOpen,true){evOpen=!evOpen}};CinemaTool("sun",Modifier.weight(1f).fillMaxHeight(),torch,boundCamera?.cameraInfo?.hasFlashUnit()==true){val next=!torch;boundCamera?.cameraControl?.enableTorch(next)?.addListener({torch=boundCamera?.cameraInfo?.torchState?.value==androidx.camera.core.TorchState.ON},executor)};CinemaTool("grid",Modifier.weight(1f).fillMaxHeight(),grid){grid=!grid};CinemaTool("more",Modifier.weight(1f).fillMaxHeight()){toolsOpen=true}}
+   listOf(
+     "ISO" to (readings?.iso?.toString() ?: "АВТО"),
+     "Выдержка" to (shutter ?: "АВТО"),
+     "Баланс белого" to "АВТО",
+   ).forEach { (label,value) ->
+     Row(Modifier.fillMaxWidth().padding(vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
+       WorkspaceText(label,Modifier.weight(1f),CinemaPalette.Text)
+       WorkspaceValue(value)
+     }
+     WorkspaceDivider()
+   }
+   Row(Modifier.fillMaxWidth().padding(vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
+     WorkspaceText("Фокус",Modifier.weight(1f),CinemaPalette.Text)
+     WorkspaceValue(if(boundCamera!=null) "AF" else "—")
+   }
+   Row(Modifier.fillMaxWidth().height(40.dp).border(1.dp,Color(0xFF26323E),RoundedCornerShape(6.dp)).padding(3.dp),horizontalArrangement=Arrangement.spacedBy(4.dp)){Box(Modifier.weight(1f)){CameraTile("EV "+(expState?.exposureCompensationStep?.toFloat()?.times(exposure)
+     ?.let{String.format(Locale.ROOT,"%+.1f",it)} ?: "—"),evOpen,expState?.isExposureCompensationSupported==true){evOpen=!evOpen}};CinemaTool("sun",Modifier.weight(1f).fillMaxHeight(),torch,boundCamera?.cameraInfo?.hasFlashUnit()==true){val next=!torch;boundCamera?.cameraControl?.enableTorch(next)?.addListener({torch=boundCamera?.cameraInfo?.torchState?.value==androidx.camera.core.TorchState.ON},executor)};CinemaTool("grid",Modifier.weight(1f).fillMaxHeight(),grid){grid=!grid};CinemaTool("more",Modifier.weight(1f).fillMaxHeight()){toolsOpen=true}}
    if(evOpen)
    if(expState?.isExposureCompensationSupported==true){
     val range=expState.exposureCompensationRange
-    if(range.lower<range.upper)CinemaSlider(exposure.toFloat(),range.lower.toFloat(),range.upper.toFloat()){exposure=it.toInt();boundCamera?.cameraControl?.setExposureCompensationIndex(exposure)}
+    if(range.lower<range.upper)CinemaSlider(exposure.toFloat(),range.lower.toFloat(),range.upper.toFloat()){ value ->
+      val camera=boundCamera
+      val next=value.roundToInt()
+      if(camera!=null && next!=exposure){
+        val change=camera.cameraControl.setExposureCompensationIndex(next)
+        change.addListener({ if(boundCamera===camera) exposure=camera.cameraInfo.exposureState.exposureCompensationIndex },executor)
+      }
+    }
    }
    if(toolsOpen) AlertDialog(onDismissRequest={toolsOpen=false},title={Text("Параметры записи")},text={Column{
    Box{
@@ -171,9 +239,11 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
    }},confirmButton={TextButton(onClick={toolsOpen=false}){Text("Готово")}})
   }
   Row(Modifier.fillMaxWidth().padding(bottom=captureBottomPadding),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-   CinemaTool("camera",Modifier.size(44.dp),false,false,round=true){}
+   CinemaTool("camera",Modifier.size(44.dp),false,false,round=true,label="Фотосъёмка"){}
    val enabled=recording!=null||(!busy&&capture!=null&&(audio||silent))
-   Box(Modifier.size(68.dp).border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape).background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438)).clickable(enabled=enabled){
+   Box(Modifier.size(68.dp).border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape).background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438))
+    .semantics { contentDescription=if(recording!=null) "Остановить запись" else "Начать запись" }
+    .clickable(enabled=enabled){
  val active=recording
  if(active!=null){active.stop();recording=null;status="Сохранение…"}
  else {
@@ -191,7 +261,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
  is VideoRecordEvent.Finalize -> {
  recording=null;busy=false
  if(event.hasError()) status="Ошибка записи: "+event.error
- else try {store.register(project.id,file,destination);status="Дубль сохранён";onSaved()} catch(e:Exception){status="Ошибка регистрации: "+e.message}
+ else try {store.register(project.id,file,destination);status="Дубль сохранён"} catch(e:Exception){status="Ошибка регистрации: "+e.message}
  }
  }
  }
@@ -199,7 +269,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
  }
 
    },contentAlignment=Alignment.Center){if(recording!=null)Box(Modifier.size(19.dp).background(Color.White,RoundedCornerShape(3.dp))) else Box(Modifier.size(8.dp).background(Color(0xFFFF7777),CircleShape))}
-   CinemaTool("film",Modifier.size(44.dp),false,!busy,round=true){onEditor()}
+   CinemaTool("film",Modifier.size(44.dp),false,!busy,round=true,label="Открыть монтаж"){onEditor()}
   }
  }
  }
@@ -207,18 +277,58 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onSaved
 }
 @Composable private fun CameraTile(label:String,active:Boolean,enabled:Boolean,height:androidx.compose.ui.unit.Dp=28.dp,onClick:()->Unit){
  Box(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(5.dp)).background(if(active)Color(0xFF163747) else Color(0xFF141C25)).border(1.dp,if(active)Color(0xFF38BCEB) else Color(0xFF26323E),RoundedCornerShape(5.dp)).clickable(enabled=enabled,onClick=onClick).padding(2.dp),contentAlignment=Alignment.Center){
- Column(horizontalAlignment=Alignment.CenterHorizontally){Text(label.substringBefore("\n"),fontSize=if(label.contains("\n"))15.sp else 12.sp,fontWeight=FontWeight.Bold,color=if(!enabled)Color.Gray else Color.White,maxLines=1);if(label.contains("\n"))Text(label.substringAfter("\n"),fontSize=8.sp,color=Color.LightGray,maxLines=1)}
+ Column(horizontalAlignment=Alignment.CenterHorizontally){Text(label.substringBefore("\n"),fontSize=if(label.contains("\n"))15.sp else 12.sp,fontWeight=FontWeight.Bold,color=if(!enabled&&!active)Color.Gray else Color.White,maxLines=1);if(label.contains("\n"))Text(label.substringAfter("\n"),fontSize=8.sp,color=Color.LightGray,maxLines=1)}
  }
 }
 
-@Composable private fun CinemaSlider(value:Float,min:Float,max:Float,onChange:(Float)->Unit){
- val callback by rememberUpdatedState(onChange)
- Canvas(Modifier.fillMaxWidth().height(24.dp).pointerInput(min,max){detectTapGestures{p->callback(min+(max-min)*(p.x/size.width).coerceIn(0f,1f))}}.pointerInput(min,max){detectDragGestures{change,_->callback(min+(max-min)*(change.position.x/size.width).coerceIn(0f,1f));change.consume()}}){
-  val x=((value-min)/(max-min)).coerceIn(0f,1f)*size.width
-  drawLine(Color(0xFF303943),Offset(0f,center.y),Offset(size.width,center.y),strokeWidth=3.dp.toPx(),cap=StrokeCap.Round)
-  drawLine(Color(0xFF38BCEB),Offset(0f,center.y),Offset(x,center.y),strokeWidth=3.dp.toPx(),cap=StrokeCap.Round)
-  drawCircle(Color.White,5.dp.toPx(),Offset(x,center.y))
- }
+@Composable
+internal fun CinemaSlider(
+    value: Float,
+    min: Float,
+    max: Float,
+    modifier: Modifier = Modifier,
+    label: String = "Компенсация экспозиции",
+    temperature: Boolean = false,
+    onChange: (Float) -> Unit,
+) {
+    val callback by rememberUpdatedState(onChange)
+    val current = value.coerceIn(min, max)
+    Canvas(modifier.fillMaxWidth().height(25.dp)
+        .semantics {
+            contentDescription = label
+            progressBarRangeInfo = ProgressBarRangeInfo(current, min..max)
+            setProgress { callback(it.coerceIn(min, max)); true }
+        }
+        .pointerInput(min, max) {
+            val inset = 5.dp.toPx()
+            detectTapGestures { p ->
+                val progress = ((p.x - inset) / (size.width - 2 * inset).coerceAtLeast(1f)).coerceIn(0f, 1f)
+                callback(min + (max - min) * progress)
+            }
+        }
+        .pointerInput(min, max) {
+            val inset = 5.dp.toPx()
+            detectHorizontalDragGestures { change, _ ->
+                val progress = ((change.position.x - inset) / (size.width - 2 * inset).coerceAtLeast(1f)).coerceIn(0f, 1f)
+                callback(min + (max - min) * progress)
+                change.consume()
+            }
+        }) {
+        val inset = 5.dp.toPx()
+        val x = inset + ((current - min) / (max - min)) * (size.width - 2 * inset).coerceAtLeast(0f)
+        val start = Offset(inset, center.y)
+        val end = Offset((size.width - inset).coerceAtLeast(inset), center.y)
+        val stroke = 3.dp.toPx()
+        if (temperature) {
+            drawLine(Brush.horizontalGradient(listOf(
+                Color(0xFF3465E7), Color(0xFF59D5E9), Color.White, Color(0xFFFFAB48), Color(0xFFFF5D3E),
+            )), start, end, strokeWidth = stroke, cap = StrokeCap.Round)
+        } else {
+            drawLine(CinemaPalette.Track, start, end, strokeWidth = stroke, cap = StrokeCap.Round)
+            drawLine(CinemaPalette.Accent, start, Offset(x, center.y), strokeWidth = stroke, cap = StrokeCap.Round)
+        }
+        drawCircle(CinemaPalette.Text, inset, Offset(x, center.y))
+    }
 }
 
 @Composable private fun CinemaPill(icon:String,label:String){Row(Modifier.background(Color.Black.copy(alpha=.58f),RoundedCornerShape(20.dp)).padding(horizontal=8.dp,vertical=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){if(icon.isNotEmpty())CinemaIcon(icon,Modifier.size(13.dp));Text(label,fontSize=11.sp,color=Color.White)}}
