@@ -44,13 +44,16 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
  var busy by remember { mutableStateOf(false) }
  val tracks=remember(project.id){store.videoTracks(project.id)}
  var track by remember(project.id){mutableStateOf(tracks.firstOrNull()?.first)}
+ var boundCamera by remember { mutableStateOf<androidx.camera.core.Camera?>(null) }
+ var front by remember { mutableStateOf(false) }
+ var torch by remember { mutableStateOf(false) }
  var grid by remember { mutableStateOf(true) }
  val view=remember { PreviewView(context).apply { implementationMode=PreviewView.ImplementationMode.COMPATIBLE; scaleType=PreviewView.ScaleType.FIT_CENTER } }
  if(!permitted) {
  Button(onClick={permissions.launch(arrayOf(Manifest.permission.CAMERA,Manifest.permission.RECORD_AUDIO))}){Text("Разрешить камеру и микрофон")}
  return
  }
- DisposableEffect(owner,view) {
+ DisposableEffect(owner,view,front) {
   val future=ProcessCameraProvider.getInstance(context)
   var disposed=false
   var provider:ProcessCameraProvider?=null
@@ -60,12 +63,12 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
     val preview=Preview.Builder().build().also { it.setSurfaceProvider(view.surfaceProvider) }
     val recorder=Recorder.Builder().setQualitySelector(QualitySelector.from(Quality.FHD,FallbackStrategy.lowerQualityOrHigherThan(Quality.FHD))).build()
     val video=VideoCapture.withOutput(recorder)
-    provider!!.bindToLifecycle(owner,CameraSelector.DEFAULT_BACK_CAMERA,preview,video)
+    boundCamera=provider!!.bindToLifecycle(owner,if(front)CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA,preview,video)
     capture=video
     status="Готово • FHD или доступная замена"
    } catch(e:Exception){status=e.message ?: "Ошибка камеры"}
   },executor)
-  onDispose { disposed=true; recording?.stop(); provider?.unbindAll(); capture=null }
+  onDispose { disposed=true; recording?.stop(); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false }
  }
  Row(Modifier.fillMaxSize().background(Color.Black)) {
  Box(Modifier.weight(1f).fillMaxHeight()) {
@@ -75,6 +78,8 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
  }
  Column(Modifier.width(150.dp).fillMaxHeight().background(Color(0xFF171B21)).padding(6.dp),horizontalAlignment=Alignment.CenterHorizontally) {
  Text("СЪЁМКА",fontSize=11.sp,color=Color.LightGray)
+ TextButton(enabled=!busy,onClick={front=!front}){Text(if(front)"Фронтальная" else "Задняя",fontSize=11.sp)}
+ TextButton(enabled=boundCamera?.cameraInfo?.hasFlashUnit()==true,onClick={val next=!torch;boundCamera?.cameraControl?.enableTorch(next)?.addListener({torch=boundCamera?.cameraInfo?.torchState?.value==androidx.camera.core.TorchState.ON},executor)}){Text(if(torch)"Свет: ВКЛ" else "Свет: ВЫКЛ",fontSize=11.sp)}
  TextButton(onClick={grid=!grid}){Text(if(grid)"Сетка: ВКЛ" else "Сетка: ВЫКЛ",fontSize=11.sp)}
  Column {
  tracks.forEach { (id,name)-> TextButton(enabled=!busy,onClick={track=id}){Text(if(track==id)"● "+name else name)} }
