@@ -67,7 +67,7 @@ fun ExportScreen(store:ProjectStore,project:Project) {
  LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth())
  Button(enabled=transformer==null&&!publishing&&completed==null,onClick={
  try{
- val composition=MediaCompositionEngine.build(CompositionPlan.from(store,project.id),height)
+ val composition=MediaCompositionEngine.build(CompositionPlan.from(store,project.id),height,StudioSettings.prefs(context,project.id))
  val file=File(context.cacheDir,"Cinema-"+UUID.randomUUID()+".mp4")
  output=file
  val t=Transformer.Builder(context).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(object:Transformer.Listener{
