@@ -1,6 +1,9 @@
 package com.mallstorm.cinemastudio
 
 import android.Manifest
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
@@ -98,11 +101,14 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
  val free=remember(busy){context.filesDir.usableSpace/1073741824.0}
  val qLabel=when(quality){Quality.UHD->"4K";Quality.FHD->"1080";Quality.HD->"720";else->"SD"}
  val expState=boundCamera?.cameraInfo?.exposureState
+ BoxWithConstraints(Modifier.fillMaxSize()) {
+ val railWidth=maxWidth*0.055f
+ val controlWidth=maxWidth*0.245f
  Row(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(5.dp),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
- Column(Modifier.width(48.dp).fillMaxHeight().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(4.dp)){
+ Column(Modifier.width(railWidth).fillMaxHeight().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(4.dp)){
   CameraTile(if(front)"FRONT" else "CAM",false,!busy){front=!front}
-  CameraTile(qLabel,true,!busy&&available.isNotEmpty()){quality=available[(available.indexOf(quality)+1)%available.size]}
-  CameraTile("FPS AUTO",false,false){}
+  CameraTile(qLabel+"\n"+when(quality){Quality.UHD->"3840×2160";Quality.FHD->"1920×1080";Quality.HD->"1280×720";else->"SD"},true,!busy&&available.isNotEmpty()){quality=available[(available.indexOf(quality)+1)%available.size]}
+  CameraTile("AUTO\nFPS",false,false){}
   CameraTile("LOG",false,false){}
   CameraTile("HDR",false,false){}
   CameraTile("СЕТКА",grid,true){grid=!grid}
@@ -127,7 +133,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
    Spacer(Modifier.weight(1f));Text(qLabel+" • SDR • "+if(audio&&!silent)"MIC" else "SILENT",fontSize=10.sp,color=Color.White)
   }
  }
- Column(Modifier.width(174.dp).fillMaxHeight().background(panel,RoundedCornerShape(5.dp)).padding(5.dp)){
+ Column(Modifier.width(controlWidth).fillMaxHeight().background(panel,RoundedCornerShape(5.dp)).padding(5.dp)){
   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)){
    Box(Modifier.weight(1f)){CameraTile("Ручной",false,false){}}
    Box(Modifier.weight(1f)){CameraTile("Авто",true,true){}}
@@ -136,13 +142,13 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(3.dp)){
    listOf("ISO","Выдержка","Баланс белого").forEach{label->
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text(label,fontSize=10.sp);Spacer(Modifier.weight(1f));Text("AUTO",fontSize=10.sp,color=Color.Gray)}
-    Box(Modifier.fillMaxWidth().height(3.dp).background(Color(0xFF303943)))
+    Canvas(Modifier.fillMaxWidth().height(12.dp)){drawLine(if(label=="Баланс белого")Brush.horizontalGradient(listOf(Color(0xFF234BCB),Color.White,Color(0xFFE84621))) else Brush.horizontalGradient(listOf(Color(0xFF303943),Color(0xFF303943))),Offset(0f,center.y),Offset(size.width,center.y),strokeWidth=3.dp.toPx(),cap=StrokeCap.Round)}
    }
    Text("Фокус • AF / касание",fontSize=10.sp)
    Text("Экспозиция  "+exposure,fontSize=10.sp)
    if(expState?.isExposureCompensationSupported==true){
     val range=expState.exposureCompensationRange
-    if(range.lower<range.upper)Slider(exposure.toFloat(),{exposure=it.toInt();boundCamera?.cameraControl?.setExposureCompensationIndex(exposure)},valueRange=range.lower.toFloat()..range.upper.toFloat(),modifier=Modifier.height(24.dp))
+    if(range.lower<range.upper)CinemaSlider(exposure.toFloat(),range.lower.toFloat(),range.upper.toFloat()){exposure=it.toInt();boundCamera?.cameraControl?.setExposureCompensationIndex(exposure)}
    }
    Box{
     CameraTile(tracks.firstOrNull{it.first==track}?.second?:"Медиатека",false,!busy){trackMenu=true}
@@ -153,7 +159,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
   }
   Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center){
    val enabled=recording!=null||(!busy&&capture!=null&&(audio||silent))
-   Box(Modifier.size(60.dp).border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape).background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438)).clickable(enabled=enabled){
+   Box(Modifier.size(68.dp).border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape).background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438)).clickable(enabled=enabled){
  val active=recording
  if(active!=null){active.stop();recording=null;status="Сохранение…"}
  else {
@@ -183,8 +189,19 @@ fun CameraScreen(store:ProjectStore, project:Project, onSaved:()->Unit) {
  }
  }
 }
+}
 @Composable private fun CameraTile(label:String,active:Boolean,enabled:Boolean,onClick:()->Unit){
- Box(Modifier.fillMaxWidth().height(32.dp).clip(RoundedCornerShape(5.dp)).background(if(active)Color(0xFF163747) else Color(0xFF141C25)).border(1.dp,if(active)Color(0xFF38BCEB) else Color(0xFF26323E),RoundedCornerShape(5.dp)).clickable(enabled=enabled,onClick=onClick).padding(2.dp),contentAlignment=Alignment.Center){
- Text(label,fontSize=9.sp,color=if(!enabled)Color.Gray else if(active)Color(0xFF38BCEB) else Color.White,maxLines=2)
+ Box(Modifier.fillMaxWidth().height(if(label.contains("\n"))40.dp else 34.dp).clip(RoundedCornerShape(5.dp)).background(if(active)Color(0xFF163747) else Color(0xFF141C25)).border(1.dp,if(active)Color(0xFF38BCEB) else Color(0xFF26323E),RoundedCornerShape(5.dp)).clickable(enabled=enabled,onClick=onClick).padding(2.dp),contentAlignment=Alignment.Center){
+ Text(label,fontSize=if(label.contains("\n"))12.sp else 10.sp,color=if(!enabled)Color.Gray else if(active)Color(0xFF38BCEB) else Color.White,maxLines=2)
+ }
+}
+
+@Composable private fun CinemaSlider(value:Float,min:Float,max:Float,onChange:(Float)->Unit){
+ val callback by rememberUpdatedState(onChange)
+ Canvas(Modifier.fillMaxWidth().height(24.dp).pointerInput(min,max){detectTapGestures{p->callback(min+(max-min)*(p.x/size.width).coerceIn(0f,1f))}}.pointerInput(min,max){detectDragGestures{change,_->callback(min+(max-min)*(change.position.x/size.width).coerceIn(0f,1f));change.consume()}}){
+  val x=((value-min)/(max-min)).coerceIn(0f,1f)*size.width
+  drawLine(Color(0xFF303943),Offset(0f,center.y),Offset(size.width,center.y),strokeWidth=3.dp.toPx(),cap=StrokeCap.Round)
+  drawLine(Color(0xFF38BCEB),Offset(0f,center.y),Offset(x,center.y),strokeWidth=3.dp.toPx(),cap=StrokeCap.Round)
+  drawCircle(Color.White,5.dp.toPx(),Offset(x,center.y))
  }
 }
