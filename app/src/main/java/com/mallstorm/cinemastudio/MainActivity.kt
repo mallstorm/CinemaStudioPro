@@ -41,7 +41,7 @@ class MainActivity : ComponentActivity() {
  Text("CINEMA STUDIO", style = MaterialTheme.typography.titleMedium)
  modules.forEachIndexed { index, label -> TextButton(onClick = { selected = index }) { Text(label, color = if (selected == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface) } }
  }
- Column(Modifier.weight(1f).padding(16.dp).then(if(selected==1) Modifier else Modifier.verticalScroll(rememberScrollState()))) {
+ Column(Modifier.weight(1f).padding(16.dp).then(if(selected==1 || selected==2) Modifier else Modifier.verticalScroll(rememberScrollState()))) {
  Text(modules[selected], style = MaterialTheme.typography.headlineMedium)
  Spacer(Modifier.height(16.dp))
  when(selected) {
@@ -54,6 +54,7 @@ class MainActivity : ComponentActivity() {
  takes.forEach { Text(it.id+" • "+it.durationUs/1000000+" с") }
  }
  1 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { CameraScreen(store,current){takes=store.takes(current.id)} } }
+ 2 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { EditorScreen(store,current){selected=1} } }
  7 -> Text("Павильон / Конструктор 3D-фильмов\nДвижок ещё не подключён.")
  else -> Text("Модуль в разработке. Функциональность пока недоступна.")
  }
