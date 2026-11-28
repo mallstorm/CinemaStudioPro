@@ -44,8 +44,8 @@ object StudioSettings {
  Text("ЦВЕТОКОРРЕКЦИЯ • параметры клипа",fontSize=13.sp)
  if(clips.isEmpty()){Text("Добавьте видео на монтажный стол");return}
  Row(Modifier.horizontalScroll(rememberScrollState())){clips.forEachIndexed{i,c->FilterChip(selected==c.id,{selected=c.id},label={Text("Клип "+(i+1))},modifier=Modifier.padding(end=4.dp))}}
- key(selected){
-  val id=selected?:return@key
+ if(selected!=null) key(selected){
+  val id=selected.orEmpty()
   val names=listOf("Яркость","Контраст","Насыщенность")
   val keys=listOf("brightness","contrast","saturation")
   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
