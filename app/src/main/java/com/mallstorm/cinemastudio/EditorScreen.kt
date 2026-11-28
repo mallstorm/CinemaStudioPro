@@ -17,8 +17,43 @@ fun EditorScreen(store:ProjectStore,project:Project,onCamera:()->Unit) {
  var cursor by remember(project.id){mutableStateOf(0L)}
  var zoom by remember{mutableStateOf(32f)}
  var status by remember{mutableStateOf("")}
+ var inspector by remember { mutableStateOf(false) }
+ var trackDialog by remember { mutableStateOf(false) }
  val clip=clips.firstOrNull{it.id==selected}
  val end=(clips.maxOfOrNull{it.start+it.duration}?:0L).coerceAtLeast(1000000L)
+ if(inspector && clip!=null) {
+  var start by remember(clip.id){mutableStateOf((clip.start/1000).toString())}
+  var offset by remember(clip.id){mutableStateOf((clip.offset/1000).toString())}
+  var duration by remember(clip.id){mutableStateOf((clip.duration/1000).toString())}
+  var target by remember(clip.id){mutableStateOf(clip.track)}
+  val kind=tracks.firstOrNull{it.id==clip.track}?.kind
+  fun applyEdit(duplicate:Boolean) {
+   runCatching { store.editClip(clip.id,target,Math.multiplyExact(start.toLong(),1000L),Math.multiplyExact(offset.toLong(),1000L),Math.multiplyExact(duration.toLong(),1000L),duplicate) }
+    .onSuccess{selected=it;clips=store.timeline(project.id);inspector=false;status="Сохранено"}
+    .onFailure{status=it.message?:"Ошибка"}
+  }
+  AlertDialog(onDismissRequest={inspector=false},title={Text("Параметры клипа")},text={
+   Column(Modifier.heightIn(max=260.dp).verticalScroll(rememberScrollState())) {
+    OutlinedTextField(start,{start=it},label={Text("Позиция, мс")},singleLine=true)
+    OutlinedTextField(offset,{offset=it},label={Text("Начало исходника, мс")},singleLine=true)
+    OutlinedTextField(duration,{duration=it},label={Text("Длительность, мс")},singleLine=true)
+    tracks.filter{it.kind==kind&&!it.locked}.forEach{t->TextButton(onClick={target=t.id}){Text((if(target==t.id)"● " else "")+t.name)}}
+    Text(status)
+   }
+  },confirmButton={TextButton(onClick={applyEdit(false)}){Text("Сохранить")}},dismissButton={TextButton(onClick={applyEdit(true)}){Text("Дублировать")}})
+ }
+ if(trackDialog) {
+  var name by remember{mutableStateOf("")}
+  var kind by remember{mutableStateOf("video")}
+  var rename by remember{mutableStateOf<String?>(null)}
+  AlertDialog(onDismissRequest={trackDialog=false},title={Text("Дорожки")},text={
+   Column(Modifier.heightIn(max=260.dp).verticalScroll(rememberScrollState())){
+    OutlinedTextField(name,{name=it},label={Text("Название")})
+    Row{listOf("video" to "Видео","graphic" to "Графика","audio" to "Звук").forEach{(k,n)->TextButton(onClick={kind=k;rename=null}){Text((if(kind==k&&rename==null)"● " else "")+n)}}}
+    tracks.forEach{t->TextButton(onClick={rename=t.id;name=t.name}){Text("Переименовать: "+t.name)}}
+   }
+  },confirmButton={TextButton(enabled=name.isNotBlank(),onClick={val id=rename;if(id==null)store.addTrack(project.id,name,kind) else store.renameTrack(id,name);tracks=store.tracks(project.id);trackDialog=false}){Text("Сохранить")}},dismissButton={TextButton(onClick={trackDialog=false}){Text("Отмена")}})
+ }
  Column(Modifier.fillMaxSize()) {
  Row {
  Button(onClick=onCamera){Text("Снять")}
@@ -26,6 +61,8 @@ fun EditorScreen(store:ProjectStore,project:Project,onCamera:()->Unit) {
  runCatching{store.split(clip!!.id,cursor)}.onSuccess{clips=store.timeline(project.id)}.onFailure{status="Разрез невозможен: "+it.message}
  }){Text("Разрез")}
  TextButton(enabled=clip!=null,onClick={store.deleteClip(clip!!.id);clips=store.timeline(project.id);selected=null}){Text("Удалить")}
+ TextButton(enabled=clip!=null,onClick={inspector=true}){Text("Клип")}
+ TextButton(onClick={trackDialog=true}){Text("+ Дорожка")}
  Text(" ${cursor/1000} мс")
  }
  if(clip!=null) key(clip.id) {
