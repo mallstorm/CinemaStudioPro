@@ -38,17 +38,18 @@ import androidx.compose.ui.text.font.FontWeight
   }
  }
 }
-@Composable fun CinemaTool(icon:String,modifier:Modifier=Modifier,active:Boolean=false,enabled:Boolean=true,action:()->Unit){
- Box(modifier.background(Color(0xFF0B1118),RoundedCornerShape(6.dp)).border(1.dp,if(active)Color(0xFF38BCEB) else Color(0xFF202C37),RoundedCornerShape(6.dp)).clickable(enabled=enabled,onClick=action),contentAlignment=Alignment.Center){CinemaIcon(icon,tint=if(!enabled)Color.Gray else if(active)Color(0xFF38BCEB) else Color.White)}
+@Composable fun CinemaTool(icon:String,modifier:Modifier=Modifier,active:Boolean=false,enabled:Boolean=true,round:Boolean=false,action:()->Unit){
+ val shape=RoundedCornerShape(if(round)50 else 12)
+ Box(modifier.background(Color(0xFF0B1118),shape).border(1.dp,if(active)Color(0xFF38BCEB) else Color(0xFF202C37),shape).clickable(enabled=enabled,onClick=action),contentAlignment=Alignment.Center){CinemaIcon(icon,tint=if(!enabled)Color.Gray else if(active)Color(0xFF38BCEB) else Color.White)}
 }
 @Composable fun CinemaTopBar(selected:Int,onSelect:(Int)->Unit){
- var unused=0
+
  Row(Modifier.fillMaxWidth().height(35.dp).background(Color(0xFF0B1118)).padding(horizontal=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
  CinemaIcon("film",Modifier.size(23.dp),Color(0xFF38BCEB))
- Text("Cinema Studio Pro",fontSize=13.sp,fontWeight=FontWeight.Bold,color=Color.White)
- Spacer(Modifier.width(5.dp))
+ Text("Cinema Studio Pro",fontSize=16.sp,fontWeight=FontWeight.Bold,color=Color.White)
+ Spacer(Modifier.weight(.4f))
  listOf("CAM","МОНТАЖ","ЗВУК","ЛАБОРАТОРИЯ","СВЕТ","ЭКСПОРТ").forEachIndexed{i,label->
- Box(Modifier.weight(1f).height(27.dp).background(if(selected==i+1)Brush.verticalGradient(listOf(Color(0xFF285D78),Color(0xFF123347))) else Brush.verticalGradient(listOf(Color.Transparent,Color.Transparent)),RoundedCornerShape(5.dp)).clickable{onSelect(i+1)},contentAlignment=Alignment.Center){Text(label,fontSize=9.sp,fontWeight=FontWeight.Medium,color=Color.White,maxLines=1)}
+ Box(Modifier.weight(listOf(.65f,.85f,.55f,1.15f,.55f,.8f)[i]).height(27.dp).background(if(selected==i+1)Brush.verticalGradient(listOf(Color(0xFF285D78),Color(0xFF123347))) else Brush.verticalGradient(listOf(Color.Transparent,Color.Transparent)),RoundedCornerShape(5.dp)).clickable{onSelect(i+1)},contentAlignment=Alignment.Center){Text(label,fontSize=10.sp,fontWeight=FontWeight.Medium,color=Color.White,maxLines=1)}
  }
  CinemaTool("folder",Modifier.size(28.dp),selected==0){onSelect(0)}
  CinemaTool("film",Modifier.size(28.dp),selected==7){onSelect(7)}
