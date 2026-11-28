@@ -25,7 +25,7 @@ import java.util.UUID
 fun ExportScreen(store:ProjectStore,project:Project) {
  val context=LocalContext.current
  var height by remember{mutableStateOf(1080)}
- var status by remember{mutableStateOf("MP4 • H.264 / AAC • последовательное видео")}
+ var status by remember{mutableStateOf("MP4 • H.264 / AAC • параллельные дорожки")}
  var progress by remember{mutableStateOf(0)}
  var transformer by remember{mutableStateOf<Transformer?>(null)}
  var output by remember{mutableStateOf<File?>(null)}
@@ -67,12 +67,7 @@ fun ExportScreen(store:ProjectStore,project:Project) {
  LinearProgressIndicator(progress={progress/100f},modifier=Modifier.fillMaxWidth())
  Button(enabled=transformer==null&&!publishing&&completed==null,onClick={
  try{
- val clips=CompositionPlan.from(store,project.id).sequentialVideo()
- val items=clips.map{c->
- val media=MediaItem.Builder().setUri(Uri.fromFile(File(c.path))).setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(c.sourceOffsetUs/1000).setEndPositionMs((c.sourceOffsetUs+c.durationUs)/1000).build()).build()
- EditedMediaItem.Builder(media).setEffects(Effects(emptyList(),listOf(Presentation.createForHeight(height)))).build()
- }
- val composition=Composition.Builder(EditedMediaItemSequence(items)).build()
+ val composition=MediaCompositionEngine.build(CompositionPlan.from(store,project.id),height)
  val file=File(context.cacheDir,"Cinema-"+UUID.randomUUID()+".mp4")
  output=file
  val t=Transformer.Builder(context).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(object:Transformer.Listener{
@@ -83,6 +78,6 @@ fun ExportScreen(store:ProjectStore,project:Project) {
  }catch(e:Exception){transformer?.cancel();transformer=null;output?.delete();output=null;status=e.message?:"Ошибка"}
  }){Text("Экспортировать MP4")}
  TextButton(enabled=transformer!=null,onClick={transformer?.cancel();transformer=null;output?.delete();output=null;status="Отменено"}){Text("Отмена")}
- Text("Ограничение: без наложений, графики и отдельных звуковых дорожек.")
+ Text("Экспериментальный многодорожечный экспорт. Графика и разрывы пока не поддерживаются.")
  }
 }
