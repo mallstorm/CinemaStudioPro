@@ -1,5 +1,14 @@
 package com.mallstorm.cinemastudio
 import android.os.Bundle
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import android.hardware.camera2.CameraManager
 import android.hardware.camera2.CameraCharacteristics
 import androidx.activity.ComponentActivity
@@ -16,6 +25,8 @@ import androidx.compose.ui.unit.dp
 class MainActivity : ComponentActivity() {
  override fun onCreate(savedInstanceState: Bundle?) {
  super.onCreate(savedInstanceState)
+ WindowCompat.setDecorFitsSystemWindows(window,false)
+ WindowInsetsControllerCompat(window,window.decorView).apply { systemBarsBehavior=WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE; hide(WindowInsetsCompat.Type.systemBars()) }
  val manager = getSystemService(CameraManager::class.java)
  val diagnostics = runCatching { manager.cameraIdList.map { id ->
  val c = manager.getCameraCharacteristics(id)
@@ -24,7 +35,7 @@ class MainActivity : ComponentActivity() {
  val exposure = c.get(CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE)
  "Камера $id | FPS: $fps\nISO: $iso | Выдержка (нс): $exposure | Свет: ${c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE)}"
  } }.getOrElse { listOf("Диагностика недоступна: ${it.message}") }
- setContent { MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFFE6AD62), background = Color(0xFF141619), surface = Color(0xFF202328))) { Studio(diagnostics, remember { ProjectStore(applicationContext) }) } }
+ setContent { MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF76C9E8), background = Color(0xFF141619), surface = Color(0xFF171B21))) { Studio(diagnostics, remember { ProjectStore(applicationContext) }) } }
  }
 }
 @Composable fun Studio(diagnostics: List<String>, store: ProjectStore) {
@@ -36,28 +47,45 @@ class MainActivity : ComponentActivity() {
  var mode by remember { mutableStateOf("Фильм") }
  var takes by remember { mutableStateOf(project?.let { store.takes(it.id) } ?: emptyList()) }
  Surface(Modifier.fillMaxSize()) {
- Row(Modifier.fillMaxSize().padding(12.dp)) {
- Column(Modifier.width(150.dp).verticalScroll(rememberScrollState())) {
- Text("CINEMA STUDIO", style = MaterialTheme.typography.titleMedium)
- modules.forEachIndexed { index, label -> TextButton(onClick = { selected = index }) { Text(label, color = if (selected == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface) } }
+ Column(Modifier.fillMaxSize()) {
+ Row(Modifier.fillMaxWidth().height(38.dp).background(Color(0xFF101318)).padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically) {
+ Text("CINEMA",fontSize=14.sp,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.primary)
+ Text(" / STUDIO",fontSize=12.sp,color=Color.LightGray)
+ Spacer(Modifier.width(16.dp))
+ Text(project?.name ?: "Нет проекта",fontSize=12.sp)
+ Spacer(Modifier.weight(1f))
+ Text(project?.mode ?: "LOCAL",fontSize=11.sp,color=Color.LightGray)
  }
- Column(Modifier.weight(1f).padding(16.dp).then(if(selected==1 || selected==2) Modifier else Modifier.verticalScroll(rememberScrollState()))) {
- Text(modules[selected], style = MaterialTheme.typography.headlineMedium)
- Spacer(Modifier.height(16.dp))
+ Row(Modifier.fillMaxWidth().height(42.dp).background(Color(0xFF20262E)).horizontalScroll(rememberScrollState()),verticalAlignment=Alignment.CenterVertically) {
+ modules.forEachIndexed { index,label ->
+ Box(Modifier.height(42.dp).background(if(selected==index)Color(0xFF344957) else Color.Transparent).clickable{selected=index}.padding(horizontal=13.dp),contentAlignment=Alignment.Center) {
+ Text(label,fontSize=12.sp,color=if(selected==index)MaterialTheme.colorScheme.primary else Color.LightGray)
+ }
+ }
+ }
+ Column(Modifier.weight(1f).fillMaxWidth().padding(if(selected==1)0.dp else 8.dp).then(if(selected==1||selected==2)Modifier else Modifier.verticalScroll(rememberScrollState()))) {
  when(selected) {
- 0 -> {
- OutlinedTextField(value=name,onValueChange={name=it},label={Text("Название проекта")})
- Row { listOf("Фильм","Шоу").forEach { m -> TextButton(onClick={mode=m}){Text(if(mode==m)"● "+m else m)} } }
+ 0 -> Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+ Column(Modifier.weight(1f)) {
+ Text("Новый проект",style=MaterialTheme.typography.titleMedium)
+ OutlinedTextField(name,{name=it},label={Text("Название")},singleLine=true,modifier=Modifier.fillMaxWidth())
+ Row { listOf("Фильм","Шоу").forEach { m -> FilterChip(selected=mode==m,onClick={mode=m},label={Text(m)},modifier=Modifier.padding(end=6.dp)) } }
  Button(enabled=name.isNotBlank(),onClick={project=store.create(name,mode);projects=store.projects();takes=emptyList();name=""}){Text("Создать проект")}
- projects.forEach { p -> TextButton(onClick={project=p;takes=store.takes(p.id)}){Text((if(project==p)"● " else "")+p.name+" • "+p.mode)} }
- Text("Медиатека")
- takes.forEach { Text(it.id+" • "+it.durationUs/1000000+" с") }
+ Text("Проекты • "+projects.size,fontSize=12.sp)
+ projects.forEach { p -> TextButton(onClick={project=p;takes=store.takes(p.id)}){Text((if(project==p)"● " else "")+p.name+" / "+p.mode)} }
+ }
+ Column(Modifier.weight(1f)) {
+ Text("Медиатека",style=MaterialTheme.typography.titleMedium)
+ Text("${takes.size} дублей",fontSize=12.sp,color=Color.LightGray)
+ takes.forEachIndexed { i,t -> Card(Modifier.fillMaxWidth().padding(vertical=3.dp)){Row(Modifier.padding(8.dp)){Text("Дубль "+(i+1));Spacer(Modifier.weight(1f));Text("${t.durationUs/1000000} с")}} }
+ if(takes.isEmpty()) Text("Снимите первый дубль в разделе Камера",fontSize=12.sp)
+ }
  }
  1 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { CameraScreen(store,current){takes=store.takes(current.id)} } }
  2 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { EditorScreen(store,current){selected=1} } }
  6 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { ExportScreen(store,current) } }
- 7 -> Text("Павильон / Конструктор 3D-фильмов\nДвижок ещё не подключён.")
- else -> Text("Модуль в разработке. Функциональность пока недоступна.")
+ 7 -> Text("Cinema 3D • Движок ещё не подключён")
+ else -> Text(modules[selected]+" • Модуль пока недоступен")
  }
  }
  }
