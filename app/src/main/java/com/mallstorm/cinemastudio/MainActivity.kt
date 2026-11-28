@@ -24,24 +24,36 @@ class MainActivity : ComponentActivity() {
  val exposure = c.get(CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE)
  "Камера $id | FPS: $fps\nISO: $iso | Выдержка (нс): $exposure | Свет: ${c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE)}"
  } }.getOrElse { listOf("Диагностика недоступна: ${it.message}") }
- setContent { MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFFE6AD62), background = Color(0xFF141619), surface = Color(0xFF202328))) { Studio(diagnostics) } }
+ setContent { MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFFE6AD62), background = Color(0xFF141619), surface = Color(0xFF202328))) { Studio(diagnostics, remember { ProjectStore(applicationContext) }) } }
  }
 }
-@Composable fun Studio(diagnostics: List<String>) {
+@Composable fun Studio(diagnostics: List<String>, store: ProjectStore) {
  val modules = listOf("Проекты","Камера","Монтаж","Звук","Лаборатория","Свет","Экспорт","Cinema 3D")
  var selected by remember { mutableStateOf(0) }
+ var projects by remember { mutableStateOf(store.projects()) }
+ var project by remember { mutableStateOf(projects.firstOrNull()) }
+ var name by remember { mutableStateOf("") }
+ var mode by remember { mutableStateOf("Фильм") }
+ var takes by remember { mutableStateOf(project?.let { store.takes(it.id) } ?: emptyList()) }
  Surface(Modifier.fillMaxSize()) {
  Row(Modifier.fillMaxSize().padding(12.dp)) {
  Column(Modifier.width(150.dp).verticalScroll(rememberScrollState())) {
  Text("CINEMA STUDIO", style = MaterialTheme.typography.titleMedium)
  modules.forEachIndexed { index, label -> TextButton(onClick = { selected = index }) { Text(label, color = if (selected == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface) } }
  }
- Column(Modifier.weight(1f).padding(16.dp).verticalScroll(rememberScrollState())) {
+ Column(Modifier.weight(1f).padding(16.dp).then(if(selected==1) Modifier else Modifier.verticalScroll(rememberScrollState()))) {
  Text(modules[selected], style = MaterialTheme.typography.headlineMedium)
  Spacer(Modifier.height(16.dp))
  when(selected) {
- 0 -> Text("Cinema Studio Pro • 0.1.0 Alpha\nКаркас рабочих пространств. Создание проектов ещё не реализовано.")
- 1 -> { Text("Диагностика Camera2"); diagnostics.forEach { Text(it, Modifier.padding(vertical = 8.dp)) }; Text("Запись и ручное управление ещё не реализованы.") }
+ 0 -> {
+ OutlinedTextField(value=name,onValueChange={name=it},label={Text("Название проекта")})
+ Row { listOf("Фильм","Шоу").forEach { m -> TextButton(onClick={mode=m}){Text(if(mode==m)"● "+m else m)} } }
+ Button(enabled=name.isNotBlank(),onClick={project=store.create(name,mode);projects=store.projects();takes=emptyList();name=""}){Text("Создать проект")}
+ projects.forEach { p -> TextButton(onClick={project=p;takes=store.takes(p.id)}){Text((if(project==p)"● " else "")+p.name+" • "+p.mode)} }
+ Text("Медиатека")
+ takes.forEach { Text(it.id+" • "+it.durationUs/1000000+" с") }
+ }
+ 1 -> { val current=project; if(current==null) Text("Сначала создайте проект") else key(current.id) { CameraScreen(store,current){takes=store.takes(current.id)} } }
  7 -> Text("Павильон / Конструктор 3D-фильмов\nДвижок ещё не подключён.")
  else -> Text("Модуль в разработке. Функциональность пока недоступна.")
  }
