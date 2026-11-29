@@ -327,6 +327,7 @@ internal fun CameraScreen(
                         if(screenActive){
                             busy=false
                             result.onSuccess { finished ->
+                                if(finished.take!=null)takeNumber=(info.optInt("take",1).coerceIn(1,Int.MAX_VALUE-1)+1).toString()
                                 status=when(finished.placement){
                                     TakePlacement.TIMELINE -> uiText(R.string.ui_06279db87f9b)
                                     TakePlacement.LIBRARY -> uiText(R.string.ui_984f47b7eda4)

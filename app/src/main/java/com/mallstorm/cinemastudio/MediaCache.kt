@@ -21,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -97,10 +98,15 @@ internal object MediaCache {
         val hash=MessageDigest.getInstance("SHA-256").digest(identity.toByteArray()).joinToString(""){"%02x".format(it)}
         return File(context.cacheDir,"media-cache/$hash.$suffix").also {it.parentFile?.mkdirs()}
     }
-    suspend fun waveform(context:Context,path:String):Waveform {
+    private val waveLocks=java.util.concurrent.ConcurrentHashMap<String,kotlinx.coroutines.sync.Mutex>()
+    suspend fun waveform(context:Context,path:String):Waveform =
+        waveLocks.getOrPut(path){kotlinx.coroutines.sync.Mutex()}.withLock {loadWaveform(context,path)}
+    private suspend fun loadWaveform(context:Context,path:String):Waveform {
         val cache=file(context,path,"wave.json")
         if(cache.isFile) runCatching {
             val value=JSONObject(cache.readText());val peaks=value.getJSONArray("peaks")
+            require(peaks.length()==512 && value.getLong("duration")>=0)
+            require((0 until peaks.length()).all {peaks.getDouble(it).isFinite() && peaks.getDouble(it) in 0.0..1.0})
             return Waveform(value.getLong("duration"),(0 until peaks.length()).map {peaks.getDouble(it).toFloat()})
         }
         val extractor=MediaExtractor()
@@ -131,9 +137,16 @@ internal object MediaCache {
         val cache=file(context,path,"thumb.png")
         if(cache.isFile) BitmapFactory.decodeFile(cache.absolutePath)?.let {return it}
         val bitmap=if(path.substringAfterLast('.').lowercase() in listOf("png","jpg","jpeg"))
-            BitmapFactory.decodeFile(path)
+            BitmapFactory.decodeFile(path,BitmapFactory.Options().apply {
+                val bounds=BitmapFactory.Options().apply {inJustDecodeBounds=true}
+                BitmapFactory.decodeFile(path,bounds)
+                var sample=1
+                while(bounds.outWidth/sample>320 || bounds.outHeight/sample>320)sample*=2
+                inSampleSize=sample
+            })
         else MediaMetadataRetriever().let {reader->
-            try {reader.setDataSource(path);reader.getFrameAtTime(0,MediaMetadataRetriever.OPTION_CLOSEST_SYNC)}
+            try {reader.setDataSource(path);if(android.os.Build.VERSION.SDK_INT>=27)reader.getScaledFrameAtTime(0,MediaMetadataRetriever.OPTION_CLOSEST_SYNC,160,160)
+                else reader.getFrameAtTime(0,MediaMetadataRetriever.OPTION_CLOSEST_SYNC)}
             finally {reader.release()}
         } ?: return null
         val height=(bitmap.height*160f/bitmap.width).toInt().coerceAtLeast(1)

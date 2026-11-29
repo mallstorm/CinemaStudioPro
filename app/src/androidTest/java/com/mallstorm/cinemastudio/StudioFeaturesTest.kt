@@ -128,4 +128,20 @@ class StudioFeaturesTest {
             }
         } finally {db.close()}
     }
+
+    @Test fun lutAcceptsIdentityCubeAndRejectsTruncatedOrWrongDomain() {
+        val file=java.io.File(context.cacheDir,"identity-test.cube")
+        try {
+            val rows=buildString {
+                append("LUT_3D_SIZE 2\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n")
+                for(b in 0..1)for(g in 0..1)for(r in 0..1)append("$r $g $b\n")
+            }
+            file.writeText(rows)
+            assertEquals(2,readCubeLut(file).getLength(0))
+            file.writeText(rows.substringBeforeLast("1 1 1"));file.setLastModified(System.currentTimeMillis()+1000)
+            assertThrows(IllegalArgumentException::class.java){readCubeLut(file)}
+            file.writeText(rows.replace("DOMAIN_MAX 1 1 1","DOMAIN_MAX 2 2 2"));file.setLastModified(System.currentTimeMillis()+2000)
+            assertThrows(IllegalArgumentException::class.java){readCubeLut(file)}
+        } finally {file.delete()}
+    }
 }

@@ -8,6 +8,17 @@ import kotlin.math.roundToInt
 
 @androidx.annotation.OptIn(UnstableApi::class)
 internal fun readCubeLut(file:File):SingleColorLut {
+    val identity="${file.absolutePath}:${file.length()}:${file.lastModified()}"
+    val cube=synchronized(lutCubes) {
+        lutCubes[identity] ?: parseCube(file).also {
+            lutCubes[identity]=it
+            while(lutCubes.size>4)lutCubes.remove(lutCubes.keys.first())
+        }
+    }
+    return SingleColorLut.createFromCube(cube)
+}
+private val lutCubes=object:LinkedHashMap<String,Array<Array<IntArray>>>(4,.75f,true){}
+private fun parseCube(file:File):Array<Array<IntArray>> {
     require(file.length() in 1..8_000_000){uiText(R.string.ui_e681d13fd0de)}
     var size=0
     val colors=ArrayList<Int>()
@@ -30,7 +41,7 @@ internal fun readCubeLut(file:File):SingleColorLut {
     }
     require(size>0 && colors.size==size*size*size){uiText(R.string.ui_be3ae09bd973)}
     // .cube stores red fastest; Media3 indexes cube[R][G][B].
-    return SingleColorLut.createFromCube(Array(size){r->Array(size){g->IntArray(size){b->colors[r+size*(g+size*b)]}}})
+    return Array(size){r->Array(size){g->IntArray(size){b->colors[r+size*(g+size*b)]}}}
 }
 internal fun ProjectStore.setClipLut(id:String,path:String?)=projectCommand(
     readableDatabase.rawQuery("SELECT t.project FROM clip c JOIN track t ON t.id=c.track WHERE c.id=?",arrayOf(id)).use {require(it.moveToFirst());it.getString(0)},id) {

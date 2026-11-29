@@ -51,7 +51,7 @@ class LongSyncTest {
             bitmap.eraseColor(Color.WHITE);flash.outputStream().use {bitmap.compress(Bitmap.CompressFormat.PNG,100,it)};bitmap.recycle()
         }
         val plan=CompositionPlan(listOf(
-            RenderTrack("flash","graphic",markers.mapIndexed {index,time->RenderClip("f$index",flash.absolutePath,"flash",time,83_333,0)}),
+            RenderTrack("flash","graphic",markers.mapIndexed {index,time->RenderClip("f$index",flash.absolutePath,"flash",time,250_000,0)}),
             RenderTrack("sound","audio",listOf(RenderClip("a",wav.absolutePath,"sound",0,duration,0)))
         ))
         val composition=MediaCompositionEngine.build(context,plan,RenderFormat(FrameSize(96,96),24),null)
@@ -90,20 +90,23 @@ class LongSyncTest {
                         }
                     }
                     var videoStart:Long?=null
-                    for(step in -5..5) {
+                    val brightness=mutableListOf<String>()
+                    for(step in -5..8) {
                         val time=expected+step*1_000_000L/24+5000
                         val bitmap=reader.getFrameAtTime(time,MediaMetadataRetriever.OPTION_CLOSEST) ?: error("Не декодирован кадр")
-                        val white=Color.red(bitmap.getPixel(bitmap.width/2,bitmap.height/2))>200
+                        val red=Color.red(bitmap.getPixel(bitmap.width/2,bitmap.height/2))
+                        brightness.add("$time=$red")
+                        val white=red>200
                         bitmap.recycle()
                         if(white && videoStart==null)videoStart=time
                     }
                     val a=requireNotNull(audioStart){"Нет звукового маркера $expected"}
-                    val v=requireNotNull(videoStart){"Нет видеомаркера $expected"}
+                    val v=requireNotNull(videoStart){"Нет видеомаркера $expected, audio=$a, pixels=$brightness"}
                     assertTrue("Звук $a, видео $v, маркер $expected",abs(a-v)<=tolerance)
                     assertTrue("Неверное время маркера $v",abs(v-expected)<=tolerance)
                     instrument.sendStatus(2,android.os.Bundle().apply {putString("stream","Sync marker $expected us, audio $a, video $v, delta ${abs(a-v)} us\n")})
                 }
             } finally {reader.release()}
-        } finally {instrument.runOnMainSync {transformer.cancel()};dir.deleteRecursively()}
+        } finally {instrument.runOnMainSync {transformer.cancel()};wav.delete();flash.delete()}
     }
 }

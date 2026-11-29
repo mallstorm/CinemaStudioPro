@@ -1,9 +1,11 @@
 # Cinema Studio Pro
 Нативная автономная киностудия Android. Цель: Redmi Note 10 Pro, Android 13, 1080p30 H.264/AAC.
 
-Модули: Projects, Camera, Editor, Audio Studio, Digital Lab, Lighting, Render Studio, Cinema 3D (павильон и конструктор фильмов).
+Разделы: проекты и сцены, камера, монтаж, звук, лаборатория цвета, схема света и экспорт. Тёмный интерфейс с голубым акцентом по принятому референсу.
 
-Статус: начальная разработка. Аппаратные тесты и APK пока отсутствуют.
+Версия 0.3.0-alpha. Сборка и тесты запускаются в GitHub Actions. Полная аппаратная приёмка на Redmi ещё не выполнена.
+
+[Состояние ТЗ](IMPLEMENTATION_STATUS.md) · [Сборка и ограничения](docs/BUILD_AND_LIMITATIONS.md) · [Art-Net](docs/ARTNET.md) · [Многокамерный режим и эфир](docs/MULTICAMERA_AND_LIVE.md)
 
 ## Контрольный проект
 

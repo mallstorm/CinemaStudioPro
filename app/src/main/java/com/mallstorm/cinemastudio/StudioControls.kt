@@ -199,13 +199,15 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project) {
                 WorkspaceAction(if(proxyBusy)uiText(R.string.ui_4329fdc630f8) else uiText(R.string.ui_94398328dc41),Modifier.fillMaxWidth(),enabled=!proxyBusy) {
                     proxyBusy=true
                     lutScope.launch {
-                        try {
-                            val file=createStudioProxy(store.context,clip.path)
-                            prefs.edit().putString(proxyKey(clip.path),file.absolutePath).putBoolean("proxy_enabled",true).apply()
-                            proxyEnabled=true;proxyError=uiText(R.string.ui_d1035d2c6ebe)
-                        }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
-                        catch(error:Exception){proxyError=error.message ?: uiText(R.string.ui_1a28bd444a00)}
-                        finally {proxyBusy=false}
+                        runCatching {createStudioProxy(store.context,clip.path)}
+                            .onSuccess {file->
+                                prefs.edit().putString(proxyKey(clip.path),file.absolutePath).putBoolean("proxy_enabled",true).apply()
+                                proxyEnabled=true;proxyError=uiText(R.string.ui_d1035d2c6ebe)
+                            }.onFailure {error->
+                                if(error is kotlinx.coroutines.CancellationException)throw error
+                                proxyError=error.message ?: uiText(R.string.ui_1a28bd444a00)
+                            }
+                        proxyBusy=false
                     }
                 }
                 WorkspaceAction(uiText(R.string.ui_6063fcb65fc1),Modifier.fillMaxWidth(),active=proxyEnabled){proxyEnabled=!proxyEnabled;prefs.edit().putBoolean("proxy_enabled",proxyEnabled).apply()}
