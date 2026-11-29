@@ -13,11 +13,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
-internal object StudioSettings {
-    fun prefs(context: Context, project: String): SharedPreferences =
-        context.getSharedPreferences("studio_fx_$project", Context.MODE_PRIVATE)
-}
-
 private data class MixerChannel(val gain: Float, val mute: Boolean, val solo: Boolean)
 
 @Composable

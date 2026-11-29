@@ -160,14 +160,29 @@ internal fun SQLiteDatabase.intervalIsFree(track: String, start: Long, duration:
         arrayOf(track, except, (start + duration).toString(), start.toString()),
     ).use { !it.moveToFirst() }
 
-internal inline fun <T> SQLiteDatabase.writeTransaction(action: SQLiteDatabase.() -> T): T {
-    beginTransaction()
+internal fun <T> SQLiteDatabase.writeTransaction(action: SQLiteDatabase.() -> T): T {
+    val previous=StudioTransactions.database.get()
+    val outer=StudioTransactions.notifications.get()==null
+    if(outer) StudioTransactions.notifications.set(mutableListOf())
+    StudioTransactions.database.set(this)
+    var begun=false
+    var success=false
+    var committed=false
     try {
-        val result = action()
-        setTransactionSuccessful()
+        beginTransaction();begun=true
+        val result=action()
+        setTransactionSuccessful();success=true
         return result
     } finally {
-        endTransaction()
+        try {if(begun) endTransaction();committed=success}
+        finally {
+            StudioTransactions.database.set(previous)
+            if(outer) {
+                val notifications=StudioTransactions.notifications.get().orEmpty()
+                StudioTransactions.notifications.remove()
+                if(committed) notifications.forEach {it()}
+            }
+        }
     }
 }
 

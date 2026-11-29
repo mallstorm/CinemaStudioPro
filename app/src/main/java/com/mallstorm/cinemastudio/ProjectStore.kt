@@ -11,7 +11,7 @@ import java.util.UUID
 
 data class Project(val id:String,val name:String,val mode:String)
 data class Take(val id:String,val path:String,val durationUs:Long)
-class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio.db",null,4) {
+class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studio.db",null,5) {
  private val editHistory by lazy { TimelineEditHistory(this, context) }
 
  internal fun historyState(project: String) = editHistory.state(project)
@@ -23,6 +23,7 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
   db.execSQL("CREATE TABLE source(id TEXT PRIMARY KEY,project TEXT NOT NULL,path TEXT NOT NULL,duration INTEGER NOT NULL,audioDuration INTEGER NOT NULL DEFAULT 0)")
   db.execSQL("CREATE TABLE clip(id TEXT PRIMARY KEY,source TEXT NOT NULL,track TEXT NOT NULL,start INTEGER NOT NULL,duration INTEGER NOT NULL,offset INTEGER NOT NULL DEFAULT 0,fadeIn INTEGER NOT NULL DEFAULT 0,fadeOut INTEGER NOT NULL DEFAULT 0,linkGroup TEXT,embeddedAudio INTEGER NOT NULL DEFAULT 1)")
   createPendingTable(db)
+  createStudioFeatures(db)
  }
  override fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int) {
   if(oldVersion<2) db.execSQL("ALTER TABLE clip ADD COLUMN offset INTEGER NOT NULL DEFAULT 0")
@@ -37,6 +38,7 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
    db.execSQL("ALTER TABLE clip ADD COLUMN embeddedAudio INTEGER NOT NULL DEFAULT 1")
    createPendingTable(db)
   }
+  if(oldVersion<5) createStudioFeatures(db)
  }
 
  private fun createPendingTable(db:SQLiteDatabase) {
@@ -143,8 +145,8 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
   val id:String,val source:String,val track:String,val start:Long,val duration:Long,val offset:Long,val path:String,
   val fadeInUs:Long=0,val fadeOutUs:Long=0,val linkGroup:String?=null,val embeddedAudio:Boolean=true
  )
- data class Track(val id:String,val name:String,val kind:String,val locked:Boolean,val placement:FramePlacement)
- fun tracks(project:String):List<Track> = readableDatabase.rawQuery("SELECT id,name,kind,locked,placement FROM track WHERE project=? ORDER BY rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Track(c.getString(0),c.getString(1),c.getString(2),c.getInt(3)!=0,FramePlacement.from(c.getString(4)))) } }
+ data class Track(val id:String,val name:String,val kind:String,val locked:Boolean,val placement:FramePlacement,val hidden:Boolean=false,val order:Int=0)
+ fun tracks(project:String):List<Track> = readableDatabase.rawQuery("SELECT id,name,kind,locked,placement,hidden,sortIndex FROM track WHERE project=? ORDER BY sortIndex,rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Track(c.getString(0),c.getString(1),c.getString(2),c.getInt(3)!=0,FramePlacement.from(c.getString(4)),c.getInt(5)!=0,c.getInt(6))) } }
  fun timeline(project:String):List<TimelineClip> = readableDatabase.rawQuery("SELECT c.id,c.source,c.track,c.start,c.duration,c.offset,s.path,c.fadeIn,c.fadeOut,c.linkGroup,c.embeddedAudio FROM clip c JOIN source s ON s.id=c.source JOIN track t ON t.id=c.track WHERE t.project=? ORDER BY c.start",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(TimelineClip(c.getString(0),c.getString(1),c.getString(2),c.getLong(3),c.getLong(4),c.getLong(5),c.getString(6),c.getLong(7),c.getLong(8),c.getString(9),c.getInt(10)!=0)) } }
  fun split(id:String,at:Long) = editHistory.command(id) {
     val clips = editableGroup(id)
