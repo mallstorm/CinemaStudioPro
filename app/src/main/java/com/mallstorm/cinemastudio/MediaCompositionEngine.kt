@@ -28,6 +28,8 @@ import java.io.File
 import java.nio.ByteBuffer
 import kotlin.math.roundToInt
 
+internal const val EXPORT_SAMPLE_TIMEOUT_MS = 90_000L
+
 @androidx.annotation.OptIn(UnstableApi::class)
 object MediaCompositionEngine {
     private const val frameRate = 30
@@ -38,7 +40,7 @@ object MediaCompositionEngine {
         height: Int,
         settings: SharedPreferences? = null,
     ): Composition {
-        require(height in listOf(540, 720, 1080))
+        require(height >= 144 && height % 18 == 0)
         val tracks = plan.tracks.filter { it.clips.isNotEmpty() }
         val visual = tracks.filter { it.kind == "graphic" }.asReversed() +
             tracks.filter { it.kind == "video" }.asReversed()
@@ -46,18 +48,23 @@ object MediaCompositionEngine {
 
         val duration = plan.durationUs
         val canvas = Size(height * 16 / 9, height)
-        val fit = Presentation.createForWidthAndHeight(canvas.width, canvas.height, Presentation.LAYOUT_SCALE_TO_FIT)
         val hasAudio = mutableMapOf<String, Boolean>()
         val solo = tracks.any { settings?.getBoolean("solo_${it.id}", false) == true &&
             !settings.getBoolean("mute_${it.id}", false) && (it.kind == "audio" ||
             it.kind == "video" && it.clips.any { clip -> hasAudio.getOrPut(clip.path) { hasSound(clip.path) } }) }
 
         // The transparent first sequence establishes project time, including empty intervals.
+        val transparent = transparentFrame(context)
+        val blank = { durationUs: Long -> imageItem(transparent, durationUs, emptyList()) }
         val clock = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_VIDEO))
-            .addItem(imageItem(transparentFrame(context), duration, listOf(fit)))
+            .addItem(blank(duration))
             .build()
         val visuals = visual.map { track ->
-            sequence(track, duration, C.TRACK_TYPE_VIDEO) { clip ->
+            val scale = track.placement.scale
+            val layerWidth = (canvas.width * scale / 2).roundToInt() * 2
+            val layerHeight = (canvas.height * scale / 2).roundToInt() * 2
+            val fit = Presentation.createForWidthAndHeight(layerWidth, layerHeight, Presentation.LAYOUT_SCALE_TO_FIT)
+            sequence(track, duration, C.TRACK_TYPE_VIDEO, blank) { clip ->
                 val color = colorEffects(
                     settings?.getFloat("brightness_${clip.id}", 0f) ?: 0f,
                     settings?.getFloat("contrast_${clip.id}", 0f) ?: 0f,
@@ -91,17 +98,22 @@ object MediaCompositionEngine {
         track: RenderTrack,
         duration: Long,
         trackType: Int,
+        visualGap: ((Long) -> EditedMediaItem)? = null,
         item: (RenderClip) -> EditedMediaItem,
     ): EditedMediaItemSequence {
         val builder = EditedMediaItemSequence.Builder(setOf(trackType))
+        fun gap(length: Long) {
+            if (visualGap == null) builder.addGap(length) else builder.addItem(visualGap(length))
+        }
+
         var end = 0L
         track.clips.sortedBy { it.startUs }.forEach { clip ->
             require(clip.startUs >= end) { "Дорожка содержит пересечение клипов: ${track.id}" }
-            if (clip.startUs > end) builder.addGap(clip.startUs - end)
+            if (clip.startUs > end) gap(clip.startUs - end)
             builder.addItem(item(clip))
             end = clip.endUs
         }
-        if (end < duration) builder.addGap(duration - end)
+        if (end < duration) gap(duration - end)
         return builder.build()
     }
 
@@ -167,7 +179,6 @@ private class StudioCompositor(
         val placement = layer?.placement ?: FramePlacement.FULL
         return StaticOverlaySettings.Builder()
             .setAlphaScale(alpha)
-            .setScale(placement.scale, placement.scale)
             .setBackgroundFrameAnchor(placement.x, placement.y)
             .build()
     }

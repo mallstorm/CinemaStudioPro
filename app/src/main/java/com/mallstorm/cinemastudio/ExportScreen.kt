@@ -100,6 +100,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
             val file = File(context.cacheDir, "$safeName-${UUID.randomUUID().toString().take(8)}.mp4")
             output = file
             val renderer = Transformer.Builder(context)
+                .setMaxDelayBetweenMuxerSamplesMs(EXPORT_SAMPLE_TIMEOUT_MS)
                 .setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC)
                 .addListener(object : Transformer.Listener {
                     override fun onCompleted(composition: Composition, exportResult: ExportResult) {

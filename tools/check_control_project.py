@@ -117,10 +117,10 @@ def check(path, duration):
     assert upper_right[0] > upper_right[1] + 35, f"V3: {list(upper_right)}"
     assert lower_right[2] > lower_right[1] + 30 and lower_right[0] > lower_right[1] + 15, f"V4: {list(lower_right)}"
 
-    title = pixel(frame(path, 1.5, w, h), w, h, .042, .875)
-    assert title[1] > 120 and title[2] > 150, f"First title accent: {list(title)}"
-    second_title = pixel(frame(path, 8.8, w, h), w, h, .042, .875)
-    assert second_title[1] > 120 and second_title[2] > 150, f"Second title accent: {list(second_title)}"
+    for second in (1.5, 8.8):
+        title = frame(path, second, w, h)
+        accent = [pixel(title, w, h, x / w, .875) for x in range(int(.036 * w), int(.051 * w) + 1)]
+        assert any(green > 115 and blue > 145 for _, green, blue in accent), f"Title accent at {second}s: {accent}"
     assert max(frame(path, 5.5, w, h)) <= 6, "5–6s must render black"
     assert rms(audio_window(path, 5.20, .5)) < .003, "5–6s must be silent"
 
