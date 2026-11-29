@@ -2,6 +2,14 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id(
 android { namespace = "com.mallstorm.cinemastudio"; compileSdk = 35
  defaultConfig { applicationId = "com.mallstorm.cinemastudio"; minSdk = 26; targetSdk = 35; versionCode = 1; versionName = "0.1.0-alpha"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
  buildFeatures { compose = true }
+ buildTypes {
+  create("qa") {
+   initWith(getByName("debug"))
+   applicationIdSuffix = ".qa"
+   versionNameSuffix = "-capture-export"
+   matchingFallbacks += listOf("debug")
+  }
+ }
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
  kotlinOptions { jvmTarget = "17" }
 }

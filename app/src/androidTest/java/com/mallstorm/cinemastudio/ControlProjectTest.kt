@@ -99,6 +99,7 @@ class ControlProjectTest {
                 val video = formats.single { it.getString(MediaFormat.KEY_MIME)?.startsWith("video/") == true }
                 assertEquals(256, video.getInteger(MediaFormat.KEY_WIDTH))
                 assertEquals(144, video.getInteger(MediaFormat.KEY_HEIGHT))
+                assertTrue(video.getLong(MediaFormat.KEY_DURATION) in 11_900_000L..12_100_000L)
                 assertTrue(formats.any { it.getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true })
             } finally {
                 extractor.release()
