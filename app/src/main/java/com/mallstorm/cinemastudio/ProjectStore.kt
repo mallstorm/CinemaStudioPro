@@ -11,12 +11,13 @@ import java.util.UUID
 
 data class Project(val id:String,val name:String,val mode:String)
 data class Take(val id:String,val path:String,val durationUs:Long)
-class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio.db",null,3) {
+class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio.db",null,4) {
  override fun onCreate(db:SQLiteDatabase) {
   db.execSQL("CREATE TABLE project(id TEXT PRIMARY KEY,name TEXT NOT NULL,mode TEXT NOT NULL)")
   db.execSQL("CREATE TABLE track(id TEXT PRIMARY KEY,project TEXT NOT NULL,name TEXT NOT NULL,kind TEXT NOT NULL,locked INTEGER NOT NULL DEFAULT 0,placement TEXT NOT NULL DEFAULT 'full')")
-  db.execSQL("CREATE TABLE source(id TEXT PRIMARY KEY,project TEXT NOT NULL,path TEXT NOT NULL,duration INTEGER NOT NULL)")
-  db.execSQL("CREATE TABLE clip(id TEXT PRIMARY KEY,source TEXT NOT NULL,track TEXT NOT NULL,start INTEGER NOT NULL,duration INTEGER NOT NULL,offset INTEGER NOT NULL DEFAULT 0,fadeIn INTEGER NOT NULL DEFAULT 0,fadeOut INTEGER NOT NULL DEFAULT 0)")
+  db.execSQL("CREATE TABLE source(id TEXT PRIMARY KEY,project TEXT NOT NULL,path TEXT NOT NULL,duration INTEGER NOT NULL,audioDuration INTEGER NOT NULL DEFAULT 0)")
+  db.execSQL("CREATE TABLE clip(id TEXT PRIMARY KEY,source TEXT NOT NULL,track TEXT NOT NULL,start INTEGER NOT NULL,duration INTEGER NOT NULL,offset INTEGER NOT NULL DEFAULT 0,fadeIn INTEGER NOT NULL DEFAULT 0,fadeOut INTEGER NOT NULL DEFAULT 0,linkGroup TEXT,embeddedAudio INTEGER NOT NULL DEFAULT 1)")
+  createPendingTable(db)
  }
  override fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int) {
   if(oldVersion<2) db.execSQL("ALTER TABLE clip ADD COLUMN offset INTEGER NOT NULL DEFAULT 0")
@@ -25,6 +26,16 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
    db.execSQL("ALTER TABLE clip ADD COLUMN fadeIn INTEGER NOT NULL DEFAULT 0")
    db.execSQL("ALTER TABLE clip ADD COLUMN fadeOut INTEGER NOT NULL DEFAULT 0")
   }
+  if(oldVersion<4) {
+   db.execSQL("ALTER TABLE source ADD COLUMN audioDuration INTEGER NOT NULL DEFAULT 0")
+   db.execSQL("ALTER TABLE clip ADD COLUMN linkGroup TEXT")
+   db.execSQL("ALTER TABLE clip ADD COLUMN embeddedAudio INTEGER NOT NULL DEFAULT 1")
+   createPendingTable(db)
+  }
+ }
+
+ private fun createPendingTable(db:SQLiteDatabase) {
+  db.execSQL("CREATE TABLE pending_take(id TEXT PRIMARY KEY,project TEXT NOT NULL,path TEXT NOT NULL,videoTrack TEXT,atUs INTEGER)")
  }
 
  fun create(name:String,mode:String):Project {
@@ -66,7 +77,7 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
     projects().firstOrNull { it.id == CONTROL_PROJECT_ID }?.let { return it }
     db.execSQL("INSERT INTO project VALUES(?,?,?)",arrayOf(project.id,project.name,project.mode))
     sources.values.forEach {
-     db.execSQL("INSERT INTO source VALUES(?,?,?,?)",arrayOf(it.id,project.id,it.path,it.durationUs))
+     db.execSQL("INSERT INTO source(id,project,path,duration) VALUES(?,?,?,?)",arrayOf(it.id,project.id,it.path,it.durationUs))
     }
     fixture.tracks.forEach { track ->
      val trackId=UUID.randomUUID().toString()
@@ -125,53 +136,101 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
 
  data class TimelineClip(
   val id:String,val source:String,val track:String,val start:Long,val duration:Long,val offset:Long,val path:String,
-  val fadeInUs:Long=0,val fadeOutUs:Long=0
+  val fadeInUs:Long=0,val fadeOutUs:Long=0,val linkGroup:String?=null,val embeddedAudio:Boolean=true
  )
  data class Track(val id:String,val name:String,val kind:String,val locked:Boolean,val placement:FramePlacement)
  fun tracks(project:String):List<Track> = readableDatabase.rawQuery("SELECT id,name,kind,locked,placement FROM track WHERE project=? ORDER BY rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Track(c.getString(0),c.getString(1),c.getString(2),c.getInt(3)!=0,FramePlacement.from(c.getString(4)))) } }
- fun timeline(project:String):List<TimelineClip> = readableDatabase.rawQuery("SELECT c.id,c.source,c.track,c.start,c.duration,c.offset,s.path,c.fadeIn,c.fadeOut FROM clip c JOIN source s ON s.id=c.source JOIN track t ON t.id=c.track WHERE t.project=? ORDER BY c.start",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(TimelineClip(c.getString(0),c.getString(1),c.getString(2),c.getLong(3),c.getLong(4),c.getLong(5),c.getString(6),c.getLong(7),c.getLong(8))) } }
- fun split(id:String,at:Long) {
- val db=writableDatabase
- db.beginTransaction()
- try {
- val clip=db.rawQuery(
-  "SELECT c.source,c.track,c.start,c.duration,c.offset,c.fadeIn,c.fadeOut FROM clip c JOIN track t ON t.id=c.track WHERE c.id=? AND t.locked=0",
-  arrayOf(id)).use { r ->
-  require(r.moveToFirst()) {"Клип или дорожка заблокированы"}
-  TimelineClip(id,r.getString(0),r.getString(1),r.getLong(2),r.getLong(3),r.getLong(4),"",r.getLong(5),r.getLong(6))
+ fun timeline(project:String):List<TimelineClip> = readableDatabase.rawQuery("SELECT c.id,c.source,c.track,c.start,c.duration,c.offset,s.path,c.fadeIn,c.fadeOut,c.linkGroup,c.embeddedAudio FROM clip c JOIN source s ON s.id=c.source JOIN track t ON t.id=c.track WHERE t.project=? ORDER BY c.start",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(TimelineClip(c.getString(0),c.getString(1),c.getString(2),c.getLong(3),c.getLong(4),c.getLong(5),c.getString(6),c.getLong(7),c.getLong(8),c.getString(9),c.getInt(10)!=0)) } }
+ fun split(id:String,at:Long) = writableDatabase.writeTransaction {
+    val clips = editableGroup(id)
+    val nextLink = clips.first().link?.let { UUID.randomUUID().toString() }
+    clips.forEach { clip ->
+        require(at > clip.start && at < clip.start + clip.duration) { "Курсор должен быть внутри клипа" }
+        val left = at - clip.start
+        val right = clip.duration - left
+        execSQL("UPDATE clip SET duration=?,fadeIn=?,fadeOut=0 WHERE id=?",
+            arrayOf(left, clip.fadeIn.coerceAtMost(left), clip.id))
+        insertClip(clip.copy(id = UUID.randomUUID().toString(), start = at, duration = right,
+            offset = clip.offset + left, fadeIn = 0, fadeOut = clip.fadeOut.coerceAtMost(right), link = nextLink))
+    }
  }
- val left=at-clip.start
- val right=clip.duration-left
- require(left>0 && right>0)
- db.execSQL("UPDATE clip SET duration=?,fadeIn=?,fadeOut=0 WHERE id=?",arrayOf(left,clip.fadeInUs.coerceAtMost(left),id))
- db.execSQL("INSERT INTO clip(id,source,track,start,duration,offset,fadeOut) VALUES(?,?,?,?,?,?,?)",
-  arrayOf(UUID.randomUUID().toString(),clip.source,clip.track,at,right,clip.offset+left,clip.fadeOutUs.coerceAtMost(right)))
 
- db.setTransactionSuccessful()
- } finally { db.endTransaction() }
+ fun deleteClip(id:String) = writableDatabase.writeTransaction {
+    editableGroup(id).forEach { execSQL("DELETE FROM clip WHERE id=?", arrayOf(it.id)) }
  }
- fun deleteClip(id:String) { writableDatabase.execSQL("DELETE FROM clip WHERE id=? AND track IN (SELECT id FROM track WHERE locked=0)",arrayOf(id)) }
- fun lockTrack(id:String,locked:Boolean) { writableDatabase.execSQL("UPDATE track SET locked=? WHERE id=?",arrayOf(if(locked)1 else 0,id)) }
 
- fun editClip(id:String,target:String,start:Long,offset:Long,duration:Long,duplicate:Boolean=false,fadeInUs:Long=0,fadeOutUs:Long=0):String {
-  require(start>=0 && offset>=0 && duration>0 && start<=Long.MAX_VALUE-duration)
-  require(fadeInUs in 0..duration && fadeOutUs in 0..duration) {"Длительность Fade превышает длину клипа"}
-  val db=writableDatabase
-  db.beginTransaction()
-  try {
-   val source=db.rawQuery("SELECT c.source,t.project,t.kind,s.duration FROM clip c JOIN track t ON t.id=c.track JOIN source s ON s.id=c.source WHERE c.id=? AND t.locked=0",arrayOf(id)).use { r ->
-    require(r.moveToFirst()) {"Клип или дорожка заблокированы"}
-    listOf(r.getString(0),r.getString(1),r.getString(2),r.getLong(3))
-   }
-   require(offset<=(source[3] as Long) && duration<=(source[3] as Long)-offset) {"За пределами исходника"}
-   require(db.rawQuery("SELECT id FROM track WHERE id=? AND project=? AND kind=? AND locked=0",arrayOf(target,source[1] as String,source[2] as String)).use{it.moveToFirst()}) {"Несовместимая или заблокированная дорожка"}
-   require(!db.rawQuery("SELECT id FROM clip WHERE track=? AND id<>? AND start<? AND start+duration>?",arrayOf(target,if(duplicate) "" else id,(start+duration).toString(),start.toString())).use{it.moveToFirst()}) {"Интервал занят"}
-   val result=if(duplicate) UUID.randomUUID().toString() else id
-   if(duplicate) db.execSQL("INSERT INTO clip(id,source,track,start,duration,offset,fadeIn,fadeOut) VALUES(?,?,?,?,?,?,?,?)",arrayOf(result,source[0],target,start,duration,offset,fadeInUs,fadeOutUs))
-   else db.execSQL("UPDATE clip SET track=?,start=?,duration=?,offset=?,fadeIn=?,fadeOut=? WHERE id=?",arrayOf(target,start,duration,offset,fadeInUs,fadeOutUs,id))
-   db.setTransactionSuccessful()
-   return result
-  } finally {db.endTransaction()}
+ fun unlinkClip(id:String) = writableDatabase.writeTransaction {
+    editableGroup(id).forEach { execSQL("UPDATE clip SET linkGroup=NULL WHERE id=?", arrayOf(it.id)) }
+ }
+
+ fun lockTrack(id:String,locked:Boolean) {
+    writableDatabase.execSQL("UPDATE track SET locked=? WHERE id=?",arrayOf(if(locked)1 else 0,id))
+ }
+
+ fun editClip(
+    id:String,target:String,start:Long,offset:Long,duration:Long,
+    duplicate:Boolean=false,fadeInUs:Long=0,fadeOutUs:Long=0
+ ):String = writableDatabase.writeTransaction {
+    require(start >= 0 && offset >= 0 && duration > 0 && start <= Long.MAX_VALUE - duration)
+    require(fadeInUs in 0..duration && fadeOutUs in 0..duration) {"Длительность Fade превышает длину клипа"}
+    val group = editableGroup(id)
+    val newLink = if (duplicate && group.first().link != null) UUID.randomUUID().toString() else group.first().link
+    val updated = group.map { original ->
+        val active = original.id == id
+        val track = if (active) target else original.track
+        require(isUnlockedTrack(track, original.project, original.kind)) {"Несовместимая или заблокированная дорожка"}
+        require(offset <= original.sourceDuration && duration <= original.sourceDuration - offset) {"За пределами исходника"}
+        require(intervalIsFree(track, start, duration, if (duplicate) "" else original.id)) {
+            if (active) "Интервал занят" else "Интервал связанного клипа занят"
+        }
+        original.copy(id = if (duplicate) UUID.randomUUID().toString() else original.id,
+            track = track, start = start, offset = offset, duration = duration, link = newLink,
+            fadeIn = if (active) fadeInUs else original.fadeIn.coerceAtMost(duration),
+            fadeOut = if (active) fadeOutUs else original.fadeOut.coerceAtMost(duration))
+    }
+    updated.forEach { clip ->
+        if (duplicate) insertClip(clip) else execSQL(
+            "UPDATE clip SET track=?,start=?,offset=?,duration=?,fadeIn=?,fadeOut=? WHERE id=?",
+            arrayOf(clip.track,clip.start,clip.offset,clip.duration,clip.fadeIn,clip.fadeOut,clip.id),
+        )
+    }
+    updated.first().id
+ }
+
+ private data class EditableClip(
+    val id:String,val source:String,val track:String,val project:String,val kind:String,val locked:Boolean,
+    val sourceDuration:Long,val start:Long,val duration:Long,val offset:Long,val fadeIn:Long,val fadeOut:Long,
+    val link:String?,val embeddedAudio:Boolean,
+ )
+
+ private fun SQLiteDatabase.editableGroup(id:String):List<EditableClip> {
+    val group = rawQuery(
+        """SELECT c.id,c.source,c.track,t.project,t.kind,t.locked,
+            CASE WHEN t.kind='audio' AND s.audioDuration>0 THEN s.audioDuration ELSE s.duration END,c.start,c.duration,c.offset,
+            c.fadeIn,c.fadeOut,c.linkGroup,c.embeddedAudio
+            FROM clip c JOIN track t ON t.id=c.track JOIN source s ON s.id=c.source
+            WHERE c.id=? OR c.linkGroup=(SELECT linkGroup FROM clip WHERE id=?)
+            ORDER BY (c.id=?) DESC""",
+        arrayOf(id,id,id),
+    ).use { rows ->
+        buildList {
+            while (rows.moveToNext()) add(EditableClip(
+                rows.getString(0),rows.getString(1),rows.getString(2),rows.getString(3),rows.getString(4),
+                rows.getInt(5)!=0,rows.getLong(6),rows.getLong(7),rows.getLong(8),rows.getLong(9),
+                rows.getLong(10),rows.getLong(11),rows.getString(12),rows.getInt(13)!=0,
+            ))
+        }
+    }
+    require(group.isNotEmpty() && group.none { it.locked }) {"Клип или связанная дорожка заблокированы"}
+    return group
+ }
+
+ private fun SQLiteDatabase.insertClip(clip:EditableClip) {
+    execSQL(
+        "INSERT INTO clip(id,source,track,start,duration,offset,fadeIn,fadeOut,linkGroup,embeddedAudio) VALUES(?,?,?,?,?,?,?,?,?,?)",
+        arrayOf(clip.id,clip.source,clip.track,clip.start,clip.duration,clip.offset,clip.fadeIn,clip.fadeOut,clip.link,
+            if (clip.embeddedAudio) 1 else 0),
+    )
  }
  fun addTrack(project:String,name:String,kind:String) {
   require(name.isNotBlank() && kind in listOf("video","graphic","audio"))

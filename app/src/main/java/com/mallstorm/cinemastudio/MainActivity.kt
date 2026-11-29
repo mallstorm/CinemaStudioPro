@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.ui.Alignment
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -76,11 +79,31 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
     var exportBusy by remember { mutableStateOf(false) }
     var mediaId by rememberSaveable { mutableStateOf<String?>(null) }
     var editorMediaId by rememberSaveable { mutableStateOf<String?>(null) }
+    var cameraCursor by rememberSaveable { mutableStateOf<Long?>(null) }
+    var cameraTrack by rememberSaveable { mutableStateOf<String?>(null) }
+    var fromCapture by rememberSaveable { mutableStateOf(false) }
+    val notices = remember { SnackbarHostState() }
+    LaunchedEffect(store) {
+        val message = try {
+            withContext(Dispatchers.IO) { store.recoverTakes().description() }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            "Не удалось проверить незавершённые записи"
+        }
+        if (message.isNotEmpty()) notices.showSnackbar(message)
+    }
+    fun openCamera(cursor: Long? = null, track: String? = null) {
+        cameraCursor = cursor
+        cameraTrack = track
+        section = StudioSection.Camera
+    }
     val project = projects.firstOrNull { it.id == projectId }
     fun openProject(id: String) {
         projectId = id
         mediaId = null
         editorMediaId = null
+        fromCapture = false
     }
     BackHandler(section != StudioSection.Projects) {
         if (!exportBusy && !cameraBusy) section = StudioSection.Projects
@@ -90,7 +113,7 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
         .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))) {
         CinemaTopBar(section, navigationEnabled = !exportBusy && !cameraBusy && !openingControl) {
             if (it != StudioSection.Editor) editorMediaId = null
-            section = it
+            if (it == StudioSection.Camera && section != it) openCamera() else section = it
         }
         Box(Modifier.weight(1f).fillMaxWidth().padding(if (section == StudioSection.Camera) 0.dp else 7.dp)) {
             when {
@@ -101,7 +124,7 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                         val created = store.create(name, mode)
                         projects = store.projects()
                         openProject(created.id)
-                        section = StudioSection.Camera
+                        openCamera()
                     },
                     openingControl = openingControl, controlError = controlError,
                     onControl = {
@@ -123,7 +146,7 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                         }
                     },
                     onSelect = { openProject(it.id) },
-                    onCamera = { section = StudioSection.Camera },
+                    onCamera = { openCamera() },
                     onEditor = { section = StudioSection.Editor },
                     onMedia = { section = StudioSection.Media },
                 )
@@ -132,12 +155,13 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                 }
                 else -> viewState.SaveableStateProvider("${project.id}:${section.name}") {
                     when (section) {
-                        StudioSection.Camera -> CameraScreen(store, project, onEditor = {
-                            editorMediaId = null
+                        StudioSection.Camera -> CameraScreen(store, project, cameraCursor, cameraTrack, onEditor = { take ->
+                            editorMediaId = take
+                            fromCapture = take != null
                             section = StudioSection.Editor
                         }, onBusy = { cameraBusy = it })
-                        StudioSection.Editor -> EditorScreen(store, project, editorMediaId,
-                            onCamera = { section = StudioSection.Camera },
+                        StudioSection.Editor -> EditorScreen(store, project, editorMediaId, fromCapture,
+                            onCamera = { cursor, track -> openCamera(cursor, track) },
                             onMedia = { section = StudioSection.Media })
                         StudioSection.Sound -> SoundScreen(store, project)
                         StudioSection.Laboratory -> LaboratoryScreen(store, project)
@@ -145,12 +169,17 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                         StudioSection.Export -> ExportScreen(store, project) { exportBusy = it }
                         StudioSection.Media -> MediaScreen(store, project, mediaId,
                             onSelect = { mediaId = it },
-                            onEditor = { sourceId -> editorMediaId = sourceId; section = StudioSection.Editor },
-                            onCamera = { section = StudioSection.Camera })
+                            onEditor = { sourceId ->
+                                editorMediaId = sourceId
+                                fromCapture = false
+                                section = StudioSection.Editor
+                            },
+                            onCamera = { openCamera() })
                         else -> Unit
                     }
                 }
             }
+            SnackbarHost(notices, Modifier.align(Alignment.BottomCenter))
         }
     }
 }

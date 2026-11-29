@@ -52,14 +52,26 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
+
+private val recordingFinalizer = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
 private data class CameraReadings(val iso: Int?, val exposureNs: Long?)
 
 @androidx.annotation.OptIn(ExperimentalCamera2Interop::class)
 @Composable
-fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onBusy:(Boolean)->Unit) {
+internal fun CameraScreen(
+ store:ProjectStore, project:Project, cursorUs:Long?, preferredTrack:String?,
+ onEditor:(String?)->Unit, onBusy:(Boolean)->Unit
+) {
  val context=LocalContext.current
  val owner=LocalLifecycleOwner.current
  val executor=remember { ContextCompat.getMainExecutor(context) }
@@ -75,7 +87,13 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onBusy:
  var recording by remember { mutableStateOf<Recording?>(null) }
  var busy by remember { mutableStateOf(false) }
  val tracks=remember(project.id){store.videoTracks(project.id)}
- var track by remember(project.id){mutableStateOf(tracks.firstOrNull()?.first)}
+ var track by remember(project.id, preferredTrack) {
+  mutableStateOf(tracks.firstOrNull { it.first == preferredTrack }?.first ?: tracks.firstOrNull()?.first)
+ }
+ var atCursor by remember(project.id, cursorUs) { mutableStateOf(cursorUs != null) }
+ var storageCheckedAt by remember { mutableLongStateOf(0L) }
+ var screenActive by remember { mutableStateOf(false) }
+ val latestEditor by rememberUpdatedState(onEditor)
  var boundCamera by remember { mutableStateOf<androidx.camera.core.Camera?>(null) }
  var front by remember { mutableStateOf(false) }
  var torch by remember { mutableStateOf(false) }
@@ -90,11 +108,34 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onBusy:
  var readings by remember { mutableStateOf<CameraReadings?>(null) }
  val latestBusy by rememberUpdatedState(onBusy)
  SideEffect { latestBusy(busy) }
- DisposableEffect(Unit) { onDispose { latestBusy(false) } }
+ fun stopRecording(message: String) {
+  val active = recording ?: return
+  recording = null
+  status = message
+  active.stop()
+ }
+ DisposableEffect(owner) {
+  screenActive = true
+  val observer = LifecycleEventObserver { _, event ->
+   if (event == Lifecycle.Event.ON_STOP) {
+    stopRecording("Сохранение дубля…")
+    boundCamera?.cameraControl?.enableTorch(false)
+    torch = false
+   }
+  }
+  owner.lifecycle.addObserver(observer)
+  onDispose {
+   screenActive = false
+   owner.lifecycle.removeObserver(observer)
+   stopRecording("Сохранение дубля…")
+   latestBusy(false)
+  }
+ }
  var exposure by remember { mutableStateOf(0) }
  var focusPoint by remember { mutableStateOf<Offset?>(null) }
  var trackMenu by remember { mutableStateOf(false) }
  var toolsOpen by remember { mutableStateOf(false) }
+ var unplacedTakeId by remember { mutableStateOf<String?>(null) }
  var evOpen by remember { mutableStateOf(false) }
  var grid by remember { mutableStateOf(true) }
  val view=remember { PreviewView(context).apply { implementationMode=PreviewView.ImplementationMode.COMPATIBLE; scaleType=PreviewView.ScaleType.FILL_CENTER } }
@@ -137,7 +178,7 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onBusy:
     status="Готово"
    } catch(e:Exception){status=e.message ?: "Ошибка камеры"}
   },executor)
-  onDispose { disposed=true; recording?.stop(); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false; readings=null; actualQuality=null; profileSize=null; focusPoint=null }
+  onDispose { disposed=true; stopRecording("Сохранение дубля…"); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false; readings=null; actualQuality=null; profileSize=null; focusPoint=null }
  }
  val panel=CinemaPalette.Panel
  val battery=remember { context.getSystemService(BatteryManager::class.java)?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1 }
@@ -229,10 +270,35 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onBusy:
       }
     }
    }
-   if(toolsOpen) AlertDialog(onDismissRequest={toolsOpen=false},title={Text("Параметры записи")},text={Column{
+   if(toolsOpen) AlertDialog(onDismissRequest={toolsOpen=false},title={Text("Параметры записи")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)){
    Box{
     CameraTile(tracks.firstOrNull{it.first==track}?.second?:"Медиатека",false,!busy){trackMenu=true}
     DropdownMenu(trackMenu,{trackMenu=false}){tracks.forEach{(id,name)->DropdownMenuItem(text={Text(name)},onClick={track=id;trackMenu=false})};DropdownMenuItem(text={Text("Медиатека")},onClick={track=null;trackMenu=false})}
+   }
+   if (track != null && cursorUs != null) {
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+     WorkspaceAction("По курсору",Modifier.weight(1f),active=atCursor,enabled=!busy){atCursor=true}
+     WorkspaceAction("В конец",Modifier.weight(1f),active=!atCursor,enabled=!busy){atCursor=false}
+    }
+    if(atCursor) WorkspaceValue(cinemaTimeUs(cursorUs))
+   }
+   unplacedTakeId?.let { takeId ->
+    WorkspaceText("Дубль сохранён в медиатеке. Выберите дорожку или вставку в конец.")
+    WorkspaceAction("Добавить сохранённый дубль", Modifier.fillMaxWidth(), enabled=!busy && track!=null){
+     busy=true
+     val target = TakeDestination(track, cursorUs.takeIf { atCursor })
+     recordingFinalizer.launch {
+      val placement = runCatching { withContext(Dispatchers.IO){store.placeSavedTake(project.id, takeId, target)} }
+      if (screenActive) {
+       busy=false
+       if (placement.getOrNull()==TakePlacement.TIMELINE) {
+        unplacedTakeId=null
+        toolsOpen=false
+        latestEditor(takeId)
+       } else status="Интервал или дорожка недоступны. Дубль в медиатеке"
+      }
+     }
+    }
    }
    if(!audio)TextButton(onClick={permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}){Text("Микрофон",fontSize=10.sp)}
    CameraTile(if(silent)"Без звука" else "Звук",silent,!busy){silent=!silent}
@@ -244,32 +310,79 @@ fun CameraScreen(store:ProjectStore, project:Project, onEditor:()->Unit, onBusy:
    Box(Modifier.size(68.dp).border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape).background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438))
     .semantics { contentDescription=if(recording!=null) "Остановить запись" else "Начать запись" }
     .clickable(enabled=enabled){
- val active=recording
- if(active!=null){active.stop();recording=null;status="Сохранение…"}
+ if(recording!=null) stopRecording("Сохранение дубля…")
  else {
- val file=store.newTake(project.id)
- val destination=track
- if(file.parentFile!!.usableSpace<100L*1024*1024){status="Недостаточно места";return@clickable}
- try {
- busy=true;elapsed=0;amplitude=0f;bytesRecorded=0
- var pending=capture!!.output.prepareRecording(context,FileOutputOptions.Builder(file).build())
- if(audio&&!silent) pending=pending.withAudioEnabled()
- recording=pending.start(executor){event ->
- when(event){
- is VideoRecordEvent.Start -> status="REC"
- is VideoRecordEvent.Status -> {bytesRecorded=event.recordingStats.numBytesRecorded;elapsed=event.recordingStats.recordedDurationNanos/1000000000L; amplitude=if(audio&&!silent) event.recordingStats.audioStats.audioAmplitude.toFloat().coerceIn(0f,1f) else 0f}
- is VideoRecordEvent.Finalize -> {
- recording=null;busy=false
- if(event.hasError()) status="Ошибка записи: "+event.error
- else try {store.register(project.id,file,destination);status="Дубль сохранён"} catch(e:Exception){status="Ошибка регистрации: "+e.message}
- }
- }
- }
- }catch(e:Exception){busy=false;status=e.message ?: "Ошибка записи"}
+    val session = capture ?: return@clickable
+    val destination = TakeDestination(track, cursorUs.takeIf { atCursor && track != null })
+    val journal = try {
+        store.reserveTake(project.id, destination)
+    } catch (error: Exception) {
+        status = error.message ?: "Не удалось начать запись"
+        return@clickable
+    }
+    val withSound = audio && !silent
+    try {
+        busy=true
+        elapsed=0
+        amplitude=0f
+        bytesRecorded=0
+        storageCheckedAt=SystemClock.elapsedRealtime()
+        var pending=session.output.prepareRecording(context,FileOutputOptions.Builder(journal.file).build())
+        if(withSound) pending=pending.withAudioEnabled()
+        recording=pending.start(executor){event ->
+            when(event){
+                is VideoRecordEvent.Start -> if(recording!=null) status="REC"
+                is VideoRecordEvent.Status -> {
+                    bytesRecorded=event.recordingStats.numBytesRecorded
+                    elapsed=event.recordingStats.recordedDurationNanos/1_000_000_000L
+                    amplitude=if(withSound) event.recordingStats.audioStats.audioAmplitude.toFloat().coerceIn(0f,1f) else 0f
+                    val now=SystemClock.elapsedRealtime()
+                    if(now-storageCheckedAt>=1_000L){
+                        storageCheckedAt=now
+                        if((journal.file.parentFile?.usableSpace ?: 0L)<STOP_RECORDING_SPACE){
+                            stopRecording("Мало места. Сохранение дубля…")
+                        }
+                    }
+                }
+                is VideoRecordEvent.Finalize -> {
+                    recording=null
+                    status="Сохранение дубля…"
+                    recordingFinalizer.launch {
+                        val result=runCatching { withContext(Dispatchers.IO){store.finishTake(journal)} }
+                        if(screenActive){
+                            busy=false
+                            result.onSuccess { finished ->
+                                status=when(finished.placement){
+                                    TakePlacement.TIMELINE -> "Дубль добавлен"
+                                    TakePlacement.LIBRARY -> "Сохранено в медиатеке"
+                                    TakePlacement.TARGET_UNAVAILABLE -> "Интервал или дорожка недоступны. Дубль в медиатеке"
+                                    TakePlacement.UNREADABLE -> if(event.hasError()) "Ошибка записи: ${event.error}" else "Дубль не читается"
+                                }
+                                if(finished.placement==TakePlacement.TARGET_UNAVAILABLE) {
+                                    unplacedTakeId = finished.take?.id
+                                    toolsOpen = true
+                                }
+                                if(finished.placement==TakePlacement.TIMELINE &&
+                                    owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
+                                    latestEditor(finished.take?.id)
+                                }
+                            }.onFailure { status="Не удалось оформить дубль: ${it.message.orEmpty()}" }
+                        }
+                    }
+                }
+            }
+        }
+    } catch(error: Exception){
+        status=error.message ?: "Ошибка записи"
+        recordingFinalizer.launch {
+            runCatching { withContext(Dispatchers.IO){store.finishTake(journal)} }
+            if(screenActive) busy=false
+        }
+    }
  }
 
    },contentAlignment=Alignment.Center){if(recording!=null)Box(Modifier.size(19.dp).background(Color.White,RoundedCornerShape(3.dp))) else Box(Modifier.size(8.dp).background(Color(0xFFFF7777),CircleShape))}
-   CinemaTool("film",Modifier.size(44.dp),false,!busy,round=true,label="Открыть монтаж"){onEditor()}
+   CinemaTool("film",Modifier.size(44.dp),false,!busy,round=true,label="Открыть монтаж"){onEditor(null)}
   }
  }
  }

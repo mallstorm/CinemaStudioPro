@@ -32,30 +32,29 @@ internal const val EXPORT_SAMPLE_TIMEOUT_MS = 90_000L
 
 @androidx.annotation.OptIn(UnstableApi::class)
 object MediaCompositionEngine {
-    private const val frameRate = 30
-
     fun build(
         context: Context,
         plan: CompositionPlan,
         height: Int,
         settings: SharedPreferences? = null,
-    ): Composition {
-        require(height >= 144 && height % 18 == 0)
+    ): Composition = build(context, plan, RenderFormat(FrameSize(height * 16 / 9, height)), settings)
+
+    internal fun build(context: Context, plan: CompositionPlan, format: RenderFormat, settings: SharedPreferences?): Composition {
+        require(plan.durationUs > 0) { "Добавьте материалы на шкалу" }
         val tracks = plan.tracks.filter { it.clips.isNotEmpty() }
         val visual = tracks.filter { it.kind == "graphic" }.asReversed() +
             tracks.filter { it.kind == "video" }.asReversed()
-        require(visual.isNotEmpty()) { "Добавьте видео или графику на шкалу" }
 
         val duration = plan.durationUs
-        val canvas = Size(height * 16 / 9, height)
+        val canvas = Size(format.size.width, format.size.height)
         val hasAudio = mutableMapOf<String, Boolean>()
         val solo = tracks.any { settings?.getBoolean("solo_${it.id}", false) == true &&
             !settings.getBoolean("mute_${it.id}", false) && (it.kind == "audio" ||
-            it.kind == "video" && it.clips.any { clip -> hasAudio.getOrPut(clip.path) { hasSound(clip.path) } }) }
+            it.kind == "video" && it.clips.any { clip -> clip.embeddedAudio && hasAudio.getOrPut(clip.path) { hasSound(clip.path) } }) }
 
         // The transparent first sequence establishes project time, including empty intervals.
         val transparent = transparentFrame(context)
-        val blank = { durationUs: Long -> imageItem(transparent, durationUs, emptyList()) }
+        val blank = { durationUs: Long -> imageItem(transparent, durationUs, format.fps, emptyList()) }
         val clock = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_VIDEO))
             .addItem(blank(duration))
             .build()
@@ -63,14 +62,17 @@ object MediaCompositionEngine {
             val scale = track.placement.scale
             val layerWidth = (canvas.width * scale / 2).roundToInt() * 2
             val layerHeight = (canvas.height * scale / 2).roundToInt() * 2
-            val fit = Presentation.createForWidthAndHeight(layerWidth, layerHeight, Presentation.LAYOUT_SCALE_TO_FIT)
+            val layout = if (format.canvas == CanvasFormat.CINEMA && track.kind == "video" &&
+                track.placement == FramePlacement.FULL) Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP
+                else Presentation.LAYOUT_SCALE_TO_FIT
+            val fit = Presentation.createForWidthAndHeight(layerWidth, layerHeight, layout)
             sequence(track, duration, C.TRACK_TYPE_VIDEO, blank) { clip ->
                 val color = colorEffects(
                     settings?.getFloat("brightness_${clip.id}", 0f) ?: 0f,
                     settings?.getFloat("contrast_${clip.id}", 0f) ?: 0f,
                     settings?.getFloat("saturation_${clip.id}", 0f) ?: 0f,
                 )
-                if (track.kind == "graphic") imageItem(File(clip.path), clip.durationUs, color + fit)
+                if (track.kind == "graphic") imageItem(File(clip.path), clip.durationUs, format.fps, color + fit)
                 else mediaItem(clip, audioOnly = false, effects = Effects(emptyList(), color + fit))
             }
         }
@@ -78,7 +80,7 @@ object MediaCompositionEngine {
             if (track.kind == "graphic" || settings?.getBoolean("mute_${track.id}", false) == true ||
                 (solo && settings?.getBoolean("solo_${track.id}", false) != true)) return@mapNotNull null
             val playing = track.clips.filter {
-                track.kind == "audio" || hasAudio.getOrPut(it.path) { hasSound(it.path) }
+                track.kind == "audio" || (it.embeddedAudio && hasAudio.getOrPut(it.path) { hasSound(it.path) })
             }
             if (playing.isEmpty()) return@mapNotNull null
             val gain = settings?.getFloat("gain_${track.id}", 1f)?.coerceIn(0f, 2f) ?: 1f
@@ -89,7 +91,10 @@ object MediaCompositionEngine {
                 mediaItem(clip, audioOnly = true, effects = Effects(audio, emptyList()))
             }
         }
-        return Composition.Builder(listOf(clock) + visuals + audios)
+        val audioSequences = audios.ifEmpty {
+            listOf(EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_AUDIO)).addGap(duration).build())
+        }
+        return Composition.Builder(listOf(clock) + visuals + audioSequences)
             .setVideoCompositorSettings(StudioCompositor(canvas, visual))
             .build()
     }
@@ -117,11 +122,11 @@ object MediaCompositionEngine {
         return builder.build()
     }
 
-    private fun imageItem(file: File, durationUs: Long, effects: List<Effect>): EditedMediaItem {
+    private fun imageItem(file: File, durationUs: Long, fps: Int, effects: List<Effect>): EditedMediaItem {
         val media = MediaItem.Builder().setUri(Uri.fromFile(file))
             .setImageDurationMs(((durationUs - 1) / 1000 + 1))
             .build()
-        return EditedMediaItem.Builder(media).setDurationUs(durationUs).setFrameRate(frameRate)
+        return EditedMediaItem.Builder(media).setDurationUs(durationUs).setFrameRate(fps)
             .setEffects(Effects(emptyList(), effects)).build()
     }
 

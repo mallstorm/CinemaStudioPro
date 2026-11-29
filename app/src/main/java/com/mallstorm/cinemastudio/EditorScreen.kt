@@ -35,12 +35,15 @@ internal fun EditorScreen(
     store: ProjectStore,
     project: Project,
     sourceId: String?,
-    onCamera: () -> Unit,
+    fromCapture: Boolean,
+    onCamera: (Long, String?) -> Unit,
     onMedia: () -> Unit,
 ) {
     var clips by remember { mutableStateOf(store.timeline(project.id)) }
     var tracks by remember { mutableStateOf(store.tracks(project.id)) }
-    val initialClip = remember(sourceId) { clips.firstOrNull { it.source == sourceId } }
+    val initialClip = remember(sourceId) {
+        clips.firstOrNull { it.id == sourceId } ?: clips.firstOrNull { it.source == sourceId }
+    }
     var selected by rememberSaveable { mutableStateOf(initialClip?.id) }
     var cursor by rememberSaveable { mutableLongStateOf(initialClip?.start ?: 0L) }
     var seek by remember {
@@ -48,7 +51,7 @@ internal fun EditorScreen(
         mutableStateOf(selectedClip?.let { MonitorSeek((cursor - it.start).coerceIn(0L, it.duration)) },
             neverEqualPolicy())
     }
-    var previewProject by rememberSaveable { mutableStateOf(initialClip == null) }
+    var previewProject by rememberSaveable { mutableStateOf(initialClip == null || fromCapture) }
     var projectSeek by remember { mutableStateOf<MonitorSeek?>(null, neverEqualPolicy()) }
     val composition = remember(tracks, clips) { CompositionPlan.from(tracks, clips) }
     LaunchedEffect(sourceId) {
@@ -57,11 +60,11 @@ internal fun EditorScreen(
             cursor = initialClip.start
             seek = MonitorSeek(0)
             projectSeek = MonitorSeek(initialClip.start)
-            previewProject = false
+            previewProject = fromCapture
         }
     }
     var zoom by rememberSaveable { mutableFloatStateOf(52f) }
-    var status by remember { mutableStateOf("") }
+    var status by remember { mutableStateOf(if (fromCapture && initialClip != null) "Дубль добавлен" else "") }
     var importing by remember { mutableStateOf(false) }
     var importTrackId by rememberSaveable { mutableStateOf<String?>(null) }
     var importDialog by rememberSaveable { mutableStateOf(false) }
@@ -134,7 +137,9 @@ internal fun EditorScreen(
 
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspaceRail(Modifier.width(88.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-            WorkspaceAction("Снять", Modifier.fillMaxWidth(), icon = "camera", active = true, onClick = onCamera)
+            WorkspaceAction("Снять", Modifier.fillMaxWidth(), icon = "camera", active = true) {
+                onCamera(cursor, track?.id?.takeIf { track.kind == "video" && !track.locked })
+            }
             WorkspaceAction(if (importing) "Импорт…" else "Импорт", Modifier.fillMaxWidth(), icon = "folder",
                 enabled = !importing) { importDialog = true }
             WorkspaceAction("Медиа", Modifier.fillMaxWidth(), icon = "film", onClick = onMedia)
@@ -149,12 +154,22 @@ internal fun EditorScreen(
             WorkspaceAction("Клип", Modifier.fillMaxWidth(), icon = "settings", enabled = clip != null,
                 active = inspector && clip != null) { inspector = !inspector }
             WorkspaceAction("Дорожки", Modifier.fillMaxWidth(), icon = "plus") { trackDialog = true }
-            WorkspaceAction("Удалить", Modifier.fillMaxWidth(), icon = "trash", danger = true,
+            if (clip?.linkGroup != null) WorkspaceAction(
+                "Разъединить", Modifier.fillMaxWidth(), enabled = track?.locked == false,
+            ) {
+                runCatching { store.unlinkClip(clip.id) }.onSuccess {
+                    clips = store.timeline(project.id)
+                    status = "Видео и звук разъединены"
+                }.onFailure { status = it.message ?: "Не удалось разъединить клипы" }
+            }
+            WorkspaceAction(if (fromCapture && clip?.id == sourceId) "Убрать дубль" else "Удалить",
+                Modifier.fillMaxWidth(), icon = "trash", danger = true,
                 enabled = clip != null && track?.locked == false) {
-                clip?.let { store.deleteClip(it.id) }
-                clips = store.timeline(project.id)
-                selected = null
-                status = "Клип удалён"
+                if (clip != null) runCatching { store.deleteClip(clip.id) }.onSuccess {
+                    clips = store.timeline(project.id)
+                    selected = null
+                    status = "Клип убран со шкалы"
+                }.onFailure { status = it.message ?: "Не удалось убрать клип" }
             }
         }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {

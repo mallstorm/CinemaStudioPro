@@ -42,7 +42,8 @@ internal fun ProjectMonitor(
     LaunchedEffect(plan, project.id) {
         prepared = try {
             withContext(Dispatchers.IO) {
-                Result.success(MediaCompositionEngine.build(context, plan, 540, StudioSettings.prefs(context, project.id)))
+                val settings = StudioSettings.prefs(context, project.id)
+                Result.success(MediaCompositionEngine.build(context, plan, projectPreviewFormat(settings), settings))
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
