@@ -17,4 +17,11 @@ class CameraFrameTest {
             }
         }
     }
+
+    @Test fun videoSizeIncludesTheMp4RotationMetadata() {
+        assertEquals(FrameSize(144,256),displayFrameSize(256,144,90))
+        assertEquals(FrameSize(144,256),displayFrameSize(256,144,270))
+        assertEquals(FrameSize(256,144),displayFrameSize(256,144,0))
+        assertEquals(FrameSize(256,144),displayFrameSize(256,144,180))
+    }
 }

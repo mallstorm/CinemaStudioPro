@@ -411,4 +411,5 @@
     <string name="ui_73fb03046f76">Укажите IPv4-адрес Art-Net узла</string>
     <string name="ui_99bd3c0a5ff4">DMX-каналы источников пересекаются</string>
     <string name="ui_de0541c8800a">Укажите разные DMX-каналы 1–512</string>
+    <string name="video_dimensions_unavailable">Не удалось определить размер готового видео</string>
 </resources>

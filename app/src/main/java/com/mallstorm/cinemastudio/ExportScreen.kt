@@ -164,11 +164,18 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                         transformer = null
                         output = null
                         val size = profile.format.size
-                        if (exportResult.width != size.width || exportResult.height != size.height) {
+                        val actual=runCatching {readVideoDisplaySize(file)}.getOrElse {error->
+                            file.delete()
+                            store.exportState(exportJobId,"failed")
+                            failed=true
+                            status=error.message ?: uiText(R.string.video_dimensions_unavailable)
+                            return
+                        }
+                        if (actual != size) {
                             file.delete()
                             store.exportState(exportJobId,"failed")
                             failed = true
-                            status = uiText(R.string.ui_2e3c85569ece ,exportResult.width,exportResult.height,size)
+                            status = uiText(R.string.ui_2e3c85569ece ,actual.width,actual.height,size)
                             return
                         }
                         completed = file

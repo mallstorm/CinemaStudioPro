@@ -38,12 +38,17 @@ class PortraitExportTest {
             }
             try {
                 assertTrue(ended.await(120,TimeUnit.SECONDS));failure.get()?.let {throw AssertionError("Вертикальный экспорт",it)}
-                assertEquals(144,result.get().width);assertEquals(256,result.get().height)
+                assertEquals(FrameSize(144,256),readVideoDisplaySize(file))
                 val reader=MediaMetadataRetriever()
                 try {
                     reader.setDataSource(file.absolutePath)
-                    val image=requireNotNull(reader.getFrameAtTime(200_000,MediaMetadataRetriever.OPTION_CLOSEST))
+                    val raw=requireNotNull(reader.getFrameAtTime(200_000,MediaMetadataRetriever.OPTION_CLOSEST))
+                    val rotation=reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
+                    val image=if(raw.width==256&&raw.height==144&&rotation%180!=0) {
+                        android.graphics.Bitmap.createBitmap(raw,0,0,raw.width,raw.height,android.graphics.Matrix().apply {postRotate(rotation.toFloat())},true).also {if(it!==raw)raw.recycle()}
+                    }else raw
                     try {
+                        assertEquals(144,image.width);assertEquals(256,image.height)
                         listOf(image.height/10,image.height*9/10).forEach {y->
                             val pixel=image.getPixel(image.width/2,y)
                             assertTrue("Вместо изображения чёрная полоса: $pixel",Color.blue(pixel)>Color.red(pixel)+20)
