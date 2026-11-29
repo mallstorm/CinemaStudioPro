@@ -7,6 +7,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -47,7 +52,21 @@ internal fun EditorScreen(
         clips.firstOrNull { it.id == sourceId } ?: clips.firstOrNull { it.source == sourceId }
     }
     var selected by rememberSaveable { mutableStateOf(initialClip?.id) }
-    var cursor by rememberSaveable { mutableLongStateOf(initialClip?.start ?: 0L) }
+    val workspace=remember(project.id){StudioSettings.prefs(store.context,project.id)}
+    var cursor by rememberSaveable {mutableLongStateOf(initialClip?.start ?: workspace.getLong("cursor",0L))}
+    LaunchedEffect(cursor){kotlinx.coroutines.delay(350);workspace.edit().putLong("cursor",cursor).apply()}
+    var parameterVersion by remember {mutableIntStateOf(0)}
+    DisposableEffect(workspace) {
+        val listener=android.content.SharedPreferences.OnSharedPreferenceChangeListener {_,key->
+            if(CLIP_PARAMETER_DEFAULTS.keys.any {key?.startsWith(it+"_")==true}) parameterVersion++
+        }
+        workspace.registerOnSharedPreferenceChangeListener(listener)
+        onDispose {workspace.unregisterOnSharedPreferenceChangeListener(listener)}
+    }
+    var titleDialog by remember {mutableStateOf(false)}
+    var focusCursor by remember {mutableIntStateOf(0)}
+    var snapping by remember {mutableStateOf(workspace.getBoolean("snap",true))}
+
     var seek by remember {
         val selectedClip = clips.firstOrNull { it.id == selected }
         mutableStateOf(selectedClip?.let { MonitorSeek((cursor - it.start).coerceIn(0L, it.duration)) },
@@ -100,6 +119,9 @@ internal fun EditorScreen(
         }
     }
 
+    if(titleDialog) TitleDialog(store,project,cursor,{titleDialog=false}) {id->
+        titleDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status="Титр добавлен"
+    }
     if (importDialog) AlertDialog(
         onDismissRequest = { importDialog = false },
         title = { Text("Импорт на дорожку") },
@@ -128,7 +150,7 @@ internal fun EditorScreen(
 
     val clip = clips.firstOrNull { it.id == selected }
     val track = tracks.firstOrNull { it.id == clip?.track }
-    val history = remember(clips, tracks) { store.historyState(project.id) }
+    val history = remember(clips, tracks,parameterVersion) { store.historyState(project.id) }
     val end = (clips.maxOfOrNull { it.start + it.duration } ?: 0L).coerceAtLeast(1_000_000L)
     fun moveCursor(time: Long) {
         cursor = time.coerceIn(0L, end)
@@ -145,6 +167,15 @@ internal fun EditorScreen(
             }
             WorkspaceAction(if (importing) "Импорт…" else "Импорт", Modifier.fillMaxWidth(), icon = "folder",
                 enabled = !importing) { importDialog = true }
+            WorkspaceAction("Титр",Modifier.fillMaxWidth(),icon="grid"){titleDialog=true}
+            WorkspaceAction("Привязка",Modifier.fillMaxWidth(),active=snapping){
+                snapping=!snapping;workspace.edit().putBoolean("snap",snapping).apply()
+            }
+            WorkspaceAction("Убрать разрыв",Modifier.fillMaxWidth()){
+                runCatching {store.closeGap(project.id,cursor)}.onSuccess {
+                    cursor=it;clips=store.timeline(project.id);projectSeek=MonitorSeek(cursor)
+                }.onFailure {status=it.message ?: "Ошибка закрытия разрыва"}
+            }
             WorkspaceAction("Медиа", Modifier.fillMaxWidth(), icon = "film", onClick = onMedia)
             WorkspaceDivider()
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -212,6 +243,10 @@ internal fun EditorScreen(
                         if (clip != null) seek = MonitorSeek((cursor - clip.start).coerceIn(0L, clip.duration))
                         previewProject = false
                     }
+                    val frameRate=FrameRate(projectFrameRate(workspace,project.mode))
+                    WorkspaceAction("‹"){moveCursor(frameRate.frameUs((frameRate.frameAt(cursor)-1).coerceAtLeast(0)))}
+                    WorkspaceAction("›"){moveCursor(frameRate.frameUs(frameRate.frameAt(cursor)+1))}
+                    WorkspaceAction("К курсору"){focusCursor++}
                     Spacer(Modifier.weight(1f))
                     WorkspaceValue(cinemaTimeUs(cursor))
                 }
@@ -241,6 +276,7 @@ internal fun EditorScreen(
                 }
                 Timeline(
                     tracks, clips, end, cursor, zoom, selected, Modifier.fillMaxWidth().weight(1f),
+                    focusCursor=focusCursor,onZoom={zoom=it},
                     onSeek = ::moveCursor,
                     onClip = {
                         selected = it.id
@@ -248,14 +284,27 @@ internal fun EditorScreen(
                         seek = MonitorSeek(0)
                         projectSeek = MonitorSeek(it.start)
                     },
+                    onGesture={item,delta,edge->
+                        runCatching {
+                            val start=when(edge){1->(item.start+delta).coerceIn((item.start-item.offset).coerceAtLeast(0),item.start+item.duration-1);2->item.start;else->(item.start+delta).coerceAtLeast(0)}
+                            val aligned=if(snapping)store.snapTime(project.id,start,cursor,item.id,40_000) else start
+                            val shift=start-item.start
+                            val offset=if(edge==1)item.offset+shift else item.offset
+                            val duration=when(edge){1->item.duration-shift;2->(item.duration+delta).coerceAtLeast(1);else->item.duration}
+                            store.editClip(item.id,item.track,if(edge==0)aligned else start,offset,duration,
+                                fadeInUs=item.fadeInUs.coerceAtMost(duration),fadeOutUs=item.fadeOutUs.coerceAtMost(duration))
+                        }.onSuccess {selected=item.id;clips=store.timeline(project.id);status="Клип сохранён"}
+                            .onFailure {status=it.message ?: "Изменение отклонено"}
+                    },
                     onLock = { store.lockTrack(it.id, !it.locked); tracks = store.tracks(project.id) },
                 )
             }
         }
         if (inspector && clip != null && track != null) {
             key(clip) {
-                ClipInspector(clip, track, tracks, Modifier.weight(.48f).fillMaxHeight()) { target, start, offset, duration, duplicate, fadeIn, fadeOut ->
-                    val id = store.editClip(clip.id, target, start, offset, duration, duplicate, fadeIn, fadeOut)
+                ClipInspector(store,project,clip, track, tracks, Modifier.weight(.48f).fillMaxHeight()) { target, start, offset, duration, duplicate, fadeIn, fadeOut ->
+                    val aligned=if(snapping) store.snapTime(project.id,start,cursor,clip.id,40_000) else start
+                    val id = store.editClip(clip.id, target, aligned, offset, duration, duplicate, fadeIn, fadeOut)
                     clips = store.timeline(project.id)
                     selected = id
                     cursor = start
@@ -281,11 +330,27 @@ private fun Timeline(
     onSeek: (Long) -> Unit,
     onClip: (ProjectStore.TimelineClip) -> Unit,
     onLock: (ProjectStore.Track) -> Unit,
+    focusCursor:Int,
+    onZoom:(Float)->Unit,
+    onGesture:(ProjectStore.TimelineClip,Long,Int)->Unit,
 ) {
-    val height = 29.dp
+    val latestZoom by rememberUpdatedState(zoom)
+    val zoomCallback by rememberUpdatedState(onZoom)
+    val height = 36.dp
     val latestSeek by rememberUpdatedState(onSeek)
     val grouped = remember(clips) { clips.groupBy { it.track } }
-    BoxWithConstraints(modifier) {
+    BoxWithConstraints(modifier.pointerInput(Unit){
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed=false)
+            do {
+                val event=awaitPointerEvent()
+                if(event.changes.count {it.pressed}>1) {
+                    zoomCallback((latestZoom*event.calculateZoom()).coerceIn(12f,260f))
+                    event.changes.forEach {it.consume()}
+                }
+            } while(event.changes.any {it.pressed})
+        }
+    }) {
         val labelWidth = if (maxWidth < 300.dp) 87.dp else 114.dp
         val plotWidth = (end / 1_000_000.0 * zoom).coerceIn(
             (maxWidth - labelWidth).value.toDouble().coerceAtLeast(56.0), 20_000.0,
@@ -294,6 +359,10 @@ private fun Timeline(
         val tickSeconds = ((end / 1_000_000.0) / (plotWidth / 60)).roundToInt().coerceAtLeast(1)
         val tickUs = tickSeconds.toLong() * 1_000_000L
         val horizontal = rememberScrollState()
+        val density=LocalDensity.current
+        LaunchedEffect(focusCursor) {
+            if(focusCursor>0) horizontal.animateScrollTo((with(density){x(cursor).dp.roundToPx()}-100).coerceAtLeast(0))
+        }
         Row(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             Column(Modifier.width(labelWidth)) {
                 Box(Modifier.height(23.dp).padding(start = 4.dp), contentAlignment = Alignment.CenterStart) {
@@ -348,13 +417,24 @@ private fun Timeline(
                                     else -> Color(0xFF204962)
                                 }
                                 val chosen = clip.id == selected
+                                var drag by remember(clip.id){mutableFloatStateOf(0f)}
+                                var edge by remember(clip.id){mutableIntStateOf(0)}
                                 Box(
-                                    Modifier.offset(x = x(clip.start).dp).width(x(clip.duration).coerceAtLeast(2f).dp)
+                                    Modifier.offset(x = (x(clip.start)+if(edge==2)0f else drag).dp)
+                                        .width((x(clip.duration)+when(edge){1->-drag;2->drag;else->0f}).coerceAtLeast(2f).dp)
                                         .fillMaxHeight().clip(CinemaPalette.Shape).background(tint)
                                         .border(1.dp, if (chosen) CinemaPalette.Accent else tint, CinemaPalette.Shape)
+                                        .pointerInput(clip,plotWidth,end,track.locked) {
+                                            if(!track.locked) detectDragGesturesAfterLongPress(
+                                                onDragStart={point->edge=if(point.x<12.dp.toPx())1 else if(point.x>size.width-12.dp.toPx())2 else 0;drag=0f;onClip(clip)},
+                                                onDragCancel={drag=0f},
+                                                onDragEnd={val delta=(drag/plotWidth*end).toLong();drag=0f;onGesture(clip,delta,edge)},
+                                                onDrag={change,amount->change.consume();drag+=amount.x/density.density})
+                                        }
                                         .clickable { onClip(clip) }.padding(horizontal = 5.dp),
                                     contentAlignment = Alignment.CenterStart,
                                 ) {
+                                    ClipCachePreview(clip,track.kind=="audio",Modifier.matchParentSize())
                                     Text(when (track.kind) { "audio" -> "Аудио"; "graphic" -> "Титр"; else -> "Видео" } +
                                         if (clip.fadeInUs > 0 || clip.fadeOutUs > 0) " · Fade" else "", fontSize = 10.sp,
                                         color = CinemaPalette.Text, maxLines = 1, overflow = TextOverflow.Clip)
@@ -374,6 +454,7 @@ private fun Timeline(
 
 @Composable
 private fun ClipInspector(
+    store:ProjectStore, project:Project,
     clip: ProjectStore.TimelineClip,
     track: ProjectStore.Track,
     tracks: List<ProjectStore.Track>,
@@ -408,6 +489,25 @@ private fun ClipInspector(
             WorkspaceField(duration, "Длительность, мс", { duration = it }, Modifier.fillMaxWidth())
             WorkspaceField(fadeIn, "Fade in, мс", { fadeIn = it }, Modifier.fillMaxWidth())
             WorkspaceField(fadeOut, "Fade out, мс", { fadeOut = it }, Modifier.fillMaxWidth())
+            val prefs=remember(project.id){StudioSettings.prefs(store.context,project.id)}
+            val parameters=remember(clip.id){mutableStateMapOf<String,Float>().apply {
+                CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->put(key,prefs.getFloat("${key}_${clip.id}",default))}
+            }}
+            DisposableEffect(prefs,clip.id) {
+                val listener=android.content.SharedPreferences.OnSharedPreferenceChangeListener {_,_->
+                    CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->parameters[key]=prefs.getFloat("${key}_${clip.id}",default)}
+                }
+                prefs.registerOnSharedPreferenceChangeListener(listener)
+                onDispose {prefs.unregisterOnSharedPreferenceChangeListener(listener)}
+            }
+            val properties=if(track.kind=="audio") listOf(Triple("clipGain","Уровень клипа",0f..2f)) else listOf(
+                Triple("scale","Масштаб",.1f..4f),Triple("x","Позиция X",-1f..1f),
+                Triple("y","Позиция Y",-1f..1f),Triple("rotation","Поворот",-180f..180f),
+                Triple("opacity","Прозрачность",0f..1f),Triple("clipGain","Уровень клипа",0f..2f))
+            properties.forEach {(key,label,range)-> WorkspaceSlider(label,"%.2f".format(parameters.getValue(key)),
+                parameters.getValue(key).coerceIn(range),range,{parameters[key]=it},
+                onFinished={store.setClipParameters(clip.id,mapOf(key to parameters.getValue(key)))})
+            }
             WorkspaceText("Дорожка")
             tracks.filter { it.kind == track.kind && !it.locked }.forEach {
                 WorkspaceAction(it.name, Modifier.fillMaxWidth(), active = target == it.id) { target = it.id }
@@ -446,6 +546,13 @@ private fun TrackDialog(
                 }
                 WorkspaceText("Переименовать дорожку")
                 tracks.forEach { track ->
+                    Row(horizontalArrangement=Arrangement.spacedBy(3.dp)) {
+                        WorkspaceAction("↑",enabled=!track.locked){store.moveTrack(project.id,track.id,-1);onSaved()}
+                        WorkspaceAction("↓",enabled=!track.locked){store.moveTrack(project.id,track.id,1);onSaved()}
+                        if(track.kind!="audio") WorkspaceAction(if(track.hidden)"Показать" else "Скрыть"){
+                            store.hideTrack(track.id,!track.hidden);onSaved()
+                        }
+                    }
                     WorkspaceAction(track.name, Modifier.fillMaxWidth(), active = rename == track.id) {
                         rename = track.id
                         name = track.name

@@ -7,11 +7,11 @@ import java.io.File
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
-internal data class TakeDestination(val trackId: String?, val cursorUs: Long? = null) {
+internal data class TakeDestination(val trackId: String?, val cursorUs: Long? = null,val audioTrackId:String?=null) {
     init { require(cursorUs == null || cursorUs >= 0) }
 }
 
-internal data class PendingTake(val projectId: String, val file: File, val destination: TakeDestination) {
+internal data class PendingTake(val projectId: String, val file: File, val destination: TakeDestination,val info:String="{}") {
     val id: String get() = file.nameWithoutExtension
 }
 
@@ -31,14 +31,15 @@ internal const val STOP_RECORDING_SPACE = 64L * 1024 * 1024
 // Excludes open CameraX sessions when an Activity is recreated in the same process.
 private val activeTakes = ConcurrentHashMap.newKeySet<String>()
 
-internal fun ProjectStore.reserveTake(project: String, destination: TakeDestination): PendingTake {
-    val pending = PendingTake(project, newTake(project), destination)
+internal fun ProjectStore.reserveTake(project: String, destination: TakeDestination,metadata:String="{}"): PendingTake {
+    val info=org.json.JSONObject(metadata).put("audioTrack",destination.audioTrackId)
+    val pending = PendingTake(project,newTake(project),destination,info.toString())
     check((pending.file.parentFile?.usableSpace ?: 0L) >= START_RECORDING_SPACE) { "Недостаточно места для записи" }
     activeTakes.add(pending.id)
     try {
         writableDatabase.execSQL(
-            "INSERT INTO pending_take(id,project,path,videoTrack,atUs) VALUES(?,?,?,?,?)",
-            arrayOf(pending.id, project, pending.file.absolutePath, destination.trackId, destination.cursorUs),
+            "INSERT INTO pending_take(id,project,path,videoTrack,atUs,info) VALUES(?,?,?,?,?,?)",
+            arrayOf(pending.id,project,pending.file.absolutePath,destination.trackId,destination.cursorUs,pending.info),
         )
         return pending
     } catch (error: Exception) {
@@ -68,6 +69,13 @@ internal fun ProjectStore.finishTake(pending: PendingTake): FinishedTake {
             )
             val placement = if (take == null) TakePlacement.UNREADABLE
                 else insertRecordedClip(pending.projectId, pending.destination, requireNotNull(streams).audioUs, take)
+            if(take!=null) {
+                val info=org.json.JSONObject(pending.info).put("durationUs",take.durationUs)
+                    .put("audioDurationUs",requireNotNull(streams).audioUs)
+                saveTakeInfo(take.id,TakeInfo(info.optString("scene"),info.optInt("take",1).coerceAtLeast(1),false,info.toString()))
+                val profile=info.optDouble("profileTemperature",0.0).toFloat().coerceIn(-1f,1f)
+                check(StudioSettings.prefs(context,pending.projectId).edit().putFloat("temperature_${take.id}",profile).commit())
+            }
             execSQL("DELETE FROM pending_take WHERE id=?", arrayOf(pending.id))
             FinishedTake(placement, take)
         }
@@ -79,12 +87,14 @@ internal fun ProjectStore.finishTake(pending: PendingTake): FinishedTake {
 }
 
 internal fun ProjectStore.recoverTakes(): RecordingRecovery {
-    val pending = readableDatabase.rawQuery("SELECT project,path,videoTrack,atUs FROM pending_take ORDER BY rowid", null)
+    val pending = readableDatabase.rawQuery("SELECT project,path,videoTrack,atUs,info FROM pending_take ORDER BY rowid", null)
         .use { rows ->
             buildList {
                 while (rows.moveToNext()) add(PendingTake(
                     rows.getString(0), File(rows.getString(1)),
-                    TakeDestination(rows.getString(2), if (rows.isNull(3)) null else rows.getLong(3)),
+                    TakeDestination(rows.getString(2),if(rows.isNull(3))null else rows.getLong(3),
+                        org.json.JSONObject(rows.getString(4)).optString("audioTrack").takeIf {it.isNotBlank()}),
+                    rows.getString(4),
                 ))
             }
         }
@@ -126,7 +136,9 @@ private fun SQLiteDatabase.insertRecordedClip(
         return TakePlacement.TARGET_UNAVAILABLE
     }
 
-    val sound = if (audioDurationUs > 0) cameraAudioTrack(project, start, duration) else null
+    val sound = if(audioDurationUs>0) destination.audioTrackId?.takeIf {
+        isUnlockedTrack(it,project,"audio") && intervalIsFree(it,start,duration)
+    } ?: cameraAudioTrack(project,start,duration) else null
     val link = sound?.let { UUID.randomUUID().toString() }
     execSQL(
         "INSERT INTO clip(id,source,track,start,duration,linkGroup,embeddedAudio) VALUES(?,?,?,?,?,?,?)",

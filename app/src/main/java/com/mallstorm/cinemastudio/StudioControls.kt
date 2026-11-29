@@ -35,6 +35,10 @@ internal fun SoundScreen(store: ProjectStore, project: Project) {
             )
         }
     }
+    var master by remember { mutableStateOf(MasterReading()) }
+    LaunchedEffect(project.id) { while(true) { master=MasterMeters.read(project.id);kotlinx.coroutines.delay(100) } }
+    var listen by rememberSaveable { mutableStateOf(false) }
+    val plan=remember(project.id,version){CompositionPlan.from(store.tracks(project.id),store.timeline(project.id))}
     val hasSolo = channels.any { (id, channel) -> id in activeTracks && channel.solo && !channel.mute }
 
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -73,6 +77,20 @@ internal fun SoundScreen(store: ProjectStore, project: Project) {
             }
         }
         WorkspacePanel(Modifier.weight(.55f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+            WorkspaceHeading("Мастер")
+            WorkspaceAction("Прослушивание",Modifier.fillMaxWidth(),active=listen){listen=!listen}
+            if(listen) ProjectMonitor(project,plan,0L,null,Modifier.fillMaxWidth().height(100.dp),{})
+            WorkspaceProgress(master.peak,Modifier.fillMaxWidth())
+            WorkspaceValue(if(master.peak>0) "%.1f dBFS%s".format(20*kotlin.math.log10(master.peak),if(master.limited)" · LIMIT" else "") else "−∞ dBFS")
+            val masterGain=prefs.getFloat("master_gain",1f)
+            WorkspaceSlider("Мастер", "${(masterGain*100).roundToInt()}%",masterGain,0f..2f,{
+                prefs.edit().putFloat("master_gain",it).apply();version++
+            })
+            val limiter=prefs.getBoolean("master_limiter",true)
+            WorkspaceAction("Лимитер",Modifier.fillMaxWidth(),active=limiter){
+                prefs.edit().putBoolean("master_limiter",!limiter).apply();version++
+            }
+            WorkspaceDivider()
             WorkspaceHeading("Параметры канала")
             if (selected != null) {
                 key(selected.id) {
@@ -103,71 +121,58 @@ internal fun SoundScreen(store: ProjectStore, project: Project) {
 }
 
 @Composable
-internal fun LaboratoryScreen(store: ProjectStore, project: Project) {
-    val context = LocalContext.current
-    val prefs = remember(project.id) { StudioSettings.prefs(context, project.id) }
-    val clips = remember(project.id) {
-        val videoTracks = store.tracks(project.id).filter { it.kind == "video" }.associateBy { it.id }
-        store.timeline(project.id).mapNotNull { clip -> videoTracks[clip.track]?.let { clip to it.name } }
+internal fun LaboratoryScreen(store:ProjectStore,project:Project) {
+    val prefs=remember(project.id){StudioSettings.prefs(store.context,project.id)}
+    val clips=remember(project.id){
+        val tracks=store.tracks(project.id).filter {it.kind=="video"}.associateBy {it.id}
+        store.timeline(project.id).mapNotNull {clip->tracks[clip.track]?.let {clip to it.name}}
     }
-    var selectedId by rememberSaveable { mutableStateOf(clips.firstOrNull()?.first?.id) }
-    val current = clips.firstOrNull { it.first.id == selectedId } ?: clips.firstOrNull()
-
-    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-        WorkspacePanel(Modifier.width(125.dp).fillMaxHeight(), PaddingValues(6.dp)) {
+    var selected by rememberSaveable {mutableStateOf(clips.firstOrNull()?.first?.id)}
+    val current=clips.firstOrNull {it.first.id==selected} ?: clips.firstOrNull()
+    val controls=listOf("exposure" to "Экспозиция, EV","contrast" to "Контраст","shadows" to "Тени",
+        "highlights" to "Светлые области","temperature" to "Температура","tint" to "Оттенок","saturation" to "Насыщенность")
+    Row(Modifier.fillMaxSize(),horizontalArrangement=Arrangement.spacedBy(7.dp)) {
+        WorkspacePanel(Modifier.width(125.dp).fillMaxHeight()) {
             WorkspaceHeading("Видеоклипы")
-            WorkspaceDivider()
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                if (clips.isEmpty()) WorkspaceText("Добавьте видео в монтаже")
-                clips.forEach { (clip, track) ->
-                    WorkspaceAction(track, Modifier.fillMaxWidth(), icon = "film",
-                        active = clip.id == current?.first?.id) { selectedId = clip.id }
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                clips.forEach {(clip,name)->
+                    WorkspaceAction(name,Modifier.fillMaxWidth(),active=clip.id==current?.first?.id){selected=clip.id}
                     WorkspaceValue(cinemaTimeUs(clip.start))
                 }
             }
         }
-        if (current == null) {
-            Box(Modifier.weight(1f).fillMaxHeight()) { WorkspaceEmpty("На шкале нет видеоклипов") }
-        } else key(current.first.id) {
-            val (clip, trackName) = current
-            var brightness by remember { mutableFloatStateOf(prefs.getFloat("brightness_${clip.id}", 0f)) }
-            var contrast by remember { mutableFloatStateOf(prefs.getFloat("contrast_${clip.id}", 0f)) }
-            var saturation by remember { mutableFloatStateOf(prefs.getFloat("saturation_${clip.id}", 0f)) }
-            var compare by rememberSaveable { mutableStateOf(false) }
-            val effects = remember(brightness, contrast, saturation, compare) {
-                if (compare) emptyList() else colorEffects(brightness, contrast, saturation)
-            }
-            WorkspacePanel(Modifier.weight(1f).fillMaxHeight(), PaddingValues(6.dp)) {
-                WorkspaceHeading(trackName, if (compare) "Исходник" else "Коррекция")
-                ClipMonitor(MonitorSource(clip.path, clip.offset, clip.duration),
-                    Modifier.weight(1f).fillMaxWidth(), effects = effects)
+        if(current==null) WorkspaceEmpty("Добавьте видео на шкалу")
+        else key(current.first.id) {
+            val clip=current.first
+            val values=remember {mutableStateMapOf<String,Float>().apply {
+                CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->put(key,prefs.getFloat("${key}_${clip.id}",default))}
+            }}
+            var before by remember {mutableStateOf(false)}
+            val effects=remember(values.toMap(),before){if(before) emptyList() else colorEffectsFromValues(values.toMap())}
+            WorkspacePanel(Modifier.weight(1f).fillMaxHeight()) {
+                WorkspaceHeading(current.second,if(before)"До" else "После")
+                ClipMonitor(MonitorSource(clip.path,clip.offset,clip.duration),Modifier.weight(1f).fillMaxWidth(),effects=effects)
             }
             WorkspacePanel(Modifier.weight(.65f).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                WorkspaceHeading("Цветокоррекция")
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    WorkspaceAction("До", Modifier.weight(1f), active = compare) { compare = true }
-                    WorkspaceAction("После", Modifier.weight(1f), active = !compare) { compare = false }
+                Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){
+                    WorkspaceAction("До",Modifier.weight(1f),active=before){before=true}
+                    WorkspaceAction("После",Modifier.weight(1f),active=!before){before=false}
                 }
-                WorkspaceSlider("Яркость", "${(brightness * 100).roundToInt()}", brightness, -1f..1f, {
-                    brightness = it
-                    prefs.edit().putFloat("brightness_${clip.id}", it).apply()
-                })
-                WorkspaceSlider("Контраст", "${(contrast * 100).roundToInt()}", contrast, -1f..1f, {
-                    contrast = it
-                    prefs.edit().putFloat("contrast_${clip.id}", it).apply()
-                })
-                WorkspaceSlider("Насыщенность", "${(saturation * 100).roundToInt()}", saturation, -1f..1f, {
-                    saturation = it
-                    prefs.edit().putFloat("saturation_${clip.id}", it).apply()
-                })
-                WorkspaceAction("Сбросить", Modifier.fillMaxWidth(),
-                    enabled = brightness != 0f || contrast != 0f || saturation != 0f) {
-                    brightness = 0f
-                    contrast = 0f
-                    saturation = 0f
-                    prefs.edit().remove("brightness_${clip.id}").remove("contrast_${clip.id}")
-                        .remove("saturation_${clip.id}").apply()
+                controls.forEach {(key,label)->
+                    WorkspaceSlider(label,"%.2f".format(values.getValue(key)),values.getValue(key),
+                        if(key=="exposure") -4f..4f else -1f..1f,{values[key]=it},temperature=key=="temperature",
+                        onFinished={store.setClipParameters(clip.id,mapOf(key to values.getValue(key)))})
+                }
+                WorkspaceAction("Сбросить",Modifier.fillMaxWidth()){
+                    val reset=(controls.map {it.first}+"brightness").associateWith {0f}
+                    store.setClipParameters(clip.id,reset)
+                    values.putAll(reset)
+                }
+                WorkspaceHeading("Копировать цвет")
+                clips.filter {it.first.id!=clip.id}.forEach {(other,name)->
+                    WorkspaceAction("$name · ${cinemaTimeUs(other.start)}",Modifier.fillMaxWidth()){
+                        store.setClipParameters(other.id,(controls.map {it.first}+"brightness").associateWith {values.getValue(it)})
+                    }
                 }
             }
         }

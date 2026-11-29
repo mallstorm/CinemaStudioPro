@@ -32,14 +32,24 @@ internal fun ProjectMonitor(
     modifier: Modifier = Modifier,
     onPosition: (Long) -> Unit,
 ) {
-    if (plan.tracks.none { it.kind != "audio" && it.clips.isNotEmpty() }) {
-        Box(modifier) { WorkspaceEmpty("Добавьте видео или графику на шкалу") }
+    if (plan.tracks.none { it.clips.isNotEmpty() }) {
+        Box(modifier) { WorkspaceEmpty("Добавьте материалы на шкалу") }
         return
     }
 
     val context = LocalContext.current
+    val settings=remember(project.id){StudioSettings.prefs(context,project.id)}
+    var version by remember {mutableIntStateOf(0)}
+    DisposableEffect(settings) {
+        val listener=android.content.SharedPreferences.OnSharedPreferenceChangeListener {_,key->
+            val prefixes=CLIP_PARAMETER_DEFAULTS.keys+listOf("gain","mute","solo","master","export","lut")
+            if(prefixes.any {key?.startsWith(it+"_")==true}) version++
+        }
+        settings.registerOnSharedPreferenceChangeListener(listener)
+        onDispose {settings.unregisterOnSharedPreferenceChangeListener(listener)}
+    }
     var prepared by remember(plan, project.id) { mutableStateOf<Result<Composition>?>(null) }
-    LaunchedEffect(plan, project.id) {
+    LaunchedEffect(plan,project.id,version) {
         prepared = try {
             withContext(Dispatchers.IO) {
                 val settings = StudioSettings.prefs(context, project.id)
@@ -62,7 +72,7 @@ internal fun ProjectMonitor(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val callback by rememberUpdatedState(onPosition)
     val player = remember(context, composition) {
-        CompositionPlayer.Builder(context).setVideoGraphFactory(MultipleInputVideoGraph.Factory()).build()
+        CompositionPlayer.Builder(context).setAudioMixerFactory(androidx.media3.transformer.DefaultAudioMixer.Factory(false,false)).setVideoGraphFactory(MultipleInputVideoGraph.Factory()).build()
     }
     var playing by remember(player) { mutableStateOf(false) }
     var failure by remember(player) { mutableStateOf<String?>(null) }

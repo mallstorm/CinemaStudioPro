@@ -144,7 +144,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                 .setEnableFallback(false)
                 .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(profile.bitrate).build())
                 .build()
-            val renderer = Transformer.Builder(context)
+            val renderer = Transformer.Builder(context).setAudioMixerFactory(androidx.media3.transformer.DefaultAudioMixer.Factory(false,false))
                 .setEncoderFactory(encoding)
                 .setMaxDelayBetweenMuxerSamplesMs(EXPORT_SAMPLE_TIMEOUT_MS)
                 .setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC)

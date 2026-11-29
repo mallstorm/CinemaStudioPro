@@ -93,9 +93,7 @@ object MediaCompositionEngine {
             if (playing.isEmpty()) return@mapNotNull null
             val gain = settings?.getFloat("gain_${track.id}", 1f)?.coerceIn(0f, 2f) ?: 1f
             sequence(track.copy(clips = playing), duration, C.TRACK_TYPE_AUDIO) { clip ->
-                val audio = if (gain*clip.gain != 1f || clip.fadeInUs > 0 || clip.fadeOutUs > 0) {
-                    listOf(ClipAudioEnvelope(clip, gain*clip.gain))
-                } else emptyList()
+                val audio = listOf(ClipAudioEnvelope(clip, gain*clip.gain))
                 mediaItem(clip, audioOnly = true, effects = Effects(audio, emptyList()))
             }
         }
@@ -104,6 +102,9 @@ object MediaCompositionEngine {
         }
         val composition = Composition.Builder(listOf(clock) + visuals + audioSequences)
         if (visual.isNotEmpty()) composition.setVideoCompositorSettings(StudioCompositor(canvas, visual))
+        composition.setEffects(Effects(listOf(MasterAudio(StudioSettings.projectKey(settings),
+            settings?.getFloat("master_gain",1f)?.coerceIn(0f,2f) ?: 1f,
+            settings?.getBoolean("master_limiter",true) ?: true)),emptyList()))
         return composition.build()
     }
 
@@ -215,7 +216,7 @@ private class ClipAudioEnvelope(private val clip: RenderClip, private val gain: 
         if (inputAudioFormat.encoding !in listOf(C.ENCODING_PCM_16BIT, C.ENCODING_PCM_FLOAT)) {
             throw AudioProcessor.UnhandledAudioFormatException(inputAudioFormat)
         }
-        return inputAudioFormat
+        return AudioProcessor.AudioFormat(inputAudioFormat.sampleRate,inputAudioFormat.channelCount,C.ENCODING_PCM_FLOAT)
     }
 
     override fun onFlush(streamMetadata: AudioProcessor.StreamMetadata) {
@@ -224,17 +225,13 @@ private class ClipAudioEnvelope(private val clip: RenderClip, private val gain: 
     }
 
     override fun queueInput(inputBuffer: ByteBuffer) {
-        val output = replaceOutputBuffer(inputBuffer.remaining())
+        val output = replaceOutputBuffer(inputBuffer.remaining()/inputAudioFormat.bytesPerFrame*inputAudioFormat.channelCount*4)
         while (inputBuffer.remaining() >= inputAudioFormat.bytesPerFrame) {
             val position = streamOffsetUs + frames * 1_000_000L / inputAudioFormat.sampleRate
             val level = clip.opacityAtOffset(position) * gain
             repeat(inputAudioFormat.channelCount) {
-                if (inputAudioFormat.encoding == C.ENCODING_PCM_16BIT) {
-                    val sample = (inputBuffer.short * level).roundToInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
-                    output.putShort(sample.toShort())
-                } else {
-                    output.putFloat((inputBuffer.float * level).coerceIn(-1f, 1f))
-                }
+                val sample=if(inputAudioFormat.encoding==C.ENCODING_PCM_16BIT) inputBuffer.short/32768f else inputBuffer.float
+                output.putFloat(sample*level)
             }
             frames++
         }

@@ -137,13 +137,14 @@ internal fun WorkspaceSlider(
     range: ClosedFloatingPointRange<Float>,
     onChange: (Float) -> Unit,
     temperature: Boolean = false,
+    onFinished:()->Unit={},
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             WorkspaceText(label, Modifier.weight(1f), CinemaPalette.Text)
             WorkspaceValue(reading)
         }
-        CinemaSlider(value, range.start, range.endInclusive, label = label, temperature = temperature, onChange = onChange)
+        CinemaSlider(value, range.start, range.endInclusive, label = label, temperature = temperature,onFinished=onFinished,onChange = onChange)
     }
 }
 

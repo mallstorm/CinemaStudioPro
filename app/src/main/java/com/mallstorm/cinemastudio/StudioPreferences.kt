@@ -23,7 +23,9 @@ internal object StudioSettings {
     fun prefs(context:Context,project:String):SharedPreferences =
         projects.getOrPut(project){SqlPreferences(context.applicationContext,project)}
 
-    private class SqlPreferences(private val context:Context,private val project:String):SharedPreferences {
+    fun projectKey(settings:SharedPreferences?):String = (settings as? SqlPreferences)?.project.orEmpty()
+
+    private class SqlPreferences(private val context:Context,val project:String):SharedPreferences {
         private val listeners=java.util.concurrent.CopyOnWriteArraySet<SharedPreferences.OnSharedPreferenceChangeListener>()
         init {
             database(context).writeTransaction {

@@ -119,7 +119,17 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   val extractor=MediaExtractor()
   try {
    extractor.setDataSource(file.absolutePath)
-   (0 until extractor.trackCount).map { extractor.getTrackFormat(it) }.filter { it.getString(MediaFormat.KEY_MIME)?.startsWith(kind+"/")==true }.maxOfOrNull { if(it.containsKey(MediaFormat.KEY_DURATION)) it.getLong(MediaFormat.KEY_DURATION) else 0L } ?: 0L
+   val formats=(0 until extractor.trackCount).map {it to extractor.getTrackFormat(it)}
+    .filter {it.second.getString(MediaFormat.KEY_MIME)?.startsWith(kind+"/")==true}
+   require(formats.isNotEmpty()) {"В файле нет потока выбранного типа"}
+   val codecs=android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS)
+   formats.forEach {(index,format)->
+    require(codecs.findDecoderForFormat(format)!=null) {"На устройстве нет декодера ${format.getString(MediaFormat.KEY_MIME)}"}
+    extractor.selectTrack(index)
+    require(extractor.readSampleData(java.nio.ByteBuffer.allocate(if(format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE).coerceIn(8*1024*1024,64*1024*1024) else 8*1024*1024),0)>0) {"Медиапоток пуст или повреждён"}
+    extractor.unselectTrack(index)
+   }
+   formats.maxOfOrNull {(_,format)->if(format.containsKey(MediaFormat.KEY_DURATION))format.getLong(MediaFormat.KEY_DURATION) else 0L} ?: 0L
   } finally { extractor.release() }
   }
   require(duration>0) { "Нет читаемого медиапотока" }
@@ -306,7 +316,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
  }
  fun addTrack(project:String,name:String,kind:String) {
   require(name.isNotBlank() && kind in listOf("video","graphic","audio"))
-  writableDatabase.execSQL("INSERT INTO track(id,project,name,kind) VALUES(?,?,?,?)",arrayOf(UUID.randomUUID().toString(),project,name.trim(),kind))
+  writableDatabase.execSQL("INSERT INTO track(id,project,name,kind,sortIndex) VALUES(?,?,?,?,(SELECT COALESCE(MAX(sortIndex),0)+1 FROM track WHERE project=?))",arrayOf(UUID.randomUUID().toString(),project,name.trim(),kind,project))
  }
  fun renameTrack(id:String,name:String) {
   require(name.isNotBlank())
@@ -322,7 +332,25 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   }
   val file=newTake(project).let{File(it.parentFile,it.nameWithoutExtension+"."+extension)}
   try {
-   context.contentResolver.openInputStream(uri).use { input -> requireNotNull(input); file.outputStream().use { output -> input.copyTo(output) } }
+   val reserve=128L*1024*1024
+   val declared=context.contentResolver.query(uri,arrayOf(android.provider.OpenableColumns.SIZE),null,null,null)?.use {
+    if(it.moveToFirst() && !it.isNull(0))it.getLong(0) else -1L
+   } ?: -1L
+   require(file.parentFile!!.usableSpace>reserve+declared.coerceAtLeast(0)) {"Недостаточно места для импорта и резерва 128 МБ"}
+   context.contentResolver.openInputStream(uri).use { input ->
+    requireNotNull(input)
+    file.outputStream().use { output ->
+     val buffer=ByteArray(256*1024)
+     var total=0L
+     while(true) {
+      val count=input.read(buffer)
+      if(count<0)break
+      require(file.parentFile!!.usableSpace>reserve+count) {"Свободное место закончилось во время импорта"}
+      output.write(buffer,0,count);total+=count
+     }
+     require(total>0) {"Выбран пустой файл"}
+    }
+   }
    return register(project,file,track,kind)
   } catch(e:Exception){file.delete();throw e}
  }

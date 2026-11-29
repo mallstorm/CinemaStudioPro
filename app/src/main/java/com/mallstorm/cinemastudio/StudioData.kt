@@ -60,3 +60,21 @@ internal fun ProjectStore.snapTime(project:String,time:Long,cursor:Long,except:S
     val edges=timeline(project).filter {it.id!=except}.flatMap {listOf(it.start,it.start+it.duration)}+cursor
     return edges.minByOrNull {kotlin.math.abs(it-time)}?.takeIf {kotlin.math.abs(it-time)<=tolerance} ?: time
 }
+
+internal fun ProjectStore.closeGap(project:String,cursor:Long):Long {
+    var result=cursor
+    projectCommand(project,null) {
+        val clips=timeline(project)
+        require(clips.none {it.start<cursor && it.start+it.duration>cursor}){"Курсор находится внутри клипа"}
+        val previous=clips.filter {it.start+it.duration<=cursor}.maxOfOrNull {it.start+it.duration} ?: 0L
+        val next=clips.filter {it.start>=cursor}.minOfOrNull {it.start} ?: error("После курсора нет клипов")
+        require(next>previous){"На курсоре нет общего разрыва"}
+        val locked=tracks(project).filter {it.locked}.map {it.id}.toSet()
+        require(clips.none {it.start>=next && it.track in locked}){"Последующая дорожка заблокирована"}
+        execSQL("UPDATE clip SET start=start-? WHERE start>=? AND track IN (SELECT id FROM track WHERE project=?)",
+            arrayOf(next-previous,next,project))
+        result=previous
+        null
+    }
+    return result
+}

@@ -62,12 +62,15 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import androidx.compose.ui.graphics.drawscope.clipRect
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 private val recordingFinalizer = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-private data class CameraReadings(val iso: Int?, val exposureNs: Long?)
+private data class CameraReadings(val iso:Int?,val exposureNs:Long?,val frameNs:Long?=null,
+ val aeLocked:Boolean?=null,val wbLocked:Boolean?=null,val wbMode:Int?=null,val focus:Float?=null)
 
 @androidx.annotation.OptIn(ExperimentalCamera2Interop::class)
 @Composable
@@ -105,6 +108,31 @@ internal fun CameraScreen(
  var screenActive by remember { mutableStateOf(false) }
  val latestEditor by rememberUpdatedState(onEditor)
  var boundCamera by remember { mutableStateOf<androidx.camera.core.Camera?>(null) }
+ val projectSettings=remember(project.id){StudioSettings.prefs(context,project.id)}
+ var cameraId by remember {mutableStateOf<String?>(null)}
+ var cameras by remember {mutableStateOf(emptyList<Pair<String,String>>())}
+ var limits by remember {mutableStateOf<CameraLimits?>(null)}
+ var manual by remember {mutableStateOf(ManualCameraSettings())}
+ var manualOpen by remember {mutableStateOf(false)}
+ var targetFps by remember {mutableIntStateOf(projectFrameRate(projectSettings,project.mode))}
+ var profile by remember {mutableFloatStateOf(0f)}
+ var canvasFormat by remember {mutableStateOf(CanvasFormat.from(projectSettings.getString("export_canvas",null)))}
+ var selectedScene by remember {mutableStateOf(projectSettings.getString("camera_scene","").orEmpty())}
+ var sceneList by remember {mutableStateOf(store.scenes(project.id))}
+ var sceneOpen by remember {mutableStateOf(false)}
+ var audioTrack by remember {mutableStateOf<String?>(null)}
+ var takeNumber by remember {mutableStateOf((store.takes(project.id).count {store.takeInfo(it.id).scene==selectedScene}+1).toString())}
+ var countdown by remember {mutableIntStateOf(0)}
+ var counting by remember {mutableIntStateOf(0)}
+ var countdownJob by remember {mutableStateOf<kotlinx.coroutines.Job?>(null)}
+ var safeZones by remember {mutableStateOf(project.mode=="Шоу")}
+ var zebra by remember {mutableStateOf(false)}
+ var histogram by remember {mutableStateOf(false)}
+ var zebraCells by remember {mutableStateOf(emptyList<Pair<Int,Int>>())}
+ var histogramBins by remember {mutableStateOf(List(3){List(32){0}})}
+ var peakDb by remember {mutableFloatStateOf(-120f)}
+ var replacement by remember {mutableStateOf("")}
+ val screenScope=rememberCoroutineScope()
  var front by remember { mutableStateOf(false) }
  var torch by remember { mutableStateOf(false) }
  var bytesRecorded by remember { mutableStateOf(0L) }
@@ -158,16 +186,20 @@ internal fun CameraScreen(
  WorkspaceEmpty("Разрешите доступ к камере для съёмки", "Разрешить камеру") { permissions.launch(arrayOf(Manifest.permission.CAMERA)) }
  return
  }
- DisposableEffect(owner,view,front,quality,bindingAttempt) {
+ DisposableEffect(owner,view,front,quality,bindingAttempt,cameraId,targetFps) {
   val future=ProcessCameraProvider.getInstance(context)
   var disposed=false
   var provider:ProcessCameraProvider?=null
   future.addListener({
    if(!disposed) try {
     provider=future.get()
-    val selector=if(front) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
+    cameras=provider!!.availableCameraInfos.map {CameraLimits(it).let {cap->cap.id to cap.label}}
+    val selector=if(cameraId!=null) CameraSelector.Builder().addCameraFilter {all->
+      all.filter {androidx.camera.camera2.interop.Camera2CameraInfo.from(it).cameraId==cameraId}
+    }.build() else if(front) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
     canSwitch=provider!!.hasCamera(if(front) CameraSelector.DEFAULT_BACK_CAMERA else CameraSelector.DEFAULT_FRONT_CAMERA)
     val info=selector.filter(provider!!.availableCameraInfos).firstOrNull() ?: error("Камера недоступна")
+    limits=CameraLimits(info)
     available=QualitySelector.getSupportedQualities(info)
     val effective=quality.takeIf { it in available } ?: available.firstOrNull { it==Quality.FHD }
       ?: available.firstOrNull() ?: error("Нет поддерживаемых режимов записи")
@@ -177,30 +209,82 @@ internal fun CameraScreen(
         val now=SystemClock.elapsedRealtime()
         if (now-lastReadAt < 250L) return
         lastReadAt=now
-        val values=CameraReadings(result.get(CaptureResult.SENSOR_SENSITIVITY), result.get(CaptureResult.SENSOR_EXPOSURE_TIME))
+        val values=CameraReadings(result.get(CaptureResult.SENSOR_SENSITIVITY), result.get(CaptureResult.SENSOR_EXPOSURE_TIME),result.get(CaptureResult.SENSOR_FRAME_DURATION),
+        result.get(CaptureResult.CONTROL_AE_LOCK),result.get(CaptureResult.CONTROL_AWB_LOCK),
+        result.get(CaptureResult.CONTROL_AWB_MODE),result.get(CaptureResult.LENS_FOCUS_DISTANCE))
         executor.execute { if(!disposed) readings=values }
       }
       private var lastReadAt=0L
     })
     val preview=builder.build().also { it.setSurfaceProvider(view.surfaceProvider) }
     val recorder=Recorder.Builder().setQualitySelector(QualitySelector.from(effective)).build()
-    val video=VideoCapture.withOutput(recorder)
+    val video=VideoCapture.Builder(recorder).setTargetFrameRate(limits?.range(targetFps) ?: android.util.Range(30,30)).build()
     boundCamera=provider!!.bindToLifecycle(owner,selector,preview,video)
     capture=video
     actualQuality=effective
     profileSize=QualitySelector.getResolution(info,effective)
     exposure=boundCamera!!.cameraInfo.exposureState.exposureCompensationIndex
     status="Готово"
-   } catch(e:Exception){status=e.message ?: "Ошибка камеры"}
+   } catch(e:Exception){
+    status=e.message ?: "Ошибка камеры"
+    if(targetFps>30){replacement="Профиль недоступен. Выбрано 30 FPS";targetFps=30}
+    else if(quality==Quality.UHD && Quality.FHD in available){replacement="4K недоступно. Выбрано 1080p";quality=Quality.FHD}
+    else if(quality==Quality.FHD && Quality.HD in available){replacement="1080p недоступно. Выбрано 720p";quality=Quality.HD}
+   }
   },executor)
   onDispose { disposed=true; stopRecording("Сохранение дубля…"); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false; readings=null; actualQuality=null; profileSize=null; focusPoint=null }
  }
+ LaunchedEffect(boundCamera,manual,targetFps) {
+  val camera=boundCamera;val support=limits
+  if(camera!=null && support!=null) applyCameraSettings(camera,support,manual,targetFps,executor){status=it}
+ }
+ if(manualOpen) ManualCameraDialog(limits,manual,{manual=it},{manualOpen=false})
+ if(sceneOpen) ProjectSettingsDialog(store,project,{sceneOpen=false;sceneList=store.scenes(project.id)},{})
+ LaunchedEffect(zebra,histogram,view) {
+  while(zebra||histogram) {
+   delay(500)
+   val bitmap=view.bitmap ?: continue
+   try {
+    val analysis=withContext(Dispatchers.Default) {
+     val bins=Array(3){IntArray(32)}
+     val cells=mutableListOf<Pair<Int,Int>>()
+     for(y in 0 until 18) for(x in 0 until 32) {
+      val pixel=bitmap.getPixel((x*bitmap.width/32).coerceAtMost(bitmap.width-1),(y*bitmap.height/18).coerceAtMost(bitmap.height-1))
+      val r=android.graphics.Color.red(pixel);val g=android.graphics.Color.green(pixel);val b=android.graphics.Color.blue(pixel)
+      bins[0][r/8]++;bins[1][g/8]++;bins[2][b/8]++
+      if((r*299+g*587+b*114)/1000>235) cells.add(x to y)
+     }
+     cells to bins.map {it.toList()}
+    }
+    zebraCells=analysis.first;histogramBins=analysis.second
+   } finally {bitmap.recycle()}
+  }
+ }
+ if(histogram) AlertDialog(onDismissRequest={histogram=false},title={Text("RGB-гистограмма")},text={
+  Canvas(Modifier.fillMaxWidth().height(140.dp)) {
+   val colors=listOf(Color.Red,Color.Green,Color.Cyan)
+   histogramBins.forEachIndexed {channel,bins->
+    val maximum=(bins.maxOrNull() ?: 1).coerceAtLeast(1)
+    for(i in 0 until bins.lastIndex) drawLine(colors[channel],
+      Offset(size.width*i/31,size.height*(1-bins[i].toFloat()/maximum)),
+      Offset(size.width*(i+1)/31,size.height*(1-bins[i+1].toFloat()/maximum)),2.dp.toPx())
+   }
+  }
+ },confirmButton={WorkspaceAction("Готово"){histogram=false}})
  fun startRecording() {
     if(busy||recording!=null) return
     val session = capture ?: return
-    val destination = TakeDestination(track, cursorUs.takeIf { atCursor && track != null })
+    val destination=TakeDestination(track,cursorUs.takeIf {atCursor && track!=null},audioTrack)
+    val info=org.json.JSONObject().put("scene",selectedScene).put("take",takeNumber.toIntOrNull()?.coerceAtLeast(1) ?: 1)
+      .put("camera",limits?.id).put("requestedFps",targetFps).put("profileTemperature",profile)
+      .put("sensorFpsAtStart",readings?.frameNs?.takeIf {it>0}?.let {1_000_000_000.0/it})
+      .put("isoAtStart",readings?.iso).put("exposureNsAtStart",readings?.exposureNs)
+      .put("wbModeAtStart",readings?.wbMode).put("focusAtStart",readings?.focus)
+      .put("aeLockAtStart",readings?.aeLocked).put("awbLockAtStart",readings?.wbLocked)
+      .put("width",profileSize?.width).put("height",profileSize?.height).put("replacement",replacement)
+    projectSettings.edit().putString("camera_scene",selectedScene).apply()
     val journal = try {
-        store.reserveTake(project.id, destination)
+        store.reserveTake(project.id,destination,info.toString())
     } catch (error: Exception) {
         status = error.message ?: "Не удалось начать запись"
         return
@@ -210,6 +294,7 @@ internal fun CameraScreen(
         busy=true
         elapsed=0
         amplitude=0f
+        peakDb=-120f
         bytesRecorded=0
         storageCheckedAt=SystemClock.elapsedRealtime()
         var pending=session.output.prepareRecording(context,FileOutputOptions.Builder(journal.file).build())
@@ -220,7 +305,9 @@ internal fun CameraScreen(
                 is VideoRecordEvent.Status -> {
                     bytesRecorded=event.recordingStats.numBytesRecorded
                     elapsed=event.recordingStats.recordedDurationNanos/1_000_000_000L
-                    amplitude=if(withSound) event.recordingStats.audioStats.audioAmplitude.toFloat().coerceIn(0f,1f) else 0f
+                    amplitude=if(withSound) (event.recordingStats.audioStats.audioAmplitude.toFloat().takeIf {it.isFinite()} ?: 0f).coerceIn(0f,1f) else 0f
+                    val db=if(amplitude>0)(20*kotlin.math.log10(amplitude)).coerceAtLeast(-120f) else -120f
+                    peakDb=maxOf(peakDb,db)
                     val now=SystemClock.elapsedRealtime()
                     if(now-storageCheckedAt>=1_000L){
                         storageCheckedAt=now
@@ -265,10 +352,21 @@ internal fun CameraScreen(
         }
     }
  }
+ fun beginWithCountdown() {
+  if(countdown==0) {startRecording();return}
+  countdownJob=screenScope.launch {
+   try {
+    busy=true
+    for(second in countdown downTo 1){counting=second;delay(1000)}
+    busy=false;counting=0
+    if(owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) startRecording()
+   } finally {counting=0;if(recording==null)busy=false}
+  }
+ }
  LaunchedEffect(startAfterPermission) {
   if(startAfterPermission) {
    startAfterPermission=false
-   startRecording()
+   beginWithCountdown()
   }
  }
  if(microphoneChoice) AlertDialog(
@@ -281,7 +379,7 @@ internal fun CameraScreen(
     context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:"+context.packageName)))
    }) { Text("Настройки микрофона") }
   }},
-  confirmButton={TextButton(onClick={microphoneChoice=false;silent=true;startRecording()}){Text("Записать без звука")}},
+  confirmButton={TextButton(onClick={microphoneChoice=false;silent=true;beginWithCountdown()}){Text("Записать без звука")}},
   dismissButton={TextButton(onClick={microphoneChoice=false}){Text("Отмена")}},
  )
  val panel=CinemaPalette.Panel
@@ -298,36 +396,58 @@ internal fun CameraScreen(
  Row(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(start=7.dp,end=6.dp,top=5.dp,bottom=10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
  Column(Modifier.width(railWidth).fillMaxHeight(),verticalArrangement=Arrangement.spacedBy(4.dp)){
   CinemaTool("camera",Modifier.fillMaxWidth().height(tileHeight),front,!busy&&canSwitch,
-    label="Переключить камеру"){front=!front;focusPoint=null}
+    label="Переключить камеру"){cameraId=null;front=!front;manual=ManualCameraSettings();focusPoint=null}
   CameraTile(qLabel+"\n"+resolutionLabel,actualQuality!=null,!busy&&available.size>1,tileHeight){
     quality=available[((actualQuality?.let(available::indexOf) ?: -1)+1)%available.size]
   }
-  CameraTile("AUTO\nFPS",false,false,tileHeight){}
-  CameraTile("LOG",false,false,tileHeight){}
-  CameraTile("HDR",false,false,tileHeight){}
+  val measuredFps=readings?.frameNs?.takeIf {it>0}?.let {(1_000_000_000.0/it).roundToInt()}
+  CameraTile("${measuredFps ?: "—"}\nFPS",true,!busy,tileHeight){targetFps=when(targetFps){24->25;25->30;30->60;else->24}}
+  CameraTile(if(canvasFormat==CanvasFormat.CINEMA)"2,39:1" else "16:9",true,!busy,tileHeight){
+    canvasFormat=if(canvasFormat==CanvasFormat.CINEMA)CanvasFormat.WIDE else CanvasFormat.CINEMA
+    projectSettings.edit().putString("export_canvas",canvasFormat.name).apply()
+  }
+  CameraTile("ЗЕБРА",zebra,true,tileHeight){zebra=!zebra}
   CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true,label="Параметры записи"){toolsOpen=true}
-  CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),false,false,label="RGB-гистограмма"){}
+  CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),histogram,true,label="RGB-гистограмма"){histogram=true}
  }
  Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(Color.Black)){
-  AndroidView(factory={view},modifier=Modifier.fillMaxSize())
+  AndroidView(factory={view},modifier=Modifier.fillMaxSize(),update={preview->
+   val matrix=android.graphics.ColorMatrix(floatArrayOf(1+profile*.25f,0f,0f,0f,0f,0f,1f,0f,0f,0f,
+      0f,0f,1-profile*.25f,0f,0f,0f,0f,0f,1f,0f))
+   preview.setLayerType(android.view.View.LAYER_TYPE_HARDWARE,android.graphics.Paint().apply {
+      colorFilter=android.graphics.ColorMatrixColorFilter(matrix)
+   })
+  })
   Canvas(Modifier.fillMaxSize().pointerInput(boundCamera){detectTapGestures{p->focusPoint=p;boundCamera?.cameraControl?.startFocusAndMetering(FocusMeteringAction.Builder(view.meteringPointFactory.createPoint(p.x,p.y)).build())}}){
    if(grid)for(i in 1..2){val x=size.width*i/3;val y=size.height*i/3;drawLine(Color.White.copy(alpha=.35f),Offset(x,0f),Offset(x,size.height));drawLine(Color.White.copy(alpha=.35f),Offset(0f,y),Offset(size.width,y))}
+   val aspect=canvasFormat.aspect.toFloat()
+   val matte=((size.height-size.width/aspect)/2).coerceAtLeast(0f)
+   drawRect(Color.Black.copy(alpha=.6f),Offset.Zero,androidx.compose.ui.geometry.Size(size.width,matte))
+   drawRect(Color.Black.copy(alpha=.6f),Offset(0f,size.height-matte),androidx.compose.ui.geometry.Size(size.width,matte))
+   if(safeZones) drawRect(Color.White.copy(alpha=.45f),Offset(size.width*.05f,size.height*.05f),
+     androidx.compose.ui.geometry.Size(size.width*.9f,size.height*.9f),style=androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+   if(zebra) zebraCells.forEach {(cx,cy)->
+     val left=size.width*cx/32;val top=size.height*cy/18;val width=size.width/32;val height=size.height/18
+     clipRect(left,top,left+width,top+height) {
+       for(i in -2..5) drawLine(Color.Yellow.copy(alpha=.6f),Offset(left+i*8.dp.toPx(),top),Offset(left+i*8.dp.toPx()+height,top+height),3.dp.toPx())
+     }
+   }
    val p=center; val d=10.dp.toPx()
    drawLine(Color.White.copy(alpha=.8f),Offset(p.x-d,p.y),Offset(p.x+d,p.y))
    drawLine(Color.White.copy(alpha=.8f),Offset(p.x,p.y-d),Offset(p.x,p.y+d))
    focusPoint?.let{f->val a=22.dp.toPx();val k=8.dp.toPx();for(x in listOf(-1,1))for(y in listOf(-1,1)){val corner=Offset(f.x+x*a,f.y+y*a);drawLine(Color(0xFFFFC447),corner,Offset(corner.x-x*k,corner.y),2.dp.toPx());drawLine(Color(0xFFFFC447),corner,Offset(corner.x,corner.y-y*k),2.dp.toPx())}}
   }
   Row(Modifier.align(Alignment.TopStart).padding(5.dp).background(Color.Black.copy(alpha=.65f),RoundedCornerShape(12.dp)).padding(horizontal=8.dp,vertical=4.dp),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-   Text(if(recording!=null)"● REC" else status,Modifier.widthIn(max=105.dp),color=if(recording!=null)CinemaPalette.Danger else Color.White,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
+   Text(if(counting>0)"Старт через $counting" else if(recording!=null)"● REC" else status,Modifier.widthIn(max=105.dp),color=if(recording!=null)CinemaPalette.Danger else Color.White,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
    Text(String.format(Locale.US,"%02d:%02d:%02d",elapsed/3600,elapsed/60%60,elapsed%60),fontSize=13.sp,color=Color.White,fontWeight=FontWeight.Bold)
   }
   Row(Modifier.align(Alignment.TopEnd).padding(7.dp),horizontalArrangement=Arrangement.spacedBy(7.dp)){CinemaPill("disk",String.format(Locale.US,"%.1f ГБ",free));CinemaPill("battery",if(battery>=0)"$battery%" else "—")}
   Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal=8.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
    Row(Modifier.background(Color.Black.copy(alpha=.58f),RoundedCornerShape(20.dp)).padding(horizontal=7.dp,vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
-    Text(if(audio&&!silent)"MIC" else "OFF",fontSize=8.sp,color=Color.White)
+    Text(if(audio&&!silent)"${if(amplitude>0)(20*kotlin.math.log10(amplitude)).roundToInt() else -120} dBFS · PK ${peakDb.roundToInt()}" else "OFF",fontSize=8.sp,color=Color.White)
     Row(Modifier.padding(start=4.dp),horizontalArrangement=Arrangement.spacedBy(1.dp)){repeat(20){i->Box(Modifier.size(4.dp,8.dp).background(if(amplitude*20>i)when{ i<12->Color(0xFF8DE72A);i<17->Color(0xFFD9D93A);else->Color(0xFFF5A23A)}else Color(0xFF45494D)))}}
    }
-   CinemaPill("film",qLabel+" · FPS AUTO")
+   CinemaPill("film",qLabel+" · "+(readings?.frameNs?.takeIf {it>0}?.let {(1_000_000_000.0/it).roundToInt()} ?: "—")+" FPS")
    CinemaPill("","SDR")
    CinemaPill("clock",if(elapsed>0&&recording!=null&&bytesRecorded>0)formatCinemaTime((free*1073741824.0*elapsed/bytesRecorded).toLong()) else "—:—:—")
   }
@@ -336,9 +456,9 @@ internal fun CameraScreen(
    .background(panel).border(1.dp,CinemaPalette.Border,CinemaPalette.Shape).padding(5.dp),
    verticalArrangement=Arrangement.spacedBy(5.dp)){
   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)){
-   Box(Modifier.weight(1f)){CameraTile("Ручной",false,false){}}
-   Box(Modifier.weight(1f)){CameraTile("Авто",true,true){}}
-   Box(Modifier.weight(1f)){CameraTile("Профи",false,false){}}
+   Box(Modifier.weight(1f)){CameraTile("Ручной",manual.manual||manual.focus!=null||manual.kelvin!=null,!busy){manualOpen=true}}
+   Box(Modifier.weight(1f)){CameraTile("Авто",!manual.manual&&manual.focus==null&&manual.kelvin==null,!busy){manual=ManualCameraSettings()}}
+   Box(Modifier.weight(1f)){CameraTile("Профи",manualOpen,!busy){manualOpen=true}}
   }
   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(6.dp)){
    val shutter=readings?.exposureNs?.takeIf { it>0 }?.let {
@@ -348,7 +468,7 @@ internal fun CameraScreen(
    listOf(
      "ISO" to (readings?.iso?.toString() ?: "АВТО"),
      "Выдержка" to (shutter ?: "АВТО"),
-     "Баланс белого" to "АВТО",
+     "Баланс белого" to (manual.kelvin?.let {"$it K"} ?: if(readings?.wbLocked==true)"LOCK" else "АВТО"),
    ).forEach { (label,value) ->
      Row(Modifier.fillMaxWidth().padding(vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
        WorkspaceText(label,Modifier.weight(1f),CinemaPalette.Text)
@@ -358,7 +478,7 @@ internal fun CameraScreen(
    }
    Row(Modifier.fillMaxWidth().padding(vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
      WorkspaceText("Фокус",Modifier.weight(1f),CinemaPalette.Text)
-     WorkspaceValue(if(boundCamera!=null) "AF" else "—")
+     WorkspaceValue(if(manual.focus!=null)"MF" else if(boundCamera!=null)"AF" else "—")
    }
    Row(Modifier.fillMaxWidth().height(40.dp).border(1.dp,Color(0xFF26323E),RoundedCornerShape(6.dp)).padding(3.dp),horizontalArrangement=Arrangement.spacedBy(4.dp)){Box(Modifier.weight(1f)){CameraTile("EV "+(expState?.exposureCompensationStep?.toFloat()?.times(exposure)
      ?.let{String.format(Locale.ROOT,"%+.1f",it)} ?: "—"),evOpen,expState?.isExposureCompensationSupported==true){evOpen=!evOpen}};CinemaTool("sun",Modifier.weight(1f).fillMaxHeight(),torch,boundCamera?.cameraInfo?.hasFlashUnit()==true){val next=!torch;boundCamera?.cameraControl?.enableTorch(next)?.addListener({torch=boundCamera?.cameraInfo?.torchState?.value==androidx.camera.core.TorchState.ON},executor)};CinemaTool("grid",Modifier.weight(1f).fillMaxHeight(),grid){grid=!grid};CinemaTool("more",Modifier.weight(1f).fillMaxHeight()){toolsOpen=true}}
@@ -404,6 +524,35 @@ internal fun CameraScreen(
      }
     }
    }
+   WorkspaceText("Камера")
+   cameras.forEach {(id,label)->WorkspaceAction(label,Modifier.fillMaxWidth(),active=limits?.id==id,enabled=!busy){cameraId=id;manual=ManualCameraSettings()}}
+   WorkspaceText("Запрошено $targetFps FPS")
+   WorkspaceText("Поддержка: "+limits?.fps?.joinToString().orEmpty())
+   limits?.range(targetFps)?.takeIf {it.lower!=targetFps||it.upper!=targetFps}?.let {
+     WorkspaceText("Замена при автоэкспозиции: ${it.lower}–${it.upper} FPS")
+   }
+   if(replacement.isNotEmpty()) WorkspaceText(replacement)
+   WorkspaceAction("Безопасные зоны",active=safeZones){safeZones=!safeZones}
+   WorkspaceText("Сцена / сегмент")
+   WorkspaceAction("Общий план",active=selectedScene.isBlank()){selectedScene=""}
+   sceneList.forEach {scene->WorkspaceAction(scene.name,active=selectedScene==scene.id){
+     selectedScene=scene.id;takeNumber=(store.takes(project.id).count {store.takeInfo(it.id).scene==scene.id}+1).toString()
+   }}
+   WorkspaceAction("Изменить сцены",enabled=!busy){sceneOpen=true}
+   WorkspaceField(takeNumber,"Номер дубля",{takeNumber=it.filter(Char::isDigit)},Modifier.fillMaxWidth())
+   WorkspaceText("Звуковая дорожка")
+   WorkspaceAction("Автоматически",active=audioTrack==null){audioTrack=null}
+   store.tracks(project.id).filter {it.kind=="audio"&&!it.locked}.forEach {channel->
+     WorkspaceAction(channel.name,active=audioTrack==channel.id){audioTrack=channel.id}
+   }
+   WorkspaceText("Профиль предпросмотра")
+   listOf(0f to "Нейтральный",.4f to "Тёплый",-.4f to "Холодный").forEach {(value,label)->
+     WorkspaceAction(label,active=profile==value){profile=value}
+   }
+   WorkspaceText("Цвет сохраняется как параметр клипа. Исходник записывается без фильтра.")
+   Row(horizontalArrangement=Arrangement.spacedBy(3.dp)){listOf(0,3,5,10).forEach {seconds->
+     WorkspaceAction("$seconds с",Modifier.weight(1f),active=countdown==seconds,enabled=!busy){countdown=seconds}
+   }}
    if(!audio)TextButton(onClick={permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}){Text("Микрофон",fontSize=10.sp)}
    CameraTile(if(silent)"Без звука" else "Звук",silent,!busy){silent=!silent}
    }},confirmButton={TextButton(onClick={toolsOpen=false}){Text("Готово")}})
@@ -414,13 +563,14 @@ internal fun CameraScreen(
   }
   Row(Modifier.fillMaxWidth().padding(bottom=captureBottomPadding),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
    CinemaTool("camera",Modifier.size(44.dp),false,false,round=true,label="Фотосъёмка"){}
-   val enabled=recording!=null||(!busy&&capture!=null)
+   val enabled=recording!=null||counting>0||(!busy&&capture!=null)
    Box(Modifier.size(68.dp).clip(CircleShape)
     .semantics { contentDescription=if(recording!=null) "Остановить запись" else "Начать запись" }
     .clickable(enabled=enabled){
- if(recording!=null) stopRecording("Сохранение дубля…")
+ if(counting>0) countdownJob?.cancel()
+ else if(recording!=null) stopRecording("Сохранение дубля…")
  else {
-    if(audio||silent) startRecording()
+    if(audio||silent) beginWithCountdown()
     else {
      awaitingMicrophone=true
      permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))
@@ -450,33 +600,36 @@ internal fun CinemaSlider(
     modifier: Modifier = Modifier,
     label: String = "Компенсация экспозиции",
     temperature: Boolean = false,
+    onFinished:()->Unit={},
     onChange: (Float) -> Unit,
 ) {
     val callback by rememberUpdatedState(onChange)
+    val finished by rememberUpdatedState(onFinished)
     val current = value.coerceIn(min, max)
     Canvas(modifier.fillMaxWidth().height(25.dp)
         .semantics {
             contentDescription = label
             progressBarRangeInfo = ProgressBarRangeInfo(current, min..max)
-            setProgress { callback(it.coerceIn(min, max)); true }
+            setProgress { callback(it.coerceIn(min, max));finished();true }
         }
         .pointerInput(min, max) {
             val inset = 5.dp.toPx()
             detectTapGestures { p ->
                 val progress = ((p.x - inset) / (size.width - 2 * inset).coerceAtLeast(1f)).coerceIn(0f, 1f)
                 callback(min + (max - min) * progress)
+                finished()
             }
         }
         .pointerInput(min, max) {
             val inset = 5.dp.toPx()
-            detectHorizontalDragGestures { change, _ ->
+            detectHorizontalDragGestures(onDragEnd={finished()},onDragCancel={finished()}) { change, _ ->
                 val progress = ((change.position.x - inset) / (size.width - 2 * inset).coerceAtLeast(1f)).coerceIn(0f, 1f)
                 callback(min + (max - min) * progress)
                 change.consume()
             }
         }) {
         val inset = 5.dp.toPx()
-        val x = inset + ((current - min) / (max - min)) * (size.width - 2 * inset).coerceAtLeast(0f)
+        val x = inset + (if(max>min)(current-min)/(max-min) else 0f) * (size.width - 2 * inset).coerceAtLeast(0f)
         val start = Offset(inset, center.y)
         val end = Offset((size.width - inset).coerceAtLeast(inset), center.y)
         val stroke = 3.dp.toPx()
