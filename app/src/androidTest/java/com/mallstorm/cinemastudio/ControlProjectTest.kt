@@ -12,6 +12,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.ExperimentalApi
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.common.util.Size
 import androidx.media3.effect.DebugTraceUtil
 import androidx.media3.effect.MultipleInputVideoGraph
 import androidx.media3.transformer.Composition
@@ -143,7 +144,7 @@ class ControlProjectTest {
                     rendered.countDown()
                 }
             })
-            player.setVideoSurface(reader.surface)
+            player.setVideoSurface(reader.surface, Size(256, 144))
             player.setComposition(composition, 4300)
             player.prepare()
             player.play()

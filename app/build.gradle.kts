@@ -2,11 +2,21 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id(
 android { namespace = "com.mallstorm.cinemastudio"; compileSdk = 35
  defaultConfig { applicationId = "com.mallstorm.cinemastudio"; minSdk = 26; targetSdk = 35; versionCode = 1; versionName = "0.1.0-alpha"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
  buildFeatures { compose = true }
+ signingConfigs {
+  create("qa") {
+   // Public test key for the separate .qa application.
+   storeFile = file("signing/qa-debug.keystore")
+   storePassword = "android"
+   keyAlias = "qa-android-debug"
+   keyPassword = "android"
+  }
+ }
  buildTypes {
   create("qa") {
    initWith(getByName("debug"))
    applicationIdSuffix = ".qa"
    versionNameSuffix = "-capture-export"
+   signingConfig = signingConfigs.getByName("qa")
    matchingFallbacks += listOf("debug")
   }
  }
