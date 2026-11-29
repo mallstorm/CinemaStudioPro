@@ -66,6 +66,7 @@ internal fun ProjectStore.createTitle(project:String,text:String,lowerThird:Bool
     return requireNotNull(projectCommand(project,null) {
         var track=tracks(project).firstOrNull {it.kind=="graphic" && !it.locked}
         if(track==null){addTrack(project,"Титры","graphic");track=tracks(project).last {it.kind=="graphic" && !it.locked}}
+        execSQL("UPDATE source SET duration=? WHERE id=?",arrayOf(duration,source.id))
         require(intervalIsFree(track.id,start,duration)){"Интервал титров занят"}
         execSQL("INSERT INTO clip(id,source,track,start,duration) VALUES(?,?,?,?,?)",arrayOf(source.id,source.id,track.id,start,duration))
         saveTakeInfo(source.id,TakeInfo(metadata=JSONObject().put("type","title").put("text",text).put("lowerThird",lowerThird).toString()))

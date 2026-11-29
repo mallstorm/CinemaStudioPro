@@ -83,6 +83,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
     var failed by remember { mutableStateOf(false) }
     var progress by remember { mutableIntStateOf(0) }
     var progressKnown by remember { mutableStateOf(false) }
+    var exportJobId by remember {mutableStateOf<String?>(null)}
     var transformer by remember { mutableStateOf<Transformer?>(null) }
     var output by remember { mutableStateOf<File?>(null) }
     var completed by remember { mutableStateOf<File?>(null) }
@@ -96,6 +97,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
     DisposableEffect(Unit) {
         onDispose {
             transformer?.cancel()
+            if(output!=null || completed!=null)store.exportState(exportJobId,"cancelled")
             output?.delete()
             completed?.delete()
             latestBusy(false)
@@ -115,12 +117,18 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
     LaunchedEffect(completed) {
         val file = completed ?: return@LaunchedEffect
         try {
-            result = withContext(Dispatchers.IO) { publishVideo(context, file) }
+            result = withContext(Dispatchers.IO) {
+                store.exportState(exportJobId,"publishing")
+                val published=publishVideo(context,file){uri->store.exportState(exportJobId,"publishing",uri)}
+                store.exportState(exportJobId,"done",published.uri)
+                published
+            }
             status = if (result?.uri != null) "Сохранено в галерею" else "Сохранено на устройстве"
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
             failed = true
+            store.exportState(exportJobId,"failed")
             status = "Ошибка сохранения. ${error.message.orEmpty()}"
         } finally {
             file.delete()
@@ -139,12 +147,15 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
             }
             val safeName = name.trim().replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), "_").take(60).ifBlank { "Cinema" }
             val file = File(context.cacheDir, "$safeName-${UUID.randomUUID().toString().take(8)}.mp4")
+            val estimated=((toUs-fromUs)/1_000_000.0*(profile.bitrate/8.0+24000)).toLong()
+            require(context.cacheDir.usableSpace>estimated+128L*1024*1024){"Недостаточно места для экспорта и резерва 128 МБ"}
+            exportJobId=store.beginExportJob(project.id,file)
             output = file
             val encoding = DefaultEncoderFactory.Builder(context)
                 .setEnableFallback(false)
                 .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(profile.bitrate).build())
                 .build()
-            val renderer = Transformer.Builder(context).setAudioMixerFactory(androidx.media3.transformer.DefaultAudioMixer.Factory(false,false))
+            val renderer = Transformer.Builder(context).setAudioMixerFactory(StudioMixerFactory(settings))
                 .setEncoderFactory(encoding)
                 .setMaxDelayBetweenMuxerSamplesMs(EXPORT_SAMPLE_TIMEOUT_MS)
                 .setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC)
@@ -155,6 +166,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                         val size = profile.format.size
                         if (exportResult.width != size.width || exportResult.height != size.height) {
                             file.delete()
+                            store.exportState(exportJobId,"failed")
                             failed = true
                             status = "Кодер выдал ${exportResult.width} × ${exportResult.height}. Ожидалось $size"
                             return
@@ -169,6 +181,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                         transformer = null
                         output = null
                         file.delete()
+                        store.exportState(exportJobId,"failed")
                         failed = true
                         status = "Ошибка экспорта. ${exportException.message.orEmpty()}"
                     }
@@ -183,6 +196,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
             transformer = null
             output?.delete()
             output = null
+            store.exportState(exportJobId,"failed")
             failed = true
             status = error.message ?: "Ошибка экспорта"
         }
@@ -294,13 +308,14 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                 output?.delete()
                 output = null
                 progressKnown = false
+                store.exportState(exportJobId,"cancelled")
                 status = "Экспорт отменён"
             }
         }
     }
 }
 
-private fun publishVideo(context: Context, file: File): ExportResultFile {
+private fun publishVideo(context: Context, file: File,pending:(Uri)->Unit={}): ExportResultFile {
     if (Build.VERSION.SDK_INT < 29) {
         val destination = File(context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES) ?: context.filesDir, file.name)
         file.copyTo(destination, overwrite = false)
@@ -315,9 +330,10 @@ private fun publishVideo(context: Context, file: File): ExportResultFile {
     val resolver = context.contentResolver
     val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values) ?: error("Недоступна галерея")
     try {
+        pending(uri)
         requireNotNull(resolver.openOutputStream(uri)) { "Не удалось открыть файл назначения" }
             .use { out -> file.inputStream().use { it.copyTo(out) } }
-        resolver.update(uri, ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }, null, null)
+        check(resolver.update(uri, ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }, null, null)==1){"Не удалось опубликовать файл"}
         return ExportResultFile(file.name, uri, uri.toString())
     } catch (error: Exception) {
         resolver.delete(uri, null, null)

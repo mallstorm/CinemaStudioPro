@@ -102,9 +102,6 @@ object MediaCompositionEngine {
         }
         val composition = Composition.Builder(listOf(clock) + visuals + audioSequences)
         if (visual.isNotEmpty()) composition.setVideoCompositorSettings(StudioCompositor(canvas, visual))
-        composition.setEffects(Effects(listOf(MasterAudio(StudioSettings.projectKey(settings),
-            settings?.getFloat("master_gain",1f)?.coerceIn(0f,2f) ?: 1f,
-            settings?.getBoolean("master_limiter",true) ?: true)),emptyList()))
         return composition.build()
     }
 
@@ -216,7 +213,7 @@ private class ClipAudioEnvelope(private val clip: RenderClip, private val gain: 
         if (inputAudioFormat.encoding !in listOf(C.ENCODING_PCM_16BIT, C.ENCODING_PCM_FLOAT)) {
             throw AudioProcessor.UnhandledAudioFormatException(inputAudioFormat)
         }
-        return AudioProcessor.AudioFormat(inputAudioFormat.sampleRate,inputAudioFormat.channelCount,C.ENCODING_PCM_FLOAT)
+        return AudioProcessor.AudioFormat(inputAudioFormat.sampleRate,inputAudioFormat.channelCount,C.ENCODING_PCM_16BIT)
     }
 
     override fun onFlush(streamMetadata: AudioProcessor.StreamMetadata) {
@@ -225,13 +222,13 @@ private class ClipAudioEnvelope(private val clip: RenderClip, private val gain: 
     }
 
     override fun queueInput(inputBuffer: ByteBuffer) {
-        val output = replaceOutputBuffer(inputBuffer.remaining()/inputAudioFormat.bytesPerFrame*inputAudioFormat.channelCount*4)
+        val output = replaceOutputBuffer(inputBuffer.remaining()/inputAudioFormat.bytesPerFrame*inputAudioFormat.channelCount*2)
         while (inputBuffer.remaining() >= inputAudioFormat.bytesPerFrame) {
             val position = streamOffsetUs + frames * 1_000_000L / inputAudioFormat.sampleRate
             val level = clip.opacityAtOffset(position) * gain
             repeat(inputAudioFormat.channelCount) {
                 val sample=if(inputAudioFormat.encoding==C.ENCODING_PCM_16BIT) inputBuffer.short/32768f else inputBuffer.float
-                output.putFloat(sample*level)
+                output.putShort((sample*level/MIX_HEADROOM*32767).roundToInt().coerceIn(-32768,32767).toShort())
             }
             frames++
         }

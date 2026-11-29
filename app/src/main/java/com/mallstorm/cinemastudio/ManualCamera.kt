@@ -1,6 +1,7 @@
 @file:androidx.annotation.OptIn(androidx.camera.camera2.interop.ExperimentalCamera2Interop::class)
 package com.mallstorm.cinemastudio
 
+import kotlinx.coroutines.launch
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CaptureRequest
 import android.hardware.camera2.params.ColorSpaceTransform
@@ -16,7 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlin.math.*
@@ -86,7 +87,20 @@ internal fun applyCameraSettings(camera:Camera,limits:CameraLimits,value:ManualC
 }
 
 @Composable
-internal fun ManualCameraDialog(limits:CameraLimits?,value:ManualCameraSettings,change:(ManualCameraSettings)->Unit,dismiss:()->Unit) {
+internal fun ManualCameraDialog(limits:CameraLimits?,value:ManualCameraSettings,change:(ManualCameraSettings)->Unit,dismiss:()->Unit,settings:android.content.SharedPreferences?=null) {
+    val scope=rememberCoroutineScope()
+    var focusJob by remember {mutableStateOf<kotlinx.coroutines.Job?>(null)}
+    val prefix="focus_${limits?.id}_"
+    var focusA by remember(limits?.id){mutableStateOf(settings?.getFloat(prefix+"a",-1f)?.takeIf {it>=0})}
+    var focusB by remember(limits?.id){mutableStateOf(settings?.getFloat(prefix+"b",-1f)?.takeIf {it>=0})}
+    val latest by rememberUpdatedState(value)
+    fun transition(target:Float) {
+        focusJob?.cancel()
+        focusJob=scope.launch {
+            val from=latest.focus ?: 0f
+            repeat(60){step->change(latest.copy(focus=(from+(target-from)*(step+1)/60).coerceIn(0f,limits?.focus ?: 0f)));kotlinx.coroutines.delay(16)}
+        }
+    }
     AlertDialog(onDismissRequest=dismiss,title={Text("Параметры камеры")},text={
         Column(Modifier.heightIn(max=300.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)) {
             WorkspaceText(limits?.label ?: "Камера готовится")
@@ -105,6 +119,17 @@ internal fun ManualCameraDialog(limits:CameraLimits?,value:ManualCameraSettings,
             }
             if(value.focus!=null && (limits?.focus ?: 0f)>0) WorkspaceSlider("Фокус","%.2f дптр".format(value.focus),
                 value.focus,0f..limits!!.focus,{change(value.copy(focus=it))})
+            if(value.focus!=null && (limits?.focus ?: 0f)>0) {
+                Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                    WorkspaceAction("Запомнить A"){focusA=value.focus;settings?.edit()?.putFloat(prefix+"a",value.focus)?.apply()}
+                    WorkspaceAction("Запомнить B"){focusB=value.focus;settings?.edit()?.putFloat(prefix+"b",value.focus)?.apply()}
+                }
+                Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                    WorkspaceAction("→ A",enabled=focusA!=null){transition(requireNotNull(focusA))}
+                    WorkspaceAction("→ B",enabled=focusB!=null){transition(requireNotNull(focusB))}
+                }
+                WorkspaceText("Плавный перевод фокуса за 1 секунду")
+            }
             WorkspaceAction("Ручной WB",active=value.kelvin!=null,enabled=limits?.wb==true){change(value.copy(kelvin=if(value.kelvin==null)5600 else null))}
             if(value.kelvin!=null) WorkspaceSlider("Температура (оценка)","${value.kelvin} K",value.kelvin.toFloat(),
                 2500f..9000f,{change(value.copy(kelvin=it.roundToInt()))},temperature=true)

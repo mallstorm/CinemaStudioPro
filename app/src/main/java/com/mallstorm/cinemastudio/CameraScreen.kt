@@ -109,6 +109,9 @@ internal fun CameraScreen(
  val latestEditor by rememberUpdatedState(onEditor)
  var boundCamera by remember { mutableStateOf<androidx.camera.core.Camera?>(null) }
  val projectSettings=remember(project.id){StudioSettings.prefs(context,project.id)}
+ var prompter by remember {mutableStateOf(projectSettings.getString("prompter_text","").orEmpty())}
+ var prompterOn by remember {mutableStateOf(false)}
+ var prompterSpeed by remember {mutableFloatStateOf(projectSettings.getFloat("prompter_speed",20f))}
  var cameraId by remember {mutableStateOf<String?>(null)}
  var cameras by remember {mutableStateOf(emptyList<Pair<String,String>>())}
  var limits by remember {mutableStateOf<CameraLimits?>(null)}
@@ -238,7 +241,7 @@ internal fun CameraScreen(
   val camera=boundCamera;val support=limits
   if(camera!=null && support!=null) applyCameraSettings(camera,support,manual,targetFps,executor){status=it}
  }
- if(manualOpen) ManualCameraDialog(limits,manual,{manual=it},{manualOpen=false})
+ if(manualOpen) ManualCameraDialog(limits,manual,{manual=it},{manualOpen=false},projectSettings)
  if(sceneOpen) ProjectSettingsDialog(store,project,{sceneOpen=false;sceneList=store.scenes(project.id)},{})
  LaunchedEffect(zebra,histogram,view) {
   while(zebra||histogram) {
@@ -418,6 +421,8 @@ internal fun CameraScreen(
       colorFilter=android.graphics.ColorMatrixColorFilter(matrix)
    })
   })
+  if(prompterOn && prompter.isNotBlank()) CameraPrompter(prompter,prompterSpeed,recording!=null,
+    Modifier.align(Alignment.Center).fillMaxWidth(.78f).fillMaxHeight(.38f))
   Canvas(Modifier.fillMaxSize().pointerInput(boundCamera){detectTapGestures{p->focusPoint=p;boundCamera?.cameraControl?.startFocusAndMetering(FocusMeteringAction.Builder(view.meteringPointFactory.createPoint(p.x,p.y)).build())}}){
    if(grid)for(i in 1..2){val x=size.width*i/3;val y=size.height*i/3;drawLine(Color.White.copy(alpha=.35f),Offset(x,0f),Offset(x,size.height));drawLine(Color.White.copy(alpha=.35f),Offset(0f,y),Offset(size.width,y))}
    val aspect=canvasFormat.aspect.toFloat()
@@ -545,6 +550,12 @@ internal fun CameraScreen(
    store.tracks(project.id).filter {it.kind=="audio"&&!it.locked}.forEach {channel->
      WorkspaceAction(channel.name,active=audioTrack==channel.id){audioTrack=channel.id}
    }
+   WorkspaceText("Телесуфлёр")
+   WorkspaceField(prompter,"Текст",{prompter=it;projectSettings.edit().putString("prompter_text",it).apply()},Modifier.fillMaxWidth(),singleLine=false)
+   WorkspaceAction("Показать текст",active=prompterOn,enabled=prompter.isNotBlank()){prompterOn=!prompterOn}
+   WorkspaceSlider("Прокрутка","${prompterSpeed.roundToInt()} dp/с",prompterSpeed,5f..60f,{
+     prompterSpeed=it;projectSettings.edit().putFloat("prompter_speed",it).apply()
+   })
    WorkspaceText("Профиль предпросмотра")
    listOf(0f to "Нейтральный",.4f to "Тёплый",-.4f to "Холодный").forEach {(value,label)->
      WorkspaceAction(label,active=profile==value){profile=value}

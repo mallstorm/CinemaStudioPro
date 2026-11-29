@@ -19,7 +19,8 @@ internal fun clipParameter(settings:SharedPreferences?,id:String,key:String):Flo
 
 @androidx.annotation.OptIn(UnstableApi::class)
 internal fun clipColorEffects(settings:SharedPreferences,id:String):List<Effect> =
-    colorEffectsFromValues(CLIP_PARAMETER_DEFAULTS.keys.associateWith {clipParameter(settings,id,it)})
+    colorEffectsFromValues(CLIP_PARAMETER_DEFAULTS.keys.associateWith {clipParameter(settings,id,it)})+
+        settings.getString("lut_$id",null)?.let {listOf(readCubeLut(java.io.File(it)))}.orEmpty()
 
 @androidx.annotation.OptIn(UnstableApi::class)
 internal fun colorEffectsFromValues(values:Map<String,Float>):List<Effect> {

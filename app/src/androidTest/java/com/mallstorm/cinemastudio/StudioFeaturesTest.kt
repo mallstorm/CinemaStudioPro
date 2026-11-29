@@ -59,4 +59,35 @@ class StudioFeaturesTest {
         assertEquals(600_016_083L,rate.frameUs(14386))
         assertEquals(14386L,rate.frameAt(rate.frameUs(14386)+1))
     }
+
+    @Test fun floatMixerLimitsSummedTracksAfterRestoringHeadroom() {
+        val mixer=StudioMixerFactory().create()
+        val format=AudioProcessor.AudioFormat(48000,1,C.ENCODING_PCM_16BIT)
+        mixer.configure(format,100,0)
+        mixer.setEndTimeUs(1000)
+        repeat(4) {
+            val source=mixer.addSource(format,0)
+            val input=ByteBuffer.allocateDirect(96).order(ByteOrder.nativeOrder())
+            repeat(48){input.putShort((.8f/MIX_HEADROOM*32767).toInt().toShort())};input.flip()
+            mixer.queueInput(source,input)
+        }
+        val output=mixer.output.order(ByteOrder.nativeOrder())
+        assertTrue(output.hasRemaining())
+        assertEquals(.98f,output.short/32768f,.002f)
+        mixer.reset()
+    }
+    @Test fun abandonedExportCleanupNeverDeletesSourceFiles() {
+        ProjectStore(context).use {store->
+            val project=store.create("Экспортный журнал","Фильм")
+            val temporary=java.io.File(context.cacheDir,"interrupted-test.mp4").apply {writeText("partial")}
+            val id=store.beginExportJob(project.id,temporary)
+            val source=java.io.File(context.filesDir,"keep-source.bin").apply {writeText("source")}
+            store.beginExportJob(project.id,source)
+            assertEquals(2,store.recoverExportJobs())
+            assertFalse(temporary.exists());assertTrue(source.exists())
+            assertEquals("interrupted",store.exportJobs(project.id).single {it.id==id}.state)
+            assertEquals(0,store.recoverExportJobs())
+            source.delete()
+        }
+    }
 }

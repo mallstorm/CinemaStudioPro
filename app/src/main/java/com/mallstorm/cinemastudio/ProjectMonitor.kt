@@ -72,7 +72,7 @@ internal fun ProjectMonitor(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val callback by rememberUpdatedState(onPosition)
     val player = remember(context, composition) {
-        CompositionPlayer.Builder(context).setAudioMixerFactory(androidx.media3.transformer.DefaultAudioMixer.Factory(false,false)).setVideoGraphFactory(MultipleInputVideoGraph.Factory()).build()
+        CompositionPlayer.Builder(context).setAudioMixerFactory(StudioMixerFactory(settings)).setVideoGraphFactory(MultipleInputVideoGraph.Factory()).build()
     }
     var playing by remember(player) { mutableStateOf(false) }
     var failure by remember(player) { mutableStateOf<String?>(null) }

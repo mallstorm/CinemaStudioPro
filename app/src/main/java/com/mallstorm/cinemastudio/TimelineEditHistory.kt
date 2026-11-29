@@ -15,6 +15,7 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
     private data class Snapshot(
         val clips: List<ProjectStore.TimelineClip>,
         val colors: Map<String, List<Float>>,
+        val luts:Map<String,String?>,
     )
 
     private data class Edit(
@@ -100,7 +101,7 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
     private fun snapshot(project: String): Snapshot {
         val clips = store.timeline(project).sortedBy { it.id }
         val settings = StudioSettings.prefs(context, project)
-        return Snapshot(clips, clips.associate { it.id to clipColorValues(settings, it.id) })
+        return Snapshot(clips, clips.associate { it.id to clipColorValues(settings, it.id) },clips.associate {it.id to settings.getString("lut_${it.id}",null)})
     }
 
     private fun restore(project: String, expected: Snapshot, target: Snapshot) {
@@ -108,7 +109,7 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
             require(snapshot(project) == expected) { "Монтаж изменился. История команды устарела" }
             val previous = expected.clips.associateBy { it.id }
             val restored = target.clips.associateBy { it.id }
-            val changed = (previous.keys + restored.keys).filter { previous[it] != restored[it] }
+            val changed = (previous.keys + restored.keys).filter { previous[it] != restored[it] || expected.colors[it]!=target.colors[it] || expected.luts[it]!=target.luts[it] }
             val affectedTracks = changed.flatMap { listOfNotNull(previous[it]?.track, restored[it]?.track) }.toSet()
             val tracks = store.tracks(project).associateBy { it.id }
             require(affectedTracks.all { tracks[it]?.locked == false }) {
@@ -123,6 +124,7 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
             target.colors.forEach {(id,values)->
                 CLIP_COLOR_PARAMETERS.forEachIndexed {index,key->preferences.putFloat("${key}_$id",values[index])}
             }
+            target.luts.forEach {(id,path)->preferences.putString("lut_$id",path)}
             check(preferences.commit())
             target.clips.forEach { clip ->
                 execSQL(

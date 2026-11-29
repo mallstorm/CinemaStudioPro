@@ -87,7 +87,10 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
     val notices = remember { SnackbarHostState() }
     LaunchedEffect(store) {
         val message = try {
-            withContext(Dispatchers.IO) { store.recoverTakes().description() }
+            withContext(Dispatchers.IO) {
+                val exports=store.recoverExportJobs()
+                store.recoverTakes().description()+if(exports>0)"\nПрерванных экспортов: $exports. Временные файлы очищены" else ""
+            }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {

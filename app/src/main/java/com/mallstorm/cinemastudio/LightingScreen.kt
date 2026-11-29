@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 private val lightingNames = listOf("Ключевой", "Заполняющий", "Контровой")
 
@@ -22,6 +23,7 @@ private val lightingNames = listOf("Ключевой", "Заполняющий",
 internal fun LightingScreen(project: Project) {
     val context = LocalContext.current
     val prefs = remember(project.id) { context.getSharedPreferences("lighting_${project.id}", Context.MODE_PRIVATE) }
+    val scope=rememberCoroutineScope()
     var selected by rememberSaveable { mutableIntStateOf(0) }
 
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -88,6 +90,31 @@ internal fun LightingScreen(project: Project) {
                     note = it
                     prefs.edit().putString("note$index", it).apply()
                 }, Modifier.fillMaxWidth(), singleLine = false)
+                var host by remember {mutableStateOf(prefs.getString("host$index","").orEmpty())}
+                var universe by remember {mutableStateOf(prefs.getInt("universe$index",0).toString())}
+                var dimmer by remember {mutableStateOf(prefs.getInt("dimmer$index",1+index*2).toString())}
+                var cct by remember {mutableStateOf(prefs.getInt("cct$index",2+index*2).toString())}
+                var result by remember {mutableStateOf("")}
+                var sending by remember {mutableStateOf(false)}
+                WorkspaceHeading("Art-Net / DMX")
+                WorkspaceText("Требуется Art-Net узел и соответствующий профиль светильника. Universe от 0. CCT: 0 = 2700 K, 255 = 7500 K. Остальные DMX-каналы = 0.")
+                WorkspaceField(host,"IPv4 узла",{host=it},Modifier.fillMaxWidth())
+                WorkspaceField(universe,"Universe",{universe=it},Modifier.fillMaxWidth())
+                WorkspaceField(dimmer,"DMX мощность",{dimmer=it},Modifier.fillMaxWidth())
+                WorkspaceField(cct,"DMX температура",{cct=it},Modifier.fillMaxWidth())
+                WorkspaceAction(if(sending)"Отправка…" else "Отправить DMX",Modifier.fillMaxWidth(),enabled=!sending&&host.isNotBlank()) {
+                    sending=true
+                    scope.launch {
+                        runCatching {kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
+                            val u=universe.toInt();val d=dimmer.toInt();val t=cct.toInt()
+                            sendArtDmx(host,u,d,t,power,temperature)
+                            prefs.edit().putString("host$index",host).putInt("universe$index",u).putInt("dimmer$index",d).putInt("cct$index",t).commit()
+                        }}.onSuccess {result="UDP-пакет отправлен. Подтверждение от светильника протоколом не предусмотрено"}
+                            .onFailure {result=it.message ?: "Ошибка отправки"}
+                        sending=false
+                    }
+                }
+                if(result.isNotEmpty())WorkspaceText(result)
             }
         }
     }

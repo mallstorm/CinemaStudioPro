@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 private data class MixerChannel(val gain: Float, val mute: Boolean, val solo: Boolean)
 
@@ -129,6 +130,28 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project) {
     }
     var selected by rememberSaveable {mutableStateOf(clips.firstOrNull()?.first?.id)}
     val current=clips.firstOrNull {it.first.id==selected} ?: clips.firstOrNull()
+    var lutError by remember {mutableStateOf("")}
+    var lutVersion by remember {mutableIntStateOf(0)}
+    val lutScope=rememberCoroutineScope()
+    val lutPicker=androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) {uri->
+        val clip=current?.first
+        if(uri!=null && clip!=null) lutScope.launch {
+            runCatching {kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
+                val directory=java.io.File(store.context.filesDir,"projects/${project.id}/luts").apply {mkdirs()}
+                val file=java.io.File(directory,"${java.util.UUID.randomUUID()}.cube")
+                try {
+                    store.context.contentResolver.openInputStream(uri).use {input->
+                        requireNotNull(input);file.outputStream().use {output->
+                            val buffer=ByteArray(16384);var total=0
+                            while(true){val n=input.read(buffer);if(n<0)break;total+=n;require(total<=8_000_000){"LUT больше 8 МБ"};output.write(buffer,0,n)}
+                        }
+                    }
+                    readCubeLut(file)
+                    store.setClipLut(clip.id,file.absolutePath)
+                } catch(error:Exception){file.delete();throw error}
+            }}.onSuccess {lutVersion++;lutError=""}.onFailure {lutError=it.message ?: "Ошибка LUT"}
+        }
+    }
     val controls=listOf("exposure" to "Экспозиция, EV","contrast" to "Контраст","shadows" to "Тени",
         "highlights" to "Светлые области","temperature" to "Температура","tint" to "Оттенок","saturation" to "Насыщенность")
     Row(Modifier.fillMaxSize(),horizontalArrangement=Arrangement.spacedBy(7.dp)) {
@@ -148,7 +171,8 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project) {
                 CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->put(key,prefs.getFloat("${key}_${clip.id}",default))}
             }}
             var before by remember {mutableStateOf(false)}
-            val effects=remember(values.toMap(),before){if(before) emptyList() else colorEffectsFromValues(values.toMap())}
+            val effects=remember(values.toMap(),before,lutVersion){if(before) emptyList() else colorEffectsFromValues(values.toMap())+
+                prefs.getString("lut_${clip.id}",null)?.let {listOf(readCubeLut(java.io.File(it)))}.orEmpty()}
             WorkspacePanel(Modifier.weight(1f).fillMaxHeight()) {
                 WorkspaceHeading(current.second,if(before)"До" else "После")
                 ClipMonitor(MonitorSource(clip.path,clip.offset,clip.duration),Modifier.weight(1f).fillMaxWidth(),effects=effects)
@@ -168,10 +192,14 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project) {
                     store.setClipParameters(clip.id,reset)
                     values.putAll(reset)
                 }
+                WorkspaceAction("Импорт LUT .cube",Modifier.fillMaxWidth()){lutPicker.launch(arrayOf("*/*"))}
+                WorkspaceAction("Убрать LUT",Modifier.fillMaxWidth(),enabled=prefs.getString("lut_${clip.id}",null)!=null){store.setClipLut(clip.id,null);lutVersion++}
+                if(lutError.isNotEmpty()) WorkspaceText(lutError,color=CinemaPalette.Danger)
                 WorkspaceHeading("Копировать цвет")
                 clips.filter {it.first.id!=clip.id}.forEach {(other,name)->
                     WorkspaceAction("$name · ${cinemaTimeUs(other.start)}",Modifier.fillMaxWidth()){
                         store.setClipParameters(other.id,(controls.map {it.first}+"brightness").associateWith {values.getValue(it)})
+                        store.setClipLut(other.id,prefs.getString("lut_${clip.id}",null))
                     }
                 }
             }

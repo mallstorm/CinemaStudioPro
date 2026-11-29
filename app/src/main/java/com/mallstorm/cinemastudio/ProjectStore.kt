@@ -211,7 +211,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
         require(before.fadeOut == 0L && after.fadeIn == 0L) {
             "На стыке есть Fade. Сначала уберите затухания на стыке"
         }
-        require(clipColorValues(settings, before.id) == clipColorValues(settings, after.id)) {
+        require(clipColorValues(settings, before.id) == clipColorValues(settings, after.id) && settings.getString("lut_${before.id}",null)==settings.getString("lut_${after.id}",null)) {
             "Цветокоррекция частей различается"
         }
         require(after.duration <= before.sourceDuration - before.offset - before.duration) {

@@ -61,7 +61,7 @@ class ControlProjectTest {
         lateinit var transformer: Transformer
         instrumentation.runOnMainSync {
             DebugTraceUtil.enableTracing = true
-            transformer = Transformer.Builder(context)
+            transformer = Transformer.Builder(context).setAudioMixerFactory(StudioMixerFactory())
                 .setMaxDelayBetweenMuxerSamplesMs(EXPORT_SAMPLE_TIMEOUT_MS)
                 .setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC)
                 .addListener(object : Transformer.Listener {
@@ -137,7 +137,7 @@ class ControlProjectTest {
             }
         }, Handler(frames.looper))
         instrumentation.runOnMainSync {
-            player = CompositionPlayer.Builder(context).setVideoGraphFactory(MultipleInputVideoGraph.Factory()).build()
+            player = CompositionPlayer.Builder(context).setAudioMixerFactory(StudioMixerFactory()).setVideoGraphFactory(MultipleInputVideoGraph.Factory()).build()
             player.addListener(object : Player.Listener {
                 override fun onPlayerError(failure: PlaybackException) {
                     error.set(failure)

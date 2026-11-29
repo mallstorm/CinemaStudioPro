@@ -40,7 +40,7 @@ class ExportRangeTest {
                     .setEnableFallback(false)
                     .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(profile.bitrate).build())
                     .build()
-                transformer = Transformer.Builder(context).setEncoderFactory(encoder)
+                transformer = Transformer.Builder(context).setAudioMixerFactory(StudioMixerFactory()).setEncoderFactory(encoder)
                     .setMaxDelayBetweenMuxerSamplesMs(EXPORT_SAMPLE_TIMEOUT_MS)
                     .setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC)
                     .addListener(object : Transformer.Listener {

@@ -9,12 +9,14 @@ import kotlin.math.roundToInt
 
 internal enum class CanvasFormat(val label: String, val aspect: Double) {
     WIDE("16:9", 16.0 / 9),
-    CINEMA("2,39:1", 1920.0 / 804);
+    CINEMA("2,39:1", 1920.0 / 804),
+    PORTRAIT("9:16",9.0/16);
 
     fun size(preset: Int): FrameSize {
         require(preset == 720 || preset == 1080)
         return when (this) {
             WIDE -> FrameSize(preset * 16 / 9, preset)
+            PORTRAIT -> FrameSize(preset,preset*16/9)
             CINEMA -> if (preset == 1080) FrameSize(1920, 804) else FrameSize(1280, 536)
         }
     }

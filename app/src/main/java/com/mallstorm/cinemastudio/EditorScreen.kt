@@ -63,6 +63,7 @@ internal fun EditorScreen(
         workspace.registerOnSharedPreferenceChangeListener(listener)
         onDispose {workspace.unregisterOnSharedPreferenceChangeListener(listener)}
     }
+    var voiceDialog by remember {mutableStateOf(false)}
     var titleDialog by remember {mutableStateOf(false)}
     var focusCursor by remember {mutableIntStateOf(0)}
     var snapping by remember {mutableStateOf(workspace.getBoolean("snap",true))}
@@ -119,6 +120,9 @@ internal fun EditorScreen(
         }
     }
 
+    if(voiceDialog) VoiceoverDialog(store,project,cursor,{voiceDialog=false}) {id->
+        voiceDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status="Озвучка добавлена"
+    }
     if(titleDialog) TitleDialog(store,project,cursor,{titleDialog=false}) {id->
         titleDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status="Титр добавлен"
     }
@@ -167,6 +171,7 @@ internal fun EditorScreen(
             }
             WorkspaceAction(if (importing) "Импорт…" else "Импорт", Modifier.fillMaxWidth(), icon = "folder",
                 enabled = !importing) { importDialog = true }
+            WorkspaceAction("Озвучка",Modifier.fillMaxWidth(),icon="audio"){voiceDialog=true}
             WorkspaceAction("Титр",Modifier.fillMaxWidth(),icon="grid"){titleDialog=true}
             WorkspaceAction("Привязка",Modifier.fillMaxWidth(),active=snapping){
                 snapping=!snapping;workspace.edit().putBoolean("snap",snapping).apply()
