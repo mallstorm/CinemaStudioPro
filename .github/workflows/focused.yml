@@ -1,0 +1,41 @@
+name: Camera and recovery regression
+on:
+  push:
+    branches: [ui/cinema-workspaces]
+jobs:
+  regression:
+    if: "contains(github.event.head_commit.message, '[focused ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Check record, orientation, migrations and journals
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back emulated
+          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mallstorm.cinemastudio.CameraRecordingTest,com.mallstorm.cinemastudio.PortraitCaptureTest,com.mallstorm.cinemastudio.StudioFeaturesTest
+      - name: Save regression results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CinemaStudioPro-camera-recovery-results
+          path: |
+            app/build/reports/tests/
+            app/build/reports/androidTests/
+            app/build/outputs/androidTest-results/

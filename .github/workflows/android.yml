@@ -5,6 +5,7 @@ on:
     branches: [main, ui/cinema-workspaces]
 jobs:
   build:
+    if: "!contains(github.event.head_commit.message, '[focused ci]')"
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

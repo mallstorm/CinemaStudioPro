@@ -107,8 +107,20 @@ internal fun LightingScreen(project: Project) {
                     scope.launch {
                         runCatching {kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
                             val u=universe.toInt();val d=dimmer.toInt();val t=cct.toInt()
-                            sendArtDmx(host,u,d,t,power,temperature)
-                            prefs.edit().putString("host$index",host).putInt("universe$index",u).putInt("dimmer$index",d).putInt("cct$index",t).commit()
+                            require(d in 1..512 && t in 1..512 && d!=t){uiText(R.string.ui_de0541c8800a)}
+                            check(prefs.edit().putString("host$index",host.trim()).putInt("universe$index",u).putInt("dimmer$index",d).putInt("cct$index",t).commit())
+                            val levels=ByteArray(512)
+                            val used=mutableSetOf<Int>()
+                            repeat(3){lamp->
+                                if(prefs.getString("host$lamp","")==host.trim() && prefs.getInt("universe$lamp",0)==u) {
+                                    val dim=prefs.getInt("dimmer$lamp",1+lamp*2)
+                                    val temp=prefs.getInt("cct$lamp",2+lamp*2)
+                                    require(dim in 1..512 && temp in 1..512 && used.add(dim)&&used.add(temp)){uiText(R.string.ui_99bd3c0a5ff4)}
+                                    levels[dim-1]=(prefs.getInt("power$lamp",50).coerceIn(0,100)*2.55f).roundToInt().toByte()
+                                    levels[temp-1]=((prefs.getInt("temp$lamp",5600).coerceIn(2700,7500)-2700)/4800f*255).roundToInt().toByte()
+                                }
+                            }
+                            sendArtDmx(host,u,levels)
                         }}.onSuccess {result=uiText(R.string.ui_cfb27f57bf79)}
                             .onFailure {result=it.message ?: uiText(R.string.ui_0d848870cfe6)}
                         sending=false

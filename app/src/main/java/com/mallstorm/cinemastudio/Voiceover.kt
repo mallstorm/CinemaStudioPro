@@ -37,8 +37,10 @@ internal class VoiceoverSession(private val store:ProjectStore,private val proje
         voiceScope.launch {
             var recorder:AudioRecord?=null
             val file=store.newTake(project.id).let {File(it.parentFile,it.nameWithoutExtension+".wav")}
-            var registered=false
+            PcmSessions.active.add(file.nameWithoutExtension)
+            var reservation:PendingPcm?=null
             val outcome=runCatching {
+                reservation=store.reservePcm(project.id,file,cursor)
                 val minimum=AudioRecord.getMinBufferSize(48000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT)
                 require(minimum>0){uiText(R.string.ui_bfbd33f6568e)}
                 require(file.parentFile!!.usableSpace>128L*1024*1024){uiText(R.string.ui_ea9a7d58ba19)}
@@ -58,28 +60,19 @@ internal class VoiceoverSession(private val store:ProjectStore,private val proje
                         bytes.clear();var peak=0f
                         repeat(n){bytes.putShort(samples[it]);peak=maxOf(peak,abs(samples[it]/32768f))}
                         output.write(bytes.array(),0,n*2);count+=n*2;level=peak;elapsedUs=count*1_000_000/96000
-                        if(file.parentFile!!.usableSpace<64L*1024*1024 || count>=Int.MAX_VALUE-44)running.set(false)
+                        if(file.parentFile!!.usableSpace<64L*1024*1024 || count>=2_000_000_000L)running.set(false)
                     }
                     audio.stop()
                     require(count>9600){uiText(R.string.ui_7534fa66f712)}
-                    val header=ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
-                    header.put("RIFF".toByteArray()).putInt(count.toInt()+36).put("WAVEfmt ".toByteArray())
-                        .putInt(16).putShort(1).putShort(1).putInt(48000).putInt(96000).putShort(2).putShort(16)
-                        .put("data".toByteArray()).putInt(count.toInt())
-                    output.seek(0);output.write(header.array());output.fd.sync()
                 }
-                val take=store.register(project.id,file,null,"audio")
-                registered=true
-                store.projectCommand(project.id,null) {
-                    var track=store.tracks(project.id).firstOrNull {it.kind=="audio"&&!it.locked&&intervalIsFree(it.id,cursor,take.durationUs)}
-                    if(track==null){store.addTrack(project.id,uiText(R.string.ui_2a5a360bba66),"audio");track=store.tracks(project.id).last {it.kind=="audio"&&!it.locked}}
-                    execSQL("INSERT INTO clip(id,source,track,start,duration) VALUES(?,?,?,?,?)",arrayOf(take.id,take.id,track.id,cursor,take.durationUs))
-                    take.id
-                }
-                take.id
+                store.finishPcm(requireNotNull(reservation))
             }
-            recorder?.let {runCatching {it.stop()};it.release()}
-            if(outcome.isFailure && !registered)file.delete()
+            recorder?.let {runCatching {it.stop()};runCatching {it.release()}}
+            if(outcome.isFailure && file.length()<=9644) {
+                file.delete()
+                runCatching {store.writableDatabase.execSQL("DELETE FROM pending_pcm WHERE id=?",arrayOf(file.nameWithoutExtension))}
+            }
+            PcmSessions.active.remove(file.nameWithoutExtension)
             running.set(false);level=0f
             withContext(Dispatchers.Main){result(outcome)}
         }

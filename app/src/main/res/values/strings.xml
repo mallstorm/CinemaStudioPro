@@ -404,4 +404,11 @@
     <string name="ui_55eb6c94e3d1">Не удалось сохранить параметры клипа</string>
     <string name="ui_6dfa55e6b7ec">Декодер звука не отвечает</string>
     <string name="ui_79981c696296">Не удалось собрать фон проекта</string>
+    <string name="ui_98e9a63e0177">PCM-запись слишком короткая или повреждена</string>
+    <string name="ui_c548a3dcc6f4">\nВосстановлено озвучек: %1$s</string>
+    <string name="ui_18b5d6956dae">Вертикальная съёмка 9:16</string>
+    <string name="ui_391962b9cba0">Узел не подтвердил DMX-выход выбранного universe. Пакет управления не отправлен</string>
+    <string name="ui_73fb03046f76">Укажите IPv4-адрес Art-Net узла</string>
+    <string name="ui_99bd3c0a5ff4">DMX-каналы источников пересекаются</string>
+    <string name="ui_de0541c8800a">Укажите разные DMX-каналы 1–512</string>
 </resources>

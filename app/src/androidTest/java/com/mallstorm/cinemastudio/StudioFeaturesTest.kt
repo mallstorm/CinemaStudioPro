@@ -120,10 +120,10 @@ class StudioFeaturesTest {
             db.execSQL("CREATE TABLE pending_take(id TEXT PRIMARY KEY,project TEXT,path TEXT,videoTrack TEXT,atUs INTEGER)")
             db.execSQL("INSERT INTO project VALUES('p','Старый проект','Фильм')")
             db.execSQL("INSERT INTO track(id,project,name,kind) VALUES('t','p','План','video')")
-            ProjectStore(context).use {it.onUpgrade(db,4,6)}
+            ProjectStore(context).use {it.onUpgrade(db,4,7)}
             db.rawQuery("SELECT name FROM project WHERE id='p'",null).use {assertTrue(it.moveToFirst());assertEquals("Старый проект",it.getString(0))}
             db.rawQuery("SELECT hidden,sortIndex FROM track WHERE id='t'",null).use {assertTrue(it.moveToFirst());assertEquals(0,it.getInt(0));assertEquals(0,it.getInt(1))}
-            listOf("scene","take_info","studio_setting","export_job","marker").forEach {table->
+            listOf("scene","take_info","studio_setting","export_job","marker","pending_pcm").forEach {table->
                 db.rawQuery("SELECT name FROM sqlite_master WHERE type='table' AND name=?",arrayOf(table)).use {assertTrue(it.moveToFirst())}
             }
         } finally {db.close()}
@@ -143,5 +143,36 @@ class StudioFeaturesTest {
             file.writeText(rows.replace("DOMAIN_MAX 1 1 1","DOMAIN_MAX 2 2 2"));file.setLastModified(System.currentTimeMillis()+2000)
             assertThrows(IllegalArgumentException::class.java){readCubeLut(file)}
         } finally {file.delete()}
+    }
+
+    @Test fun interruptedPcmRestoresWaveHeaderAndPlacesOnlyOnce() {
+        ProjectStore(context).use {store->
+            val project=store.create("Восстановление озвучки","Шоу")
+            val file=store.newTake(project.id).let {java.io.File(it.parentFile,it.nameWithoutExtension+".wav")}
+            val pending=store.reservePcm(project.id,file,2_000_000)
+            file.writeBytes(ByteArray(44+96000))
+            PcmSessions.active.add(pending.id)
+            assertEquals(0,store.recoverPcm())
+            PcmSessions.active.remove(pending.id)
+            assertEquals(1,store.recoverPcm())
+            assertEquals(0,store.recoverPcm())
+            val clip=store.timeline(project.id).single()
+            assertEquals(2_000_000L,clip.start)
+            assertEquals(1_000_000L,clip.duration)
+            assertEquals("RIFF",file.inputStream().use {val header=ByteArray(4);it.read(header);String(header)})
+            assertEquals(1,store.takes(project.id).size)
+        }
+    }
+
+    @Test fun snappingUsesBothEdgesAndExcludesLinkedPartners() {
+        ProjectStore(context).use {store->
+            val project=store.create("Магнитные края","Фильм")
+            val pending=store.reserveTake(project.id,TakeDestination(store.videoTracks(project.id).first().first))
+            createTestRecording(context,pending.file)
+            val take=requireNotNull(store.finishTake(pending).take)
+            store.addMarker(project.id,12_000_000,"Конец")
+            assertEquals(7_000_000L,store.snapPlacement(project.id,7_010_000,5_000_000,30_000_000,take.id,40_000))
+            assertEquals(5_985_000L,store.snapTime(project.id,5_985_000,30_000_000,take.id,40_000))
+        }
     }
 }

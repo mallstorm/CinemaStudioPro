@@ -21,7 +21,7 @@ internal fun SoundScreen(store: ProjectStore, project: Project) {
     val context = LocalContext.current
     val prefs = remember(project.id) { StudioSettings.prefs(context, project.id) }
     val tracks = remember(project.id) { store.tracks(project.id).filter { it.kind == "audio" || it.kind == "video" } }
-    val activeTracks = remember(project.id) { store.timeline(project.id).map { it.track }.toSet() }
+    val activeTracks = remember(project.id) { store.timeline(project.id).filter {clip->tracks.any {it.id==clip.track && (it.kind=="audio" || clip.embeddedAudio)}}.map {it.track}.toSet() }
     var showAll by rememberSaveable { mutableStateOf(true) }
     var selectedId by rememberSaveable { mutableStateOf(tracks.firstOrNull { it.kind == "audio" }?.id ?: tracks.firstOrNull()?.id) }
     val visibleTracks = tracks.filter { showAll || it.id in activeTracks }

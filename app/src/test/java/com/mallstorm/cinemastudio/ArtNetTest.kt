@@ -15,4 +15,18 @@ class ArtNetTest {
         assertEquals(127,packet[18].toInt());assertEquals(-1,packet.last().toInt())
         assertThrows(IllegalArgumentException::class.java){artDmx(32768,levels)}
     }
+
+    @Test fun targetedPollAndReplyCheckTheActualOutputSubscription() {
+        val poll=artPoll(0x1234)
+        assertEquals(22,poll.size);assertEquals(0x20,poll[9].toInt());assertEquals(0x20,poll[12].toInt())
+        assertEquals(0x12,poll[14].toInt());assertEquals(0x34,poll[15].toInt())
+        val reply=ByteArray(207)
+        "Art-Net\u0000".toByteArray().copyInto(reply)
+        reply[9]=0x21;reply[18]=0x12;reply[19]=3;reply[174]=0x80.toByte();reply[190]=4
+        assertTrue(subscribesArtDmx(reply,reply.size,0x1234))
+        assertFalse(subscribesArtDmx(reply,reply.size,0x1235))
+        reply[182]=1
+        assertFalse(subscribesArtDmx(reply,reply.size,0x1234))
+        assertFalse(subscribesArtDmx(reply,20,0x1234))
+    }
 }

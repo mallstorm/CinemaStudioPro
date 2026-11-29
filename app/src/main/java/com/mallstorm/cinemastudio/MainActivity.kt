@@ -91,7 +91,8 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
         val message = try {
             withContext(Dispatchers.IO) {
                 val exports=store.recoverExportJobs()
-                store.recoverTakes().description()+if(exports>0)uiText(R.string.ui_c10cac02400a ,exports) else ""
+                val voices=store.recoverPcm()
+                store.recoverTakes().description()+(if(voices>0)uiText(R.string.ui_c548a3dcc6f4 ,voices) else "")+if(exports>0)uiText(R.string.ui_c10cac02400a ,exports) else ""
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -106,6 +107,21 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
         section = StudioSection.Camera
     }
     val project = projects.firstOrNull { it.id == projectId }
+    val activity=androidx.activity.compose.LocalActivity.current
+    val projectSettings=remember(projectId){projectId?.let {StudioSettings.prefs(store.context,it)}}
+    var portraitCapture by remember(projectId){mutableStateOf(projectSettings?.getBoolean("capture_portrait",false)==true)}
+    DisposableEffect(projectSettings) {
+        val listener=android.content.SharedPreferences.OnSharedPreferenceChangeListener {prefs,key->
+            if(key=="capture_portrait")portraitCapture=prefs.getBoolean("capture_portrait",false)
+        }
+        projectSettings?.registerOnSharedPreferenceChangeListener(listener)
+        onDispose {projectSettings?.unregisterOnSharedPreferenceChangeListener(listener)}
+    }
+    LaunchedEffect(section,portraitCapture) {
+        val orientation=if(section==StudioSection.Camera && portraitCapture)android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+            else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        if(activity?.requestedOrientation!=orientation)activity?.requestedOrientation=orientation
+    }
     fun openProject(id: String) {
         projectId = id
         mediaId = null

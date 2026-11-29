@@ -73,6 +73,7 @@ private data class CameraReadings(val iso:Int?,val exposureNs:Long?,val frameNs:
  val aeLocked:Boolean?=null,val wbLocked:Boolean?=null,val wbMode:Int?=null,val focus:Float?=null)
 
 @androidx.annotation.OptIn(ExperimentalCamera2Interop::class)
+@kotlin.OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun CameraScreen(
  store:ProjectStore, project:Project, cursorUs:Long?, preferredTrack:String?,
@@ -393,12 +394,15 @@ internal fun CameraScreen(
  val resolutionLabel=profileSize?.let { "${it.width}×${it.height}" } ?: uiText(R.string.ui_d541bc04bcf7)
  val expState=boundCamera?.cameraInfo?.exposureState
  BoxWithConstraints(Modifier.fillMaxSize()) {
- val railWidth=maxWidth*0.053f
- val tileHeight=maxHeight*0.113f
- val captureBottomPadding=maxHeight*0.065f
- val controlWidth=maxWidth*0.245f
- Row(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(start=7.dp,end=6.dp,top=5.dp,bottom=10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
- Column(Modifier.width(railWidth).fillMaxHeight(),verticalArrangement=Arrangement.spacedBy(4.dp)){
+ val portrait=maxHeight>maxWidth
+ val cameraHeight=if(portrait)(maxHeight-26.dp)*.64f else maxHeight-15.dp
+ val controlsHeight=if(portrait)(maxHeight-26.dp)*.36f else maxHeight-15.dp
+ val railWidth=if(portrait)48.dp else maxWidth*0.053f
+ val tileHeight=if(portrait)maxHeight*.08f else maxHeight*.113f
+ val captureBottomPadding=if(portrait)0.dp else maxHeight*.065f
+ val controlWidth=if(portrait)maxWidth-13.dp else maxWidth*.245f
+ FlowRow(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(start=7.dp,end=6.dp,top=5.dp,bottom=10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+ Column(Modifier.width(railWidth).height(cameraHeight),verticalArrangement=Arrangement.spacedBy(4.dp)){
   CinemaTool("camera",Modifier.fillMaxWidth().height(tileHeight),front,!busy&&canSwitch,
     label=uiText(R.string.ui_e8c1f2520aa8)){cameraId=null;front=!front;manual=ManualCameraSettings();focusPoint=null}
   CameraTile(qLabel+"\n"+resolutionLabel,actualQuality!=null,!busy&&available.size>1,tileHeight){
@@ -406,7 +410,7 @@ internal fun CameraScreen(
   }
   val measuredFps=readings?.frameNs?.takeIf {it>0}?.let {(1_000_000_000.0/it).roundToInt()}
   CameraTile("${measuredFps ?: "—"}\nFPS",true,!busy,tileHeight){targetFps=when(targetFps){24->25;25->30;30->60;else->24}}
-  CameraTile(if(canvasFormat==CanvasFormat.CINEMA)"2,39:1" else "16:9",true,!busy,tileHeight){
+  CameraTile(canvasFormat.label,true,!busy,tileHeight){
     canvasFormat=if(canvasFormat==CanvasFormat.CINEMA)CanvasFormat.WIDE else CanvasFormat.CINEMA
     projectSettings.edit().putString("export_canvas",canvasFormat.name).apply()
   }
@@ -414,7 +418,7 @@ internal fun CameraScreen(
   CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true,label=uiText(R.string.ui_826af7917a84)){toolsOpen=true}
   CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),histogram,true,label=uiText(R.string.ui_9593ff4ab956)){histogram=true}
  }
- Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(Color.Black)){
+ Box(Modifier.weight(1f).height(cameraHeight).clip(RoundedCornerShape(5.dp)).background(Color.Black)){
   AndroidView(factory={view},modifier=Modifier.fillMaxSize(),update={preview->
    val matrix=android.graphics.ColorMatrix(floatArrayOf(1+profile*.25f,0f,0f,0f,0f,0f,1f,0f,0f,0f,
       0f,0f,1-profile*.25f,0f,0f,0f,0f,0f,1f,0f))
@@ -428,6 +432,9 @@ internal fun CameraScreen(
    if(grid)for(i in 1..2){val x=size.width*i/3;val y=size.height*i/3;drawLine(Color.White.copy(alpha=.35f),Offset(x,0f),Offset(x,size.height));drawLine(Color.White.copy(alpha=.35f),Offset(0f,y),Offset(size.width,y))}
    val aspect=canvasFormat.aspect.toFloat()
    val matte=((size.height-size.width/aspect)/2).coerceAtLeast(0f)
+   val sideMatte=((size.width-size.height*aspect)/2).coerceAtLeast(0f)
+   drawRect(Color.Black.copy(alpha=.6f),Offset.Zero,androidx.compose.ui.geometry.Size(sideMatte,size.height))
+   drawRect(Color.Black.copy(alpha=.6f),Offset(size.width-sideMatte,0f),androidx.compose.ui.geometry.Size(sideMatte,size.height))
    drawRect(Color.Black.copy(alpha=.6f),Offset.Zero,androidx.compose.ui.geometry.Size(size.width,matte))
    drawRect(Color.Black.copy(alpha=.6f),Offset(0f,size.height-matte),androidx.compose.ui.geometry.Size(size.width,matte))
    if(safeZones) drawRect(Color.White.copy(alpha=.45f),Offset(size.width*.05f,size.height*.05f),
@@ -458,7 +465,7 @@ internal fun CameraScreen(
    CinemaPill("clock",if(elapsed>0&&recording!=null&&bytesRecorded>0)formatCinemaTime((free*1073741824.0*elapsed/bytesRecorded).toLong()) else "—:—:—")
   }
  }
- Column(Modifier.width(controlWidth).fillMaxHeight().clip(CinemaPalette.Shape)
+ Column(Modifier.width(controlWidth).height(controlsHeight).clip(CinemaPalette.Shape)
    .background(panel).border(1.dp,CinemaPalette.Border,CinemaPalette.Shape).padding(5.dp),
    verticalArrangement=Arrangement.spacedBy(5.dp)){
   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)){
@@ -532,6 +539,12 @@ internal fun CameraScreen(
    }
    WorkspaceText(uiText(R.string.ui_ac9b1450af7a))
    cameras.forEach {(id,label)->WorkspaceAction(label,Modifier.fillMaxWidth(),active=limits?.id==id,enabled=!busy){cameraId=id;manual=ManualCameraSettings()}}
+   WorkspaceAction(uiText(R.string.ui_18b5d6956dae),active=projectSettings.getBoolean("capture_portrait",false),enabled=!busy) {
+     val next=!projectSettings.getBoolean("capture_portrait",false)
+     canvasFormat=if(next)CanvasFormat.PORTRAIT else CanvasFormat.WIDE
+     projectSettings.edit().putBoolean("capture_portrait",next).putString("export_canvas",canvasFormat.name).apply()
+     toolsOpen=false
+   }
    WorkspaceText(uiText(R.string.ui_0603c03c657f ,targetFps))
    WorkspaceText(uiText(R.string.ui_62d588f3796d)+limits?.fps?.joinToString().orEmpty())
    limits?.range(targetFps)?.takeIf {it.lower!=targetFps||it.upper!=targetFps}?.let {

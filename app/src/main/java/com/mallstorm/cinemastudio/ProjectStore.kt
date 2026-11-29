@@ -11,7 +11,7 @@ import java.util.UUID
 
 data class Project(val id:String,val name:String,val mode:String)
 data class Take(val id:String,val path:String,val durationUs:Long)
-class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studio.db",null,6) {
+class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studio.db",null,7) {
  private val editHistory by lazy { TimelineEditHistory(this, context) }
 
  internal fun historyState(project: String) = editHistory.state(project)
@@ -25,6 +25,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   createPendingTable(db)
   createStudioFeatures(db)
   createMarkers(db)
+  createPcmJournal(db)
  }
  override fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int) {
   if(oldVersion<2) db.execSQL("ALTER TABLE clip ADD COLUMN offset INTEGER NOT NULL DEFAULT 0")
@@ -41,6 +42,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   }
   if(oldVersion<5) createStudioFeatures(db)
   if(oldVersion<6) createMarkers(db)
+  if(oldVersion<7) createPcmJournal(db)
  }
 
  private fun createPendingTable(db:SQLiteDatabase) {
@@ -126,7 +128,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
    require(formats.isNotEmpty()) {uiText(R.string.ui_d07eb579beda)}
    val codecs=android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS)
    formats.forEach {(index,format)->
-    require(codecs.findDecoderForFormat(format)!=null) {uiText(R.string.ui_27971803e0d0 ,format.getString(MediaFormat.KEY_MIME))}
+    require(format.getString(MediaFormat.KEY_MIME)=="audio/raw" || codecs.findDecoderForFormat(format)!=null) {uiText(R.string.ui_27971803e0d0 ,format.getString(MediaFormat.KEY_MIME))}
     extractor.selectTrack(index)
     require(extractor.readSampleData(java.nio.ByteBuffer.allocate(if(format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE).coerceIn(8*1024*1024,64*1024*1024) else 8*1024*1024),0)>0) {uiText(R.string.ui_c5d2180601c9)}
     extractor.unselectTrack(index)

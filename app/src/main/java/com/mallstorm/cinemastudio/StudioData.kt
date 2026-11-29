@@ -57,10 +57,14 @@ internal fun ProjectStore.moveTrack(project:String,id:String,delta:Int)=writable
 internal fun ProjectStore.hideTrack(id:String,hidden:Boolean) {
     writableDatabase.execSQL("UPDATE track SET hidden=? WHERE id=? AND kind IN ('video','graphic')",arrayOf(if(hidden)1 else 0,id))
 }
-internal fun ProjectStore.snapTime(project:String,time:Long,cursor:Long,except:String?,tolerance:Long):Long {
-    val edges=timeline(project).filter {it.id!=except}.flatMap {listOf(it.start,it.start+it.duration)}+cursor
-    return edges.minByOrNull {kotlin.math.abs(it-time)}?.takeIf {kotlin.math.abs(it-time)<=tolerance} ?: time
+private fun ProjectStore.snapEdges(project:String,cursor:Long,except:String?):List<Long> {
+    val clips=timeline(project)
+    val link=clips.firstOrNull {it.id==except}?.linkGroup
+    return clips.filter {it.id!=except && (link==null || it.linkGroup!=link)}.flatMap {listOf(it.start,it.start+it.duration)}+
+        cursor+markers(project).map {it.timeUs}
 }
+internal fun ProjectStore.snapTime(project:String,time:Long,cursor:Long,except:String?,tolerance:Long):Long =
+    snapEdges(project,cursor,except).minByOrNull {kotlin.math.abs(it-time)}?.takeIf {kotlin.math.abs(it-time)<=tolerance} ?: time
 
 internal fun ProjectStore.closeGap(project:String,cursor:Long):Long {
     var result=cursor
@@ -78,4 +82,11 @@ internal fun ProjectStore.closeGap(project:String,cursor:Long):Long {
         null
     }
     return result
+}
+
+internal fun ProjectStore.snapPlacement(project:String,start:Long,duration:Long,cursor:Long,except:String?,tolerance:Long):Long {
+    val end=Math.addExact(start,duration)
+    val delta=snapEdges(project,cursor,except).flatMap {listOf(it-start,it-end)}
+        .filter {start+it>=0 && kotlin.math.abs(it)<=tolerance}.minByOrNull {kotlin.math.abs(it)}
+    return start+(delta ?: 0L)
 }

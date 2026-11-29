@@ -216,7 +216,7 @@ private fun readTakeStreams(file: File): TakeStreams? {
             if (!hasTakeSample(file, index)) continue
             val duration = format.getLong(MediaFormat.KEY_DURATION)
             val stream=org.json.JSONObject().put("mime",mime).put("durationUs",duration)
-            listOf(MediaFormat.KEY_WIDTH,MediaFormat.KEY_HEIGHT,MediaFormat.KEY_FRAME_RATE,MediaFormat.KEY_SAMPLE_RATE,
+            listOf(MediaFormat.KEY_ROTATION,MediaFormat.KEY_WIDTH,MediaFormat.KEY_HEIGHT,MediaFormat.KEY_FRAME_RATE,MediaFormat.KEY_SAMPLE_RATE,
                 MediaFormat.KEY_CHANNEL_COUNT,MediaFormat.KEY_BIT_RATE).forEach {key->
                 if(format.containsKey(key))runCatching {stream.put(key,format.getInteger(key))}
             }

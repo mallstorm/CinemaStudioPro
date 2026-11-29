@@ -58,7 +58,7 @@ internal fun EditorScreen(
     var parameterVersion by remember {mutableIntStateOf(0)}
     DisposableEffect(workspace) {
         val listener=android.content.SharedPreferences.OnSharedPreferenceChangeListener {_,key->
-            if(CLIP_PARAMETER_DEFAULTS.keys.any {key?.startsWith(it+"_")==true}) parameterVersion++
+            if(key?.startsWith("lut_")==true || CLIP_PARAMETER_DEFAULTS.keys.any {key?.startsWith(it+"_")==true}) parameterVersion++
         }
         workspace.registerOnSharedPreferenceChangeListener(listener)
         onDispose {workspace.unregisterOnSharedPreferenceChangeListener(listener)}
@@ -301,7 +301,7 @@ internal fun EditorScreen(
                     onGesture={item,delta,edge->
                         runCatching {
                             val start=when(edge){1->(item.start+delta).coerceIn((item.start-item.offset).coerceAtLeast(0),item.start+item.duration-1);2->item.start;else->(item.start+delta).coerceAtLeast(0)}
-                            val aligned=if(snapping)store.snapTime(project.id,start,cursor,item.id,40_000) else start
+                            val aligned=if(snapping && edge==0)store.snapPlacement(project.id,start,item.duration,cursor,item.id,40_000) else start
                             val shift=start-item.start
                             val offset=if(edge==1)item.offset+shift else item.offset
                             val duration=when(edge){1->item.duration-shift;2->(item.duration+delta).coerceAtLeast(1);else->item.duration}
@@ -317,7 +317,7 @@ internal fun EditorScreen(
         if (inspector && clip != null && track != null) {
             key(clip) {
                 ClipInspector(store,project,clip, track, tracks, Modifier.weight(.48f).fillMaxHeight()) { target, start, offset, duration, duplicate, fadeIn, fadeOut ->
-                    val aligned=if(snapping) store.snapTime(project.id,start,cursor,clip.id,40_000) else start
+                    val aligned=if(snapping) store.snapPlacement(project.id,start,duration,cursor,clip.id,40_000) else start
                     val id = store.editClip(clip.id, target, aligned, offset, duration, duplicate, fadeIn, fadeOut)
                     clips = store.timeline(project.id)
                     selected = id
