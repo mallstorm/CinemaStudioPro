@@ -93,6 +93,7 @@ class ControlProjectTest {
             assertTrue("Экспорт просрочен. ${DebugTraceUtil.generateTraceSummary()}", ended.count == 0L)
             error.get()?.let { throw AssertionError("Сбой композиции", it) }
             assertTrue(file.length() > 0)
+            saveNativeEvidence(context,file,"control-project-native.mp4")
             val extractor = MediaExtractor()
             try {
                 extractor.setDataSource(file.absolutePath)

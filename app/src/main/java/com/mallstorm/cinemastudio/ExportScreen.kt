@@ -317,9 +317,10 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
 
 private fun publishVideo(context: Context, file: File,pending:(Uri)->Unit={}): ExportResultFile {
     if (Build.VERSION.SDK_INT < 29) {
-        val destination = File(context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES) ?: context.filesDir, file.name)
+        val destination = File(context.getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES) ?: File(context.filesDir,"exports").apply {mkdirs()}, file.name)
         file.copyTo(destination, overwrite = false)
-        return ExportResultFile(file.name, null, destination.absolutePath)
+        val uri=androidx.core.content.FileProvider.getUriForFile(context,"${context.packageName}.files",destination)
+        return ExportResultFile(file.name,uri,destination.absolutePath)
     }
     val values = ContentValues().apply {
         put(MediaStore.Video.Media.DISPLAY_NAME, file.name)

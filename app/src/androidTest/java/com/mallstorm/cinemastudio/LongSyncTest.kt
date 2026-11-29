@@ -72,6 +72,7 @@ class LongSyncTest {
             assertTrue("Экспорт десяти минут превысил 12 минут",ended.await(12,TimeUnit.MINUTES))
             failure.get()?.let {throw AssertionError("Длительный экспорт",it)}
             assertTrue(requireNotNull(export.get()).videoFrameCount in 14399..14401)
+            saveNativeEvidence(context,output,"sync-10min-native.mp4")
             val reader=MediaMetadataRetriever()
             try {
                 reader.setDataSource(output.absolutePath)

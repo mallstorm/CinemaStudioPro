@@ -388,8 +388,17 @@ internal fun CameraScreen(
   dismissButton={TextButton(onClick={microphoneChoice=false}){Text(uiText(R.string.ui_8fbe9b75cbdf))}},
  )
  val panel=CinemaPalette.Panel
- val battery=remember { context.getSystemService(BatteryManager::class.java)?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1 }
- val free=remember(busy){context.filesDir.usableSpace/1073741824.0}
+ val batteryService=remember {context.getSystemService(BatteryManager::class.java)}
+ var battery by remember {mutableIntStateOf(batteryService?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1)}
+ var freeBytes by remember {mutableLongStateOf(context.filesDir.usableSpace)}
+ LaunchedEffect(Unit) {
+   while(true) {
+     freeBytes=withContext(Dispatchers.IO){context.filesDir.usableSpace}
+     battery=batteryService?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
+     delay(1000)
+   }
+ }
+ val free=freeBytes/1073741824.0
  val qLabel=when(actualQuality){Quality.UHD->"4K";Quality.FHD->"1080";Quality.HD->"720";Quality.SD->"SD";else->"—"}
  val resolutionLabel=profileSize?.let { "${it.width}×${it.height}" } ?: uiText(R.string.ui_d541bc04bcf7)
  val expState=boundCamera?.cameraInfo?.exposureState

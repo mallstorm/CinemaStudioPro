@@ -175,4 +175,22 @@ class StudioFeaturesTest {
             assertEquals(5_985_000L,store.snapTime(project.id,5_985_000,30_000_000,take.id,40_000))
         }
     }
+
+    @Test fun gradeResetAndLutAreOneUndoCommand() {
+        ProjectStore(context).use {store->
+            val project=store.create("Сброс цвета","Фильм")
+            val id=store.createTitle(project.id,"Цвет",false,0,5_000_000)
+            val settings=StudioSettings.prefs(context,project.id)
+            store.setClipParameters(id,mapOf("exposure" to 1f),"example.cube",true)
+            store.setClipParameters(id,mapOf("exposure" to 0f),updateLut=true)
+            assertNull(settings.getString("lut_$id",null))
+            assertEquals(0f,clipParameter(settings,id,"exposure"),0f)
+            store.undoEdit(project.id)
+            assertEquals("example.cube",settings.getString("lut_$id",null))
+            assertEquals(1f,clipParameter(settings,id,"exposure"),0f)
+            store.redoEdit(project.id)
+            assertNull(settings.getString("lut_$id",null))
+            assertEquals(0f,clipParameter(settings,id,"exposure"),0f)
+        }
+    }
 }

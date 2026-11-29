@@ -270,13 +270,14 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
  private fun copyClipColor(project:String,from:String,to:String) {
     copyClipParameters(StudioSettings.prefs(context,project),from,to)
  }
- internal fun setClipParameters(id:String,values:Map<String,Float>)=editHistory.command(id) {
+ internal fun setClipParameters(id:String,values:Map<String,Float>,lut:String?=null,updateLut:Boolean=false)=editHistory.command(id) {
     val selected=editableGroup(id).first()
     val edit=StudioSettings.prefs(context,selected.project).edit()
     values.forEach {(key,value)->
         require(key in CLIP_PARAMETER_DEFAULTS && value.isFinite())
         edit.putFloat("${key}_$id",value)
     }
+    if(updateLut)edit.putString("lut_$id",lut)
     check(edit.commit())
     id
  }

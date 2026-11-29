@@ -193,7 +193,8 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project) {
                 }
                 WorkspaceAction(uiText(R.string.ui_407f871778d3),Modifier.fillMaxWidth()){
                     val reset=(controls.map {it.first}+"brightness").associateWith {0f}
-                    store.setClipParameters(clip.id,reset)
+                    store.setClipParameters(clip.id,reset,updateLut=true)
+                    lutVersion++
                     values.putAll(reset)
                 }
                 WorkspaceAction(if(proxyBusy)uiText(R.string.ui_4329fdc630f8) else uiText(R.string.ui_94398328dc41),Modifier.fillMaxWidth(),enabled=!proxyBusy) {
@@ -218,8 +219,8 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project) {
                 WorkspaceHeading(uiText(R.string.ui_a7c84518cd74))
                 clips.filter {it.first.id!=clip.id}.forEach {(other,name)->
                     WorkspaceAction("$name · ${cinemaTimeUs(other.start)}",Modifier.fillMaxWidth()){
-                        store.setClipParameters(other.id,(controls.map {it.first}+"brightness").associateWith {values.getValue(it)})
-                        store.setClipLut(other.id,prefs.getString("lut_${clip.id}",null))
+                        store.setClipParameters(other.id,(controls.map {it.first}+"brightness").associateWith {values.getValue(it)},
+                            prefs.getString("lut_${clip.id}",null),updateLut=true)
                     }
                 }
             }
