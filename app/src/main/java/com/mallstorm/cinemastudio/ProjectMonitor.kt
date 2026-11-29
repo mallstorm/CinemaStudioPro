@@ -1,0 +1,119 @@
+package com.mallstorm.cinemastudio
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.common.util.ExperimentalApi
+import androidx.media3.effect.MultipleInputVideoGraph
+import androidx.media3.transformer.Composition
+import androidx.media3.transformer.CompositionPlayer
+import androidx.media3.ui.PlayerView
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+
+@androidx.annotation.OptIn(UnstableApi::class, ExperimentalApi::class)
+@Composable
+internal fun ProjectMonitor(
+    project: Project,
+    plan: CompositionPlan,
+    cursorUs: Long,
+    seek: MonitorSeek?,
+    modifier: Modifier = Modifier,
+    onPosition: (Long) -> Unit,
+) {
+    if (plan.tracks.none { it.kind != "audio" && it.clips.isNotEmpty() }) {
+        Box(modifier) { WorkspaceEmpty("Добавьте видео или графику на шкалу") }
+        return
+    }
+
+    val context = LocalContext.current
+    var prepared by remember(plan, project.id) { mutableStateOf<Result<Composition>?>(null) }
+    LaunchedEffect(plan, project.id) {
+        prepared = try {
+            withContext(Dispatchers.IO) {
+                Result.success(MediaCompositionEngine.build(context, plan, 540, StudioSettings.prefs(context, project.id)))
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            Result.failure(failure)
+        }
+    }
+    val composition = prepared?.getOrNull()
+    if (composition == null) {
+        val message = if (prepared == null) "Подготовка предпросмотра…" else
+            prepared?.exceptionOrNull()?.localizedMessage ?: "Ошибка подготовки проекта"
+        Box(modifier) { WorkspaceEmpty(message) }
+        return
+    }
+
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val callback by rememberUpdatedState(onPosition)
+    val player = remember(context, composition) {
+        CompositionPlayer.Builder(context).setVideoGraphFactory(MultipleInputVideoGraph.Factory()).build()
+    }
+    var playing by remember(player) { mutableStateOf(false) }
+    var failure by remember(player) { mutableStateOf<String?>(null) }
+    DisposableEffect(player, lifecycle) {
+        val listener = object : Player.Listener {
+            override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
+            override fun onPlayerError(error: PlaybackException) {
+                failure = error.localizedMessage ?: "Ошибка предпросмотра"
+            }
+        }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) player.pause()
+        }
+        player.addListener(listener)
+        lifecycle.addObserver(observer)
+        try {
+            player.setComposition(composition, cursorUs.coerceIn(0L, plan.durationUs - 1) / 1000)
+            player.prepare()
+        } catch (error: Exception) {
+            failure = error.localizedMessage ?: "Ошибка предпросмотра"
+        }
+        onDispose {
+            lifecycle.removeObserver(observer)
+            player.removeListener(listener)
+            player.release()
+        }
+    }
+    LaunchedEffect(player, seek) {
+        if (seek != null && failure == null) player.seekTo(seek.positionUs.coerceIn(0L, plan.durationUs - 1) / 1000)
+    }
+    LaunchedEffect(player, playing) {
+        while (playing) {
+            callback(player.currentPosition * 1000)
+            delay(80)
+        }
+    }
+
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        key(player) {
+            AndroidView(
+                factory = { PlayerView(it).apply { useController = false; this.player = player } },
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                onRelease = { it.player = null },
+            )
+        }
+        if (failure != null) WorkspaceText(failure.orEmpty(), color = CinemaPalette.Danger)
+        WorkspaceAction(if (playing) "Пауза" else "Воспроизвести проект",
+            icon = if (playing) "pause" else "play", enabled = failure == null) {
+            if (player.playWhenReady) player.pause() else {
+                if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+                player.play()
+            }
+        }
+    }
+}

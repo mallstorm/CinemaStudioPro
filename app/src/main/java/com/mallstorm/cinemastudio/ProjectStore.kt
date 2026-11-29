@@ -11,14 +11,22 @@ import java.util.UUID
 
 data class Project(val id:String,val name:String,val mode:String)
 data class Take(val id:String,val path:String,val durationUs:Long)
-class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio.db",null,2) {
+class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio.db",null,3) {
  override fun onCreate(db:SQLiteDatabase) {
   db.execSQL("CREATE TABLE project(id TEXT PRIMARY KEY,name TEXT NOT NULL,mode TEXT NOT NULL)")
-  db.execSQL("CREATE TABLE track(id TEXT PRIMARY KEY,project TEXT NOT NULL,name TEXT NOT NULL,kind TEXT NOT NULL,locked INTEGER NOT NULL DEFAULT 0)")
+  db.execSQL("CREATE TABLE track(id TEXT PRIMARY KEY,project TEXT NOT NULL,name TEXT NOT NULL,kind TEXT NOT NULL,locked INTEGER NOT NULL DEFAULT 0,placement TEXT NOT NULL DEFAULT 'full')")
   db.execSQL("CREATE TABLE source(id TEXT PRIMARY KEY,project TEXT NOT NULL,path TEXT NOT NULL,duration INTEGER NOT NULL)")
-  db.execSQL("CREATE TABLE clip(id TEXT PRIMARY KEY,source TEXT NOT NULL,track TEXT NOT NULL,start INTEGER NOT NULL,duration INTEGER NOT NULL,offset INTEGER NOT NULL DEFAULT 0)")
+  db.execSQL("CREATE TABLE clip(id TEXT PRIMARY KEY,source TEXT NOT NULL,track TEXT NOT NULL,start INTEGER NOT NULL,duration INTEGER NOT NULL,offset INTEGER NOT NULL DEFAULT 0,fadeIn INTEGER NOT NULL DEFAULT 0,fadeOut INTEGER NOT NULL DEFAULT 0)")
  }
- override fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int) { if(oldVersion==1 && newVersion==2) db.execSQL("ALTER TABLE clip ADD COLUMN offset INTEGER NOT NULL DEFAULT 0") else error("Migration required") }
+ override fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int) {
+  if(oldVersion<2) db.execSQL("ALTER TABLE clip ADD COLUMN offset INTEGER NOT NULL DEFAULT 0")
+  if(oldVersion<3) {
+   db.execSQL("ALTER TABLE track ADD COLUMN placement TEXT NOT NULL DEFAULT 'full'")
+   db.execSQL("ALTER TABLE clip ADD COLUMN fadeIn INTEGER NOT NULL DEFAULT 0")
+   db.execSQL("ALTER TABLE clip ADD COLUMN fadeOut INTEGER NOT NULL DEFAULT 0")
+  }
+ }
+
  fun create(name:String,mode:String):Project {
   require(name.isNotBlank())
   require(mode in listOf("Фильм","Шоу"))
@@ -33,16 +41,69 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
   } finally { db.endTransaction() }
   return p
  }
+ @Synchronized
+ fun openControlProject(): Project {
+  projects().firstOrNull { it.id == CONTROL_PROJECT_ID }?.let { return it }
+  val fixture=ControlProject.load(context.assets)
+  val project=Project(CONTROL_PROJECT_ID,fixture.name,"Шоу")
+  val directory=File(context.filesDir,"projects/${project.id}/"+UUID.randomUUID()).apply {
+   check(mkdirs()) { "Не удалось создать папку контрольного проекта" }
+  }
+  var saved=false
+  try {
+   val uniqueAssets=fixture.tracks.flatMap { it.clips }.groupBy { it.file }
+   val sources=uniqueAssets.mapValues { (name, clips) ->
+    require(File(name).name==name)
+    val file=File(directory,name)
+    context.assets.open("$CONTROL_ASSET_DIR/$name").use { input ->
+     file.outputStream().use { output -> check(input.copyTo(output)>0) }
+    }
+    Take(UUID.randomUUID().toString(),file.absolutePath,clips.maxOf { it.durationUs })
+   }
+   val db=writableDatabase
+   db.beginTransaction()
+   try {
+    projects().firstOrNull { it.id == CONTROL_PROJECT_ID }?.let { return it }
+    db.execSQL("INSERT INTO project VALUES(?,?,?)",arrayOf(project.id,project.name,project.mode))
+    sources.values.forEach {
+     db.execSQL("INSERT INTO source VALUES(?,?,?,?)",arrayOf(it.id,project.id,it.path,it.durationUs))
+    }
+    fixture.tracks.forEach { track ->
+     val trackId=UUID.randomUUID().toString()
+     db.execSQL("INSERT INTO track(id,project,name,kind,placement) VALUES(?,?,?,?,?)",
+      arrayOf(trackId,project.id,track.name,track.kind,track.placement.key))
+     track.clips.forEach { clip ->
+      val source=sources.getValue(clip.file)
+      db.execSQL("INSERT INTO clip(id,source,track,start,duration,fadeIn,fadeOut) VALUES(?,?,?,?,?,?,?)",
+       arrayOf(UUID.randomUUID().toString(),source.id,trackId,clip.startUs,clip.durationUs,clip.fadeInUs,clip.fadeOutUs))
+     }
+    }
+    db.setTransactionSuccessful()
+   } finally { db.endTransaction() }
+   saved=true
+   return project
+  } finally {
+   if(!saved) directory.deleteRecursively()
+  }
+ }
+
  fun projects():List<Project> = readableDatabase.rawQuery("SELECT id,name,mode FROM project ORDER BY rowid DESC",null).use { c -> buildList { while(c.moveToNext()) add(Project(c.getString(0),c.getString(1),c.getString(2))) } }
  fun takes(project:String):List<Take> = readableDatabase.rawQuery("SELECT id,path,duration FROM source WHERE project=? ORDER BY rowid DESC",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Take(c.getString(0),c.getString(1),c.getLong(2))) } }
  fun videoTracks(project:String):List<Pair<String,String>> = readableDatabase.rawQuery("SELECT id,name FROM track WHERE project=? AND kind='video' AND locked=0 ORDER BY rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(c.getString(0) to c.getString(1)) } }
  fun newTake(project:String):File = File(context.filesDir,"projects/$project").apply { mkdirs() }.resolve(UUID.randomUUID().toString()+".mp4")
  fun register(project:String,file:File,track:String?,kind:String="video"):Take {
+  val duration=if(kind=="graphic"){
+   val bounds=android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds=true }
+   android.graphics.BitmapFactory.decodeFile(file.absolutePath,bounds)
+   require(bounds.outWidth>0 && bounds.outHeight>0) { "Не удалось открыть изображение" }
+   5_000_000L
+  }else{
   val extractor=MediaExtractor()
-  val duration=try {
+  try {
    extractor.setDataSource(file.absolutePath)
    (0 until extractor.trackCount).map { extractor.getTrackFormat(it) }.filter { it.getString(MediaFormat.KEY_MIME)?.startsWith(kind+"/")==true }.maxOfOrNull { if(it.containsKey(MediaFormat.KEY_DURATION)) it.getLong(MediaFormat.KEY_DURATION) else 0L } ?: 0L
   } finally { extractor.release() }
+  }
   require(duration>0) { "Нет читаемого медиапотока" }
   val id=file.nameWithoutExtension
   val db=writableDatabase
@@ -62,27 +123,39 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
   return Take(id,file.absolutePath,duration)
  }
 
- data class TimelineClip(val id:String,val source:String,val track:String,val start:Long,val duration:Long,val offset:Long,val path:String)
- data class Track(val id:String,val name:String,val kind:String,val locked:Boolean)
- fun tracks(project:String):List<Track> = readableDatabase.rawQuery("SELECT id,name,kind,locked FROM track WHERE project=? ORDER BY rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Track(c.getString(0),c.getString(1),c.getString(2),c.getInt(3)!=0)) } }
- fun timeline(project:String):List<TimelineClip> = readableDatabase.rawQuery("SELECT c.id,c.source,c.track,c.start,c.duration,c.offset,s.path FROM clip c JOIN source s ON s.id=c.source JOIN track t ON t.id=c.track WHERE t.project=? ORDER BY c.start",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(TimelineClip(c.getString(0),c.getString(1),c.getString(2),c.getLong(3),c.getLong(4),c.getLong(5),c.getString(6))) } }
+ data class TimelineClip(
+  val id:String,val source:String,val track:String,val start:Long,val duration:Long,val offset:Long,val path:String,
+  val fadeInUs:Long=0,val fadeOutUs:Long=0
+ )
+ data class Track(val id:String,val name:String,val kind:String,val locked:Boolean,val placement:FramePlacement)
+ fun tracks(project:String):List<Track> = readableDatabase.rawQuery("SELECT id,name,kind,locked,placement FROM track WHERE project=? ORDER BY rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Track(c.getString(0),c.getString(1),c.getString(2),c.getInt(3)!=0,FramePlacement.from(c.getString(4)))) } }
+ fun timeline(project:String):List<TimelineClip> = readableDatabase.rawQuery("SELECT c.id,c.source,c.track,c.start,c.duration,c.offset,s.path,c.fadeIn,c.fadeOut FROM clip c JOIN source s ON s.id=c.source JOIN track t ON t.id=c.track WHERE t.project=? ORDER BY c.start",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(TimelineClip(c.getString(0),c.getString(1),c.getString(2),c.getLong(3),c.getLong(4),c.getLong(5),c.getString(6),c.getLong(7),c.getLong(8))) } }
  fun split(id:String,at:Long) {
  val db=writableDatabase
  db.beginTransaction()
  try {
- val c=db.rawQuery("SELECT c.source,c.track,c.start,c.duration,c.offset FROM clip c JOIN track t ON t.id=c.track WHERE c.id=? AND t.locked=0",arrayOf(id)).use { r -> require(r.moveToFirst()); listOf(r.getString(0),r.getString(1),r.getLong(2),r.getLong(3),r.getLong(4)) }
- val start=c[2] as Long; val duration=c[3] as Long; val offset=c[4] as Long
- require(at>start && at<start+duration)
- db.execSQL("UPDATE clip SET duration=? WHERE id=?",arrayOf(at-start,id))
- db.execSQL("INSERT INTO clip(id,source,track,start,duration,offset) VALUES(?,?,?,?,?,?)",arrayOf(UUID.randomUUID().toString(),c[0],c[1],at,start+duration-at,offset+at-start))
+ val clip=db.rawQuery(
+  "SELECT c.source,c.track,c.start,c.duration,c.offset,c.fadeIn,c.fadeOut FROM clip c JOIN track t ON t.id=c.track WHERE c.id=? AND t.locked=0",
+  arrayOf(id)).use { r ->
+  require(r.moveToFirst()) {"Клип или дорожка заблокированы"}
+  TimelineClip(id,r.getString(0),r.getString(1),r.getLong(2),r.getLong(3),r.getLong(4),"",r.getLong(5),r.getLong(6))
+ }
+ val left=at-clip.start
+ val right=clip.duration-left
+ require(left>0 && right>0)
+ db.execSQL("UPDATE clip SET duration=?,fadeIn=?,fadeOut=0 WHERE id=?",arrayOf(left,clip.fadeInUs.coerceAtMost(left),id))
+ db.execSQL("INSERT INTO clip(id,source,track,start,duration,offset,fadeOut) VALUES(?,?,?,?,?,?,?)",
+  arrayOf(UUID.randomUUID().toString(),clip.source,clip.track,at,right,clip.offset+left,clip.fadeOutUs.coerceAtMost(right)))
+
  db.setTransactionSuccessful()
  } finally { db.endTransaction() }
  }
  fun deleteClip(id:String) { writableDatabase.execSQL("DELETE FROM clip WHERE id=? AND track IN (SELECT id FROM track WHERE locked=0)",arrayOf(id)) }
  fun lockTrack(id:String,locked:Boolean) { writableDatabase.execSQL("UPDATE track SET locked=? WHERE id=?",arrayOf(if(locked)1 else 0,id)) }
 
- fun editClip(id:String,target:String,start:Long,offset:Long,duration:Long,duplicate:Boolean=false):String {
+ fun editClip(id:String,target:String,start:Long,offset:Long,duration:Long,duplicate:Boolean=false,fadeInUs:Long=0,fadeOutUs:Long=0):String {
   require(start>=0 && offset>=0 && duration>0 && start<=Long.MAX_VALUE-duration)
+  require(fadeInUs in 0..duration && fadeOutUs in 0..duration) {"Длительность Fade превышает длину клипа"}
   val db=writableDatabase
   db.beginTransaction()
   try {
@@ -94,8 +167,8 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
    require(db.rawQuery("SELECT id FROM track WHERE id=? AND project=? AND kind=? AND locked=0",arrayOf(target,source[1] as String,source[2] as String)).use{it.moveToFirst()}) {"Несовместимая или заблокированная дорожка"}
    require(!db.rawQuery("SELECT id FROM clip WHERE track=? AND id<>? AND start<? AND start+duration>?",arrayOf(target,if(duplicate) "" else id,(start+duration).toString(),start.toString())).use{it.moveToFirst()}) {"Интервал занят"}
    val result=if(duplicate) UUID.randomUUID().toString() else id
-   if(duplicate) db.execSQL("INSERT INTO clip(id,source,track,start,duration,offset) VALUES(?,?,?,?,?,?)",arrayOf(result,source[0],target,start,duration,offset))
-   else db.execSQL("UPDATE clip SET track=?,start=?,duration=?,offset=? WHERE id=?",arrayOf(target,start,duration,offset,id))
+   if(duplicate) db.execSQL("INSERT INTO clip(id,source,track,start,duration,offset,fadeIn,fadeOut) VALUES(?,?,?,?,?,?,?,?)",arrayOf(result,source[0],target,start,duration,offset,fadeInUs,fadeOutUs))
+   else db.execSQL("UPDATE clip SET track=?,start=?,duration=?,offset=?,fadeIn=?,fadeOut=? WHERE id=?",arrayOf(target,start,duration,offset,fadeInUs,fadeOutUs,id))
    db.setTransactionSuccessful()
    return result
   } finally {db.endTransaction()}
@@ -110,8 +183,13 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
  }
 
  fun importMedia(project:String,uri:android.net.Uri,track:String?,kind:String):Take {
-  require(kind=="video"||kind=="audio")
-  val file=newTake(project).let{if(kind=="audio")File(it.parentFile,it.nameWithoutExtension+".audio") else it}
+  val extension=when(kind){
+   "video" -> "mp4"
+   "audio" -> "audio"
+   "graphic" -> "png"
+   else -> error("Неизвестный тип дорожки")
+  }
+  val file=newTake(project).let{File(it.parentFile,it.nameWithoutExtension+"."+extension)}
   try {
    context.contentResolver.openInputStream(uri).use { input -> requireNotNull(input); file.outputStream().use { output -> input.copyTo(output) } }
    return register(project,file,track,kind)

@@ -33,6 +33,7 @@ internal fun ClipMonitor(
     effects: List<Effect> = emptyList(),
     seek: MonitorSeek? = null,
     audioOnly: Boolean = false,
+    imageOnly: Boolean = false,
     onPosition: ((Long) -> Unit)? = null,
 ) {
     if (source == null) {
@@ -61,7 +62,9 @@ internal fun ClipMonitor(
         lifecycle.addObserver(observer)
         player.addListener(listener)
         val media = MediaItem.Builder().setUri(Uri.fromFile(File(source.path)))
-        if (source.durationUs != null) {
+        if (imageOnly) {
+            media.setImageDurationMs(((source.durationUs ?: 5_000_000L) / 1000).coerceAtLeast(1L))
+        } else if (source.durationUs != null) {
             val startMs = source.offsetUs / 1000
             val endMs = ((source.offsetUs + source.durationUs) / 1000).coerceAtLeast(startMs + 1)
             media.setClippingConfiguration(MediaItem.ClippingConfiguration.Builder()

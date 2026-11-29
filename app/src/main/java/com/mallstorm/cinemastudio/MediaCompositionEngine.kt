@@ -1,63 +1,177 @@
 package com.mallstorm.cinemastudio
 
+import android.content.Context
+import android.content.SharedPreferences
+import android.graphics.Bitmap
+import android.media.MediaExtractor
+import android.media.MediaFormat
 import android.net.Uri
+import androidx.media3.common.util.Size
 import androidx.media3.common.C
 import androidx.media3.common.Effect
+import androidx.media3.common.MediaItem
+import androidx.media3.common.OverlaySettings
+import androidx.media3.common.VideoCompositorSettings
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.BaseAudioProcessor
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.Brightness
 import androidx.media3.effect.Contrast
 import androidx.media3.effect.HslAdjustment
-import java.nio.ByteBuffer
-import kotlin.math.roundToInt
-import androidx.media3.common.MediaItem
-import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.Presentation
+import androidx.media3.effect.StaticOverlaySettings
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.EditedMediaItemSequence
 import androidx.media3.transformer.Effects
 import java.io.File
+import java.nio.ByteBuffer
+import kotlin.math.roundToInt
 
 @androidx.annotation.OptIn(UnstableApi::class)
 object MediaCompositionEngine {
- fun build(plan:CompositionPlan,height:Int,settings:android.content.SharedPreferences?=null):Composition {
-  require(height in listOf(720,1080))
-  val tracks=plan.tracks.filter{it.clips.isNotEmpty()}
-  require(tracks.any{it.kind=="video"}) {"Нет видео"}
-  require(tracks.none{it.kind=="graphic"}) {"Графические слои пока не подключены"}
-  val solo=tracks.any{settings?.getBoolean("solo_"+it.id,false)==true && settings.getBoolean("mute_"+it.id,false)==false}
-  val sequences=tracks.filterNot{it.kind=="audio" && (settings?.getBoolean("mute_"+it.id,false)==true || (solo&&settings?.getBoolean("solo_"+it.id,false)!=true))}.map { track ->
-   var end=0L
-   val items=track.clips.sortedBy{it.startUs}.map { clip ->
-    require(clip.startUs==end) {"Дорожка содержит разрыв или перекрытие: "+track.id}
-    end=clip.endUs
-    val media=MediaItem.Builder().setUri(Uri.fromFile(File(clip.path)))
-     .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder()
-      .setStartPositionMs(clip.sourceOffsetUs/1000)
-      .setEndPositionMs((clip.sourceOffsetUs+clip.durationUs)/1000).build()).build()
-    val builder=EditedMediaItem.Builder(media)
-    val removeAudio=track.kind!="audio" && (settings?.getBoolean("mute_"+track.id,false)==true ||
-      (solo && settings?.getBoolean("solo_"+track.id,false)!=true))
-    if(track.kind=="audio") builder.setRemoveVideo(true)
-    if(removeAudio) builder.setRemoveAudio(true)
-    val gain=settings?.getFloat("gain_"+track.id,1f)?.coerceIn(0f,2f) ?: 1f
-    val audioEffects=if(!removeAudio && gain!=1f) listOf(TrackGainProcessor(gain)) else emptyList()
-    val videoEffects=if(track.kind=="audio") emptyList() else {
-     val brightness=settings?.getFloat("brightness_"+clip.id,0f)?:0f
-     val contrast=settings?.getFloat("contrast_"+clip.id,0f)?:0f
-     val saturation=settings?.getFloat("saturation_"+clip.id,0f)?:0f
-     listOf(Presentation.createForHeight(height)) + colorEffects(brightness,contrast,saturation)
+    private const val frameRate = 30
+
+    fun build(
+        context: Context,
+        plan: CompositionPlan,
+        height: Int,
+        settings: SharedPreferences? = null,
+    ): Composition {
+        require(height in listOf(540, 720, 1080))
+        val tracks = plan.tracks.filter { it.clips.isNotEmpty() }
+        val visual = tracks.filter { it.kind == "graphic" }.asReversed() +
+            tracks.filter { it.kind == "video" }.asReversed()
+        require(visual.isNotEmpty()) { "Добавьте видео или графику на шкалу" }
+
+        val duration = plan.durationUs
+        val canvas = Size(height * 16 / 9, height)
+        val fit = Presentation.createForWidthAndHeight(canvas.width, canvas.height, Presentation.LAYOUT_SCALE_TO_FIT)
+        val hasAudio = mutableMapOf<String, Boolean>()
+        val solo = tracks.any { settings?.getBoolean("solo_${it.id}", false) == true &&
+            !settings.getBoolean("mute_${it.id}", false) && (it.kind == "audio" ||
+            it.kind == "video" && it.clips.any { clip -> hasAudio.getOrPut(clip.path) { hasSound(clip.path) } }) }
+
+        // The transparent first sequence establishes project time, including empty intervals.
+        val clock = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_VIDEO))
+            .addItem(imageItem(transparentFrame(context), duration, listOf(fit)))
+            .build()
+        val visuals = visual.map { track ->
+            sequence(track, duration, C.TRACK_TYPE_VIDEO) { clip ->
+                val color = colorEffects(
+                    settings?.getFloat("brightness_${clip.id}", 0f) ?: 0f,
+                    settings?.getFloat("contrast_${clip.id}", 0f) ?: 0f,
+                    settings?.getFloat("saturation_${clip.id}", 0f) ?: 0f,
+                )
+                if (track.kind == "graphic") imageItem(File(clip.path), clip.durationUs, color + fit)
+                else mediaItem(clip, audioOnly = false, effects = Effects(emptyList(), color + fit))
+            }
+        }
+        val audios = tracks.mapNotNull { track ->
+            if (track.kind == "graphic" || settings?.getBoolean("mute_${track.id}", false) == true ||
+                (solo && settings?.getBoolean("solo_${track.id}", false) != true)) return@mapNotNull null
+            val playing = track.clips.filter {
+                track.kind == "audio" || hasAudio.getOrPut(it.path) { hasSound(it.path) }
+            }
+            if (playing.isEmpty()) return@mapNotNull null
+            val gain = settings?.getFloat("gain_${track.id}", 1f)?.coerceIn(0f, 2f) ?: 1f
+            sequence(track.copy(clips = playing), duration, C.TRACK_TYPE_AUDIO) { clip ->
+                val audio = if (gain != 1f || clip.fadeInUs > 0 || clip.fadeOutUs > 0) {
+                    listOf(ClipAudioEnvelope(clip, gain))
+                } else emptyList()
+                mediaItem(clip, audioOnly = true, effects = Effects(audio, emptyList()))
+            }
+        }
+        return Composition.Builder(listOf(clock) + visuals + audios)
+            .setVideoCompositorSettings(StudioCompositor(canvas, visual))
+            .build()
     }
-    builder.setEffects(Effects(audioEffects,videoEffects))
-    builder.build()
-   }
-   EditedMediaItemSequence(items)
-  }
-  return Composition.Builder(sequences).build()
- }
+
+    private fun sequence(
+        track: RenderTrack,
+        duration: Long,
+        trackType: Int,
+        item: (RenderClip) -> EditedMediaItem,
+    ): EditedMediaItemSequence {
+        val builder = EditedMediaItemSequence.Builder(setOf(trackType))
+        var end = 0L
+        track.clips.sortedBy { it.startUs }.forEach { clip ->
+            require(clip.startUs >= end) { "Дорожка содержит пересечение клипов: ${track.id}" }
+            if (clip.startUs > end) builder.addGap(clip.startUs - end)
+            builder.addItem(item(clip))
+            end = clip.endUs
+        }
+        if (end < duration) builder.addGap(duration - end)
+        return builder.build()
+    }
+
+    private fun imageItem(file: File, durationUs: Long, effects: List<Effect>): EditedMediaItem {
+        val media = MediaItem.Builder().setUri(Uri.fromFile(file))
+            .setImageDurationMs(((durationUs - 1) / 1000 + 1))
+            .build()
+        return EditedMediaItem.Builder(media).setDurationUs(durationUs).setFrameRate(frameRate)
+            .setEffects(Effects(emptyList(), effects)).build()
+    }
+
+    private fun mediaItem(clip: RenderClip, audioOnly: Boolean, effects: Effects): EditedMediaItem {
+        val end = clip.sourceOffsetUs + clip.durationUs
+        val media = MediaItem.Builder().setUri(Uri.fromFile(File(clip.path)))
+            .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder()
+                .setStartPositionUs(clip.sourceOffsetUs).setEndPositionUs(end).build())
+            .build()
+        return EditedMediaItem.Builder(media).setDurationUs(end)
+            .setRemoveVideo(audioOnly).setRemoveAudio(!audioOnly)
+            .setEffects(effects).build()
+    }
+
+    @Synchronized
+    private fun transparentFrame(context: Context): File {
+        val image = File(context.cacheDir, "timeline-clock.png")
+        if (image.isFile && image.length() > 0) return image
+        val bitmap = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888)
+        val temporary = File.createTempFile("timeline-clock-", ".png", context.cacheDir)
+        try {
+            temporary.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+            check(temporary.renameTo(image)) { "Не удалось собрать фон проекта" }
+            return image
+        } finally {
+            bitmap.recycle()
+            temporary.delete()
+        }
+    }
+
+    private fun hasSound(path: String): Boolean {
+        val extractor = MediaExtractor()
+        return try {
+            extractor.setDataSource(path)
+            (0 until extractor.trackCount).any { index ->
+                extractor.getTrackFormat(index).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true
+            }
+        } finally {
+            extractor.release()
+        }
+    }
 }
 
+@androidx.annotation.OptIn(UnstableApi::class)
+private class StudioCompositor(
+    private val canvas: Size,
+    private val layers: List<RenderTrack>,
+) : VideoCompositorSettings {
+    override fun getOutputSize(inputSizes: List<Size>) = canvas
+
+    override fun getOverlaySettings(inputId: Int, presentationTimeUs: Long): OverlaySettings {
+        val layer = layers.getOrNull(inputId - 1)
+        val clip = layer?.clips?.firstOrNull { it.contains(presentationTimeUs) }
+        val alpha = clip?.opacityAtOffset(presentationTimeUs - clip.startUs) ?: 0f
+        val placement = layer?.placement ?: FramePlacement.FULL
+        return StaticOverlaySettings.Builder()
+            .setAlphaScale(alpha)
+            .setScale(placement.scale, placement.scale)
+            .setBackgroundFrameAnchor(placement.x, placement.y)
+            .build()
+    }
+}
 
 @androidx.annotation.OptIn(UnstableApi::class)
 internal fun colorEffects(brightness: Float, contrast: Float, saturation: Float): List<Effect> = buildList {
@@ -67,19 +181,36 @@ internal fun colorEffects(brightness: Float, contrast: Float, saturation: Float)
 }
 
 @androidx.annotation.OptIn(UnstableApi::class)
-private class TrackGainProcessor(private val gain: Float) : BaseAudioProcessor() {
+private class ClipAudioEnvelope(private val clip: RenderClip, private val gain: Float) : BaseAudioProcessor() {
+    private var streamOffsetUs = 0L
+    private var frames = 0L
+
     override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
-        if (inputAudioFormat.encoding != C.ENCODING_PCM_16BIT) {
+        if (inputAudioFormat.encoding !in listOf(C.ENCODING_PCM_16BIT, C.ENCODING_PCM_FLOAT)) {
             throw AudioProcessor.UnhandledAudioFormatException(inputAudioFormat)
         }
         return inputAudioFormat
     }
 
+    override fun onFlush(streamMetadata: AudioProcessor.StreamMetadata) {
+        streamOffsetUs = streamMetadata.positionOffsetUs
+        frames = 0
+    }
+
     override fun queueInput(inputBuffer: ByteBuffer) {
         val output = replaceOutputBuffer(inputBuffer.remaining())
-        while (inputBuffer.remaining() >= Short.SIZE_BYTES) {
-            val sample = (inputBuffer.short * gain).roundToInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
-            output.putShort(sample.toShort())
+        while (inputBuffer.remaining() >= inputAudioFormat.bytesPerFrame) {
+            val position = streamOffsetUs + frames * 1_000_000L / inputAudioFormat.sampleRate
+            val level = clip.opacityAtOffset(position) * gain
+            repeat(inputAudioFormat.channelCount) {
+                if (inputAudioFormat.encoding == C.ENCODING_PCM_16BIT) {
+                    val sample = (inputBuffer.short * level).roundToInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
+                    output.putShort(sample.toShort())
+                } else {
+                    output.putFloat((inputBuffer.float * level).coerceIn(-1f, 1f))
+                }
+            }
+            frames++
         }
         output.flip()
     }

@@ -21,6 +21,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +66,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
     val viewState = rememberSaveableStateHolder()
+    val scope = rememberCoroutineScope()
+    var openingControl by remember { mutableStateOf(false) }
+    var controlError by remember { mutableStateOf("") }
     var section by rememberSaveable { mutableStateOf(StudioSection.Projects) }
     var projects by remember { mutableStateOf(store.projects()) }
     var projectId by rememberSaveable { mutableStateOf(projects.firstOrNull()?.id) }
@@ -81,7 +88,7 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
 
     Column(Modifier.fillMaxSize().background(CinemaPalette.Background)
         .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))) {
-        CinemaTopBar(section, navigationEnabled = !exportBusy && !cameraBusy) {
+        CinemaTopBar(section, navigationEnabled = !exportBusy && !cameraBusy && !openingControl) {
             if (it != StudioSection.Editor) editorMediaId = null
             section = it
         }
@@ -95,6 +102,25 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                         projects = store.projects()
                         openProject(created.id)
                         section = StudioSection.Camera
+                    },
+                    openingControl = openingControl, controlError = controlError,
+                    onControl = {
+                        openingControl = true
+                        controlError = ""
+                        scope.launch {
+                            try {
+                                val sample = withContext(Dispatchers.IO) { store.openControlProject() }
+                                projects = store.projects()
+                                openProject(sample.id)
+                                section = StudioSection.Editor
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                controlError = error.localizedMessage ?: "Не удалось открыть контрольный проект"
+                            } finally {
+                                openingControl = false
+                            }
+                        }
                     },
                     onSelect = { openProject(it.id) },
                     onCamera = { section = StudioSection.Camera },

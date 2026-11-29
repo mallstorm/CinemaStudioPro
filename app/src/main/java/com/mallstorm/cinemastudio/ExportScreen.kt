@@ -24,6 +24,7 @@ import androidx.media3.transformer.Transformer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
@@ -46,7 +47,9 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
     var output by remember { mutableStateOf<File?>(null) }
     var completed by remember { mutableStateOf<File?>(null) }
     var result by remember { mutableStateOf<ExportResultFile?>(null) }
-    val busy = transformer != null || completed != null
+    val scope = rememberCoroutineScope()
+    var preparing by remember { mutableStateOf(false) }
+    val busy = preparing || transformer != null || completed != null
     val latestBusy by rememberUpdatedState(onBusy)
     SideEffect { latestBusy(busy) }
     DisposableEffect(Unit) {
@@ -84,13 +87,15 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
         }
     }
 
-    fun startExport() {
+    suspend fun prepareExport() {
         failed = false
         result = null
         progress = 0
         progressKnown = false
         try {
-            val composition = MediaCompositionEngine.build(plan, height, StudioSettings.prefs(context, project.id))
+            val composition = withContext(Dispatchers.IO) {
+                MediaCompositionEngine.build(context, plan, height, StudioSettings.prefs(context, project.id))
+            }
             val safeName = name.trim().replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), "_").take(60).ifBlank { "Cinema" }
             val file = File(context.cacheDir, "$safeName-${UUID.randomUUID().toString().take(8)}.mp4")
             output = file
@@ -117,6 +122,8 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
             transformer = renderer
             status = "Экспорт…"
             renderer.start(composition, file.absolutePath)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (error: Exception) {
             transformer?.cancel()
             transformer = null
@@ -126,6 +133,20 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
             status = error.message ?: "Ошибка экспорта"
         }
     }
+
+    fun startExport() {
+        if (busy) return
+        preparing = true
+        status = "Подготовка композиции…"
+        scope.launch {
+            try {
+                prepareExport()
+            } finally {
+                preparing = false
+            }
+        }
+    }
+
 
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspaceRail(Modifier.width(94.dp)) {
@@ -160,8 +181,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
             if (!busy) WorkspaceField(name, "Имя файла", { name = it }, Modifier.fillMaxWidth())
             else WorkspaceText(name)
             WorkspaceValue("${height}p  ·  H.264 / AAC")
-            WorkspaceText("Размер по ширине зависит от пропорций исходника.")
-            WorkspaceText("На шкале поддерживаются видео и звук без разрывов на дорожках.")
+            WorkspaceText("${height * 16 / 9} × $height  ·  30 кадр/с")
             WorkspaceAction("Экспорт MP4", Modifier.fillMaxWidth(), icon = "download",
                 active = true, enabled = !busy && videoCount > 0) { startExport() }
             if (transformer != null) WorkspaceAction("Отменить", Modifier.fillMaxWidth(), danger = true) {

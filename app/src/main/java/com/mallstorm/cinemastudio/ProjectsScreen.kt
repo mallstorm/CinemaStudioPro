@@ -15,6 +15,9 @@ internal fun ProjectsScreen(
     projects: List<Project>,
     selected: Project?,
     onCreate: (String, String) -> Unit,
+    openingControl: Boolean,
+    controlError: String,
+    onControl: () -> Unit,
     onSelect: (Project) -> Unit,
     onCamera: () -> Unit,
     onEditor: () -> Unit,
@@ -26,6 +29,11 @@ internal fun ProjectsScreen(
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight()) {
             WorkspaceHeading("Проекты", projects.size.toString())
             WorkspaceDivider()
+            WorkspaceAction(
+                if (openingControl) "Подготовка проекта…" else "Контрольный проект · 4 видео",
+                Modifier.fillMaxWidth(), icon = "film", enabled = !openingControl, onClick = onControl,
+            )
+            if (controlError.isNotEmpty()) WorkspaceText(controlError, color = CinemaPalette.Danger)
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 if (projects.isEmpty()) item { WorkspaceText("Создайте первый проект") }
                 items(projects, key = { it.id }) { project ->
@@ -48,7 +56,7 @@ internal fun ProjectsScreen(
                 }
             }
             WorkspaceAction("Создать проект", Modifier.fillMaxWidth(), icon = "plus",
-                active = true, enabled = name.isNotBlank()) {
+                active = true, enabled = !openingControl && name.isNotBlank()) {
                 onCreate(name, mode)
                 name = ""
             }
@@ -77,10 +85,10 @@ internal fun MediaScreen(
                 if (media.isEmpty()) item { WorkspaceText("Здесь появятся снятые и импортированные материалы") }
                 items(media.size, key = { media[it].id }) { index ->
                     val take = media[index]
-                    val audio = take.path.endsWith(".audio")
+                    val kind = sourceKind(take.path)
                     WorkspaceAction(
-                        "${if (audio) "Аудио" else "Видео"} ${media.size - index} · ${cinemaTimeUs(take.durationUs)}",
-                        Modifier.fillMaxWidth(), icon = if (audio) "audio" else "film",
+                        "${if (kind == "audio") "Аудио" else if (kind == "graphic") "Титр" else "Видео"} ${media.size - index} · ${cinemaTimeUs(take.durationUs)}",
+                        Modifier.fillMaxWidth(), icon = if (kind == "audio") "audio" else if (kind == "graphic") "grid" else "film",
                         active = take.id == selected?.id,
                     ) { onSelect(take.id) }
                 }
@@ -92,9 +100,16 @@ internal fun MediaScreen(
                 val linked = selected.id in inTimeline
                 WorkspaceHeading("Исходник", if (linked) "На шкале" else "В медиатеке")
                 ClipMonitor(MonitorSource(selected.path), Modifier.weight(1f).fillMaxWidth(),
-                    audioOnly = selected.path.endsWith(".audio"))
+                    audioOnly = sourceKind(selected.path) == "audio", imageOnly = sourceKind(selected.path) == "graphic")
                 if (linked) WorkspaceAction("Показать на шкале", icon = "split") { onEditor(selected.id) }
             } else WorkspaceEmpty("В проекте пока нет материалов")
         }
     }
+}
+
+
+private fun sourceKind(path: String) = when (path.substringAfterLast('.').lowercase()) {
+    "audio", "wav", "m4a" -> "audio"
+    "png", "jpg", "jpeg" -> "graphic"
+    else -> "video"
 }

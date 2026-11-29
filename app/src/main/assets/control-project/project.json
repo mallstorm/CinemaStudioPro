@@ -1,0 +1,43 @@
+{
+  "name": "Контрольный проект · 4 видеодорожки",
+  "fps": 30,
+  "durationMs": 12000,
+  "tracks": [
+    {"name": "V1 · Основной план", "kind": "video", "placement": "full", "clips": [
+      {"file": "v1.mp4", "start": 0, "duration": 5000, "fadeIn": 800},
+      {"file": "v1.mp4", "start": 6000, "duration": 6000, "fadeIn": 600, "fadeOut": 1000}
+    ]},
+    {"name": "V2 · Верхний левый", "kind": "video", "placement": "top_left", "clips": [
+      {"file": "v2.mp4", "start": 1000, "duration": 4000, "fadeIn": 700},
+      {"file": "v2.mp4", "start": 6500, "duration": 4000, "fadeIn": 600, "fadeOut": 400}
+    ]},
+    {"name": "V3 · Верхний правый", "kind": "video", "placement": "top_right", "clips": [
+      {"file": "v3.mp4", "start": 2000, "duration": 3000, "fadeIn": 750},
+      {"file": "v3.mp4", "start": 7000, "duration": 3000, "fadeIn": 500, "fadeOut": 450}
+    ]},
+    {"name": "V4 · Нижний правый", "kind": "video", "placement": "bottom_right", "clips": [
+      {"file": "v4.mp4", "start": 3000, "duration": 2000, "fadeIn": 650},
+      {"file": "v4.mp4", "start": 8000, "duration": 3100, "fadeIn": 700, "fadeOut": 650}
+    ]},
+    {"name": "G1 · Титры", "kind": "graphic", "placement": "full", "clips": [
+      {"file": "title-1.png", "start": 400, "duration": 2400, "fadeIn": 500, "fadeOut": 500},
+      {"file": "title-2.png", "start": 6400, "duration": 3000, "fadeIn": 500, "fadeOut": 500}
+    ]},
+    {"name": "A1 · 220 Гц", "kind": "audio", "clips": [
+      {"file": "a1.m4a", "start": 0, "duration": 5000, "fadeIn": 800},
+      {"file": "a1.m4a", "start": 6000, "duration": 6000, "fadeIn": 600, "fadeOut": 1000}
+    ]},
+    {"name": "A2 · 330 Гц", "kind": "audio", "clips": [
+      {"file": "a2.m4a", "start": 1000, "duration": 4000, "fadeIn": 700},
+      {"file": "a2.m4a", "start": 6500, "duration": 4000, "fadeIn": 600, "fadeOut": 400}
+    ]},
+    {"name": "A3 · 440 Гц", "kind": "audio", "clips": [
+      {"file": "a3.m4a", "start": 2000, "duration": 3000, "fadeIn": 750},
+      {"file": "a3.m4a", "start": 7000, "duration": 3000, "fadeIn": 500, "fadeOut": 450}
+    ]},
+    {"name": "A4 · 550 Гц", "kind": "audio", "clips": [
+      {"file": "a4.m4a", "start": 3000, "duration": 2000, "fadeIn": 650},
+      {"file": "a4.m4a", "start": 8000, "duration": 3100, "fadeIn": 700, "fadeOut": 650}
+    ]}
+  ]
+}

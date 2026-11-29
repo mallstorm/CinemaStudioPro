@@ -48,11 +48,16 @@ internal fun EditorScreen(
         mutableStateOf(selectedClip?.let { MonitorSeek((cursor - it.start).coerceIn(0L, it.duration)) },
             neverEqualPolicy())
     }
+    var previewProject by rememberSaveable { mutableStateOf(initialClip == null) }
+    var projectSeek by remember { mutableStateOf<MonitorSeek?>(null, neverEqualPolicy()) }
+    val composition = remember(tracks, clips) { CompositionPlan.from(tracks, clips) }
     LaunchedEffect(sourceId) {
         if (initialClip != null) {
             selected = initialClip.id
             cursor = initialClip.start
             seek = MonitorSeek(0)
+            projectSeek = MonitorSeek(initialClip.start)
+            previewProject = false
         }
     }
     var zoom by rememberSaveable { mutableFloatStateOf(52f) }
@@ -76,6 +81,7 @@ internal fun EditorScreen(
                         selected = it.id
                         cursor = it.start
                         seek = MonitorSeek(0)
+                        projectSeek = MonitorSeek(it.start)
                     }
                     status = "Материал добавлен"
                 } catch (cancelled: CancellationException) {
@@ -97,13 +103,13 @@ internal fun EditorScreen(
                 Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
-                val destinations = tracks.filter { !it.locked && it.kind in listOf("audio", "video") }
-                if (destinations.isEmpty()) WorkspaceText("Нет доступных видео- или аудиодорожек")
+                val destinations = tracks.filter { !it.locked }
+                if (destinations.isEmpty()) WorkspaceText("Нет доступных дорожек")
                 destinations.forEach { track ->
                     WorkspaceAction(track.name, Modifier.fillMaxWidth(), icon = if (track.kind == "audio") "audio" else "film") {
                         importTrackId = track.id
                         importDialog = false
-                        picker.launch(arrayOf("${track.kind}/*"))
+                        picker.launch(if (track.kind == "graphic") arrayOf("image/png", "image/jpeg") else arrayOf("${track.kind}/*"))
                     }
                 }
             }
@@ -120,6 +126,7 @@ internal fun EditorScreen(
     val end = (clips.maxOfOrNull { it.start + it.duration } ?: 0L).coerceAtLeast(1_000_000L)
     fun moveCursor(time: Long) {
         cursor = time.coerceIn(0L, end)
+        projectSeek = MonitorSeek(cursor)
         if (clip != null && cursor >= clip.start && cursor < clip.start + clip.duration) {
             seek = MonitorSeek(cursor - clip.start)
         }
@@ -152,14 +159,31 @@ internal fun EditorScreen(
         }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
-                WorkspaceHeading(track?.name ?: project.name, cinemaTimeUs(cursor))
-                ClipMonitor(
-                    clip?.let { MonitorSource(it.path, it.offset, it.duration) },
-                    Modifier.weight(1f).fillMaxWidth(), seek = seek, audioOnly = track?.kind == "audio",
-                    onPosition = { position ->
-                        if (clip != null) cursor = clip.start + position.coerceIn(0L, clip.duration)
-                    },
-                )
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    WorkspaceAction("Проект", active = previewProject) {
+                        projectSeek = MonitorSeek(cursor)
+                        previewProject = true
+                    }
+                    WorkspaceAction("Исходник", enabled = clip != null, active = !previewProject) {
+                        if (clip != null) seek = MonitorSeek((cursor - clip.start).coerceIn(0L, clip.duration))
+                        previewProject = false
+                    }
+                    Spacer(Modifier.weight(1f))
+                    WorkspaceValue(cinemaTimeUs(cursor))
+                }
+                if (previewProject) {
+                    ProjectMonitor(project, composition, cursor, projectSeek, Modifier.weight(1f).fillMaxWidth()) {
+                        cursor = it.coerceIn(0L, end)
+                    }
+                } else {
+                    ClipMonitor(
+                        clip?.let { MonitorSource(it.path, it.offset, it.duration) },
+                        Modifier.weight(1f).fillMaxWidth(), seek = seek, audioOnly = track?.kind == "audio",
+                        imageOnly = track?.kind == "graphic",
+                        onPosition = { position -> if (clip != null) cursor = clip.start + position.coerceIn(0L, clip.duration) },
+                    )
+                }
             }
             WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -179,6 +203,7 @@ internal fun EditorScreen(
                         selected = it.id
                         cursor = it.start
                         seek = MonitorSeek(0)
+                        projectSeek = MonitorSeek(it.start)
                     },
                     onLock = { store.lockTrack(it.id, !it.locked); tracks = store.tracks(project.id) },
                 )
@@ -186,12 +211,13 @@ internal fun EditorScreen(
         }
         if (inspector && clip != null && track != null) {
             key(clip.id) {
-                ClipInspector(clip, track, tracks, Modifier.weight(.48f).fillMaxHeight()) { target, start, offset, duration, duplicate ->
-                    val id = store.editClip(clip.id, target, start, offset, duration, duplicate)
+                ClipInspector(clip, track, tracks, Modifier.weight(.48f).fillMaxHeight()) { target, start, offset, duration, duplicate, fadeIn, fadeOut ->
+                    val id = store.editClip(clip.id, target, start, offset, duration, duplicate, fadeIn, fadeOut)
                     clips = store.timeline(project.id)
                     selected = id
                     cursor = start
                     seek = MonitorSeek(0)
+                    projectSeek = MonitorSeek(start)
                     status = if (duplicate) "Клип дублирован" else "Клип сохранён"
                     inspector = false
                 }
@@ -286,7 +312,8 @@ private fun Timeline(
                                         .clickable { onClip(clip) }.padding(horizontal = 5.dp),
                                     contentAlignment = Alignment.CenterStart,
                                 ) {
-                                    Text(if (track.kind == "audio") "Аудио" else "Клип", fontSize = 10.sp,
+                                    Text(when (track.kind) { "audio" -> "Аудио"; "graphic" -> "Титр"; else -> "Видео" } +
+                                        if (clip.fadeInUs > 0 || clip.fadeOutUs > 0) " · Fade" else "", fontSize = 10.sp,
                                         color = CinemaPalette.Text, maxLines = 1, overflow = TextOverflow.Clip)
                                 }
                             }
@@ -308,20 +335,24 @@ private fun ClipInspector(
     track: ProjectStore.Track,
     tracks: List<ProjectStore.Track>,
     modifier: Modifier,
-    onApply: (target: String, start: Long, offset: Long, duration: Long, duplicate: Boolean) -> Unit,
+    onApply: (target: String, start: Long, offset: Long, duration: Long, duplicate: Boolean,
+        fadeIn: Long, fadeOut: Long) -> Unit,
 ) {
     var start by rememberSaveable { mutableStateOf((clip.start / 1000).toString()) }
     var offset by rememberSaveable { mutableStateOf((clip.offset / 1000).toString()) }
     var duration by rememberSaveable { mutableStateOf((clip.duration / 1000).toString()) }
+    var fadeIn by rememberSaveable { mutableStateOf((clip.fadeInUs / 1000).toString()) }
+    var fadeOut by rememberSaveable { mutableStateOf((clip.fadeOutUs / 1000).toString()) }
     var target by rememberSaveable { mutableStateOf(clip.track) }
     var error by remember { mutableStateOf("") }
     fun apply(duplicate: Boolean) {
         runCatching {
-            val values = listOf(start to clip.start, offset to clip.offset, duration to clip.duration).map { (text, original) ->
+            val values = listOf(start to clip.start, offset to clip.offset, duration to clip.duration,
+                fadeIn to clip.fadeInUs, fadeOut to clip.fadeOutUs).map { (text, original) ->
                 val milliseconds = text.toLongOrNull() ?: error("Введите целое число миллисекунд")
                 if (milliseconds == original / 1000) original else Math.multiplyExact(milliseconds, 1000L)
             }
-            onApply(target, values[0], values[1], values[2], duplicate)
+            onApply(target, values[0], values[1], values[2], duplicate, values[3], values[4])
         }.onFailure { error = it.message ?: "Ошибка сохранения" }
     }
     WorkspacePanel(modifier.verticalScroll(rememberScrollState())) {
@@ -332,6 +363,8 @@ private fun ClipInspector(
             WorkspaceField(start, "Позиция, мс", { start = it }, Modifier.fillMaxWidth())
             WorkspaceField(offset, "Начало исходника, мс", { offset = it }, Modifier.fillMaxWidth())
             WorkspaceField(duration, "Длительность, мс", { duration = it }, Modifier.fillMaxWidth())
+            WorkspaceField(fadeIn, "Fade in, мс", { fadeIn = it }, Modifier.fillMaxWidth())
+            WorkspaceField(fadeOut, "Fade out, мс", { fadeOut = it }, Modifier.fillMaxWidth())
             WorkspaceText("Дорожка")
             tracks.filter { it.kind == track.kind && !it.locked }.forEach {
                 WorkspaceAction(it.name, Modifier.fillMaxWidth(), active = target == it.id) { target = it.id }
