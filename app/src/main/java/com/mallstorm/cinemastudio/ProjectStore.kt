@@ -12,6 +12,11 @@ import java.util.UUID
 data class Project(val id:String,val name:String,val mode:String)
 data class Take(val id:String,val path:String,val durationUs:Long)
 class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio.db",null,4) {
+ private val editHistory by lazy { TimelineEditHistory(this, context) }
+
+ internal fun historyState(project: String) = editHistory.state(project)
+ internal fun undoEdit(project: String) = editHistory.undo(project)
+ internal fun redoEdit(project: String) = editHistory.redo(project)
  override fun onCreate(db:SQLiteDatabase) {
   db.execSQL("CREATE TABLE project(id TEXT PRIMARY KEY,name TEXT NOT NULL,mode TEXT NOT NULL)")
   db.execSQL("CREATE TABLE track(id TEXT PRIMARY KEY,project TEXT NOT NULL,name TEXT NOT NULL,kind TEXT NOT NULL,locked INTEGER NOT NULL DEFAULT 0,placement TEXT NOT NULL DEFAULT 'full')")
@@ -141,7 +146,7 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
  data class Track(val id:String,val name:String,val kind:String,val locked:Boolean,val placement:FramePlacement)
  fun tracks(project:String):List<Track> = readableDatabase.rawQuery("SELECT id,name,kind,locked,placement FROM track WHERE project=? ORDER BY rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Track(c.getString(0),c.getString(1),c.getString(2),c.getInt(3)!=0,FramePlacement.from(c.getString(4)))) } }
  fun timeline(project:String):List<TimelineClip> = readableDatabase.rawQuery("SELECT c.id,c.source,c.track,c.start,c.duration,c.offset,s.path,c.fadeIn,c.fadeOut,c.linkGroup,c.embeddedAudio FROM clip c JOIN source s ON s.id=c.source JOIN track t ON t.id=c.track WHERE t.project=? ORDER BY c.start",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(TimelineClip(c.getString(0),c.getString(1),c.getString(2),c.getLong(3),c.getLong(4),c.getLong(5),c.getString(6),c.getLong(7),c.getLong(8),c.getString(9),c.getInt(10)!=0)) } }
- fun split(id:String,at:Long) = writableDatabase.writeTransaction {
+ fun split(id:String,at:Long) = editHistory.command(id) {
     val clips = editableGroup(id)
     val nextLink = clips.first().link?.let { UUID.randomUUID().toString() }
     clips.forEach { clip ->
@@ -150,18 +155,64 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
         val right = clip.duration - left
         execSQL("UPDATE clip SET duration=?,fadeIn=?,fadeOut=0 WHERE id=?",
             arrayOf(left, clip.fadeIn.coerceAtMost(left), clip.id))
-        insertClip(clip.copy(id = UUID.randomUUID().toString(), start = at, duration = right,
+        val rightId = UUID.randomUUID().toString()
+        insertClip(clip.copy(id = rightId, start = at, duration = right,
             offset = clip.offset + left, fadeIn = 0, fadeOut = clip.fadeOut.coerceAtMost(right), link = nextLink))
+        copyClipColor(clip.project, clip.id, rightId)
     }
+    id
  }
 
- fun deleteClip(id:String) = writableDatabase.writeTransaction {
+ fun deleteClip(id:String) = editHistory.command(id) {
     editableGroup(id).forEach { execSQL("DELETE FROM clip WHERE id=?", arrayOf(it.id)) }
+    null
  }
 
- fun unlinkClip(id:String) = writableDatabase.writeTransaction {
+ fun unlinkClip(id:String) = editHistory.command(id) {
     editableGroup(id).forEach { execSQL("UPDATE clip SET linkGroup=NULL WHERE id=?", arrayOf(it.id)) }
+    id
  }
+
+ fun joinClips(id: String): String = requireNotNull(editHistory.command(id) {
+    val left = editableGroup(id)
+    val selected = left.first()
+    val rightId = rawQuery(
+        "SELECT id FROM clip WHERE track=? AND start=CAST(? AS INTEGER) ORDER BY id LIMIT 1",
+        arrayOf(selected.track, (selected.start + selected.duration).toString()),
+    ).use {
+        require(it.moveToFirst()) { "Справа нет примыкающего клипа" }
+        it.getString(0)
+    }
+    val right = editableGroup(rightId)
+    require(left.size == right.size && left.map { it.track }.toSet() == right.map { it.track }.toSet()) {
+        "Связанные части видео и звука должны совпадать"
+    }
+    val settings = StudioSettings.prefs(context, selected.project)
+    val pairs = left.map { before -> before to right.single { it.track == before.track } }
+    pairs.forEach { (before, after) ->
+        require(before.project == after.project && before.source == after.source &&
+            before.start + before.duration == after.start &&
+            before.offset + before.duration == after.offset &&
+            before.embeddedAudio == after.embeddedAudio) {
+            "Склеить можно последовательные части одного исходника"
+        }
+        require(before.fadeOut == 0L && after.fadeIn == 0L) {
+            "На стыке есть Fade. Сначала уберите затухания на стыке"
+        }
+        require(clipColorValues(settings, before.id) == clipColorValues(settings, after.id)) {
+            "Цветокоррекция частей различается"
+        }
+        require(after.duration <= before.sourceDuration - before.offset - before.duration) {
+            "Склейка выходит за пределы исходника"
+        }
+    }
+    pairs.forEach { (before, after) ->
+        execSQL("UPDATE clip SET duration=?,fadeOut=? WHERE id=?",
+            arrayOf(before.duration + after.duration, after.fadeOut, before.id))
+        execSQL("DELETE FROM clip WHERE id=?", arrayOf(after.id))
+    }
+    id
+ })
 
  fun lockTrack(id:String,locked:Boolean) {
     writableDatabase.execSQL("UPDATE track SET locked=? WHERE id=?",arrayOf(if(locked)1 else 0,id))
@@ -170,7 +221,7 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
  fun editClip(
     id:String,target:String,start:Long,offset:Long,duration:Long,
     duplicate:Boolean=false,fadeInUs:Long=0,fadeOutUs:Long=0
- ):String = writableDatabase.writeTransaction {
+ ):String = requireNotNull(editHistory.command(id) {
     require(start >= 0 && offset >= 0 && duration > 0 && start <= Long.MAX_VALUE - duration)
     require(fadeInUs in 0..duration && fadeOutUs in 0..duration) {"Длительность Fade превышает длину клипа"}
     val group = editableGroup(id)
@@ -188,13 +239,25 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
             fadeIn = if (active) fadeInUs else original.fadeIn.coerceAtMost(duration),
             fadeOut = if (active) fadeOutUs else original.fadeOut.coerceAtMost(duration))
     }
-    updated.forEach { clip ->
-        if (duplicate) insertClip(clip) else execSQL(
+    updated.forEachIndexed { index, clip ->
+        if (duplicate) {
+            insertClip(clip)
+            copyClipColor(clip.project, group[index].id, clip.id)
+        } else execSQL(
             "UPDATE clip SET track=?,start=?,offset=?,duration=?,fadeIn=?,fadeOut=? WHERE id=?",
             arrayOf(clip.track,clip.start,clip.offset,clip.duration,clip.fadeIn,clip.fadeOut,clip.id),
         )
     }
     updated.first().id
+ })
+
+ private fun copyClipColor(project: String, from: String, to: String) {
+    val settings = StudioSettings.prefs(context, project)
+    val copy = settings.edit()
+    CLIP_COLOR_PARAMETERS.forEach { parameter ->
+        copy.putFloat("${parameter}_$to", settings.getFloat("${parameter}_$from", 0f))
+    }
+    copy.apply()
  }
 
  private data class EditableClip(

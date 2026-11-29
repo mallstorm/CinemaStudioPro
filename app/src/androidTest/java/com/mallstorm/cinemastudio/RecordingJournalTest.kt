@@ -75,40 +75,41 @@ class RecordingJournalTest {
         }
     }
 
-    private fun createTestRecording(context: Context, output: File) {
-        val video = MediaExtractor()
-        val audio = MediaExtractor()
-        val muxer = MediaMuxer(output.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
-        try {
-            context.assets.openFd("control-project/v1.mp4").use {
-                video.setDataSource(it.fileDescriptor, it.startOffset, it.length)
-            }
-            context.assets.openFd("control-project/a1.m4a").use {
-                audio.setDataSource(it.fileDescriptor, it.startOffset, it.length)
-            }
-            val sources = listOf(video, audio).map { extractor ->
-                extractor.selectTrack(0)
-                extractor to muxer.addTrack(extractor.getTrackFormat(0))
-            }
-            muxer.start()
-            val data = ByteBuffer.allocate(256 * 1024)
-            val info = MediaCodec.BufferInfo()
-            sources.forEach { (extractor, track) ->
-                val startUs = extractor.sampleTime.coerceAtMost(0)
-                while (extractor.sampleTrackIndex >= 0) {
-                    data.clear()
-                    val size = extractor.readSampleData(data, 0)
-                    if (size < 0) break
-                    info.set(0, size, extractor.sampleTime - startUs, extractor.sampleFlags)
-                    muxer.writeSampleData(track, data, info)
-                    extractor.advance()
-                }
-            }
-            muxer.stop()
-        } finally {
-            muxer.release()
-            video.release()
-            audio.release()
+}
+
+internal fun createTestRecording(context: Context, output: File) {
+    val video = MediaExtractor()
+    val audio = MediaExtractor()
+    val muxer = MediaMuxer(output.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+    try {
+        context.assets.openFd("control-project/v1.mp4").use {
+            video.setDataSource(it.fileDescriptor, it.startOffset, it.length)
         }
+        context.assets.openFd("control-project/a1.m4a").use {
+            audio.setDataSource(it.fileDescriptor, it.startOffset, it.length)
+        }
+        val sources = listOf(video, audio).map { extractor ->
+            extractor.selectTrack(0)
+            extractor to muxer.addTrack(extractor.getTrackFormat(0))
+        }
+        muxer.start()
+        val data = ByteBuffer.allocate(256 * 1024)
+        val info = MediaCodec.BufferInfo()
+        sources.forEach { (extractor, track) ->
+            val startUs = extractor.sampleTime.coerceAtMost(0)
+            while (extractor.sampleTrackIndex >= 0) {
+                data.clear()
+                val size = extractor.readSampleData(data, 0)
+                if (size < 0) break
+                info.set(0, size, extractor.sampleTime - startUs, extractor.sampleFlags)
+                muxer.writeSampleData(track, data, info)
+                extractor.advance()
+            }
+        }
+        muxer.stop()
+    } finally {
+        muxer.release()
+        video.release()
+        audio.release()
     }
 }

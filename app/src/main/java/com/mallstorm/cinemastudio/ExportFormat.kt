@@ -102,9 +102,14 @@ internal fun parseTimelineSeconds(value: String): Long? {
 
 internal fun timelineSeconds(us: Long): String = BigDecimal.valueOf(us, 6).stripTrailingZeros().toPlainString()
 
-internal fun projectPreviewFormat(settings: SharedPreferences): RenderFormat {
+internal fun projectFrameRate(settings: SharedPreferences, mode: String): Int {
+    val defaultRate = if (mode == "Фильм") 24 else 30
+    return settings.getInt("export_fps", defaultRate).takeIf { it in setOf(24, 25, 30) } ?: defaultRate
+}
+
+internal fun projectPreviewFormat(settings: SharedPreferences, mode: String): RenderFormat {
     val canvas = CanvasFormat.from(settings.getString("export_canvas", null))
-    val fps = settings.getInt("export_fps", 30).takeIf { it in setOf(24, 25, 30) } ?: 30
+    val fps = projectFrameRate(settings, mode)
     val size = if (canvas == CanvasFormat.WIDE) FrameSize(960, 540) else FrameSize(960, 402)
     return RenderFormat(size, fps, canvas)
 }

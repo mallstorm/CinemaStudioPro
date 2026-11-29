@@ -43,7 +43,7 @@ internal fun ProjectMonitor(
         prepared = try {
             withContext(Dispatchers.IO) {
                 val settings = StudioSettings.prefs(context, project.id)
-                Result.success(MediaCompositionEngine.build(context, plan, projectPreviewFormat(settings), settings))
+                Result.success(MediaCompositionEngine.build(context, plan, projectPreviewFormat(settings, project.mode), settings))
             }
         } catch (cancelled: CancellationException) {
             throw cancelled

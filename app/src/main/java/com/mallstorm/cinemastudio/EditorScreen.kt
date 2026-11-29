@@ -21,6 +21,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -126,6 +128,7 @@ internal fun EditorScreen(
 
     val clip = clips.firstOrNull { it.id == selected }
     val track = tracks.firstOrNull { it.id == clip?.track }
+    val history = remember(clips, tracks) { store.historyState(project.id) }
     val end = (clips.maxOfOrNull { it.start + it.duration } ?: 0L).coerceAtLeast(1_000_000L)
     fun moveCursor(time: Long) {
         cursor = time.coerceIn(0L, end)
@@ -144,12 +147,37 @@ internal fun EditorScreen(
                 enabled = !importing) { importDialog = true }
             WorkspaceAction("Медиа", Modifier.fillMaxWidth(), icon = "film", onClick = onMedia)
             WorkspaceDivider()
+            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                WorkspaceAction("↶", Modifier.weight(1f).semantics { contentDescription = "Отменить команду" }, enabled = history.canUndo) {
+                    runCatching { store.undoEdit(project.id) }.onSuccess { id ->
+                        selected = id
+                        clips = store.timeline(project.id)
+                        clips.firstOrNull { it.id == id }?.let { moveCursor(it.start) }
+                        status = "Команда отменена"
+                    }.onFailure { status = it.message ?: "Не удалось отменить команду" }
+                }
+                WorkspaceAction("↷", Modifier.weight(1f).semantics { contentDescription = "Повторить команду" }, enabled = history.canRedo) {
+                    runCatching { store.redoEdit(project.id) }.onSuccess { id ->
+                        selected = id
+                        clips = store.timeline(project.id)
+                        clips.firstOrNull { it.id == id }?.let { moveCursor(it.start) }
+                        status = "Команда повторена"
+                    }.onFailure { status = it.message ?: "Не удалось повторить команду" }
+                }
+            }
             WorkspaceAction("Разрез", Modifier.fillMaxWidth(), icon = "split",
                 enabled = clip != null && track?.locked == false && cursor > clip.start && cursor < clip.start + clip.duration) {
                 val current = clip ?: return@WorkspaceAction
                 runCatching { store.split(current.id, cursor) }
                     .onSuccess { clips = store.timeline(project.id); status = "Клип разрезан" }
                     .onFailure { status = it.message ?: "Разрез невозможен" }
+            }
+            WorkspaceAction("Склеить", Modifier.fillMaxWidth(), enabled = clip != null && track?.locked == false) {
+                if (clip != null) runCatching { store.joinClips(clip.id) }.onSuccess { id ->
+                    selected = id
+                    clips = store.timeline(project.id)
+                    status = "Части склеены"
+                }.onFailure { status = it.message ?: "Не удалось склеить части" }
             }
             WorkspaceAction("Клип", Modifier.fillMaxWidth(), icon = "settings", enabled = clip != null,
                 active = inspector && clip != null) { inspector = !inspector }

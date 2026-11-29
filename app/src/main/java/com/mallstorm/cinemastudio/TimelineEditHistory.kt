@@ -1,0 +1,131 @@
+package com.mallstorm.cinemastudio
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.database.sqlite.SQLiteDatabase
+
+internal val CLIP_COLOR_PARAMETERS = listOf("brightness", "contrast", "saturation")
+
+internal fun clipColorValues(settings: SharedPreferences, id: String): List<Float> =
+    CLIP_COLOR_PARAMETERS.map { settings.getFloat("${it}_$id", 0f).coerceIn(-1f, 1f) }
+
+internal data class TimelineHistoryState(val canUndo: Boolean, val canRedo: Boolean)
+
+internal class TimelineEditHistory(private val store: ProjectStore, private val context: Context) {
+    private data class Snapshot(
+        val clips: List<ProjectStore.TimelineClip>,
+        val colors: Map<String, List<Float>>,
+    )
+
+    private data class Edit(
+        val before: Snapshot,
+        val after: Snapshot,
+        val beforeSelection: String,
+        val afterSelection: String?,
+    )
+
+    private class Commands {
+        val undo = mutableListOf<Edit>()
+        val redo = mutableListOf<Edit>()
+    }
+
+    private val projects = mutableMapOf<String, Commands>()
+
+    @Synchronized
+    fun command(id: String, operation: SQLiteDatabase.() -> String?): String? {
+        var project = ""
+        var edit: Edit? = null
+        val selected = store.writableDatabase.writeTransaction {
+            project = rawQuery(
+                "SELECT t.project FROM clip c JOIN track t ON t.id=c.track WHERE c.id=?", arrayOf(id),
+            ).use {
+                require(it.moveToFirst()) { "Клип отсутствует на шкале" }
+                it.getString(0)
+            }
+            val before = snapshot(project)
+            val afterSelection = operation()
+            val after = snapshot(project)
+            if (before != after) edit = Edit(before, after, id, afterSelection)
+            afterSelection
+        }
+        edit?.let { command ->
+            val history = projects.getOrPut(project) { Commands() }
+            if (history.undo.lastOrNull()?.after?.let { it != command.before } == true ||
+                history.redo.lastOrNull()?.before?.let { it != command.before } == true) {
+                history.undo.clear()
+            }
+            history.redo.clear()
+            history.undo.add(command)
+        }
+        return selected
+    }
+
+    @Synchronized
+    fun state(project: String): TimelineHistoryState {
+        val history = currentCommands(project)
+        return TimelineHistoryState(history.undo.isNotEmpty(), history.redo.isNotEmpty())
+    }
+
+    @Synchronized
+    fun undo(project: String): String? {
+        val history = currentCommands(project)
+        val edit = history.undo.lastOrNull() ?: error("Нет команд для отмены")
+        restore(project, edit.after, edit.before)
+        history.undo.removeAt(history.undo.lastIndex)
+        history.redo.add(edit)
+        return edit.beforeSelection
+    }
+
+    @Synchronized
+    fun redo(project: String): String? {
+        val history = currentCommands(project)
+        val edit = history.redo.lastOrNull() ?: error("Нет команд для повтора")
+        restore(project, edit.before, edit.after)
+        history.redo.removeAt(history.redo.lastIndex)
+        history.undo.add(edit)
+        return edit.afterSelection
+    }
+
+    private fun currentCommands(project: String): Commands {
+        val history = projects.getOrPut(project) { Commands() }
+        val current = snapshot(project)
+        if (history.undo.lastOrNull()?.after?.let { it != current } == true ||
+            history.redo.lastOrNull()?.before?.let { it != current } == true) {
+            history.undo.clear()
+            history.redo.clear()
+        }
+        return history
+    }
+
+    private fun snapshot(project: String): Snapshot {
+        val clips = store.timeline(project).sortedBy { it.id }
+        val settings = StudioSettings.prefs(context, project)
+        return Snapshot(clips, clips.associate { it.id to clipColorValues(settings, it.id) })
+    }
+
+    private fun restore(project: String, expected: Snapshot, target: Snapshot) {
+        store.writableDatabase.writeTransaction {
+            require(snapshot(project) == expected) { "Монтаж изменился. История команды устарела" }
+            val previous = expected.clips.associateBy { it.id }
+            val restored = target.clips.associateBy { it.id }
+            val changed = (previous.keys + restored.keys).filter { previous[it] != restored[it] }
+            val affectedTracks = changed.flatMap { listOfNotNull(previous[it]?.track, restored[it]?.track) }.toSet()
+            val tracks = store.tracks(project).associateBy { it.id }
+            require(affectedTracks.all { tracks[it]?.locked == false }) {
+                "Дорожка команды заблокирована или удалена"
+            }
+            val sources = store.takes(project).map { it.id }.toSet()
+            require(target.clips.all { it.source in sources && it.track in tracks }) {
+                "Исходник или дорожка команды недоступны"
+            }
+            execSQL("DELETE FROM clip WHERE track IN (SELECT id FROM track WHERE project=?)", arrayOf(project))
+            target.clips.forEach { clip ->
+                execSQL(
+                    "INSERT INTO clip(id,source,track,start,duration,offset,fadeIn,fadeOut,linkGroup,embeddedAudio) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                    arrayOf(clip.id, clip.source, clip.track, clip.start, clip.duration, clip.offset,
+                        clip.fadeInUs, clip.fadeOutUs, clip.linkGroup, if (clip.embeddedAudio) 1 else 0),
+                )
+            }
+        }
+    }
+}

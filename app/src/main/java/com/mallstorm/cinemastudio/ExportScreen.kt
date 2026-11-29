@@ -46,7 +46,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
     }
     var canvas by rememberSaveable { mutableStateOf(CanvasFormat.from(settings.getString("export_canvas", null))) }
     var fps by rememberSaveable {
-        mutableIntStateOf(settings.getInt("export_fps", 30).takeIf { it in listOf(24, 25, 30) } ?: 30)
+        mutableIntStateOf(projectFrameRate(settings, project.mode))
     }
     var quality by rememberSaveable {
         mutableStateOf(ExportQuality.entries.firstOrNull {

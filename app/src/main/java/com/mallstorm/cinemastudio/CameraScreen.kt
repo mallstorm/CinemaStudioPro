@@ -1,6 +1,9 @@
 package com.mallstorm.cinemastudio
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import android.hardware.camera2.CameraCaptureSession
 import android.hardware.camera2.CaptureRequest
 import android.hardware.camera2.CaptureResult
@@ -77,9 +80,16 @@ internal fun CameraScreen(
  val executor=remember { ContextCompat.getMainExecutor(context) }
  var permitted by remember { mutableStateOf(ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED) }
  var audio by remember { mutableStateOf(ContextCompat.checkSelfPermission(context,Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED) }
+ var awaitingMicrophone by remember { mutableStateOf(false) }
+ var startAfterPermission by remember { mutableStateOf(false) }
+ var microphoneChoice by remember { mutableStateOf(false) }
  val permissions=rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
  permitted=ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED
  audio=ContextCompat.checkSelfPermission(context,Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
+ if(awaitingMicrophone) {
+  awaitingMicrophone=false
+  if(audio) startAfterPermission=true else microphoneChoice=true
+ }
  }
  var silent by remember { mutableStateOf(false) }
  var status by remember { mutableStateOf("Подготовка камеры") }
@@ -117,6 +127,10 @@ internal fun CameraScreen(
  DisposableEffect(owner) {
   screenActive = true
   val observer = LifecycleEventObserver { _, event ->
+   if (event == Lifecycle.Event.ON_RESUME) {
+    permitted=ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED
+    audio=ContextCompat.checkSelfPermission(context,Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
+   }
    if (event == Lifecycle.Event.ON_STOP) {
     stopRecording("Сохранение дубля…")
     boundCamera?.cameraControl?.enableTorch(false)
@@ -136,6 +150,7 @@ internal fun CameraScreen(
  var trackMenu by remember { mutableStateOf(false) }
  var toolsOpen by remember { mutableStateOf(false) }
  var unplacedTakeId by remember { mutableStateOf<String?>(null) }
+ var bindingAttempt by remember { mutableIntStateOf(0) }
  var evOpen by remember { mutableStateOf(false) }
  var grid by remember { mutableStateOf(true) }
  val view=remember { PreviewView(context).apply { implementationMode=PreviewView.ImplementationMode.COMPATIBLE; scaleType=PreviewView.ScaleType.FILL_CENTER } }
@@ -143,7 +158,7 @@ internal fun CameraScreen(
  WorkspaceEmpty("Разрешите доступ к камере для съёмки", "Разрешить камеру") { permissions.launch(arrayOf(Manifest.permission.CAMERA)) }
  return
  }
- DisposableEffect(owner,view,front,quality) {
+ DisposableEffect(owner,view,front,quality,bindingAttempt) {
   val future=ProcessCameraProvider.getInstance(context)
   var disposed=false
   var provider:ProcessCameraProvider?=null
@@ -180,6 +195,95 @@ internal fun CameraScreen(
   },executor)
   onDispose { disposed=true; stopRecording("Сохранение дубля…"); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false; readings=null; actualQuality=null; profileSize=null; focusPoint=null }
  }
+ fun startRecording() {
+    if(busy||recording!=null) return
+    val session = capture ?: return
+    val destination = TakeDestination(track, cursorUs.takeIf { atCursor && track != null })
+    val journal = try {
+        store.reserveTake(project.id, destination)
+    } catch (error: Exception) {
+        status = error.message ?: "Не удалось начать запись"
+        return
+    }
+    val withSound = audio && !silent
+    try {
+        busy=true
+        elapsed=0
+        amplitude=0f
+        bytesRecorded=0
+        storageCheckedAt=SystemClock.elapsedRealtime()
+        var pending=session.output.prepareRecording(context,FileOutputOptions.Builder(journal.file).build())
+        if(withSound) pending=pending.withAudioEnabled()
+        recording=pending.start(executor){event ->
+            when(event){
+                is VideoRecordEvent.Start -> if(recording!=null) status="REC"
+                is VideoRecordEvent.Status -> {
+                    bytesRecorded=event.recordingStats.numBytesRecorded
+                    elapsed=event.recordingStats.recordedDurationNanos/1_000_000_000L
+                    amplitude=if(withSound) event.recordingStats.audioStats.audioAmplitude.toFloat().coerceIn(0f,1f) else 0f
+                    val now=SystemClock.elapsedRealtime()
+                    if(now-storageCheckedAt>=1_000L){
+                        storageCheckedAt=now
+                        if((journal.file.parentFile?.usableSpace ?: 0L)<STOP_RECORDING_SPACE){
+                            stopRecording("Мало места. Сохранение дубля…")
+                        }
+                    }
+                }
+                is VideoRecordEvent.Finalize -> {
+                    recording=null
+                    status="Сохранение дубля…"
+                    recordingFinalizer.launch {
+                        val result=runCatching { withContext(Dispatchers.IO){store.finishTake(journal)} }
+                        if(screenActive){
+                            busy=false
+                            result.onSuccess { finished ->
+                                status=when(finished.placement){
+                                    TakePlacement.TIMELINE -> "Дубль добавлен"
+                                    TakePlacement.LIBRARY -> "Сохранено в медиатеке"
+                                    TakePlacement.TARGET_UNAVAILABLE -> "Интервал или дорожка недоступны. Дубль в медиатеке"
+                                    TakePlacement.UNREADABLE -> if(event.hasError()) "Ошибка записи: ${event.error}" else "Дубль не читается"
+                                }
+                                if(finished.placement==TakePlacement.TARGET_UNAVAILABLE) {
+                                    unplacedTakeId = finished.take?.id
+                                    toolsOpen = true
+                                }
+                                if(finished.placement==TakePlacement.TIMELINE &&
+                                    owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
+                                    latestEditor(finished.take?.id)
+                                }
+                            }.onFailure { status="Не удалось оформить дубль: ${it.message.orEmpty()}" }
+                        }
+                    }
+                }
+            }
+        }
+    } catch(error: Exception){
+        status=error.message ?: "Ошибка записи"
+        recordingFinalizer.launch {
+            runCatching { withContext(Dispatchers.IO){store.finishTake(journal)} }
+            if(screenActive) busy=false
+        }
+    }
+ }
+ LaunchedEffect(startAfterPermission) {
+  if(startAfterPermission) {
+   startAfterPermission=false
+   startRecording()
+  }
+ }
+ if(microphoneChoice) AlertDialog(
+  onDismissRequest={microphoneChoice=false},
+  title={Text("Запись звука")},
+  text={Column {
+   Text("Микрофон недоступен. Разрешите доступ в настройках или запишите видео без звука.")
+   TextButton(onClick={
+    microphoneChoice=false
+    context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:"+context.packageName)))
+   }) { Text("Настройки микрофона") }
+  }},
+  confirmButton={TextButton(onClick={microphoneChoice=false;silent=true;startRecording()}){Text("Записать без звука")}},
+  dismissButton={TextButton(onClick={microphoneChoice=false}){Text("Отмена")}},
+ )
  val panel=CinemaPalette.Panel
  val battery=remember { context.getSystemService(BatteryManager::class.java)?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1 }
  val free=remember(busy){context.filesDir.usableSpace/1073741824.0}
@@ -304,80 +408,22 @@ internal fun CameraScreen(
    CameraTile(if(silent)"Без звука" else "Звук",silent,!busy){silent=!silent}
    }},confirmButton={TextButton(onClick={toolsOpen=false}){Text("Готово")}})
   }
+  if(recording==null && status!="Готово" && status!="Подготовка камеры") {
+   Text(status,Modifier.fillMaxWidth(),fontSize=10.sp,color=CinemaPalette.Text)
+   if(capture==null) TextButton(onClick={status="Подготовка камеры";bindingAttempt++}) { Text("Повторить подключение") }
+  }
   Row(Modifier.fillMaxWidth().padding(bottom=captureBottomPadding),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
    CinemaTool("camera",Modifier.size(44.dp),false,false,round=true,label="Фотосъёмка"){}
-   val enabled=recording!=null||(!busy&&capture!=null&&(audio||silent))
+   val enabled=recording!=null||(!busy&&capture!=null)
    Box(Modifier.size(68.dp).border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape).background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438))
     .semantics { contentDescription=if(recording!=null) "Остановить запись" else "Начать запись" }
     .clickable(enabled=enabled){
  if(recording!=null) stopRecording("Сохранение дубля…")
  else {
-    val session = capture ?: return@clickable
-    val destination = TakeDestination(track, cursorUs.takeIf { atCursor && track != null })
-    val journal = try {
-        store.reserveTake(project.id, destination)
-    } catch (error: Exception) {
-        status = error.message ?: "Не удалось начать запись"
-        return@clickable
-    }
-    val withSound = audio && !silent
-    try {
-        busy=true
-        elapsed=0
-        amplitude=0f
-        bytesRecorded=0
-        storageCheckedAt=SystemClock.elapsedRealtime()
-        var pending=session.output.prepareRecording(context,FileOutputOptions.Builder(journal.file).build())
-        if(withSound) pending=pending.withAudioEnabled()
-        recording=pending.start(executor){event ->
-            when(event){
-                is VideoRecordEvent.Start -> if(recording!=null) status="REC"
-                is VideoRecordEvent.Status -> {
-                    bytesRecorded=event.recordingStats.numBytesRecorded
-                    elapsed=event.recordingStats.recordedDurationNanos/1_000_000_000L
-                    amplitude=if(withSound) event.recordingStats.audioStats.audioAmplitude.toFloat().coerceIn(0f,1f) else 0f
-                    val now=SystemClock.elapsedRealtime()
-                    if(now-storageCheckedAt>=1_000L){
-                        storageCheckedAt=now
-                        if((journal.file.parentFile?.usableSpace ?: 0L)<STOP_RECORDING_SPACE){
-                            stopRecording("Мало места. Сохранение дубля…")
-                        }
-                    }
-                }
-                is VideoRecordEvent.Finalize -> {
-                    recording=null
-                    status="Сохранение дубля…"
-                    recordingFinalizer.launch {
-                        val result=runCatching { withContext(Dispatchers.IO){store.finishTake(journal)} }
-                        if(screenActive){
-                            busy=false
-                            result.onSuccess { finished ->
-                                status=when(finished.placement){
-                                    TakePlacement.TIMELINE -> "Дубль добавлен"
-                                    TakePlacement.LIBRARY -> "Сохранено в медиатеке"
-                                    TakePlacement.TARGET_UNAVAILABLE -> "Интервал или дорожка недоступны. Дубль в медиатеке"
-                                    TakePlacement.UNREADABLE -> if(event.hasError()) "Ошибка записи: ${event.error}" else "Дубль не читается"
-                                }
-                                if(finished.placement==TakePlacement.TARGET_UNAVAILABLE) {
-                                    unplacedTakeId = finished.take?.id
-                                    toolsOpen = true
-                                }
-                                if(finished.placement==TakePlacement.TIMELINE &&
-                                    owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
-                                    latestEditor(finished.take?.id)
-                                }
-                            }.onFailure { status="Не удалось оформить дубль: ${it.message.orEmpty()}" }
-                        }
-                    }
-                }
-            }
-        }
-    } catch(error: Exception){
-        status=error.message ?: "Ошибка записи"
-        recordingFinalizer.launch {
-            runCatching { withContext(Dispatchers.IO){store.finishTake(journal)} }
-            if(screenActive) busy=false
-        }
+    if(audio||silent) startRecording()
+    else {
+     awaitingMicrophone=true
+     permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))
     }
  }
 
