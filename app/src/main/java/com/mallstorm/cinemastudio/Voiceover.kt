@@ -56,6 +56,7 @@ internal class VoiceoverSession(private val store:ProjectStore,private val proje
                     var count=0L
                     while(running.get()) {
                         val n=audio.read(samples,0,samples.size)
+                        if(n>0 && count+n.toLong()*2>Int.MAX_VALUE-44L){running.set(false);break}
                         check(n>0){uiText(R.string.ui_06e3741850be ,n)}
                         bytes.clear();var peak=0f
                         repeat(n){bytes.putShort(samples[it]);peak=maxOf(peak,abs(samples[it]/32768f))}

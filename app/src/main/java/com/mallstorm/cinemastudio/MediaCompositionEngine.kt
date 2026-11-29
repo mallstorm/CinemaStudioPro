@@ -74,7 +74,7 @@ object MediaCompositionEngine {
             val scale = track.placement.scale
             val layerWidth = (canvas.width * scale / 2).roundToInt() * 2
             val layerHeight = (canvas.height * scale / 2).roundToInt() * 2
-            val layout = if (format.canvas == CanvasFormat.CINEMA && track.kind == "video" &&
+            val layout = if (format.canvas != CanvasFormat.WIDE && track.kind == "video" &&
                 track.placement == FramePlacement.FULL) Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP
                 else Presentation.LAYOUT_SCALE_TO_FIT
             val fit = Presentation.createForWidthAndHeight(layerWidth, layerHeight, layout)

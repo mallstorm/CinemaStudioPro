@@ -14,7 +14,11 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug
+      - run: ./gradlew assembleDebug assembleQa assembleDebugAndroidTest testDebugUnitTest lintDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CinemaStudioPro-capture-export-test
+          path: app/build/outputs/apk/qa/*.apk
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -29,7 +33,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back emulated
-          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mallstorm.cinemastudio.CameraRecordingTest,com.mallstorm.cinemastudio.PortraitCaptureTest,com.mallstorm.cinemastudio.StudioFeaturesTest
+          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mallstorm.cinemastudio.CameraRecordingTest,com.mallstorm.cinemastudio.PortraitCaptureTest,com.mallstorm.cinemastudio.PortraitExportTest,com.mallstorm.cinemastudio.StudioFeaturesTest
       - name: Save regression results
         if: always()
         uses: actions/upload-artifact@v4

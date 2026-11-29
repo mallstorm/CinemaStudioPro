@@ -207,7 +207,10 @@ internal fun CameraScreen(
     available=QualitySelector.getSupportedQualities(info)
     val effective=quality.takeIf { it in available } ?: available.firstOrNull { it==Quality.FHD }
       ?: available.firstOrNull() ?: error(uiText(R.string.ui_59d86d04e377))
-    val builder=Preview.Builder().setTargetAspectRatio(androidx.camera.core.AspectRatio.RATIO_16_9)
+    val nominalSize=QualitySelector.getResolution(info,effective)
+    val previewRatio=if(nominalSize!=null && nominalSize.width.toFloat()/nominalSize.height<1.6f)
+      androidx.camera.core.AspectRatio.RATIO_4_3 else androidx.camera.core.AspectRatio.RATIO_16_9
+    val builder=Preview.Builder().setTargetAspectRatio(previewRatio)
     Camera2Interop.Extender(builder).setSessionCaptureCallback(object : CameraCaptureSession.CaptureCallback() {
       override fun onCaptureCompleted(session: CameraCaptureSession, request: CaptureRequest, result: TotalCaptureResult) {
         val now=SystemClock.elapsedRealtime()
@@ -427,8 +430,10 @@ internal fun CameraScreen(
   CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true,label=uiText(R.string.ui_826af7917a84)){toolsOpen=true}
   CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),histogram,true,label=uiText(R.string.ui_9593ff4ab956)){histogram=true}
  }
- Box(Modifier.height(cameraHeight).clip(RoundedCornerShape(5.dp)).background(Color.Black)){
-  AndroidView(factory={view},modifier=Modifier.fillMaxSize(),update={preview->
+ BoxWithConstraints(Modifier.height(cameraHeight).clip(RoundedCornerShape(5.dp)).background(Color.Black)){
+  val bounds=cameraFrame(maxWidth.value,maxHeight.value,canvasFormat.aspect.toFloat())
+  AndroidView(factory={view},modifier=Modifier.align(Alignment.Center).size(bounds.width.dp,bounds.height.dp),update={preview->
+   preview.scaleType=if(canvasFormat==CanvasFormat.WIDE)PreviewView.ScaleType.FIT_CENTER else PreviewView.ScaleType.FILL_CENTER
    val matrix=android.graphics.ColorMatrix(floatArrayOf(1+profile*.25f,0f,0f,0f,0f,0f,1f,0f,0f,0f,
       0f,0f,1-profile*.25f,0f,0f,0f,0f,0f,1f,0f))
    preview.setLayerType(android.view.View.LAYER_TYPE_HARDWARE,android.graphics.Paint().apply {
@@ -437,19 +442,24 @@ internal fun CameraScreen(
   })
   if(prompterOn && prompter.isNotBlank()) CameraPrompter(prompter,prompterSpeed,recording!=null,
     Modifier.align(Alignment.Center).fillMaxWidth(.78f).fillMaxHeight(.38f))
-  Canvas(Modifier.fillMaxSize().pointerInput(boundCamera){detectTapGestures{p->focusPoint=p;boundCamera?.cameraControl?.startFocusAndMetering(FocusMeteringAction.Builder(view.meteringPointFactory.createPoint(p.x,p.y)).build())}}){
-   if(grid)for(i in 1..2){val x=size.width*i/3;val y=size.height*i/3;drawLine(Color.White.copy(alpha=.35f),Offset(x,0f),Offset(x,size.height));drawLine(Color.White.copy(alpha=.35f),Offset(0f,y),Offset(size.width,y))}
-   val aspect=canvasFormat.aspect.toFloat()
-   val matte=((size.height-size.width/aspect)/2).coerceAtLeast(0f)
-   val sideMatte=((size.width-size.height*aspect)/2).coerceAtLeast(0f)
-   drawRect(Color.Black.copy(alpha=.6f),Offset.Zero,androidx.compose.ui.geometry.Size(sideMatte,size.height))
-   drawRect(Color.Black.copy(alpha=.6f),Offset(size.width-sideMatte,0f),androidx.compose.ui.geometry.Size(sideMatte,size.height))
-   drawRect(Color.Black.copy(alpha=.6f),Offset.Zero,androidx.compose.ui.geometry.Size(size.width,matte))
-   drawRect(Color.Black.copy(alpha=.6f),Offset(0f,size.height-matte),androidx.compose.ui.geometry.Size(size.width,matte))
-   if(safeZones) drawRect(Color.White.copy(alpha=.45f),Offset(size.width*.05f,size.height*.05f),
-     androidx.compose.ui.geometry.Size(size.width*.9f,size.height*.9f),style=androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+  Canvas(Modifier.fillMaxSize().pointerInput(boundCamera,canvasFormat){detectTapGestures{p->
+    val frame=cameraFrame(size.width.toFloat(),size.height.toFloat(),canvasFormat.aspect.toFloat())
+    if(frame.contains(p.x,p.y)) {
+      focusPoint=p
+      boundCamera?.cameraControl?.startFocusAndMetering(FocusMeteringAction.Builder(
+        view.meteringPointFactory.createPoint(p.x-frame.left,p.y-frame.top)).build())
+    }
+  }}){
+   val frame=cameraFrame(size.width,size.height,canvasFormat.aspect.toFloat())
+   if(grid)for(i in 1..2){
+     val x=frame.left+frame.width*i/3;val y=frame.top+frame.height*i/3
+     drawLine(Color.White.copy(alpha=.35f),Offset(x,frame.top),Offset(x,frame.top+frame.height))
+     drawLine(Color.White.copy(alpha=.35f),Offset(frame.left,y),Offset(frame.left+frame.width,y))
+   }
+   if(safeZones) drawRect(Color.White.copy(alpha=.45f),Offset(frame.left+frame.width*.05f,frame.top+frame.height*.05f),
+     androidx.compose.ui.geometry.Size(frame.width*.9f,frame.height*.9f),style=androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
    if(zebra) zebraCells.forEach {(cx,cy)->
-     val left=size.width*cx/32;val top=size.height*cy/18;val width=size.width/32;val height=size.height/18
+     val left=frame.left+frame.width*cx/32;val top=frame.top+frame.height*cy/18;val width=frame.width/32;val height=frame.height/18
      clipRect(left,top,left+width,top+height) {
        for(i in -2..5) drawLine(Color.Yellow.copy(alpha=.6f),Offset(left+i*8.dp.toPx(),top),Offset(left+i*8.dp.toPx()+height,top+height),3.dp.toPx())
      }
