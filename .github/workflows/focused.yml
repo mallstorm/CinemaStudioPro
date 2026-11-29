@@ -33,7 +33,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back emulated
-          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mallstorm.cinemastudio.CameraRecordingTest,com.mallstorm.cinemastudio.PortraitCaptureTest,com.mallstorm.cinemastudio.PortraitExportTest,com.mallstorm.cinemastudio.StudioFeaturesTest
+          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.mallstorm.cinemastudio.CameraRecordingTest,com.mallstorm.cinemastudio.PortraitCaptureTest,com.mallstorm.cinemastudio.PortraitExportTest,com.mallstorm.cinemastudio.StudioFeaturesTest,com.mallstorm.cinemastudio.StoragePressureTest
       - name: Save regression results
         if: always()
         uses: actions/upload-artifact@v4
