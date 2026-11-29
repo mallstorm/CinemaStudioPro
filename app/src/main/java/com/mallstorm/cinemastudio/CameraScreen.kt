@@ -100,7 +100,7 @@ internal fun CameraScreen(
  var track by remember(project.id, preferredTrack) {
   mutableStateOf(tracks.firstOrNull { it.first == preferredTrack }?.first ?: tracks.firstOrNull()?.first)
  }
- var atCursor by remember(project.id, cursorUs) { mutableStateOf(cursorUs != null) }
+ var atCursor by remember(project.id, cursorUs) { mutableStateOf(false) }
  var storageCheckedAt by remember { mutableLongStateOf(0L) }
  var screenActive by remember { mutableStateOf(false) }
  val latestEditor by rememberUpdatedState(onEditor)
@@ -415,7 +415,7 @@ internal fun CameraScreen(
   Row(Modifier.fillMaxWidth().padding(bottom=captureBottomPadding),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
    CinemaTool("camera",Modifier.size(44.dp),false,false,round=true,label="Фотосъёмка"){}
    val enabled=recording!=null||(!busy&&capture!=null)
-   Box(Modifier.size(68.dp).border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape).background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438))
+   Box(Modifier.size(68.dp).clip(CircleShape)
     .semantics { contentDescription=if(recording!=null) "Остановить запись" else "Начать запись" }
     .clickable(enabled=enabled){
  if(recording!=null) stopRecording("Сохранение дубля…")
@@ -427,7 +427,9 @@ internal fun CameraScreen(
     }
  }
 
-   },contentAlignment=Alignment.Center){if(recording!=null)Box(Modifier.size(19.dp).background(Color.White,RoundedCornerShape(3.dp))) else Box(Modifier.size(8.dp).background(Color(0xFFFF7777),CircleShape))}
+   }.border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape)
+    .background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438)),
+    contentAlignment=Alignment.Center){if(recording!=null)Box(Modifier.size(19.dp).background(Color.White,RoundedCornerShape(3.dp))) else Box(Modifier.size(8.dp).background(Color(0xFFFF7777),CircleShape))}
    CinemaTool("film",Modifier.size(44.dp),false,!busy,round=true,label="Открыть монтаж"){onEditor(null)}
   }
  }

@@ -257,7 +257,7 @@ class ProjectStore(private val context:Context):SQLiteOpenHelper(context,"studio
     CLIP_COLOR_PARAMETERS.forEach { parameter ->
         copy.putFloat("${parameter}_$to", settings.getFloat("${parameter}_$from", 0f))
     }
-    copy.apply()
+    check(copy.commit()) { "Не удалось сохранить цветокоррекцию копии" }
  }
 
  private data class EditableClip(

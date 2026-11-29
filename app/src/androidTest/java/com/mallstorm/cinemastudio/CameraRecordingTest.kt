@@ -13,7 +13,7 @@ import androidx.test.uiautomator.Until
 import org.junit.Assert.*
 import org.junit.Test
 
-@androidx.annotation.RequiresApi(28)
+@androidx.test.filters.SdkSuppress(minSdkVersion = 28)
 class CameraRecordingTest {
     @Test
     fun recordButtonOffersSilentCaptureAndRequestsAudioAtThePointOfUse() {
