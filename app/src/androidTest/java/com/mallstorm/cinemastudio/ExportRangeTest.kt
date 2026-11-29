@@ -3,9 +3,11 @@ package com.mallstorm.cinemastudio
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.transformer.Composition
+import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
+import androidx.media3.transformer.VideoEncoderSettings
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.*
 import org.junit.Test
@@ -34,7 +36,12 @@ class ExportRangeTest {
             val result = AtomicReference<ExportResult>()
             lateinit var transformer: Transformer
             instrumentation.runOnMainSync {
-                transformer = Transformer.Builder(context).setMaxDelayBetweenMuxerSamplesMs(90_000L)
+                val encoder = DefaultEncoderFactory.Builder(context)
+                    .setEnableFallback(false)
+                    .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(profile.bitrate).build())
+                    .build()
+                transformer = Transformer.Builder(context).setEncoderFactory(encoder)
+                    .setMaxDelayBetweenMuxerSamplesMs(EXPORT_SAMPLE_TIMEOUT_MS)
                     .setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC)
                     .addListener(object : Transformer.Listener {
                         override fun onCompleted(composition: Composition, exportResult: ExportResult) {

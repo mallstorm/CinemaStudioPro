@@ -280,7 +280,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                     if (encoder.format.size != requested.size) {
                         WorkspaceText("Размер адаптирован к кодеру. Исходный запрос ${requested.size}")
                     }
-                    if (validRange && startUs != null && endUs != null) {
+                    if (validRange) {
                         WorkspaceText("Длительность файла ${cinemaTimeUs(endUs - startUs)}")
                     }
                 }

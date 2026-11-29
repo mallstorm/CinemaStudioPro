@@ -55,8 +55,14 @@ object MediaCompositionEngine {
         // The transparent first sequence establishes project time, including empty intervals.
         val transparent = transparentFrame(context)
         val blank = { durationUs: Long -> imageItem(transparent, durationUs, format.fps, emptyList()) }
+        val clockFrame = if (visual.isEmpty()) {
+            val presentation = Presentation.createForWidthAndHeight(
+                canvas.width, canvas.height, Presentation.LAYOUT_SCALE_TO_FIT,
+            )
+            imageItem(transparent, duration, format.fps, listOf(presentation))
+        } else blank(duration)
         val clock = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_VIDEO))
-            .addItem(blank(duration))
+            .addItem(clockFrame)
             .build()
         val visuals = visual.map { track ->
             val scale = track.placement.scale
@@ -94,9 +100,9 @@ object MediaCompositionEngine {
         val audioSequences = audios.ifEmpty {
             listOf(EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_AUDIO)).addGap(duration).build())
         }
-        return Composition.Builder(listOf(clock) + visuals + audioSequences)
-            .setVideoCompositorSettings(StudioCompositor(canvas, visual))
-            .build()
+        val composition = Composition.Builder(listOf(clock) + visuals + audioSequences)
+        if (visual.isNotEmpty()) composition.setVideoCompositorSettings(StudioCompositor(canvas, visual))
+        return composition.build()
     }
 
     private fun sequence(
