@@ -13,6 +13,7 @@ import androidx.test.uiautomator.Until
 import org.junit.Assert.*
 import org.junit.Test
 
+@androidx.annotation.RequiresApi(28)
 class CameraRecordingTest {
     @Test
     fun recordButtonOffersSilentCaptureAndRequestsAudioAtThePointOfUse() {

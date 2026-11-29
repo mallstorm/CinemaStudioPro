@@ -253,7 +253,7 @@ internal fun EditorScreen(
             }
         }
         if (inspector && clip != null && track != null) {
-            key(clip.id) {
+            key(clip) {
                 ClipInspector(clip, track, tracks, Modifier.weight(.48f).fillMaxHeight()) { target, start, offset, duration, duplicate, fadeIn, fadeOut ->
                     val id = store.editClip(clip.id, target, start, offset, duration, duplicate, fadeIn, fadeOut)
                     clips = store.timeline(project.id)

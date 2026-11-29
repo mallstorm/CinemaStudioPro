@@ -8,6 +8,20 @@ class TimelineEditTest {
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Test
+    fun filmDefaultsToTwentyFourAndSavedFrameRateIsUsedByPreview() {
+        ProjectStore(context).use { store ->
+            val film = store.create("Частота фильма", "Фильм")
+            val show = store.create("Частота шоу", "Шоу")
+            val settings = StudioSettings.prefs(context, film.id)
+            assertEquals(24, projectFrameRate(settings, film.mode))
+            assertEquals(30, projectFrameRate(StudioSettings.prefs(context, show.id), show.mode))
+            settings.edit().putInt("export_fps", 25).commit()
+            assertEquals(25, projectFrameRate(settings, film.mode))
+            assertEquals(25, projectPreviewFormat(settings, film.mode).fps)
+        }
+    }
+
+    @Test
     fun splitAndJoinKeepLinkedAudioColorAndOuterFadesAndSupportUndoRedo() {
         ProjectStore(context).use { store ->
             val project = store.create("Склейка и история", "Фильм")
