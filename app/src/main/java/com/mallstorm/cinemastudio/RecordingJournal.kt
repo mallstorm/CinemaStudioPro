@@ -20,8 +20,8 @@ internal data class FinishedTake(val placement: TakePlacement, val take: Take? =
 
 internal data class RecordingRecovery(val saved: Int, val unreadable: Int) {
     fun description(): String = listOfNotNull(
-        "Восстановлено дублей: $saved".takeIf { saved > 0 },
-        "Не удалось прочитать дублей: $unreadable".takeIf { unreadable > 0 },
+        uiText(R.string.ui_7828c577b288 ,saved).takeIf { saved > 0 },
+        uiText(R.string.ui_135074edb285 ,unreadable).takeIf { unreadable > 0 },
     ).joinToString(" · ")
 }
 
@@ -34,7 +34,7 @@ private val activeTakes = ConcurrentHashMap.newKeySet<String>()
 internal fun ProjectStore.reserveTake(project: String, destination: TakeDestination,metadata:String="{}"): PendingTake {
     val info=org.json.JSONObject(metadata).put("audioTrack",destination.audioTrackId)
     val pending = PendingTake(project,newTake(project),destination,info.toString())
-    check((pending.file.parentFile?.usableSpace ?: 0L) >= START_RECORDING_SPACE) { "Недостаточно места для записи" }
+    check((pending.file.parentFile?.usableSpace ?: 0L) >= START_RECORDING_SPACE) { uiText(R.string.ui_dd5e081aa674) }
     activeTakes.add(pending.id)
     try {
         writableDatabase.execSQL(
@@ -60,7 +60,7 @@ internal fun ProjectStore.finishTake(pending: PendingTake): FinishedTake {
 
             val reservation = rawQuery("SELECT 1 FROM pending_take WHERE id=? AND project=? AND path=?",
                 arrayOf(pending.id, pending.projectId, pending.file.absolutePath)).use { it.moveToFirst() }
-            check(reservation) { "Запись дубля не зарегистрирована" }
+            check(reservation) { uiText(R.string.ui_9698ecbefa30) }
 
             val take = streams?.let { Take(pending.id, pending.file.absolutePath, it.videoUs) }
             if (take != null) execSQL(
@@ -70,7 +70,7 @@ internal fun ProjectStore.finishTake(pending: PendingTake): FinishedTake {
             val placement = if (take == null) TakePlacement.UNREADABLE
                 else insertRecordedClip(pending.projectId, pending.destination, requireNotNull(streams).audioUs, take)
             if(take!=null) {
-                val info=org.json.JSONObject(pending.info).put("durationUs",take.durationUs)
+                val info=org.json.JSONObject(pending.info).put("fileStreams",org.json.JSONObject(requireNotNull(streams).metadata)).put("durationUs",take.durationUs)
                     .put("audioDurationUs",requireNotNull(streams).audioUs)
                 saveTakeInfo(take.id,TakeInfo(info.optString("scene"),info.optInt("take",1).coerceAtLeast(1),false,info.toString()))
                 val profile=info.optDouble("profileTemperature",0.0).toFloat().coerceIn(-1f,1f)
@@ -114,7 +114,7 @@ private fun ProjectStore.findTake(project: String, id: String): Take? =
 
 internal fun ProjectStore.placeSavedTake(project: String, takeId: String, destination: TakeDestination): TakePlacement =
     writableDatabase.writeTransaction {
-        val take = findTake(project, takeId) ?: error("Дубль отсутствует в медиатеке")
+        val take = findTake(project, takeId) ?: error(uiText(R.string.ui_ca081bcbe347))
         if (rawQuery("SELECT 1 FROM clip WHERE source=? LIMIT 1", arrayOf(take.id)).use { it.moveToFirst() }) {
             return@writeTransaction TakePlacement.TIMELINE
         }
@@ -198,7 +198,7 @@ internal fun <T> SQLiteDatabase.writeTransaction(action: SQLiteDatabase.() -> T)
     }
 }
 
-private data class TakeStreams(val videoUs: Long, val audioUs: Long)
+private data class TakeStreams(val videoUs: Long, val audioUs: Long,val metadata:String)
 
 private fun readTakeStreams(file: File): TakeStreams? {
     if (!file.isFile || file.length() == 0L) return null
@@ -207,6 +207,7 @@ private fun readTakeStreams(file: File): TakeStreams? {
         extractor.setDataSource(file.absolutePath)
         var videoUs = 0L
         var audioUs = 0L
+        val metadata=org.json.JSONObject()
         for (index in 0 until extractor.trackCount) {
             val format = extractor.getTrackFormat(index)
             val mime = format.getString(MediaFormat.KEY_MIME).orEmpty()
@@ -214,10 +215,30 @@ private fun readTakeStreams(file: File): TakeStreams? {
                 !format.containsKey(MediaFormat.KEY_DURATION)) continue
             if (!hasTakeSample(file, index)) continue
             val duration = format.getLong(MediaFormat.KEY_DURATION)
+            val stream=org.json.JSONObject().put("mime",mime).put("durationUs",duration)
+            listOf(MediaFormat.KEY_WIDTH,MediaFormat.KEY_HEIGHT,MediaFormat.KEY_FRAME_RATE,MediaFormat.KEY_SAMPLE_RATE,
+                MediaFormat.KEY_CHANNEL_COUNT,MediaFormat.KEY_BIT_RATE).forEach {key->
+                if(format.containsKey(key))runCatching {stream.put(key,format.getInteger(key))}
+            }
+            if(mime.startsWith("video/")) {
+                val times=MediaExtractor()
+                try {
+                    times.setDataSource(file.absolutePath);times.selectTrack(index)
+                    var first=-1L;var last=-1L;var count=0
+                    while(count<120 && times.sampleTime>=0) {
+                        val time=times.sampleTime
+                        if(first<0)first=time
+                        last=maxOf(last,time);count++
+                        if(!times.advance())break
+                    }
+                    if(count>1 && last>first)stream.put("timestampFps",(count-1)*1_000_000.0/(last-first))
+                } finally {times.release()}
+            }
+            metadata.put(if(mime.startsWith("video/"))"video" else "audio",stream)
             if (mime.startsWith("video/")) videoUs = maxOf(videoUs, duration)
             if (mime.startsWith("audio/")) audioUs = maxOf(audioUs, duration)
         }
-        if (videoUs > 0) TakeStreams(videoUs, audioUs) else null
+        if (videoUs > 0) TakeStreams(videoUs, audioUs,metadata.toString()) else null
     } catch (_: java.io.IOException) {
         null
     } catch (_: IllegalArgumentException) {

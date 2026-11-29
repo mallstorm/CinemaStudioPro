@@ -21,6 +21,7 @@ internal data class FrameRate(val numerator:Int,val denominator:Int=1) {
     val value get()=numerator.toDouble()/denominator
     fun frameUs(frame:Long)=Math.multiplyExact(frame,1_000_000L*denominator)/numerator
     fun frameAt(us:Long)=Math.multiplyExact(us,numerator.toLong())/(1_000_000L*denominator)
+    fun adjacentFrame(us:Long,direction:Int):Long = frameUs((frameAt(Math.addExact(us,frameUs(1)/2))+direction).coerceAtLeast(0))
 }
 internal fun ProjectStore.scenes(project:String):List<StudioScene> =
     readableDatabase.rawQuery("SELECT id,name,position FROM scene WHERE project=? ORDER BY position,rowid",arrayOf(project)).use {rows->
@@ -65,12 +66,12 @@ internal fun ProjectStore.closeGap(project:String,cursor:Long):Long {
     var result=cursor
     projectCommand(project,null) {
         val clips=timeline(project)
-        require(clips.none {it.start<cursor && it.start+it.duration>cursor}){"Курсор находится внутри клипа"}
+        require(clips.none {it.start<cursor && it.start+it.duration>cursor}){uiText(R.string.ui_a03827138c5b)}
         val previous=clips.filter {it.start+it.duration<=cursor}.maxOfOrNull {it.start+it.duration} ?: 0L
-        val next=clips.filter {it.start>=cursor}.minOfOrNull {it.start} ?: error("После курсора нет клипов")
-        require(next>previous){"На курсоре нет общего разрыва"}
+        val next=clips.filter {it.start>=cursor}.minOfOrNull {it.start} ?: error(uiText(R.string.ui_1e117db68984))
+        require(next>previous){uiText(R.string.ui_2588f91e07b5)}
         val locked=tracks(project).filter {it.locked}.map {it.id}.toSet()
-        require(clips.none {it.start>=next && it.track in locked}){"Последующая дорожка заблокирована"}
+        require(clips.none {it.start>=next && it.track in locked}){uiText(R.string.ui_b6ef0ac950ab)}
         execSQL("UPDATE clip SET start=start-? WHERE start>=? AND track IN (SELECT id FROM track WHERE project=?)",
             arrayOf(next-previous,next,project))
         result=previous

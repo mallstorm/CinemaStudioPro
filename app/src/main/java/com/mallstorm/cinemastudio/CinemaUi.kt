@@ -80,9 +80,9 @@ internal fun CinemaTool(
 }
 
 internal enum class StudioSection(val label: String, val icon: String? = null) {
-    Camera("CAM"), Editor("МОНТАЖ"), Sound("ЗВУК"), Laboratory("ЛАБОРАТОРИЯ"),
-    Lighting("СВЕТ"), Export("ЭКСПОРТ"), Projects("Проекты", "folder"),
-    Media("Медиатека", "film"), Settings("Настройки", "settings"),
+    Camera("CAM"), Editor(uiText(R.string.ui_bf42b8108e76)), Sound(uiText(R.string.ui_affc0ffd639b)), Laboratory(uiText(R.string.ui_0e8381b57b6f)),
+    Lighting(uiText(R.string.ui_8024ce33017d)), Export(uiText(R.string.ui_1e9bd14c8cc6)), Projects(uiText(R.string.ui_5029f02d0a94), "folder"),
+    Media(uiText(R.string.ui_0a20ddc9928f), "film"), Settings(uiText(R.string.ui_985b5e0f2ccf), "settings"),
 }
 
 @Composable

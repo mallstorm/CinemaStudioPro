@@ -11,7 +11,7 @@ import java.util.UUID
 
 data class Project(val id:String,val name:String,val mode:String)
 data class Take(val id:String,val path:String,val durationUs:Long)
-class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studio.db",null,5) {
+class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studio.db",null,6) {
  private val editHistory by lazy { TimelineEditHistory(this, context) }
 
  internal fun historyState(project: String) = editHistory.state(project)
@@ -24,6 +24,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   db.execSQL("CREATE TABLE clip(id TEXT PRIMARY KEY,source TEXT NOT NULL,track TEXT NOT NULL,start INTEGER NOT NULL,duration INTEGER NOT NULL,offset INTEGER NOT NULL DEFAULT 0,fadeIn INTEGER NOT NULL DEFAULT 0,fadeOut INTEGER NOT NULL DEFAULT 0,linkGroup TEXT,embeddedAudio INTEGER NOT NULL DEFAULT 1)")
   createPendingTable(db)
   createStudioFeatures(db)
+  createMarkers(db)
  }
  override fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int) {
   if(oldVersion<2) db.execSQL("ALTER TABLE clip ADD COLUMN offset INTEGER NOT NULL DEFAULT 0")
@@ -39,6 +40,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
    createPendingTable(db)
   }
   if(oldVersion<5) createStudioFeatures(db)
+  if(oldVersion<6) createMarkers(db)
  }
 
  private fun createPendingTable(db:SQLiteDatabase) {
@@ -53,7 +55,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   db.beginTransaction()
   try {
    db.execSQL("INSERT INTO project VALUES(?,?,?)",arrayOf(p.id,p.name,p.mode))
-   val names=if(mode=="Фильм") listOf("Основной план","Перебивки","Титры","Звук камеры","Диалоги","Музыка","Шумы") else listOf("Ведущий","Вставки","Графика","Звук камеры","Голос","Музыка","Эффекты")
+   val names=if(mode=="Фильм") listOf(uiText(R.string.ui_748537191265),uiText(R.string.ui_05e79196a933),uiText(R.string.ui_e9ad7f02064e),"Звук камеры",uiText(R.string.ui_ef25822600f9),uiText(R.string.ui_26d99df6eab5),uiText(R.string.ui_3caa394b1ec3)) else listOf(uiText(R.string.ui_ae92d8657eb8),uiText(R.string.ui_c07183836835),uiText(R.string.ui_f573c252a73d),"Звук камеры",uiText(R.string.ui_24a0d703afd4),uiText(R.string.ui_26d99df6eab5),uiText(R.string.ui_4a767f2aa26a))
    names.forEachIndexed { i,n -> db.execSQL("INSERT INTO track(id,project,name,kind) VALUES(?,?,?,?)",arrayOf(UUID.randomUUID().toString(),p.id,n,if(i<2)"video" else if(i==2)"graphic" else "audio")) }
    db.setTransactionSuccessful()
   } finally { db.endTransaction() }
@@ -65,7 +67,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   val fixture=ControlProject.load(context.assets)
   val project=Project(CONTROL_PROJECT_ID,fixture.name,"Шоу")
   val directory=File(context.filesDir,"projects/${project.id}/"+UUID.randomUUID()).apply {
-   check(mkdirs()) { "Не удалось создать папку контрольного проекта" }
+   check(mkdirs()) { uiText(R.string.ui_5e5cf38ea295) }
   }
   var saved=false
   try {
@@ -113,7 +115,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   val duration=if(kind=="graphic"){
    val bounds=android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds=true }
    android.graphics.BitmapFactory.decodeFile(file.absolutePath,bounds)
-   require(bounds.outWidth>0 && bounds.outHeight>0) { "Не удалось открыть изображение" }
+   require(bounds.outWidth>0 && bounds.outHeight>0) { uiText(R.string.ui_4b8635219656) }
    5_000_000L
   }else{
   val extractor=MediaExtractor()
@@ -121,18 +123,18 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
    extractor.setDataSource(file.absolutePath)
    val formats=(0 until extractor.trackCount).map {it to extractor.getTrackFormat(it)}
     .filter {it.second.getString(MediaFormat.KEY_MIME)?.startsWith(kind+"/")==true}
-   require(formats.isNotEmpty()) {"В файле нет потока выбранного типа"}
+   require(formats.isNotEmpty()) {uiText(R.string.ui_d07eb579beda)}
    val codecs=android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS)
    formats.forEach {(index,format)->
-    require(codecs.findDecoderForFormat(format)!=null) {"На устройстве нет декодера ${format.getString(MediaFormat.KEY_MIME)}"}
+    require(codecs.findDecoderForFormat(format)!=null) {uiText(R.string.ui_27971803e0d0 ,format.getString(MediaFormat.KEY_MIME))}
     extractor.selectTrack(index)
-    require(extractor.readSampleData(java.nio.ByteBuffer.allocate(if(format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE).coerceIn(8*1024*1024,64*1024*1024) else 8*1024*1024),0)>0) {"Медиапоток пуст или повреждён"}
+    require(extractor.readSampleData(java.nio.ByteBuffer.allocate(if(format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE).coerceIn(8*1024*1024,64*1024*1024) else 8*1024*1024),0)>0) {uiText(R.string.ui_c5d2180601c9)}
     extractor.unselectTrack(index)
    }
    formats.maxOfOrNull {(_,format)->if(format.containsKey(MediaFormat.KEY_DURATION))format.getLong(MediaFormat.KEY_DURATION) else 0L} ?: 0L
   } finally { extractor.release() }
   }
-  require(duration>0) { "Нет читаемого медиапотока" }
+  require(duration>0) { uiText(R.string.ui_98f6eae6b1bc) }
   val id=file.nameWithoutExtension
   val db=writableDatabase
   db.beginTransaction()
@@ -162,7 +164,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
     val clips = editableGroup(id)
     val nextLink = clips.first().link?.let { UUID.randomUUID().toString() }
     clips.forEach { clip ->
-        require(at > clip.start && at < clip.start + clip.duration) { "Курсор должен быть внутри клипа" }
+        require(at > clip.start && at < clip.start + clip.duration) { uiText(R.string.ui_2ba31925c000) }
         val left = at - clip.start
         val right = clip.duration - left
         execSQL("UPDATE clip SET duration=?,fadeIn=?,fadeOut=0 WHERE id=?",
@@ -192,12 +194,12 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
         "SELECT id FROM clip WHERE track=? AND start=CAST(? AS INTEGER) ORDER BY id LIMIT 1",
         arrayOf(selected.track, (selected.start + selected.duration).toString()),
     ).use {
-        require(it.moveToFirst()) { "Справа нет примыкающего клипа" }
+        require(it.moveToFirst()) { uiText(R.string.ui_1c27e1e77721) }
         it.getString(0)
     }
     val right = editableGroup(rightId)
     require(left.size == right.size && left.map { it.track }.toSet() == right.map { it.track }.toSet()) {
-        "Связанные части видео и звука должны совпадать"
+        uiText(R.string.ui_5f98a6ca797e)
     }
     val settings = StudioSettings.prefs(context, selected.project)
     val pairs = left.map { before -> before to right.single { it.track == before.track } }
@@ -206,16 +208,16 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
             before.start + before.duration == after.start &&
             before.offset + before.duration == after.offset &&
             before.embeddedAudio == after.embeddedAudio) {
-            "Склеить можно последовательные части одного исходника"
+            uiText(R.string.ui_08799a7e9b4f)
         }
         require(before.fadeOut == 0L && after.fadeIn == 0L) {
-            "На стыке есть Fade. Сначала уберите затухания на стыке"
+            uiText(R.string.ui_a290c4a2607f)
         }
         require(clipColorValues(settings, before.id) == clipColorValues(settings, after.id) && settings.getString("lut_${before.id}",null)==settings.getString("lut_${after.id}",null)) {
-            "Цветокоррекция частей различается"
+            uiText(R.string.ui_19840ef8f6f4)
         }
         require(after.duration <= before.sourceDuration - before.offset - before.duration) {
-            "Склейка выходит за пределы исходника"
+            uiText(R.string.ui_fe6c792a15c7)
         }
     }
     pairs.forEach { (before, after) ->
@@ -235,16 +237,16 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
     duplicate:Boolean=false,fadeInUs:Long=0,fadeOutUs:Long=0
  ):String = requireNotNull(editHistory.command(id) {
     require(start >= 0 && offset >= 0 && duration > 0 && start <= Long.MAX_VALUE - duration)
-    require(fadeInUs in 0..duration && fadeOutUs in 0..duration) {"Длительность Fade превышает длину клипа"}
+    require(fadeInUs in 0..duration && fadeOutUs in 0..duration) {uiText(R.string.ui_0e7755b7764a)}
     val group = editableGroup(id)
     val newLink = if (duplicate && group.first().link != null) UUID.randomUUID().toString() else group.first().link
     val updated = group.map { original ->
         val active = original.id == id
         val track = if (active) target else original.track
-        require(isUnlockedTrack(track, original.project, original.kind)) {"Несовместимая или заблокированная дорожка"}
-        require(offset <= original.sourceDuration && duration <= original.sourceDuration - offset) {"За пределами исходника"}
+        require(isUnlockedTrack(track, original.project, original.kind)) {uiText(R.string.ui_8b2baf235ad4)}
+        require(offset <= original.sourceDuration && duration <= original.sourceDuration - offset) {uiText(R.string.ui_e547b0e69357)}
         require(intervalIsFree(track, start, duration, if (duplicate) "" else original.id)) {
-            if (active) "Интервал занят" else "Интервал связанного клипа занят"
+            if (active) uiText(R.string.ui_64366223daea) else uiText(R.string.ui_138b3966d8c7)
         }
         original.copy(id = if (duplicate) UUID.randomUUID().toString() else original.id,
             track = track, start = start, offset = offset, duration = duration, link = newLink,
@@ -303,7 +305,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
             ))
         }
     }
-    require(group.isNotEmpty() && group.none { it.locked }) {"Клип или связанная дорожка заблокированы"}
+    require(group.isNotEmpty() && group.none { it.locked }) {uiText(R.string.ui_bfe67924780f)}
     return group
  }
 
@@ -328,7 +330,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
    "video" -> "mp4"
    "audio" -> "audio"
    "graphic" -> "png"
-   else -> error("Неизвестный тип дорожки")
+   else -> error(uiText(R.string.ui_80e4e43d7fd8))
   }
   val file=newTake(project).let{File(it.parentFile,it.nameWithoutExtension+"."+extension)}
   try {
@@ -336,7 +338,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
    val declared=context.contentResolver.query(uri,arrayOf(android.provider.OpenableColumns.SIZE),null,null,null)?.use {
     if(it.moveToFirst() && !it.isNull(0))it.getLong(0) else -1L
    } ?: -1L
-   require(file.parentFile!!.usableSpace>reserve+declared.coerceAtLeast(0)) {"Недостаточно места для импорта и резерва 128 МБ"}
+   require(file.parentFile!!.usableSpace>reserve+declared.coerceAtLeast(0)) {uiText(R.string.ui_40400c68389c)}
    context.contentResolver.openInputStream(uri).use { input ->
     requireNotNull(input)
     file.outputStream().use { output ->
@@ -345,10 +347,10 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
      while(true) {
       val count=input.read(buffer)
       if(count<0)break
-      require(file.parentFile!!.usableSpace>reserve+count) {"Свободное место закончилось во время импорта"}
+      require(file.parentFile!!.usableSpace>reserve+count) {uiText(R.string.ui_f3cc9c266a51)}
       output.write(buffer,0,count);total+=count
      }
-     require(total>0) {"Выбран пустой файл"}
+     require(total>0) {uiText(R.string.ui_4cbab2b885a4)}
     }
    }
    return register(project,file,track,kind)

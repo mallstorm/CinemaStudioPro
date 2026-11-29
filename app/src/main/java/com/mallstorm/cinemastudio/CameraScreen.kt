@@ -95,7 +95,7 @@ internal fun CameraScreen(
  }
  }
  var silent by remember { mutableStateOf(false) }
- var status by remember { mutableStateOf("Подготовка камеры") }
+ var status by remember { mutableStateOf(uiText(R.string.ui_7ca3c076ad91)) }
  var capture by remember { mutableStateOf<VideoCapture<Recorder>?>(null) }
  var recording by remember { mutableStateOf<Recording?>(null) }
  var busy by remember { mutableStateOf(false) }
@@ -163,7 +163,7 @@ internal fun CameraScreen(
     audio=ContextCompat.checkSelfPermission(context,Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
    }
    if (event == Lifecycle.Event.ON_STOP) {
-    stopRecording("Сохранение дубля…")
+    stopRecording(uiText(R.string.ui_7cad2f0cadc8))
     boundCamera?.cameraControl?.enableTorch(false)
     torch = false
    }
@@ -172,7 +172,7 @@ internal fun CameraScreen(
   onDispose {
    screenActive = false
    owner.lifecycle.removeObserver(observer)
-   stopRecording("Сохранение дубля…")
+   stopRecording(uiText(R.string.ui_7cad2f0cadc8))
    latestBusy(false)
   }
  }
@@ -186,7 +186,7 @@ internal fun CameraScreen(
  var grid by remember { mutableStateOf(true) }
  val view=remember { PreviewView(context).apply { implementationMode=PreviewView.ImplementationMode.COMPATIBLE; scaleType=PreviewView.ScaleType.FILL_CENTER } }
  if(!permitted) {
- WorkspaceEmpty("Разрешите доступ к камере для съёмки", "Разрешить камеру") { permissions.launch(arrayOf(Manifest.permission.CAMERA)) }
+ WorkspaceEmpty(uiText(R.string.ui_e2d1c9df0477), uiText(R.string.ui_81c8e5cfd9b2)) { permissions.launch(arrayOf(Manifest.permission.CAMERA)) }
  return
  }
  DisposableEffect(owner,view,front,quality,bindingAttempt,cameraId,targetFps) {
@@ -201,11 +201,11 @@ internal fun CameraScreen(
       all.filter {androidx.camera.camera2.interop.Camera2CameraInfo.from(it).cameraId==cameraId}
     }.build() else if(front) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
     canSwitch=provider!!.hasCamera(if(front) CameraSelector.DEFAULT_BACK_CAMERA else CameraSelector.DEFAULT_FRONT_CAMERA)
-    val info=selector.filter(provider!!.availableCameraInfos).firstOrNull() ?: error("Камера недоступна")
+    val info=selector.filter(provider!!.availableCameraInfos).firstOrNull() ?: error(uiText(R.string.ui_0a58fceb524b))
     limits=CameraLimits(info)
     available=QualitySelector.getSupportedQualities(info)
     val effective=quality.takeIf { it in available } ?: available.firstOrNull { it==Quality.FHD }
-      ?: available.firstOrNull() ?: error("Нет поддерживаемых режимов записи")
+      ?: available.firstOrNull() ?: error(uiText(R.string.ui_59d86d04e377))
     val builder=Preview.Builder().setTargetAspectRatio(androidx.camera.core.AspectRatio.RATIO_16_9)
     Camera2Interop.Extender(builder).setSessionCaptureCallback(object : CameraCaptureSession.CaptureCallback() {
       override fun onCaptureCompleted(session: CameraCaptureSession, request: CaptureRequest, result: TotalCaptureResult) {
@@ -227,15 +227,15 @@ internal fun CameraScreen(
     actualQuality=effective
     profileSize=QualitySelector.getResolution(info,effective)
     exposure=boundCamera!!.cameraInfo.exposureState.exposureCompensationIndex
-    status="Готово"
+    status=uiText(R.string.ui_ef05d57959cf)
    } catch(e:Exception){
-    status=e.message ?: "Ошибка камеры"
-    if(targetFps>30){replacement="Профиль недоступен. Выбрано 30 FPS";targetFps=30}
-    else if(quality==Quality.UHD && Quality.FHD in available){replacement="4K недоступно. Выбрано 1080p";quality=Quality.FHD}
-    else if(quality==Quality.FHD && Quality.HD in available){replacement="1080p недоступно. Выбрано 720p";quality=Quality.HD}
+    status=e.message ?: uiText(R.string.ui_d6ee365f765a)
+    if(targetFps>30){replacement=uiText(R.string.ui_1f5bb91a8f2f);targetFps=30}
+    else if(quality==Quality.UHD && Quality.FHD in available){replacement=uiText(R.string.ui_6db8ddcd4f41);quality=Quality.FHD}
+    else if(quality==Quality.FHD && Quality.HD in available){replacement=uiText(R.string.ui_f4a77768735a);quality=Quality.HD}
    }
   },executor)
-  onDispose { disposed=true; stopRecording("Сохранение дубля…"); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false; readings=null; actualQuality=null; profileSize=null; focusPoint=null }
+  onDispose { disposed=true; stopRecording(uiText(R.string.ui_7cad2f0cadc8)); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false; readings=null; actualQuality=null; profileSize=null; focusPoint=null }
  }
  LaunchedEffect(boundCamera,manual,targetFps) {
   val camera=boundCamera;val support=limits
@@ -263,7 +263,7 @@ internal fun CameraScreen(
    } finally {bitmap.recycle()}
   }
  }
- if(histogram) AlertDialog(onDismissRequest={histogram=false},title={Text("RGB-гистограмма")},text={
+ if(histogram) AlertDialog(onDismissRequest={histogram=false},title={Text(uiText(R.string.ui_9593ff4ab956))},text={
   Canvas(Modifier.fillMaxWidth().height(140.dp)) {
    val colors=listOf(Color.Red,Color.Green,Color.Cyan)
    histogramBins.forEachIndexed {channel,bins->
@@ -273,7 +273,7 @@ internal fun CameraScreen(
       Offset(size.width*(i+1)/31,size.height*(1-bins[i+1].toFloat()/maximum)),2.dp.toPx())
    }
   }
- },confirmButton={WorkspaceAction("Готово"){histogram=false}})
+ },confirmButton={WorkspaceAction(uiText(R.string.ui_ef05d57959cf)){histogram=false}})
  fun startRecording() {
     if(busy||recording!=null) return
     val session = capture ?: return
@@ -289,7 +289,7 @@ internal fun CameraScreen(
     val journal = try {
         store.reserveTake(project.id,destination,info.toString())
     } catch (error: Exception) {
-        status = error.message ?: "Не удалось начать запись"
+        status = error.message ?: uiText(R.string.ui_a13ae496bd0b)
         return
     }
     val withSound = audio && !silent
@@ -315,23 +315,23 @@ internal fun CameraScreen(
                     if(now-storageCheckedAt>=1_000L){
                         storageCheckedAt=now
                         if((journal.file.parentFile?.usableSpace ?: 0L)<STOP_RECORDING_SPACE){
-                            stopRecording("Мало места. Сохранение дубля…")
+                            stopRecording(uiText(R.string.ui_0fc67c9adbad))
                         }
                     }
                 }
                 is VideoRecordEvent.Finalize -> {
                     recording=null
-                    status="Сохранение дубля…"
+                    status=uiText(R.string.ui_7cad2f0cadc8)
                     recordingFinalizer.launch {
                         val result=runCatching { withContext(Dispatchers.IO){store.finishTake(journal)} }
                         if(screenActive){
                             busy=false
                             result.onSuccess { finished ->
                                 status=when(finished.placement){
-                                    TakePlacement.TIMELINE -> "Дубль добавлен"
-                                    TakePlacement.LIBRARY -> "Сохранено в медиатеке"
-                                    TakePlacement.TARGET_UNAVAILABLE -> "Интервал или дорожка недоступны. Дубль в медиатеке"
-                                    TakePlacement.UNREADABLE -> if(event.hasError()) "Ошибка записи: ${event.error}" else "Дубль не читается"
+                                    TakePlacement.TIMELINE -> uiText(R.string.ui_06279db87f9b)
+                                    TakePlacement.LIBRARY -> uiText(R.string.ui_984f47b7eda4)
+                                    TakePlacement.TARGET_UNAVAILABLE -> uiText(R.string.ui_8f207fed5130)
+                                    TakePlacement.UNREADABLE -> if(event.hasError()) uiText(R.string.ui_b9b017a45c01 ,event.error) else uiText(R.string.ui_079824318797)
                                 }
                                 if(finished.placement==TakePlacement.TARGET_UNAVAILABLE) {
                                     unplacedTakeId = finished.take?.id
@@ -341,14 +341,14 @@ internal fun CameraScreen(
                                     owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
                                     latestEditor(finished.take?.id)
                                 }
-                            }.onFailure { status="Не удалось оформить дубль: ${it.message.orEmpty()}" }
+                            }.onFailure { status=uiText(R.string.ui_4b6f06cfd8b6 ,it.message.orEmpty()) }
                         }
                     }
                 }
             }
         }
     } catch(error: Exception){
-        status=error.message ?: "Ошибка записи"
+        status=error.message ?: uiText(R.string.ui_4c8319de735b)
         recordingFinalizer.launch {
             runCatching { withContext(Dispatchers.IO){store.finishTake(journal)} }
             if(screenActive) busy=false
@@ -374,22 +374,22 @@ internal fun CameraScreen(
  }
  if(microphoneChoice) AlertDialog(
   onDismissRequest={microphoneChoice=false},
-  title={Text("Запись звука")},
+  title={Text(uiText(R.string.ui_ee67c58cf8f9))},
   text={Column {
-   Text("Микрофон недоступен. Разрешите доступ в настройках или запишите видео без звука.")
+   Text(uiText(R.string.ui_3dfdce2074d1))
    TextButton(onClick={
     microphoneChoice=false
     context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:"+context.packageName)))
-   }) { Text("Настройки микрофона") }
+   }) { Text(uiText(R.string.ui_44d3f6a859e1)) }
   }},
-  confirmButton={TextButton(onClick={microphoneChoice=false;silent=true;beginWithCountdown()}){Text("Записать без звука")}},
-  dismissButton={TextButton(onClick={microphoneChoice=false}){Text("Отмена")}},
+  confirmButton={TextButton(onClick={microphoneChoice=false;silent=true;beginWithCountdown()}){Text(uiText(R.string.ui_dba3db552c29))}},
+  dismissButton={TextButton(onClick={microphoneChoice=false}){Text(uiText(R.string.ui_8fbe9b75cbdf))}},
  )
  val panel=CinemaPalette.Panel
  val battery=remember { context.getSystemService(BatteryManager::class.java)?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1 }
  val free=remember(busy){context.filesDir.usableSpace/1073741824.0}
  val qLabel=when(actualQuality){Quality.UHD->"4K";Quality.FHD->"1080";Quality.HD->"720";Quality.SD->"SD";else->"—"}
- val resolutionLabel=profileSize?.let { "${it.width}×${it.height}" } ?: "РАЗМЕР"
+ val resolutionLabel=profileSize?.let { "${it.width}×${it.height}" } ?: uiText(R.string.ui_d541bc04bcf7)
  val expState=boundCamera?.cameraInfo?.exposureState
  BoxWithConstraints(Modifier.fillMaxSize()) {
  val railWidth=maxWidth*0.053f
@@ -399,7 +399,7 @@ internal fun CameraScreen(
  Row(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(start=7.dp,end=6.dp,top=5.dp,bottom=10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
  Column(Modifier.width(railWidth).fillMaxHeight(),verticalArrangement=Arrangement.spacedBy(4.dp)){
   CinemaTool("camera",Modifier.fillMaxWidth().height(tileHeight),front,!busy&&canSwitch,
-    label="Переключить камеру"){cameraId=null;front=!front;manual=ManualCameraSettings();focusPoint=null}
+    label=uiText(R.string.ui_e8c1f2520aa8)){cameraId=null;front=!front;manual=ManualCameraSettings();focusPoint=null}
   CameraTile(qLabel+"\n"+resolutionLabel,actualQuality!=null,!busy&&available.size>1,tileHeight){
     quality=available[((actualQuality?.let(available::indexOf) ?: -1)+1)%available.size]
   }
@@ -409,9 +409,9 @@ internal fun CameraScreen(
     canvasFormat=if(canvasFormat==CanvasFormat.CINEMA)CanvasFormat.WIDE else CanvasFormat.CINEMA
     projectSettings.edit().putString("export_canvas",canvasFormat.name).apply()
   }
-  CameraTile("ЗЕБРА",zebra,true,tileHeight){zebra=!zebra}
-  CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true,label="Параметры записи"){toolsOpen=true}
-  CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),histogram,true,label="RGB-гистограмма"){histogram=true}
+  CameraTile(uiText(R.string.ui_a370eb4c5d3d),zebra,true,tileHeight){zebra=!zebra}
+  CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true,label=uiText(R.string.ui_826af7917a84)){toolsOpen=true}
+  CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),histogram,true,label=uiText(R.string.ui_9593ff4ab956)){histogram=true}
  }
  Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(Color.Black)){
   AndroidView(factory={view},modifier=Modifier.fillMaxSize(),update={preview->
@@ -443,10 +443,10 @@ internal fun CameraScreen(
    focusPoint?.let{f->val a=22.dp.toPx();val k=8.dp.toPx();for(x in listOf(-1,1))for(y in listOf(-1,1)){val corner=Offset(f.x+x*a,f.y+y*a);drawLine(Color(0xFFFFC447),corner,Offset(corner.x-x*k,corner.y),2.dp.toPx());drawLine(Color(0xFFFFC447),corner,Offset(corner.x,corner.y-y*k),2.dp.toPx())}}
   }
   Row(Modifier.align(Alignment.TopStart).padding(5.dp).background(Color.Black.copy(alpha=.65f),RoundedCornerShape(12.dp)).padding(horizontal=8.dp,vertical=4.dp),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-   Text(if(counting>0)"Старт через $counting" else if(recording!=null)"● REC" else status,Modifier.widthIn(max=105.dp),color=if(recording!=null)CinemaPalette.Danger else Color.White,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
+   Text(if(counting>0)uiText(R.string.ui_968d7ae7b2c3 ,counting) else if(recording!=null)"● REC" else status,Modifier.widthIn(max=105.dp),color=if(recording!=null)CinemaPalette.Danger else Color.White,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
    Text(String.format(Locale.US,"%02d:%02d:%02d",elapsed/3600,elapsed/60%60,elapsed%60),fontSize=13.sp,color=Color.White,fontWeight=FontWeight.Bold)
   }
-  Row(Modifier.align(Alignment.TopEnd).padding(7.dp),horizontalArrangement=Arrangement.spacedBy(7.dp)){CinemaPill("disk",String.format(Locale.US,"%.1f ГБ",free));CinemaPill("battery",if(battery>=0)"$battery%" else "—")}
+  Row(Modifier.align(Alignment.TopEnd).padding(7.dp),horizontalArrangement=Arrangement.spacedBy(7.dp)){CinemaPill("disk",String.format(Locale.US,uiText(R.string.ui_20e99150188a),free));CinemaPill("battery",if(battery>=0)"$battery%" else "—")}
   Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal=8.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
    Row(Modifier.background(Color.Black.copy(alpha=.58f),RoundedCornerShape(20.dp)).padding(horizontal=7.dp,vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
     Text(if(audio&&!silent)"${if(amplitude>0)(20*kotlin.math.log10(amplitude)).roundToInt() else -120} dBFS · PK ${peakDb.roundToInt()}" else "OFF",fontSize=8.sp,color=Color.White)
@@ -461,19 +461,19 @@ internal fun CameraScreen(
    .background(panel).border(1.dp,CinemaPalette.Border,CinemaPalette.Shape).padding(5.dp),
    verticalArrangement=Arrangement.spacedBy(5.dp)){
   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)){
-   Box(Modifier.weight(1f)){CameraTile("Ручной",manual.manual||manual.focus!=null||manual.kelvin!=null,!busy){manualOpen=true}}
-   Box(Modifier.weight(1f)){CameraTile("Авто",!manual.manual&&manual.focus==null&&manual.kelvin==null,!busy){manual=ManualCameraSettings()}}
-   Box(Modifier.weight(1f)){CameraTile("Профи",manualOpen,!busy){manualOpen=true}}
+   Box(Modifier.weight(1f)){CameraTile(uiText(R.string.ui_2a3fe0963579),manual.manual||manual.focus!=null||manual.kelvin!=null,!busy||recording!=null){manualOpen=true}}
+   Box(Modifier.weight(1f)){CameraTile(uiText(R.string.ui_8dca2f783130),!manual.manual&&manual.focus==null&&manual.kelvin==null,!busy){manual=ManualCameraSettings()}}
+   Box(Modifier.weight(1f)){CameraTile(uiText(R.string.ui_15fd286fa9c5),manualOpen,!busy){manualOpen=true}}
   }
   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(6.dp)){
    val shutter=readings?.exposureNs?.takeIf { it>0 }?.let {
      if(it<1_000_000_000L) "1/"+(1_000_000_000.0/it).roundToInt()
-     else String.format(Locale.ROOT,"%.1f с",it/1_000_000_000.0)
+     else String.format(Locale.ROOT,uiText(R.string.ui_cd7165d2c94d),it/1_000_000_000.0)
    }
    listOf(
-     "ISO" to (readings?.iso?.toString() ?: "АВТО"),
-     "Выдержка" to (shutter ?: "АВТО"),
-     "Баланс белого" to (manual.kelvin?.let {"$it K"} ?: if(readings?.wbLocked==true)"LOCK" else "АВТО"),
+     "ISO" to (readings?.iso?.toString() ?: uiText(R.string.ui_767739fab295)),
+     uiText(R.string.ui_9786e245c180) to (shutter ?: uiText(R.string.ui_767739fab295)),
+     uiText(R.string.ui_d6ca50e37a82) to (manual.kelvin?.let {"$it K"} ?: if(readings?.wbLocked==true)"LOCK" else uiText(R.string.ui_767739fab295)),
    ).forEach { (label,value) ->
      Row(Modifier.fillMaxWidth().padding(vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
        WorkspaceText(label,Modifier.weight(1f),CinemaPalette.Text)
@@ -482,7 +482,7 @@ internal fun CameraScreen(
      WorkspaceDivider()
    }
    Row(Modifier.fillMaxWidth().padding(vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
-     WorkspaceText("Фокус",Modifier.weight(1f),CinemaPalette.Text)
+     WorkspaceText(uiText(R.string.ui_1913a1d2e9a9),Modifier.weight(1f),CinemaPalette.Text)
      WorkspaceValue(if(manual.focus!=null)"MF" else if(boundCamera!=null)"AF" else "—")
    }
    Row(Modifier.fillMaxWidth().height(40.dp).border(1.dp,Color(0xFF26323E),RoundedCornerShape(6.dp)).padding(3.dp),horizontalArrangement=Arrangement.spacedBy(4.dp)){Box(Modifier.weight(1f)){CameraTile("EV "+(expState?.exposureCompensationStep?.toFloat()?.times(exposure)
@@ -499,21 +499,21 @@ internal fun CameraScreen(
       }
     }
    }
-   if(toolsOpen) AlertDialog(onDismissRequest={toolsOpen=false},title={Text("Параметры записи")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)){
+   if(toolsOpen) AlertDialog(onDismissRequest={toolsOpen=false},title={Text(uiText(R.string.ui_826af7917a84))},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)){
    Box{
-    CameraTile(tracks.firstOrNull{it.first==track}?.second?:"Медиатека",false,!busy){trackMenu=true}
-    DropdownMenu(trackMenu,{trackMenu=false}){tracks.forEach{(id,name)->DropdownMenuItem(text={Text(name)},onClick={track=id;trackMenu=false})};DropdownMenuItem(text={Text("Медиатека")},onClick={track=null;trackMenu=false})}
+    CameraTile(tracks.firstOrNull{it.first==track}?.second?:uiText(R.string.ui_0a20ddc9928f),false,!busy){trackMenu=true}
+    DropdownMenu(trackMenu,{trackMenu=false}){tracks.forEach{(id,name)->DropdownMenuItem(text={Text(name)},onClick={track=id;trackMenu=false})};DropdownMenuItem(text={Text(uiText(R.string.ui_0a20ddc9928f))},onClick={track=null;trackMenu=false})}
    }
    if (track != null && cursorUs != null) {
     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
-     WorkspaceAction("По курсору",Modifier.weight(1f),active=atCursor,enabled=!busy){atCursor=true}
-     WorkspaceAction("В конец",Modifier.weight(1f),active=!atCursor,enabled=!busy){atCursor=false}
+     WorkspaceAction(uiText(R.string.ui_cac5d9843739),Modifier.weight(1f),active=atCursor,enabled=!busy){atCursor=true}
+     WorkspaceAction(uiText(R.string.ui_64531cb1d534),Modifier.weight(1f),active=!atCursor,enabled=!busy){atCursor=false}
     }
     if(atCursor) WorkspaceValue(cinemaTimeUs(cursorUs))
    }
    unplacedTakeId?.let { takeId ->
-    WorkspaceText("Дубль сохранён в медиатеке. Выберите дорожку или вставку в конец.")
-    WorkspaceAction("Добавить сохранённый дубль", Modifier.fillMaxWidth(), enabled=!busy && track!=null){
+    WorkspaceText(uiText(R.string.ui_26ed1bfce5d3))
+    WorkspaceAction(uiText(R.string.ui_49f27cffa5d2), Modifier.fillMaxWidth(), enabled=!busy && track!=null){
      busy=true
      val target = TakeDestination(track, cursorUs.takeIf { atCursor })
      recordingFinalizer.launch {
@@ -524,62 +524,62 @@ internal fun CameraScreen(
         unplacedTakeId=null
         toolsOpen=false
         latestEditor(takeId)
-       } else status="Интервал или дорожка недоступны. Дубль в медиатеке"
+       } else status=uiText(R.string.ui_8f207fed5130)
       }
      }
     }
    }
-   WorkspaceText("Камера")
+   WorkspaceText(uiText(R.string.ui_ac9b1450af7a))
    cameras.forEach {(id,label)->WorkspaceAction(label,Modifier.fillMaxWidth(),active=limits?.id==id,enabled=!busy){cameraId=id;manual=ManualCameraSettings()}}
-   WorkspaceText("Запрошено $targetFps FPS")
-   WorkspaceText("Поддержка: "+limits?.fps?.joinToString().orEmpty())
+   WorkspaceText(uiText(R.string.ui_0603c03c657f ,targetFps))
+   WorkspaceText(uiText(R.string.ui_62d588f3796d)+limits?.fps?.joinToString().orEmpty())
    limits?.range(targetFps)?.takeIf {it.lower!=targetFps||it.upper!=targetFps}?.let {
-     WorkspaceText("Замена при автоэкспозиции: ${it.lower}–${it.upper} FPS")
+     WorkspaceText(uiText(R.string.ui_fdc641ae98da ,it.lower,it.upper))
    }
    if(replacement.isNotEmpty()) WorkspaceText(replacement)
-   WorkspaceAction("Безопасные зоны",active=safeZones){safeZones=!safeZones}
-   WorkspaceText("Сцена / сегмент")
-   WorkspaceAction("Общий план",active=selectedScene.isBlank()){selectedScene=""}
+   WorkspaceAction(uiText(R.string.ui_f2ec5cf63b82),active=safeZones){safeZones=!safeZones}
+   WorkspaceText(uiText(R.string.ui_252c8d47775f))
+   WorkspaceAction(uiText(R.string.ui_94a31bf35613),active=selectedScene.isBlank()){selectedScene=""}
    sceneList.forEach {scene->WorkspaceAction(scene.name,active=selectedScene==scene.id){
      selectedScene=scene.id;takeNumber=(store.takes(project.id).count {store.takeInfo(it.id).scene==scene.id}+1).toString()
    }}
-   WorkspaceAction("Изменить сцены",enabled=!busy){sceneOpen=true}
-   WorkspaceField(takeNumber,"Номер дубля",{takeNumber=it.filter(Char::isDigit)},Modifier.fillMaxWidth())
-   WorkspaceText("Звуковая дорожка")
-   WorkspaceAction("Автоматически",active=audioTrack==null){audioTrack=null}
+   WorkspaceAction(uiText(R.string.ui_3f6860d7baba),enabled=!busy){sceneOpen=true}
+   WorkspaceField(takeNumber,uiText(R.string.ui_8c5ef435822b),{takeNumber=it.filter(Char::isDigit)},Modifier.fillMaxWidth())
+   WorkspaceText(uiText(R.string.ui_8643d91d3e51))
+   WorkspaceAction(uiText(R.string.ui_353cf589e95b),active=audioTrack==null){audioTrack=null}
    store.tracks(project.id).filter {it.kind=="audio"&&!it.locked}.forEach {channel->
      WorkspaceAction(channel.name,active=audioTrack==channel.id){audioTrack=channel.id}
    }
-   WorkspaceText("Телесуфлёр")
-   WorkspaceField(prompter,"Текст",{prompter=it;projectSettings.edit().putString("prompter_text",it).apply()},Modifier.fillMaxWidth(),singleLine=false)
-   WorkspaceAction("Показать текст",active=prompterOn,enabled=prompter.isNotBlank()){prompterOn=!prompterOn}
-   WorkspaceSlider("Прокрутка","${prompterSpeed.roundToInt()} dp/с",prompterSpeed,5f..60f,{
+   WorkspaceText(uiText(R.string.ui_e399c7e612ad))
+   WorkspaceField(prompter,uiText(R.string.ui_3091aca226ef),{prompter=it;projectSettings.edit().putString("prompter_text",it).apply()},Modifier.fillMaxWidth(),singleLine=false)
+   WorkspaceAction(uiText(R.string.ui_ff520a973c03),active=prompterOn,enabled=prompter.isNotBlank()){prompterOn=!prompterOn}
+   WorkspaceSlider(uiText(R.string.ui_64dbfe55dc69),uiText(R.string.ui_3bab5f90e3cb ,prompterSpeed.roundToInt()),prompterSpeed,5f..60f,{
      prompterSpeed=it;projectSettings.edit().putFloat("prompter_speed",it).apply()
    })
-   WorkspaceText("Профиль предпросмотра")
-   listOf(0f to "Нейтральный",.4f to "Тёплый",-.4f to "Холодный").forEach {(value,label)->
+   WorkspaceText(uiText(R.string.ui_9643e94e507a))
+   listOf(0f to uiText(R.string.ui_8b3362ae1711),.4f to uiText(R.string.ui_6776211f73e2),-.4f to uiText(R.string.ui_a7df0bbd9c58)).forEach {(value,label)->
      WorkspaceAction(label,active=profile==value){profile=value}
    }
-   WorkspaceText("Цвет сохраняется как параметр клипа. Исходник записывается без фильтра.")
+   WorkspaceText(uiText(R.string.ui_9732e14cf34b))
    Row(horizontalArrangement=Arrangement.spacedBy(3.dp)){listOf(0,3,5,10).forEach {seconds->
-     WorkspaceAction("$seconds с",Modifier.weight(1f),active=countdown==seconds,enabled=!busy){countdown=seconds}
+     WorkspaceAction(uiText(R.string.ui_52f7bfa49bd5 ,seconds),Modifier.weight(1f),active=countdown==seconds,enabled=!busy){countdown=seconds}
    }}
-   if(!audio)TextButton(onClick={permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}){Text("Микрофон",fontSize=10.sp)}
-   CameraTile(if(silent)"Без звука" else "Звук",silent,!busy){silent=!silent}
-   }},confirmButton={TextButton(onClick={toolsOpen=false}){Text("Готово")}})
+   if(!audio)TextButton(onClick={permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}){Text(uiText(R.string.ui_f03841529528),fontSize=10.sp)}
+   CameraTile(if(silent)uiText(R.string.ui_b50aa55c0b78) else uiText(R.string.ui_6a40ca96136a),silent,!busy){silent=!silent}
+   }},confirmButton={TextButton(onClick={toolsOpen=false}){Text(uiText(R.string.ui_ef05d57959cf))}})
   }
-  if(recording==null && status!="Готово" && status!="Подготовка камеры") {
+  if(recording==null && status!=uiText(R.string.ui_ef05d57959cf) && status!=uiText(R.string.ui_7ca3c076ad91)) {
    Text(status,Modifier.fillMaxWidth(),fontSize=10.sp,color=CinemaPalette.Text)
-   if(capture==null) TextButton(onClick={status="Подготовка камеры";bindingAttempt++}) { Text("Повторить подключение") }
+   if(capture==null) TextButton(onClick={status=uiText(R.string.ui_7ca3c076ad91);bindingAttempt++}) { Text(uiText(R.string.ui_557ca639e930)) }
   }
   Row(Modifier.fillMaxWidth().padding(bottom=captureBottomPadding),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-   CinemaTool("camera",Modifier.size(44.dp),false,false,round=true,label="Фотосъёмка"){}
+   CinemaTool("camera",Modifier.size(44.dp),false,false,round=true,label=uiText(R.string.ui_8c5dbd6dd768)){}
    val enabled=recording!=null||counting>0||(!busy&&capture!=null)
    Box(Modifier.size(68.dp).clip(CircleShape)
-    .semantics { contentDescription=if(recording!=null) "Остановить запись" else "Начать запись" }
+    .semantics { contentDescription=if(recording!=null) uiText(R.string.ui_93d003133c0f) else uiText(R.string.ui_10b7c794e64d) }
     .clickable(enabled=enabled){
  if(counting>0) countdownJob?.cancel()
- else if(recording!=null) stopRecording("Сохранение дубля…")
+ else if(recording!=null) stopRecording(uiText(R.string.ui_7cad2f0cadc8))
  else {
     if(audio||silent) beginWithCountdown()
     else {
@@ -591,7 +591,7 @@ internal fun CameraScreen(
    }.border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape)
     .background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438)),
     contentAlignment=Alignment.Center){if(recording!=null)Box(Modifier.size(19.dp).background(Color.White,RoundedCornerShape(3.dp))) else Box(Modifier.size(8.dp).background(Color(0xFFFF7777),CircleShape))}
-   CinemaTool("film",Modifier.size(44.dp),false,!busy,round=true,label="Открыть монтаж"){onEditor(null)}
+   CinemaTool("film",Modifier.size(44.dp),false,!busy,round=true,label=uiText(R.string.ui_e875e94a5115)){onEditor(null)}
   }
  }
  }
@@ -609,7 +609,7 @@ internal fun CinemaSlider(
     min: Float,
     max: Float,
     modifier: Modifier = Modifier,
-    label: String = "Компенсация экспозиции",
+    label: String = uiText(R.string.ui_c8291c734e7c),
     temperature: Boolean = false,
     onFinished:()->Unit={},
     onChange: (Float) -> Unit,

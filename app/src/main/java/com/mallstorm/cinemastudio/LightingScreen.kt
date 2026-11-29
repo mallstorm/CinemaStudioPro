@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
-private val lightingNames = listOf("Ключевой", "Заполняющий", "Контровой")
+private val lightingNames = listOf(uiText(R.string.ui_0c029b5d745d), uiText(R.string.ui_52a4fa06b046), uiText(R.string.ui_f67ce82160aa))
 
 @Composable
 internal fun LightingScreen(project: Project) {
@@ -35,7 +35,7 @@ internal fun LightingScreen(project: Project) {
             }
         }
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight()) {
-            WorkspaceHeading("Схема света", "Вид сверху")
+            WorkspaceHeading(uiText(R.string.ui_8c7b0af5dc6f), uiText(R.string.ui_51eed7690059))
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().background(CinemaPalette.Background)) {
                 val points = listOf(.23f to .72f, .77f to .72f, .5f to .17f)
                 val nodeSize = 34.dp
@@ -57,14 +57,14 @@ internal fun LightingScreen(project: Project) {
                     drawCircle(Color(0xFF213F4D), 15.dp.toPx(), center)
                     drawCircle(CinemaPalette.Text, 3.dp.toPx(), center)
                 }
-                WorkspaceText("Объект", Modifier.align(Alignment.Center).offset(y = 24.dp))
+                WorkspaceText(uiText(R.string.ui_cedecb919c3a), Modifier.align(Alignment.Center).offset(y = 24.dp))
                 points.forEachIndexed { index, (x, y) ->
                     CinemaTool("sun", Modifier.offset(x = maxWidth * x - nodeSize / 2,
                         y = (maxHeight * y - nodeSize / 2).coerceAtLeast(0.dp)).size(nodeSize),
                         active = selected == index, label = lightingNames[index]) { selected = index }
                 }
             }
-            WorkspaceText("План расстановки · значения задаются вручную")
+            WorkspaceText(uiText(R.string.ui_1ee6e1e67337))
         }
         WorkspacePanel(Modifier.weight(.78f).fillMaxHeight().verticalScroll(rememberScrollState())) {
             key(selected) {
@@ -74,19 +74,19 @@ internal fun LightingScreen(project: Project) {
                 var position by remember { mutableStateOf(prefs.getString("position$index", "").orEmpty()) }
                 var note by remember { mutableStateOf(prefs.getString("note$index", "").orEmpty()) }
                 WorkspaceHeading(lightingNames[index])
-                WorkspaceSlider("Мощность", "${power.roundToInt()}%", power, 0f..100f, {
+                WorkspaceSlider(uiText(R.string.ui_636a8acc121c), "${power.roundToInt()}%", power, 0f..100f, {
                     power = it
                     prefs.edit().putInt("power$index", it.roundToInt()).apply()
                 })
-                WorkspaceSlider("Температура", "${temperature.roundToInt()} K", temperature, 2700f..7500f, {
+                WorkspaceSlider(uiText(R.string.ui_8aa1d054af3f), "${temperature.roundToInt()} K", temperature, 2700f..7500f, {
                     temperature = it
                     prefs.edit().putInt("temp$index", it.roundToInt()).apply()
                 }, temperature = true)
-                WorkspaceField(position, "Расположение", {
+                WorkspaceField(position, uiText(R.string.ui_a70a9ff4fc1e), {
                     position = it
                     prefs.edit().putString("position$index", it).apply()
                 }, Modifier.fillMaxWidth())
-                WorkspaceField(note, "Заметка", {
+                WorkspaceField(note, uiText(R.string.ui_025e14681a4c), {
                     note = it
                     prefs.edit().putString("note$index", it).apply()
                 }, Modifier.fillMaxWidth(), singleLine = false)
@@ -97,20 +97,20 @@ internal fun LightingScreen(project: Project) {
                 var result by remember {mutableStateOf("")}
                 var sending by remember {mutableStateOf(false)}
                 WorkspaceHeading("Art-Net / DMX")
-                WorkspaceText("Требуется Art-Net узел и соответствующий профиль светильника. Universe от 0. CCT: 0 = 2700 K, 255 = 7500 K. Остальные DMX-каналы = 0.")
-                WorkspaceField(host,"IPv4 узла",{host=it},Modifier.fillMaxWidth())
+                WorkspaceText(uiText(R.string.ui_2c9d4f7cfb8d))
+                WorkspaceField(host,uiText(R.string.ui_7a10651a13b6),{host=it},Modifier.fillMaxWidth())
                 WorkspaceField(universe,"Universe",{universe=it},Modifier.fillMaxWidth())
-                WorkspaceField(dimmer,"DMX мощность",{dimmer=it},Modifier.fillMaxWidth())
-                WorkspaceField(cct,"DMX температура",{cct=it},Modifier.fillMaxWidth())
-                WorkspaceAction(if(sending)"Отправка…" else "Отправить DMX",Modifier.fillMaxWidth(),enabled=!sending&&host.isNotBlank()) {
+                WorkspaceField(dimmer,uiText(R.string.ui_c2f46de2b02c),{dimmer=it},Modifier.fillMaxWidth())
+                WorkspaceField(cct,uiText(R.string.ui_af63cf55ab22),{cct=it},Modifier.fillMaxWidth())
+                WorkspaceAction(if(sending)uiText(R.string.ui_b9516a6281a2) else uiText(R.string.ui_c64ebd30f1ec),Modifier.fillMaxWidth(),enabled=!sending&&host.isNotBlank()) {
                     sending=true
                     scope.launch {
                         runCatching {kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
                             val u=universe.toInt();val d=dimmer.toInt();val t=cct.toInt()
                             sendArtDmx(host,u,d,t,power,temperature)
                             prefs.edit().putString("host$index",host).putInt("universe$index",u).putInt("dimmer$index",d).putInt("cct$index",t).commit()
-                        }}.onSuccess {result="UDP-пакет отправлен. Подтверждение от светильника протоколом не предусмотрено"}
-                            .onFailure {result=it.message ?: "Ошибка отправки"}
+                        }}.onSuccess {result=uiText(R.string.ui_cfb27f57bf79)}
+                            .onFailure {result=it.message ?: uiText(R.string.ui_0d848870cfe6)}
                         sending=false
                     }
                 }

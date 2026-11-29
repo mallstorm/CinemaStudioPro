@@ -38,20 +38,21 @@ internal fun SoundScreen(store: ProjectStore, project: Project) {
     }
     var master by remember { mutableStateOf(MasterReading()) }
     LaunchedEffect(project.id) { while(true) { master=MasterMeters.read(project.id);kotlinx.coroutines.delay(100) } }
+    var mixCursor by rememberSaveable(project.id){mutableLongStateOf(0L)}
     var listen by rememberSaveable { mutableStateOf(false) }
     val plan=remember(project.id,version){CompositionPlan.from(store.tracks(project.id),store.timeline(project.id))}
     val hasSolo = channels.any { (id, channel) -> id in activeTracks && channel.solo && !channel.mute }
 
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspaceRail(Modifier.width(86.dp)) {
-            WorkspaceAction("Все", Modifier.fillMaxWidth(), icon = "audio", active = showAll) { showAll = true }
-            WorkspaceAction("С клипами", Modifier.fillMaxWidth(), icon = "film", active = !showAll) { showAll = false }
+            WorkspaceAction(uiText(R.string.ui_215816bf4210), Modifier.fillMaxWidth(), icon = "audio", active = showAll) { showAll = true }
+            WorkspaceAction(uiText(R.string.ui_fe145c1ceafa), Modifier.fillMaxWidth(), icon = "film", active = !showAll) { showAll = false }
         }
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight()) {
-            WorkspaceHeading("Микшер", "${visibleTracks.size} дорожек")
+            WorkspaceHeading(uiText(R.string.ui_8c2f4e0e3b73), uiText(R.string.ui_99fcf5388b4b ,visibleTracks.size))
             WorkspaceDivider()
             if (visibleTracks.isEmpty()) {
-                WorkspaceEmpty("На дорожках пока нет клипов")
+                WorkspaceEmpty(uiText(R.string.ui_fc72fab68c3e))
             } else {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -78,45 +79,45 @@ internal fun SoundScreen(store: ProjectStore, project: Project) {
             }
         }
         WorkspacePanel(Modifier.weight(.55f).fillMaxHeight().verticalScroll(rememberScrollState())) {
-            WorkspaceHeading("Мастер")
-            WorkspaceAction("Прослушивание",Modifier.fillMaxWidth(),active=listen){listen=!listen}
-            if(listen) ProjectMonitor(project,plan,0L,null,Modifier.fillMaxWidth().height(100.dp),{})
+            WorkspaceHeading(uiText(R.string.ui_16be77660c5b))
+            WorkspaceAction(uiText(R.string.ui_5e0e8272362e),Modifier.fillMaxWidth(),active=listen){listen=!listen}
+            if(listen) ProjectMonitor(project,plan,mixCursor,null,Modifier.fillMaxWidth().height(100.dp),{mixCursor=it})
             WorkspaceProgress(master.peak,Modifier.fillMaxWidth())
             WorkspaceValue(if(master.peak>0) "%.1f dBFS%s".format(20*kotlin.math.log10(master.peak),if(master.limited)" · LIMIT" else "") else "−∞ dBFS")
             val masterGain=prefs.getFloat("master_gain",1f)
-            WorkspaceSlider("Мастер", "${(masterGain*100).roundToInt()}%",masterGain,0f..2f,{
+            WorkspaceSlider(uiText(R.string.ui_16be77660c5b), "${(masterGain*100).roundToInt()}%",masterGain,0f..2f,{
                 prefs.edit().putFloat("master_gain",it).apply();version++
             })
             val limiter=prefs.getBoolean("master_limiter",true)
-            WorkspaceAction("Лимитер",Modifier.fillMaxWidth(),active=limiter){
+            WorkspaceAction(uiText(R.string.ui_840a1e3ecf91),Modifier.fillMaxWidth(),active=limiter){
                 prefs.edit().putBoolean("master_limiter",!limiter).apply();version++
             }
             WorkspaceDivider()
-            WorkspaceHeading("Параметры канала")
+            WorkspaceHeading(uiText(R.string.ui_3a272abaec45))
             if (selected != null) {
                 key(selected.id) {
                     val (gain, muted, solo) = channels.getValue(selected.id)
                     WorkspaceText(selected.name, color = CinemaPalette.Text)
                     WorkspaceText(when {
-                        selected.id !in activeTracks -> "Дорожка пуста"
-                        muted -> "Звук выключен"
-                        hasSolo && !solo -> "Приглушено режимом Solo"
-                        else -> "Звук включён"
+                        selected.id !in activeTracks -> uiText(R.string.ui_37ad19b66f9c)
+                        muted -> uiText(R.string.ui_fa0f39c2e201)
+                        hasSolo && !solo -> uiText(R.string.ui_baebcdd0ba0f)
+                        else -> uiText(R.string.ui_785215e40da1)
                     })
                     WorkspaceDivider()
-                    WorkspaceSlider("Усиление", "${(gain * 100).roundToInt()}%", gain, 0f..2f, {
+                    WorkspaceSlider(uiText(R.string.ui_ef938962ea39), "${(gain * 100).roundToInt()}%", gain, 0f..2f, {
                         prefs.edit().putFloat("gain_${selected.id}", it).apply()
                         version++
                     })
-                    WorkspaceAction("Сбросить усиление", Modifier.fillMaxWidth(), enabled = gain != 1f) {
+                    WorkspaceAction(uiText(R.string.ui_1bda774601ca), Modifier.fillMaxWidth(), enabled = gain != 1f) {
                         prefs.edit().remove("gain_${selected.id}").apply()
                         version++
                     }
                 }
             }
             WorkspaceDivider()
-            WorkspaceText("M — выключить звук. S — оставить выбранные Solo-каналы.")
-            WorkspaceText("Микс применяется к выходному MP4.")
+            WorkspaceText(uiText(R.string.ui_99cbb719b13c))
+            WorkspaceText(uiText(R.string.ui_253262fe7c66))
         }
     }
 }
@@ -143,20 +144,20 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project) {
                     store.context.contentResolver.openInputStream(uri).use {input->
                         requireNotNull(input);file.outputStream().use {output->
                             val buffer=ByteArray(16384);var total=0
-                            while(true){val n=input.read(buffer);if(n<0)break;total+=n;require(total<=8_000_000){"LUT больше 8 МБ"};output.write(buffer,0,n)}
+                            while(true){val n=input.read(buffer);if(n<0)break;total+=n;require(total<=8_000_000){uiText(R.string.ui_f381d9071526)};output.write(buffer,0,n)}
                         }
                     }
                     readCubeLut(file)
                     store.setClipLut(clip.id,file.absolutePath)
                 } catch(error:Exception){file.delete();throw error}
-            }}.onSuccess {lutVersion++;lutError=""}.onFailure {lutError=it.message ?: "Ошибка LUT"}
+            }}.onSuccess {lutVersion++;lutError=""}.onFailure {lutError=it.message ?: uiText(R.string.ui_cf5aee0e8966)}
         }
     }
-    val controls=listOf("exposure" to "Экспозиция, EV","contrast" to "Контраст","shadows" to "Тени",
-        "highlights" to "Светлые области","temperature" to "Температура","tint" to "Оттенок","saturation" to "Насыщенность")
+    val controls=listOf("exposure" to uiText(R.string.ui_096a08e15732),"contrast" to uiText(R.string.ui_a38ebf3ce57c),"shadows" to uiText(R.string.ui_6488b06aa213),
+        "highlights" to uiText(R.string.ui_d70a2d4244ab),"temperature" to uiText(R.string.ui_8aa1d054af3f),"tint" to uiText(R.string.ui_c0af6f40b299),"saturation" to uiText(R.string.ui_704da8fc17d2))
     Row(Modifier.fillMaxSize(),horizontalArrangement=Arrangement.spacedBy(7.dp)) {
         WorkspacePanel(Modifier.width(125.dp).fillMaxHeight()) {
-            WorkspaceHeading("Видеоклипы")
+            WorkspaceHeading(uiText(R.string.ui_64a96a881dc8))
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 clips.forEach {(clip,name)->
                     WorkspaceAction(name,Modifier.fillMaxWidth(),active=clip.id==current?.first?.id){selected=clip.id}
@@ -164,38 +165,55 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project) {
                 }
             }
         }
-        if(current==null) WorkspaceEmpty("Добавьте видео на шкалу")
+        if(current==null) WorkspaceEmpty(uiText(R.string.ui_bb4a0c3f2c36))
         else key(current.first.id) {
             val clip=current.first
             val values=remember {mutableStateMapOf<String,Float>().apply {
                 CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->put(key,prefs.getFloat("${key}_${clip.id}",default))}
             }}
+            var proxyBusy by remember {mutableStateOf(false)}
+            var proxyError by remember {mutableStateOf("")}
+            var proxyEnabled by remember {mutableStateOf(prefs.getBoolean("proxy_enabled",false))}
             var before by remember {mutableStateOf(false)}
             val effects=remember(values.toMap(),before,lutVersion){if(before) emptyList() else colorEffectsFromValues(values.toMap())+
                 prefs.getString("lut_${clip.id}",null)?.let {listOf(readCubeLut(java.io.File(it)))}.orEmpty()}
             WorkspacePanel(Modifier.weight(1f).fillMaxHeight()) {
-                WorkspaceHeading(current.second,if(before)"До" else "После")
+                WorkspaceHeading(current.second,if(before)uiText(R.string.ui_4a38273155aa) else uiText(R.string.ui_d39f228868d1))
                 ClipMonitor(MonitorSource(clip.path,clip.offset,clip.duration),Modifier.weight(1f).fillMaxWidth(),effects=effects)
             }
             WorkspacePanel(Modifier.weight(.65f).fillMaxHeight().verticalScroll(rememberScrollState())) {
                 Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){
-                    WorkspaceAction("До",Modifier.weight(1f),active=before){before=true}
-                    WorkspaceAction("После",Modifier.weight(1f),active=!before){before=false}
+                    WorkspaceAction(uiText(R.string.ui_4a38273155aa),Modifier.weight(1f),active=before){before=true}
+                    WorkspaceAction(uiText(R.string.ui_d39f228868d1),Modifier.weight(1f),active=!before){before=false}
                 }
                 controls.forEach {(key,label)->
                     WorkspaceSlider(label,"%.2f".format(values.getValue(key)),values.getValue(key),
                         if(key=="exposure") -4f..4f else -1f..1f,{values[key]=it},temperature=key=="temperature",
                         onFinished={store.setClipParameters(clip.id,mapOf(key to values.getValue(key)))})
                 }
-                WorkspaceAction("Сбросить",Modifier.fillMaxWidth()){
+                WorkspaceAction(uiText(R.string.ui_407f871778d3),Modifier.fillMaxWidth()){
                     val reset=(controls.map {it.first}+"brightness").associateWith {0f}
                     store.setClipParameters(clip.id,reset)
                     values.putAll(reset)
                 }
-                WorkspaceAction("Импорт LUT .cube",Modifier.fillMaxWidth()){lutPicker.launch(arrayOf("*/*"))}
-                WorkspaceAction("Убрать LUT",Modifier.fillMaxWidth(),enabled=prefs.getString("lut_${clip.id}",null)!=null){store.setClipLut(clip.id,null);lutVersion++}
+                WorkspaceAction(if(proxyBusy)uiText(R.string.ui_4329fdc630f8) else uiText(R.string.ui_94398328dc41),Modifier.fillMaxWidth(),enabled=!proxyBusy) {
+                    proxyBusy=true
+                    lutScope.launch {
+                        try {
+                            val file=createStudioProxy(store.context,clip.path)
+                            prefs.edit().putString(proxyKey(clip.path),file.absolutePath).putBoolean("proxy_enabled",true).apply()
+                            proxyEnabled=true;proxyError=uiText(R.string.ui_d1035d2c6ebe)
+                        }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+                        catch(error:Exception){proxyError=error.message ?: uiText(R.string.ui_1a28bd444a00)}
+                        finally {proxyBusy=false}
+                    }
+                }
+                WorkspaceAction(uiText(R.string.ui_6063fcb65fc1),Modifier.fillMaxWidth(),active=proxyEnabled){proxyEnabled=!proxyEnabled;prefs.edit().putBoolean("proxy_enabled",proxyEnabled).apply()}
+                if(proxyError.isNotEmpty())WorkspaceText(proxyError)
+                WorkspaceAction(uiText(R.string.ui_cf46af6fa866),Modifier.fillMaxWidth()){lutPicker.launch(arrayOf("*/*"))}
+                WorkspaceAction(uiText(R.string.ui_7c14a439d052),Modifier.fillMaxWidth(),enabled=prefs.getString("lut_${clip.id}",null)!=null){store.setClipLut(clip.id,null);lutVersion++}
                 if(lutError.isNotEmpty()) WorkspaceText(lutError,color=CinemaPalette.Danger)
-                WorkspaceHeading("Копировать цвет")
+                WorkspaceHeading(uiText(R.string.ui_a7c84518cd74))
                 clips.filter {it.first.id!=clip.id}.forEach {(other,name)->
                     WorkspaceAction("$name · ${cinemaTimeUs(other.start)}",Modifier.fillMaxWidth()){
                         store.setClipParameters(other.id,(controls.map {it.first}+"brightness").associateWith {values.getValue(it)})

@@ -38,7 +38,7 @@ internal fun ClipMonitor(
 ) {
     if (source == null) {
         Box(modifier.background(CinemaPalette.Background), contentAlignment = Alignment.Center) {
-            WorkspaceText("Материал не выбран")
+            WorkspaceText(uiText(R.string.ui_e047276130f0))
         }
         return
     }
@@ -53,7 +53,7 @@ internal fun ClipMonitor(
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
             override fun onPlayerError(failure: PlaybackException) {
-                error = failure.localizedMessage ?: "Ошибка воспроизведения"
+                error = failure.localizedMessage ?: uiText(R.string.ui_f53ab5548622)
             }
         }
         val observer = LifecycleEventObserver { _, event ->
@@ -106,7 +106,7 @@ internal fun ClipMonitor(
             )
         }
         if (error != null) WorkspaceText(error.orEmpty(), color = CinemaPalette.Danger)
-        WorkspaceAction(if (playing) "Пауза" else "Воспроизвести",
+        WorkspaceAction(if (playing) uiText(R.string.ui_65530fd463ea) else uiText(R.string.ui_bdd37eb21746),
             icon = if (playing) "pause" else "play", enabled = error == null) {
             if (playing) player.pause() else {
                 if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)

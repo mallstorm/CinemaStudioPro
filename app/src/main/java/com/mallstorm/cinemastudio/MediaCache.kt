@@ -71,7 +71,7 @@ internal suspend fun decodePcm(path:String,startUs:Long=0,stopUs:Long=Long.MAX_V
                     pcm=PcmFormat(output.getInteger(MediaFormat.KEY_SAMPLE_RATE),output.getInteger(MediaFormat.KEY_CHANNEL_COUNT),
                         if(output.containsKey(MediaFormat.KEY_PCM_ENCODING))output.getInteger(MediaFormat.KEY_PCM_ENCODING) else 2)
                 }
-                MediaCodec.INFO_TRY_AGAIN_LATER->{idle++;check(idle<1000){"Декодер звука не отвечает"}}
+                MediaCodec.INFO_TRY_AGAIN_LATER->{idle++;check(idle<1000){uiText(R.string.ui_6dfa55e6b7ec)}}
                 else->if(index>=0) {
                     idle=0
                     if(info.size>0) codec.getOutputBuffer(index)?.let {buffer->

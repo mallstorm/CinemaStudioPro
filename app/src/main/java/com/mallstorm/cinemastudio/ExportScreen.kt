@@ -79,7 +79,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
     val selection = checked?.takeIf { it.first == profileKey }
     val encoder = selection?.second
     var name by rememberSaveable { mutableStateOf(project.name) }
-    var status by remember { mutableStateOf("Готов к экспорту") }
+    var status by remember { mutableStateOf(uiText(R.string.ui_33443d4bccc7)) }
     var failed by remember { mutableStateOf(false) }
     var progress by remember { mutableIntStateOf(0) }
     var progressKnown by remember { mutableStateOf(false) }
@@ -123,13 +123,13 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                 store.exportState(exportJobId,"done",published.uri)
                 published
             }
-            status = if (result?.uri != null) "Сохранено в галерею" else "Сохранено на устройстве"
+            status = if (result?.uri != null) uiText(R.string.ui_5472fec150d1) else uiText(R.string.ui_86b9281cc4b3)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
             failed = true
             store.exportState(exportJobId,"failed")
-            status = "Ошибка сохранения. ${error.message.orEmpty()}"
+            status = uiText(R.string.ui_230502878f5a ,error.message.orEmpty())
         } finally {
             file.delete()
             completed = null
@@ -148,7 +148,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
             val safeName = name.trim().replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), "_").take(60).ifBlank { "Cinema" }
             val file = File(context.cacheDir, "$safeName-${UUID.randomUUID().toString().take(8)}.mp4")
             val estimated=((toUs-fromUs)/1_000_000.0*(profile.bitrate/8.0+24000)).toLong()
-            require(context.cacheDir.usableSpace>estimated+128L*1024*1024){"Недостаточно места для экспорта и резерва 128 МБ"}
+            require(context.cacheDir.usableSpace>estimated+128L*1024*1024){uiText(R.string.ui_1c2f9a2e4346)}
             exportJobId=store.beginExportJob(project.id,file)
             output = file
             val encoding = DefaultEncoderFactory.Builder(context)
@@ -168,13 +168,13 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                             file.delete()
                             store.exportState(exportJobId,"failed")
                             failed = true
-                            status = "Кодер выдал ${exportResult.width} × ${exportResult.height}. Ожидалось $size"
+                            status = uiText(R.string.ui_2e3c85569ece ,exportResult.width,exportResult.height,size)
                             return
                         }
                         completed = file
                         progress = 100
                         progressKnown = true
-                        status = "Сохранение…"
+                        status = uiText(R.string.ui_bd97450c8556)
                     }
 
                     override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
@@ -183,11 +183,11 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                         file.delete()
                         store.exportState(exportJobId,"failed")
                         failed = true
-                        status = "Ошибка экспорта. ${exportException.message.orEmpty()}"
+                        status = uiText(R.string.ui_15fa1c1bfd6d ,exportException.message.orEmpty())
                     }
                 }).build()
             transformer = renderer
-            status = "Экспорт…"
+            status = uiText(R.string.ui_f03d9f43e96c)
             renderer.start(composition, file.absolutePath)
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -198,7 +198,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
             output = null
             store.exportState(exportJobId,"failed")
             failed = true
-            status = error.message ?: "Ошибка экспорта"
+            status = error.message ?: uiText(R.string.ui_38387d23d692)
         }
     }
 
@@ -208,7 +208,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
         val from = startUs ?: return
         val to = endUs ?: return
         preparing = true
-        status = "Подготовка композиции…"
+        status = uiText(R.string.ui_cd505b2aae32)
         preparation = scope.launch {
             try {
                 prepareExport(profile, from, to)
@@ -229,30 +229,30 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
         }
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
             WorkspaceHeading(project.name, "MP4")
-            WorkspaceText("${visualCount} видеоклипов и титров  ·  ${cinemaTimeUs(plan.durationUs)}")
+            WorkspaceText(uiText(R.string.ui_dfe261086cc5 ,visualCount,cinemaTimeUs(plan.durationUs)))
             WorkspaceDivider()
-            WorkspaceHeading("Экспорт", if (progressKnown) "$progress%" else null)
+            WorkspaceHeading(uiText(R.string.ui_d2ab5a1bb639), if (progressKnown) "$progress%" else null)
             if (progressKnown) WorkspaceProgress(progress / 100f, Modifier.fillMaxWidth())
-            WorkspaceText(if (visualCount == 0) "Добавьте видео или графику на шкалу" else status,
+            WorkspaceText(if (visualCount == 0) uiText(R.string.ui_c155c5989b5f) else status,
                 color = if (failed) CinemaPalette.Danger else CinemaPalette.Text)
             result?.let { file ->
                 WorkspaceText(file.name, color = CinemaPalette.Success)
                 if (file.uri == null) WorkspaceText(file.path)
                 else Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    WorkspaceAction("Открыть", icon = "play") {
-                        if (!openExport(context, file.uri, share = false)) status = "Нет приложения для открытия видео"
+                    WorkspaceAction(uiText(R.string.ui_ea1f40824607), icon = "play") {
+                        if (!openExport(context, file.uri, share = false)) status = uiText(R.string.ui_857930809678)
                     }
-                    WorkspaceAction("Поделиться") {
-                        if (!openExport(context, file.uri, share = true)) status = "Нет приложения для отправки видео"
+                    WorkspaceAction(uiText(R.string.ui_dc120821c212)) {
+                        if (!openExport(context, file.uri, share = true)) status = uiText(R.string.ui_2c50417044af)
                     }
                 }
             }
         }
         WorkspacePanel(Modifier.weight(.7f).fillMaxHeight().verticalScroll(rememberScrollState())) {
-            WorkspaceHeading("Параметры файла")
-            if (!busy) WorkspaceField(name, "Имя файла", { name = it }, Modifier.fillMaxWidth())
+            WorkspaceHeading(uiText(R.string.ui_1821044db507))
+            if (!busy) WorkspaceField(name, uiText(R.string.ui_186081f3ae9c), { name = it }, Modifier.fillMaxWidth())
             else WorkspaceText(name)
-            WorkspaceText("Формат кадра")
+            WorkspaceText(uiText(R.string.ui_53290f88fc89))
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 CanvasFormat.entries.forEach { aspect ->
                     WorkspaceAction(aspect.label, Modifier.weight(1f), active = canvas == aspect, enabled = !busy) {
@@ -260,13 +260,13 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                     }
                 }
             }
-            WorkspaceText("Частота проекта")
+            WorkspaceText(uiText(R.string.ui_3484d5434ba1))
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 listOf(24, 25, 30).forEach { rate ->
                     WorkspaceAction("$rate", Modifier.weight(1f), active = fps == rate, enabled = !busy) { fps = rate }
                 }
             }
-            WorkspaceText("Качество H.264")
+            WorkspaceText(uiText(R.string.ui_0cde91676922))
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 ExportQuality.entries.forEach { option ->
                     WorkspaceAction(option.label, Modifier.weight(1f), active = quality == option, enabled = !busy) {
@@ -275,33 +275,33 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                WorkspaceAction("Весь проект", Modifier.weight(1f), active = !useRange, enabled = !busy) { useRange = false }
-                WorkspaceAction("Диапазон", Modifier.weight(1f), active = useRange, enabled = !busy) { useRange = true }
+                WorkspaceAction(uiText(R.string.ui_7d70bed45c3f), Modifier.weight(1f), active = !useRange, enabled = !busy) { useRange = false }
+                WorkspaceAction(uiText(R.string.ui_fbb9ad076fc3), Modifier.weight(1f), active = useRange, enabled = !busy) { useRange = true }
             }
             if (useRange && !busy) {
-                WorkspaceField(startText, "Начало, с", { startText = it }, Modifier.fillMaxWidth())
-                WorkspaceField(endText, "Конец, с", { endText = it }, Modifier.fillMaxWidth())
-                if (!validRange) WorkspaceText("Конец должен быть после начала и внутри шкалы", color = CinemaPalette.Danger)
+                WorkspaceField(startText, uiText(R.string.ui_0ad006fd002c), { startText = it }, Modifier.fillMaxWidth())
+                WorkspaceField(endText, uiText(R.string.ui_e8f607993a0a), { endText = it }, Modifier.fillMaxWidth())
+                if (!validRange) WorkspaceText(uiText(R.string.ui_2cd4c2a308ec), color = CinemaPalette.Danger)
             }
             when {
-                codecCheckFailed -> WorkspaceText("Не удалось получить список кодеров H.264", color = CinemaPalette.Danger)
-                selection == null -> WorkspaceText("Проверка кодера H.264…")
-                encoder == null -> WorkspaceText("Кодер не поддерживает ${requested.size} при $fps кадр/с",
+                codecCheckFailed -> WorkspaceText(uiText(R.string.ui_f48fa5378314), color = CinemaPalette.Danger)
+                selection == null -> WorkspaceText(uiText(R.string.ui_e78429161beb))
+                encoder == null -> WorkspaceText(uiText(R.string.ui_00fd756bb73b ,requested.size,fps),
                     color = CinemaPalette.Danger)
                 else -> {
-                    WorkspaceValue("${encoder.format.size}  ·  $fps кадр/с")
-                    WorkspaceText("H.264 / AAC  ·  ${encoder.bitrate / 1000} кбит/с")
+                    WorkspaceValue(uiText(R.string.ui_7524263c6101 ,encoder.format.size,fps))
+                    WorkspaceText(uiText(R.string.ui_b054a75063c9 ,encoder.bitrate / 1000))
                     if (encoder.format.size != requested.size) {
-                        WorkspaceText("Размер адаптирован к кодеру. Исходный запрос ${requested.size}")
+                        WorkspaceText(uiText(R.string.ui_d2239f4130b3 ,requested.size))
                     }
                     if (validRange) {
-                        WorkspaceText("Длительность файла ${cinemaTimeUs(endUs - startUs)}")
+                        WorkspaceText(uiText(R.string.ui_0563db98ce58 ,cinemaTimeUs(endUs - startUs)))
                     }
                 }
             }
-            WorkspaceAction("Экспорт MP4", Modifier.fillMaxWidth(), icon = "download",
+            WorkspaceAction(uiText(R.string.ui_9e72168f0490), Modifier.fillMaxWidth(), icon = "download",
                 active = true, enabled = !busy && visualCount > 0 && validRange && encoder != null) { startExport() }
-            if (preparing || transformer != null) WorkspaceAction("Отменить", Modifier.fillMaxWidth(), danger = true) {
+            if (preparing || transformer != null) WorkspaceAction(uiText(R.string.ui_7c47f7292ba4), Modifier.fillMaxWidth(), danger = true) {
                 preparation?.cancel()
                 transformer?.cancel()
                 transformer = null
@@ -309,7 +309,7 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                 output = null
                 progressKnown = false
                 store.exportState(exportJobId,"cancelled")
-                status = "Экспорт отменён"
+                status = uiText(R.string.ui_8bb7174e4a1a)
             }
         }
     }
@@ -328,12 +328,12 @@ private fun publishVideo(context: Context, file: File,pending:(Uri)->Unit={}): E
         put(MediaStore.Video.Media.IS_PENDING, 1)
     }
     val resolver = context.contentResolver
-    val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values) ?: error("Недоступна галерея")
+    val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values) ?: error(uiText(R.string.ui_0b90eaedc907))
     try {
         pending(uri)
-        requireNotNull(resolver.openOutputStream(uri)) { "Не удалось открыть файл назначения" }
+        requireNotNull(resolver.openOutputStream(uri)) { uiText(R.string.ui_91bdd7afbdaa) }
             .use { out -> file.inputStream().use { it.copyTo(out) } }
-        check(resolver.update(uri, ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }, null, null)==1){"Не удалось опубликовать файл"}
+        check(resolver.update(uri, ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }, null, null)==1){uiText(R.string.ui_aff86a7362c6)}
         return ExportResultFile(file.name, uri, uri.toString())
     } catch (error: Exception) {
         resolver.delete(uri, null, null)
@@ -347,5 +347,5 @@ private fun openExport(context: Context, uri: Uri, share: Boolean): Boolean = ru
         putExtra(Intent.EXTRA_STREAM, uri)
     } else Intent(Intent.ACTION_VIEW).setDataAndType(uri, "video/mp4")
     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    context.startActivity(if (share) Intent.createChooser(intent, "Поделиться видео") else intent)
+    context.startActivity(if (share) Intent.createChooser(intent, uiText(R.string.ui_9023fa728090)) else intent)
 }.isSuccess

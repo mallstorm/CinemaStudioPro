@@ -63,6 +63,9 @@ internal fun EditorScreen(
         workspace.registerOnSharedPreferenceChangeListener(listener)
         onDispose {workspace.unregisterOnSharedPreferenceChangeListener(listener)}
     }
+    var markers by remember {mutableStateOf(store.markers(project.id))}
+    var markerDialog by remember {mutableStateOf(false)}
+    var editTitle by remember {mutableStateOf<ProjectStore.TimelineClip?>(null)}
     var voiceDialog by remember {mutableStateOf(false)}
     var titleDialog by remember {mutableStateOf(false)}
     var focusCursor by remember {mutableIntStateOf(0)}
@@ -86,7 +89,7 @@ internal fun EditorScreen(
         }
     }
     var zoom by rememberSaveable { mutableFloatStateOf(52f) }
-    var status by remember { mutableStateOf(if (fromCapture && initialClip != null) "Дубль добавлен" else "") }
+    var status by remember { mutableStateOf(if (fromCapture && initialClip != null) uiText(R.string.ui_06279db87f9b) else "") }
     var importing by remember { mutableStateOf(false) }
     var importTrackId by rememberSaveable { mutableStateOf<String?>(null) }
     var importDialog by rememberSaveable { mutableStateOf(false) }
@@ -108,11 +111,11 @@ internal fun EditorScreen(
                         seek = MonitorSeek(0)
                         projectSeek = MonitorSeek(it.start)
                     }
-                    status = "Материал добавлен"
+                    status = uiText(R.string.ui_b30e939b6f23)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (error: Exception) {
-                    status = error.message ?: "Ошибка импорта"
+                    status = error.message ?: uiText(R.string.ui_0ac31d6afe0e)
                 } finally {
                     importing = false
                 }
@@ -120,22 +123,23 @@ internal fun EditorScreen(
         }
     }
 
+    if(markerDialog) MarkerDialog(store,project,cursor,{markerDialog=false},{cursor=it;projectSeek=MonitorSeek(it)},{markers=store.markers(project.id)})
     if(voiceDialog) VoiceoverDialog(store,project,cursor,{voiceDialog=false}) {id->
-        voiceDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status="Озвучка добавлена"
+        voiceDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status=uiText(R.string.ui_eefcaca01974)
     }
-    if(titleDialog) TitleDialog(store,project,cursor,{titleDialog=false}) {id->
-        titleDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status="Титр добавлен"
+    if(titleDialog) TitleDialog(store,project,cursor,editTitle,{titleDialog=false}) {id->
+        titleDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status=uiText(R.string.ui_4a9eb0a3ed76)
     }
     if (importDialog) AlertDialog(
         onDismissRequest = { importDialog = false },
-        title = { Text("Импорт на дорожку") },
+        title = { Text(uiText(R.string.ui_c0a4d7d11749)) },
         text = {
             Column(
                 Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
                 val destinations = tracks.filter { !it.locked }
-                if (destinations.isEmpty()) WorkspaceText("Нет доступных дорожек")
+                if (destinations.isEmpty()) WorkspaceText(uiText(R.string.ui_1c06c33b61e3))
                 destinations.forEach { track ->
                     WorkspaceAction(track.name, Modifier.fillMaxWidth(), icon = if (track.kind == "audio") "audio" else "film") {
                         importTrackId = track.id
@@ -145,7 +149,7 @@ internal fun EditorScreen(
                 }
             }
         },
-        confirmButton = { WorkspaceAction("Закрыть") { importDialog = false } },
+        confirmButton = { WorkspaceAction(uiText(R.string.ui_a7a4033657e8)) { importDialog = false } },
     )
     if (trackDialog) TrackDialog(store, project, tracks, onDismiss = { trackDialog = false }) {
         tracks = store.tracks(project.id)
@@ -166,92 +170,96 @@ internal fun EditorScreen(
 
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspaceRail(Modifier.width(88.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-            WorkspaceAction("Снять", Modifier.fillMaxWidth(), icon = "camera", active = true) {
+            WorkspaceAction(uiText(R.string.ui_d4b51f7a04de), Modifier.fillMaxWidth(), icon = "camera", active = true) {
                 onCamera(cursor, track?.id?.takeIf { track.kind == "video" && !track.locked })
             }
-            WorkspaceAction(if (importing) "Импорт…" else "Импорт", Modifier.fillMaxWidth(), icon = "folder",
+            WorkspaceAction(if (importing) uiText(R.string.ui_f684c1377b96) else uiText(R.string.ui_6e5142c48f0b), Modifier.fillMaxWidth(), icon = "folder",
                 enabled = !importing) { importDialog = true }
-            WorkspaceAction("Озвучка",Modifier.fillMaxWidth(),icon="audio"){voiceDialog=true}
-            WorkspaceAction("Титр",Modifier.fillMaxWidth(),icon="grid"){titleDialog=true}
-            WorkspaceAction("Привязка",Modifier.fillMaxWidth(),active=snapping){
+            WorkspaceAction(uiText(R.string.ui_2a5a360bba66),Modifier.fillMaxWidth(),icon="audio"){voiceDialog=true}
+            WorkspaceAction(uiText(R.string.ui_c8bb583b5ce7),Modifier.fillMaxWidth()){markerDialog=true}
+            WorkspaceAction(uiText(R.string.ui_7a72a766f2d7),Modifier.fillMaxWidth(),icon="grid"){editTitle=null;titleDialog=true}
+            val titleClip=clips.firstOrNull {it.id==selected && tracks.any {track->track.id==it.track&&track.kind=="graphic"}}
+            if(titleClip!=null && org.json.JSONObject(store.takeInfo(titleClip.source).metadata).optString("type")=="title")
+                WorkspaceAction(uiText(R.string.ui_8248a2b89300),Modifier.fillMaxWidth()) {editTitle=titleClip;titleDialog=true}
+            WorkspaceAction(uiText(R.string.ui_6c86f9284ec8),Modifier.fillMaxWidth(),active=snapping){
                 snapping=!snapping;workspace.edit().putBoolean("snap",snapping).apply()
             }
-            WorkspaceAction("Убрать разрыв",Modifier.fillMaxWidth()){
+            WorkspaceAction(uiText(R.string.ui_f222014a04df),Modifier.fillMaxWidth()){
                 runCatching {store.closeGap(project.id,cursor)}.onSuccess {
                     cursor=it;clips=store.timeline(project.id);projectSeek=MonitorSeek(cursor)
-                }.onFailure {status=it.message ?: "Ошибка закрытия разрыва"}
+                }.onFailure {status=it.message ?: uiText(R.string.ui_87262e1a0944)}
             }
-            WorkspaceAction("Медиа", Modifier.fillMaxWidth(), icon = "film", onClick = onMedia)
+            WorkspaceAction(uiText(R.string.ui_2f2bfeb36e93), Modifier.fillMaxWidth(), icon = "film", onClick = onMedia)
             WorkspaceDivider()
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                WorkspaceAction("↶", Modifier.weight(1f).semantics { contentDescription = "Отменить команду" }, enabled = history.canUndo) {
+                WorkspaceAction("↶", Modifier.weight(1f).semantics { contentDescription = uiText(R.string.ui_818038df769e) }, enabled = history.canUndo) {
                     runCatching { store.undoEdit(project.id) }.onSuccess { id ->
                         selected = id
                         clips = store.timeline(project.id)
                         clips.firstOrNull { it.id == id }?.let { moveCursor(it.start) }
-                        status = "Команда отменена"
-                    }.onFailure { status = it.message ?: "Не удалось отменить команду" }
+                        status = uiText(R.string.ui_44826993f618)
+                    }.onFailure { status = it.message ?: uiText(R.string.ui_203a8338436b) }
                 }
-                WorkspaceAction("↷", Modifier.weight(1f).semantics { contentDescription = "Повторить команду" }, enabled = history.canRedo) {
+                WorkspaceAction("↷", Modifier.weight(1f).semantics { contentDescription = uiText(R.string.ui_93db04e2d928) }, enabled = history.canRedo) {
                     runCatching { store.redoEdit(project.id) }.onSuccess { id ->
                         selected = id
                         clips = store.timeline(project.id)
                         clips.firstOrNull { it.id == id }?.let { moveCursor(it.start) }
-                        status = "Команда повторена"
-                    }.onFailure { status = it.message ?: "Не удалось повторить команду" }
+                        status = uiText(R.string.ui_19da41ff2299)
+                    }.onFailure { status = it.message ?: uiText(R.string.ui_d04c767e8775) }
                 }
             }
-            WorkspaceAction("Разрез", Modifier.fillMaxWidth(), icon = "split",
+            WorkspaceAction(uiText(R.string.ui_b34f0e64a208), Modifier.fillMaxWidth(), icon = "split",
                 enabled = clip != null && track?.locked == false && cursor > clip.start && cursor < clip.start + clip.duration) {
                 val current = clip ?: return@WorkspaceAction
                 runCatching { store.split(current.id, cursor) }
-                    .onSuccess { clips = store.timeline(project.id); status = "Клип разрезан" }
-                    .onFailure { status = it.message ?: "Разрез невозможен" }
+                    .onSuccess { clips = store.timeline(project.id); status = uiText(R.string.ui_0355b5ac11f2) }
+                    .onFailure { status = it.message ?: uiText(R.string.ui_198c77f3b4b6) }
             }
-            WorkspaceAction("Склеить", Modifier.fillMaxWidth(), enabled = clip != null && track?.locked == false) {
+            WorkspaceAction(uiText(R.string.ui_a012df658774), Modifier.fillMaxWidth(), enabled = clip != null && track?.locked == false) {
                 if (clip != null) runCatching { store.joinClips(clip.id) }.onSuccess { id ->
                     selected = id
                     clips = store.timeline(project.id)
-                    status = "Части склеены"
-                }.onFailure { status = it.message ?: "Не удалось склеить части" }
+                    status = uiText(R.string.ui_f63643294a04)
+                }.onFailure { status = it.message ?: uiText(R.string.ui_a07d03d528ce) }
             }
-            WorkspaceAction("Клип", Modifier.fillMaxWidth(), icon = "settings", enabled = clip != null,
+            WorkspaceAction(uiText(R.string.ui_320af97271a0), Modifier.fillMaxWidth(), icon = "settings", enabled = clip != null,
                 active = inspector && clip != null) { inspector = !inspector }
-            WorkspaceAction("Дорожки", Modifier.fillMaxWidth(), icon = "plus") { trackDialog = true }
+            WorkspaceAction(uiText(R.string.ui_7412f69c2d72), Modifier.fillMaxWidth(), icon = "plus") { trackDialog = true }
             if (clip?.linkGroup != null) WorkspaceAction(
-                "Разъединить", Modifier.fillMaxWidth(), enabled = track?.locked == false,
+                uiText(R.string.ui_c099f279b0d8), Modifier.fillMaxWidth(), enabled = track?.locked == false,
             ) {
                 runCatching { store.unlinkClip(clip.id) }.onSuccess {
                     clips = store.timeline(project.id)
-                    status = "Видео и звук разъединены"
-                }.onFailure { status = it.message ?: "Не удалось разъединить клипы" }
+                    status = uiText(R.string.ui_5ab1c51c0736)
+                }.onFailure { status = it.message ?: uiText(R.string.ui_db2927bd7140) }
             }
-            WorkspaceAction(if (fromCapture && clip?.id == sourceId) "Убрать дубль" else "Удалить",
+            WorkspaceAction(if (fromCapture && clip?.id == sourceId) uiText(R.string.ui_ee47e4cb7125) else uiText(R.string.ui_be99b1361201),
                 Modifier.fillMaxWidth(), icon = "trash", danger = true,
                 enabled = clip != null && track?.locked == false) {
                 if (clip != null) runCatching { store.deleteClip(clip.id) }.onSuccess {
                     clips = store.timeline(project.id)
                     selected = null
-                    status = "Клип убран со шкалы"
-                }.onFailure { status = it.message ?: "Не удалось убрать клип" }
+                    status = uiText(R.string.ui_e0cc6f419786)
+                }.onFailure { status = it.message ?: uiText(R.string.ui_da19c8c8cc2d) }
             }
         }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    WorkspaceAction("Проект", active = previewProject) {
+                    WorkspaceAction(uiText(R.string.ui_f45edf006851), active = previewProject) {
                         projectSeek = MonitorSeek(cursor)
                         previewProject = true
                     }
-                    WorkspaceAction("Исходник", enabled = clip != null, active = !previewProject) {
+                    WorkspaceAction(uiText(R.string.ui_0b5267f774e0), enabled = clip != null, active = !previewProject) {
                         if (clip != null) seek = MonitorSeek((cursor - clip.start).coerceIn(0L, clip.duration))
                         previewProject = false
                     }
                     val frameRate=FrameRate(projectFrameRate(workspace,project.mode))
-                    WorkspaceAction("‹"){moveCursor(frameRate.frameUs((frameRate.frameAt(cursor)-1).coerceAtLeast(0)))}
-                    WorkspaceAction("›"){moveCursor(frameRate.frameUs(frameRate.frameAt(cursor)+1))}
-                    WorkspaceAction("К курсору"){focusCursor++}
+                    WorkspaceAction("‹"){moveCursor(frameRate.adjacentFrame(cursor,-1))}
+                    WorkspaceAction("›"){moveCursor(frameRate.adjacentFrame(cursor,1))}
+                    WorkspaceAction(uiText(R.string.ui_e078a0edfe24)){focusCursor++}
                     Spacer(Modifier.weight(1f))
                     WorkspaceValue(cinemaTimeUs(cursor))
                 }
@@ -271,17 +279,18 @@ internal fun EditorScreen(
             WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    WorkspaceText("Шкала времени", Modifier.weight(1f), CinemaPalette.Text)
+                    WorkspaceText(uiText(R.string.ui_bedb38dda9db), Modifier.weight(1f), CinemaPalette.Text)
                     if (status.isNotEmpty()) {
                         Text(status, Modifier.weight(1f), fontSize = 10.sp, color = CinemaPalette.Muted,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    WorkspaceText("Масштаб")
-                    CinemaSlider(zoom, 12f, 120f, Modifier.width(78.dp), label = "Масштаб шкалы") { zoom = it }
+                    WorkspaceText(uiText(R.string.ui_e037e967d3d8))
+                    CinemaSlider(zoom, 12f, 120f, Modifier.width(78.dp), label = uiText(R.string.ui_85512bb959bb)) { zoom = it }
                 }
                 Timeline(
                     tracks, clips, end, cursor, zoom, selected, Modifier.fillMaxWidth().weight(1f),
                     focusCursor=focusCursor,onZoom={zoom=it},
+                    markers=markers,
                     onSeek = ::moveCursor,
                     onClip = {
                         selected = it.id
@@ -298,8 +307,8 @@ internal fun EditorScreen(
                             val duration=when(edge){1->item.duration-shift;2->(item.duration+delta).coerceAtLeast(1);else->item.duration}
                             store.editClip(item.id,item.track,if(edge==0)aligned else start,offset,duration,
                                 fadeInUs=item.fadeInUs.coerceAtMost(duration),fadeOutUs=item.fadeOutUs.coerceAtMost(duration))
-                        }.onSuccess {selected=item.id;clips=store.timeline(project.id);status="Клип сохранён"}
-                            .onFailure {status=it.message ?: "Изменение отклонено"}
+                        }.onSuccess {selected=item.id;clips=store.timeline(project.id);status=uiText(R.string.ui_abea2aa0b729)}
+                            .onFailure {status=it.message ?: uiText(R.string.ui_b41c210b8836)}
                     },
                     onLock = { store.lockTrack(it.id, !it.locked); tracks = store.tracks(project.id) },
                 )
@@ -315,7 +324,7 @@ internal fun EditorScreen(
                     cursor = start
                     seek = MonitorSeek(0)
                     projectSeek = MonitorSeek(start)
-                    status = if (duplicate) "Клип дублирован" else "Клип сохранён"
+                    status = if (duplicate) uiText(R.string.ui_d0a0f4a689d4) else uiText(R.string.ui_abea2aa0b729)
                     inspector = false
                 }
             }
@@ -337,6 +346,7 @@ private fun Timeline(
     onLock: (ProjectStore.Track) -> Unit,
     focusCursor:Int,
     onZoom:(Float)->Unit,
+    markers:List<StudioMarker>,
     onGesture:(ProjectStore.TimelineClip,Long,Int)->Unit,
 ) {
     val latestZoom by rememberUpdatedState(zoom)
@@ -371,12 +381,12 @@ private fun Timeline(
         Row(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             Column(Modifier.width(labelWidth)) {
                 Box(Modifier.height(23.dp).padding(start = 4.dp), contentAlignment = Alignment.CenterStart) {
-                    WorkspaceText("Дорожки")
+                    WorkspaceText(uiText(R.string.ui_7412f69c2d72))
                 }
                 tracks.forEach { track ->
                     Row(
                         Modifier.fillMaxWidth().height(height).clickable(onClickLabel =
-                            if (track.locked) "Разблокировать дорожку" else "Заблокировать дорожку") { onLock(track) }
+                            if (track.locked) uiText(R.string.ui_46df0c16d7ed) else uiText(R.string.ui_116475aed95a)) { onLock(track) }
                             .padding(horizontal = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -440,7 +450,7 @@ private fun Timeline(
                                     contentAlignment = Alignment.CenterStart,
                                 ) {
                                     ClipCachePreview(clip,track.kind=="audio",Modifier.matchParentSize())
-                                    Text(when (track.kind) { "audio" -> "Аудио"; "graphic" -> "Титр"; else -> "Видео" } +
+                                    Text(when (track.kind) { "audio" -> uiText(R.string.ui_1718e90d59c5); "graphic" -> uiText(R.string.ui_7a72a766f2d7); else -> uiText(R.string.ui_f92fafb4c00a) } +
                                         if (clip.fadeInUs > 0 || clip.fadeOutUs > 0) " · Fade" else "", fontSize = 10.sp,
                                         color = CinemaPalette.Text, maxLines = 1, overflow = TextOverflow.Clip)
                                 }
@@ -450,6 +460,7 @@ private fun Timeline(
                 }
                 Canvas(Modifier.matchParentSize()) {
                     val position = x(cursor).dp.toPx().coerceIn(0f, (size.width - 1f).coerceAtLeast(0f))
+                    markers.forEach {marker->val mx=x(marker.timeUs).dp.toPx();drawLine(Color(0xFFFFC447),Offset(mx,0f),Offset(mx,size.height),1.dp.toPx())}
                     drawLine(CinemaPalette.Accent, Offset(position, 0f), Offset(position, size.height), 1.dp.toPx())
                 }
             }
@@ -478,22 +489,22 @@ private fun ClipInspector(
         runCatching {
             val values = listOf(start to clip.start, offset to clip.offset, duration to clip.duration,
                 fadeIn to clip.fadeInUs, fadeOut to clip.fadeOutUs).map { (text, original) ->
-                val milliseconds = text.toLongOrNull() ?: error("Введите целое число миллисекунд")
+                val milliseconds = text.toLongOrNull() ?: error(uiText(R.string.ui_272bded3f1ff))
                 if (milliseconds == original / 1000) original else Math.multiplyExact(milliseconds, 1000L)
             }
             onApply(target, values[0], values[1], values[2], duplicate, values[3], values[4])
-        }.onFailure { error = it.message ?: "Ошибка сохранения" }
+        }.onFailure { error = it.message ?: uiText(R.string.ui_354f0fb38ae2) }
     }
     WorkspacePanel(modifier.verticalScroll(rememberScrollState())) {
-        WorkspaceHeading("Параметры клипа")
+        WorkspaceHeading(uiText(R.string.ui_5f6456fad7b4))
         if (track.locked) {
-            WorkspaceText("Дорожка заблокирована")
+            WorkspaceText(uiText(R.string.ui_e8661e1c2377))
         } else {
-            WorkspaceField(start, "Позиция, мс", { start = it }, Modifier.fillMaxWidth())
-            WorkspaceField(offset, "Начало исходника, мс", { offset = it }, Modifier.fillMaxWidth())
-            WorkspaceField(duration, "Длительность, мс", { duration = it }, Modifier.fillMaxWidth())
-            WorkspaceField(fadeIn, "Fade in, мс", { fadeIn = it }, Modifier.fillMaxWidth())
-            WorkspaceField(fadeOut, "Fade out, мс", { fadeOut = it }, Modifier.fillMaxWidth())
+            WorkspaceField(start, uiText(R.string.ui_8b84e0494243), { start = it }, Modifier.fillMaxWidth())
+            WorkspaceField(offset, uiText(R.string.ui_5221bc68b8ee), { offset = it }, Modifier.fillMaxWidth())
+            WorkspaceField(duration, uiText(R.string.ui_dad79656d336), { duration = it }, Modifier.fillMaxWidth())
+            WorkspaceField(fadeIn, uiText(R.string.ui_a0f737b7d304), { fadeIn = it }, Modifier.fillMaxWidth())
+            WorkspaceField(fadeOut, uiText(R.string.ui_ad4526977520), { fadeOut = it }, Modifier.fillMaxWidth())
             val prefs=remember(project.id){StudioSettings.prefs(store.context,project.id)}
             val parameters=remember(clip.id){mutableStateMapOf<String,Float>().apply {
                 CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->put(key,prefs.getFloat("${key}_${clip.id}",default))}
@@ -505,21 +516,21 @@ private fun ClipInspector(
                 prefs.registerOnSharedPreferenceChangeListener(listener)
                 onDispose {prefs.unregisterOnSharedPreferenceChangeListener(listener)}
             }
-            val properties=if(track.kind=="audio") listOf(Triple("clipGain","Уровень клипа",0f..2f)) else listOf(
-                Triple("scale","Масштаб",.1f..4f),Triple("x","Позиция X",-1f..1f),
-                Triple("y","Позиция Y",-1f..1f),Triple("rotation","Поворот",-180f..180f),
-                Triple("opacity","Прозрачность",0f..1f),Triple("clipGain","Уровень клипа",0f..2f))
+            val properties=if(track.kind=="audio") listOf(Triple("clipGain",uiText(R.string.ui_2e0b986d244a),0f..2f)) else listOf(
+                Triple("scale",uiText(R.string.ui_e037e967d3d8),.1f..4f),Triple("x",uiText(R.string.ui_b3623749f82b),-1f..1f),
+                Triple("y",uiText(R.string.ui_444abafa73a0),-1f..1f),Triple("rotation",uiText(R.string.ui_2d4cea926054),-180f..180f),
+                Triple("opacity",uiText(R.string.ui_94a43d8b2012),0f..1f),Triple("clipGain",uiText(R.string.ui_2e0b986d244a),0f..2f))
             properties.forEach {(key,label,range)-> WorkspaceSlider(label,"%.2f".format(parameters.getValue(key)),
                 parameters.getValue(key).coerceIn(range),range,{parameters[key]=it},
                 onFinished={store.setClipParameters(clip.id,mapOf(key to parameters.getValue(key)))})
             }
-            WorkspaceText("Дорожка")
+            WorkspaceText(uiText(R.string.ui_3ecf2ec6a40c))
             tracks.filter { it.kind == track.kind && !it.locked }.forEach {
                 WorkspaceAction(it.name, Modifier.fillMaxWidth(), active = target == it.id) { target = it.id }
             }
             if (error.isNotEmpty()) WorkspaceText(error, color = CinemaPalette.Danger)
-            WorkspaceAction("Сохранить", Modifier.fillMaxWidth(), active = true) { apply(false) }
-            WorkspaceAction("Дублировать", Modifier.fillMaxWidth(), icon = "plus") { apply(true) }
+            WorkspaceAction(uiText(R.string.ui_b4d30cae5289), Modifier.fillMaxWidth(), active = true) { apply(false) }
+            WorkspaceAction(uiText(R.string.ui_00fea8a656bd), Modifier.fillMaxWidth(), icon = "plus") { apply(true) }
         }
     }
 }
@@ -536,25 +547,25 @@ private fun TrackDialog(
     var kind by rememberSaveable { mutableStateOf("video") }
     var rename by rememberSaveable { mutableStateOf<String?>(null) }
     AlertDialog(
-        onDismissRequest = onDismiss, title = { Text("Дорожки") },
+        onDismissRequest = onDismiss, title = { Text(uiText(R.string.ui_7412f69c2d72)) },
         text = {
             Column(Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                WorkspaceField(name, "Название", { name = it }, Modifier.fillMaxWidth())
+                WorkspaceField(name, uiText(R.string.ui_0918b4ba9268), { name = it }, Modifier.fillMaxWidth())
                 Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    listOf("video" to "Видео", "graphic" to "Графика", "audio" to "Звук").forEach { (value, label) ->
+                    listOf("video" to uiText(R.string.ui_f92fafb4c00a), "graphic" to uiText(R.string.ui_f573c252a73d), "audio" to uiText(R.string.ui_6a40ca96136a)).forEach { (value, label) ->
                         WorkspaceAction(label, Modifier.weight(1f), active = rename == null && kind == value) {
                             kind = value
                             rename = null
                         }
                     }
                 }
-                WorkspaceText("Переименовать дорожку")
+                WorkspaceText(uiText(R.string.ui_805477bd3ad9))
                 tracks.forEach { track ->
                     Row(horizontalArrangement=Arrangement.spacedBy(3.dp)) {
                         WorkspaceAction("↑",enabled=!track.locked){store.moveTrack(project.id,track.id,-1);onSaved()}
                         WorkspaceAction("↓",enabled=!track.locked){store.moveTrack(project.id,track.id,1);onSaved()}
-                        if(track.kind!="audio") WorkspaceAction(if(track.hidden)"Показать" else "Скрыть"){
+                        if(track.kind!="audio") WorkspaceAction(if(track.hidden)uiText(R.string.ui_1e5bec3aab1c) else uiText(R.string.ui_0a2a4b837761)){
                             store.hideTrack(track.id,!track.hidden);onSaved()
                         }
                     }
@@ -566,12 +577,12 @@ private fun TrackDialog(
             }
         },
         confirmButton = {
-            WorkspaceAction("Сохранить", active = true, enabled = name.isNotBlank()) {
+            WorkspaceAction(uiText(R.string.ui_b4d30cae5289), active = true, enabled = name.isNotBlank()) {
                 val id = rename
                 if (id == null) store.addTrack(project.id, name, kind) else store.renameTrack(id, name)
                 onSaved()
             }
         },
-        dismissButton = { WorkspaceAction("Отмена", onClick = onDismiss) },
+        dismissButton = { WorkspaceAction(uiText(R.string.ui_8fbe9b75cbdf), onClick = onDismiss) },
     )
 }

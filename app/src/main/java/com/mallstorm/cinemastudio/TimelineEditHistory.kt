@@ -35,7 +35,7 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
     @Synchronized
     fun command(id:String,operation:SQLiteDatabase.()->String?):String? {
         val project=store.readableDatabase.rawQuery("SELECT t.project FROM clip c JOIN track t ON t.id=c.track WHERE c.id=?",arrayOf(id)).use {
-            require(it.moveToFirst()) {"Клип отсутствует на шкале"}
+            require(it.moveToFirst()) {uiText(R.string.ui_64eb8e73645c)}
             it.getString(0)
         }
         return projectCommand(project,id,operation)
@@ -70,7 +70,7 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
     @Synchronized
     fun undo(project: String): String? {
         val history = currentCommands(project)
-        val edit = history.undo.lastOrNull() ?: error("Нет команд для отмены")
+        val edit = history.undo.lastOrNull() ?: error(uiText(R.string.ui_e44ce76a76a4))
         restore(project, edit.after, edit.before)
         history.undo.removeAt(history.undo.lastIndex)
         history.redo.add(edit)
@@ -80,7 +80,7 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
     @Synchronized
     fun redo(project: String): String? {
         val history = currentCommands(project)
-        val edit = history.redo.lastOrNull() ?: error("Нет команд для повтора")
+        val edit = history.redo.lastOrNull() ?: error(uiText(R.string.ui_843f271c3d06))
         restore(project, edit.before, edit.after)
         history.redo.removeAt(history.redo.lastIndex)
         history.undo.add(edit)
@@ -106,18 +106,18 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
 
     private fun restore(project: String, expected: Snapshot, target: Snapshot) {
         store.writableDatabase.writeTransaction {
-            require(snapshot(project) == expected) { "Монтаж изменился. История команды устарела" }
+            require(snapshot(project) == expected) { uiText(R.string.ui_98c2639ebca1) }
             val previous = expected.clips.associateBy { it.id }
             val restored = target.clips.associateBy { it.id }
             val changed = (previous.keys + restored.keys).filter { previous[it] != restored[it] || expected.colors[it]!=target.colors[it] || expected.luts[it]!=target.luts[it] }
             val affectedTracks = changed.flatMap { listOfNotNull(previous[it]?.track, restored[it]?.track) }.toSet()
             val tracks = store.tracks(project).associateBy { it.id }
             require(affectedTracks.all { tracks[it]?.locked == false }) {
-                "Дорожка команды заблокирована или удалена"
+                uiText(R.string.ui_8e0a76a6a2b6)
             }
             val sources = store.takes(project).map { it.id }.toSet()
             require(target.clips.all { it.source in sources && it.track in tracks }) {
-                "Исходник или дорожка команды недоступны"
+                uiText(R.string.ui_2619791002f6)
             }
             execSQL("DELETE FROM clip WHERE track IN (SELECT id FROM track WHERE project=?)", arrayOf(project))
             val preferences=StudioSettings.prefs(context,project).edit()

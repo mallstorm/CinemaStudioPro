@@ -72,7 +72,7 @@ internal object StudioSettings {
             override fun putBoolean(key:String?,value:Boolean)=apply {values[key.orEmpty()]=value}
             override fun remove(key:String?)=apply {values[key.orEmpty()]=null}
             override fun clear()=apply {clear=true}
-            override fun apply(){check(commit()){"Не удалось сохранить настройки"}}
+            override fun apply(){check(commit()){uiText(R.string.ui_6e7ee8b60e28)}}
             override fun commit():Boolean=try {
                 database(context).writeTransaction {
                     val changed=if(clear) this@SqlPreferences.all.keys+values.keys else values.keys.toSet()

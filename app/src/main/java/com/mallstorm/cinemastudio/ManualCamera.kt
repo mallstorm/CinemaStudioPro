@@ -44,9 +44,9 @@ internal class CameraLimits(info:CameraInfo) {
         (camera.getCameraCharacteristic(CameraCharacteristics.CONTROL_AVAILABLE_VIDEO_STABILIZATION_MODES) ?: intArrayOf())
     val fps=camera.getCameraCharacteristic(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)?.toList().orEmpty()
     val label=when(camera.getCameraCharacteristic(CameraCharacteristics.LENS_FACING)) {
-        CameraCharacteristics.LENS_FACING_FRONT->"Фронтальная $id"
-        CameraCharacteristics.LENS_FACING_EXTERNAL->"Внешняя $id"
-        else->"Задняя $id"
+        CameraCharacteristics.LENS_FACING_FRONT->uiText(R.string.ui_3b1fa9ee9bf3 ,id)
+        CameraCharacteristics.LENS_FACING_EXTERNAL->uiText(R.string.ui_ddcea203ebda ,id)
+        else->uiText(R.string.ui_59e694c1c91f ,id)
     }
     fun range(requested:Int):Range<Int>? = fps.minByOrNull {abs(it.lower-requested)+abs(it.upper-requested)+if(it.lower!=it.upper)3 else 0}
 }
@@ -83,7 +83,7 @@ internal fun applyCameraSettings(camera:Camera,limits:CameraLimits,value:ManualC
     if(limits.stabilization) options.setCaptureRequestOption(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE,
         if(value.stabilization) CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE_ON else CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE_OFF)
     val future=Camera2CameraControl.from(camera.cameraControl).setCaptureRequestOptions(options.build())
-    future.addListener({runCatching {future.get()}.onFailure {error(it.cause?.message ?: it.message ?: "Ошибка камеры")}},executor)
+    future.addListener({runCatching {future.get()}.onFailure {error(it.cause?.message ?: it.message ?: uiText(R.string.ui_d6ee365f765a))}},executor)
 }
 
 @Composable
@@ -101,41 +101,41 @@ internal fun ManualCameraDialog(limits:CameraLimits?,value:ManualCameraSettings,
             repeat(60){step->change(latest.copy(focus=(from+(target-from)*(step+1)/60).coerceIn(0f,limits?.focus ?: 0f)));kotlinx.coroutines.delay(16)}
         }
     }
-    AlertDialog(onDismissRequest=dismiss,title={Text("Параметры камеры")},text={
+    AlertDialog(onDismissRequest=dismiss,title={Text(uiText(R.string.ui_a2456c962505))},text={
         Column(Modifier.heightIn(max=300.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)) {
-            WorkspaceText(limits?.label ?: "Камера готовится")
-            WorkspaceAction("Ручная экспозиция",active=value.manual,enabled=limits?.manual==true){change(value.copy(manual=!value.manual))}
+            WorkspaceText(limits?.label ?: uiText(R.string.ui_26e1f7ab7cb3))
+            WorkspaceAction(uiText(R.string.ui_70abd2117e38),active=value.manual,enabled=limits?.manual==true){change(value.copy(manual=!value.manual))}
             if(value.manual && limits?.iso!=null && limits.exposure!=null) {
                 WorkspaceSlider("ISO",value.iso.toString(),value.iso.toFloat().coerceIn(limits.iso.lower.toFloat(),limits.iso.upper.toFloat()),
                     limits.iso.lower.toFloat()..limits.iso.upper.toFloat(),{change(value.copy(iso=it.roundToInt()))})
                 val min=ln(limits.exposure.lower.coerceAtLeast(100_000).toDouble()).toFloat()
                 val max=ln(limits.exposure.upper.coerceAtMost(1_000_000_000).toDouble()).toFloat()
-                if(min<max) WorkspaceSlider("Выдержка","1/${(1_000_000_000.0/value.exposureNs).roundToInt()}",
+                if(min<max) WorkspaceSlider(uiText(R.string.ui_9786e245c180),"1/${(1_000_000_000.0/value.exposureNs).roundToInt()}",
                     ln(value.exposureNs.toDouble()).toFloat().coerceIn(min,max),min..max,{change(value.copy(exposureNs=exp(it.toDouble()).toLong()))})
             }
             WorkspaceAction("AE Lock",active=value.aeLock,enabled=limits?.aeLock==true && !value.manual){change(value.copy(aeLock=!value.aeLock))}
-            WorkspaceAction(if(value.focus==null)"Фокус AF" else "Фокус MF",active=value.focus!=null,enabled=(limits?.focus ?: 0f)>0){
+            WorkspaceAction(if(value.focus==null)uiText(R.string.ui_7f6eb4e76c99) else uiText(R.string.ui_80d1c31328cc),active=value.focus!=null,enabled=(limits?.focus ?: 0f)>0){
                 change(value.copy(focus=if(value.focus==null)0f else null))
             }
-            if(value.focus!=null && (limits?.focus ?: 0f)>0) WorkspaceSlider("Фокус","%.2f дптр".format(value.focus),
+            if(value.focus!=null && (limits?.focus ?: 0f)>0) WorkspaceSlider(uiText(R.string.ui_1913a1d2e9a9),uiText(R.string.ui_fb5e6298a132).format(value.focus),
                 value.focus,0f..limits!!.focus,{change(value.copy(focus=it))})
             if(value.focus!=null && (limits?.focus ?: 0f)>0) {
                 Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
-                    WorkspaceAction("Запомнить A"){focusA=value.focus;settings?.edit()?.putFloat(prefix+"a",value.focus)?.apply()}
-                    WorkspaceAction("Запомнить B"){focusB=value.focus;settings?.edit()?.putFloat(prefix+"b",value.focus)?.apply()}
+                    WorkspaceAction(uiText(R.string.ui_c1f0fb8b4c8c)){focusA=value.focus;settings?.edit()?.putFloat(prefix+"a",value.focus)?.apply()}
+                    WorkspaceAction(uiText(R.string.ui_4b5b35772671)){focusB=value.focus;settings?.edit()?.putFloat(prefix+"b",value.focus)?.apply()}
                 }
                 Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
                     WorkspaceAction("→ A",enabled=focusA!=null){transition(requireNotNull(focusA))}
                     WorkspaceAction("→ B",enabled=focusB!=null){transition(requireNotNull(focusB))}
                 }
-                WorkspaceText("Плавный перевод фокуса за 1 секунду")
+                WorkspaceText(uiText(R.string.ui_aa2c6c2eaaa1))
             }
-            WorkspaceAction("Ручной WB",active=value.kelvin!=null,enabled=limits?.wb==true){change(value.copy(kelvin=if(value.kelvin==null)5600 else null))}
-            if(value.kelvin!=null) WorkspaceSlider("Температура (оценка)","${value.kelvin} K",value.kelvin.toFloat(),
+            WorkspaceAction(uiText(R.string.ui_61d2fbe22104),active=value.kelvin!=null,enabled=limits?.wb==true){change(value.copy(kelvin=if(value.kelvin==null)5600 else null))}
+            if(value.kelvin!=null) WorkspaceSlider(uiText(R.string.ui_fee2c79845cf),"${value.kelvin} K",value.kelvin.toFloat(),
                 2500f..9000f,{change(value.copy(kelvin=it.roundToInt()))},temperature=true)
-            else if(limits?.wb!=true) WorkspaceText("Ручной баланс белого этой камерой не поддерживается")
+            else if(limits?.wb!=true) WorkspaceText(uiText(R.string.ui_3180f0fd1143))
             WorkspaceAction("WB Lock",active=value.awbLock,enabled=limits?.awbLock==true && value.kelvin==null){change(value.copy(awbLock=!value.awbLock))}
-            WorkspaceAction("Стабилизация",active=value.stabilization,enabled=limits?.stabilization==true){change(value.copy(stabilization=!value.stabilization))}
+            WorkspaceAction(uiText(R.string.ui_63866d8a0112),active=value.stabilization,enabled=limits?.stabilization==true){change(value.copy(stabilization=!value.stabilization))}
         }
-    },confirmButton={WorkspaceAction("Готово",onClick=dismiss)})
+    },confirmButton={WorkspaceAction(uiText(R.string.ui_ef05d57959cf),onClick=dismiss)})
 }

@@ -48,5 +48,5 @@ internal fun copyClipParameters(settings:SharedPreferences,from:String,to:String
     val edit=settings.edit()
     CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->edit.putFloat("${key}_$to",settings.getFloat("${key}_$from",default))}
     edit.putString("lut_$to",settings.getString("lut_$from",null))
-    check(edit.commit()){"Не удалось сохранить параметры клипа"}
+    check(edit.commit()){uiText(R.string.ui_55eb6c94e3d1)}
 }

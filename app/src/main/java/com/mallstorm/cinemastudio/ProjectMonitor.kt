@@ -33,7 +33,7 @@ internal fun ProjectMonitor(
     onPosition: (Long) -> Unit,
 ) {
     if (plan.tracks.none { it.clips.isNotEmpty() }) {
-        Box(modifier) { WorkspaceEmpty("Добавьте материалы на шкалу") }
+        Box(modifier) { WorkspaceEmpty(uiText(R.string.ui_cf7bc13bfd6a)) }
         return
     }
 
@@ -42,7 +42,7 @@ internal fun ProjectMonitor(
     var version by remember {mutableIntStateOf(0)}
     DisposableEffect(settings) {
         val listener=android.content.SharedPreferences.OnSharedPreferenceChangeListener {_,key->
-            val prefixes=CLIP_PARAMETER_DEFAULTS.keys+listOf("gain","mute","solo","master","export","lut")
+            val prefixes=CLIP_PARAMETER_DEFAULTS.keys+listOf("gain","mute","solo","master","export","lut","proxy")
             if(prefixes.any {key?.startsWith(it+"_")==true}) version++
         }
         settings.registerOnSharedPreferenceChangeListener(listener)
@@ -53,7 +53,7 @@ internal fun ProjectMonitor(
         prepared = try {
             withContext(Dispatchers.IO) {
                 val settings = StudioSettings.prefs(context, project.id)
-                Result.success(MediaCompositionEngine.build(context, plan, projectPreviewFormat(settings, project.mode), settings))
+                Result.success(MediaCompositionEngine.build(context, previewSources(plan,settings), projectPreviewFormat(settings, project.mode), settings))
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -63,14 +63,15 @@ internal fun ProjectMonitor(
     }
     val composition = prepared?.getOrNull()
     if (composition == null) {
-        val message = if (prepared == null) "Подготовка предпросмотра…" else
-            prepared?.exceptionOrNull()?.localizedMessage ?: "Ошибка подготовки проекта"
+        val message = if (prepared == null) uiText(R.string.ui_32e954866209) else
+            prepared?.exceptionOrNull()?.localizedMessage ?: uiText(R.string.ui_5c4d4d0c64e1)
         Box(modifier) { WorkspaceEmpty(message) }
         return
     }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val callback by rememberUpdatedState(onPosition)
+    var resumePlayback by remember(project.id){mutableStateOf(false)}
     val player = remember(context, composition) {
         CompositionPlayer.Builder(context).setAudioMixerFactory(StudioMixerFactory(settings)).setVideoGraphFactory(MultipleInputVideoGraph.Factory()).build()
     }
@@ -80,7 +81,7 @@ internal fun ProjectMonitor(
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
             override fun onPlayerError(error: PlaybackException) {
-                failure = error.localizedMessage ?: "Ошибка предпросмотра"
+                failure = error.localizedMessage ?: uiText(R.string.ui_dcd8d028d74c)
             }
         }
         val observer = LifecycleEventObserver { _, event ->
@@ -91,10 +92,12 @@ internal fun ProjectMonitor(
         try {
             player.setComposition(composition, cursorUs.coerceIn(0L, plan.durationUs - 1) / 1000)
             player.prepare()
+            if(resumePlayback)player.play()
         } catch (error: Exception) {
-            failure = error.localizedMessage ?: "Ошибка предпросмотра"
+            failure = error.localizedMessage ?: uiText(R.string.ui_dcd8d028d74c)
         }
         onDispose {
+            resumePlayback=player.isPlaying
             lifecycle.removeObserver(observer)
             player.removeListener(listener)
             player.release()
@@ -119,7 +122,7 @@ internal fun ProjectMonitor(
             )
         }
         if (failure != null) WorkspaceText(failure.orEmpty(), color = CinemaPalette.Danger)
-        WorkspaceAction(if (playing) "Пауза" else "Воспроизвести проект",
+        WorkspaceAction(if (playing) uiText(R.string.ui_65530fd463ea) else uiText(R.string.ui_24da02f006ac),
             icon = if (playing) "pause" else "play", enabled = failure == null) {
             if (player.playWhenReady) player.pause() else {
                 if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)

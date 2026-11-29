@@ -55,15 +55,17 @@ class MainActivity : ComponentActivity() {
 
     private fun cameraDiagnostics(): List<String> = runCatching {
         val manager = getSystemService(CameraManager::class.java)
-        manager.cameraIdList.map { id ->
+        val concurrent=if(android.os.Build.VERSION.SDK_INT>=30)manager.concurrentCameraIds.joinToString {it.joinToString(" + ")} else ""
+        val cameraDetails=manager.cameraIdList.map { id ->
             val camera = manager.getCameraCharacteristics(id)
             val fps = camera.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)?.joinToString() ?: "—"
             val iso = camera.get(CameraCharacteristics.SENSOR_INFO_SENSITIVITY_RANGE) ?: "—"
             val exposure = camera.get(CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE) ?: "—"
             val torch = camera.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
-            "Камера $id\nFPS $fps\nISO $iso  ·  Выдержка $exposure нс  ·  Подсветка ${if (torch) "есть" else "нет"}"
+            uiText(R.string.ui_2473e8209349 ,id,fps,iso,exposure,if (torch) uiText(R.string.ui_747f78e5a0be) else uiText(R.string.ui_dc9337ff5b42))
         }
-    }.getOrElse { listOf("Диагностика недоступна. ${it.message.orEmpty()}") }
+        cameraDetails+listOf(uiText(R.string.ui_50fe4eeca759)+concurrent.ifBlank {uiText(R.string.ui_9c121997d292)})
+    }.getOrElse { listOf(uiText(R.string.ui_c29baff21156 ,it.message.orEmpty())) }
 }
 
 @Composable
@@ -89,12 +91,12 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
         val message = try {
             withContext(Dispatchers.IO) {
                 val exports=store.recoverExportJobs()
-                store.recoverTakes().description()+if(exports>0)"\nПрерванных экспортов: $exports. Временные файлы очищены" else ""
+                store.recoverTakes().description()+if(exports>0)uiText(R.string.ui_c10cac02400a ,exports) else ""
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            "Не удалось проверить незавершённые записи"
+            uiText(R.string.ui_5769cf36ac54)
         }
         if (message.isNotEmpty()) notices.showSnackbar(message)
     }
@@ -145,7 +147,7 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (error: Exception) {
-                                controlError = error.localizedMessage ?: "Не удалось открыть контрольный проект"
+                                controlError = error.localizedMessage ?: uiText(R.string.ui_e3f7ac84467d)
                             } finally {
                                 openingControl = false
                             }
@@ -156,7 +158,7 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                     onEditor = { section = StudioSection.Editor },
                     onMedia = { section = StudioSection.Media },
                 )
-                project == null -> WorkspaceEmpty("Сначала создайте проект", "Проекты") {
+                project == null -> WorkspaceEmpty(uiText(R.string.ui_b9e300fdac89), uiText(R.string.ui_5029f02d0a94)) {
                     section = StudioSection.Projects
                 }
                 else -> viewState.SaveableStateProvider("${project.id}:${section.name}") {
@@ -193,20 +195,35 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
 @Composable
 private fun SettingsScreen(readDiagnostics: () -> List<String>) {
     val cameras = remember { readDiagnostics() }
+    val context=androidx.compose.ui.platform.LocalContext.current
+    var cacheMessage by remember {mutableStateOf("")}
+    val scope=rememberCoroutineScope()
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
-            WorkspaceHeading("Диагностика камер", cameras.size.toString())
+            WorkspaceHeading(uiText(R.string.ui_62b16130d93a), cameras.size.toString())
             cameras.forEach {
                 WorkspaceDivider()
                 WorkspaceText(it, color = CinemaPalette.Text)
             }
         }
         WorkspacePanel(Modifier.weight(.55f).fillMaxHeight()) {
-            WorkspaceHeading("О студии")
+            WorkspaceHeading(uiText(R.string.ui_0d1c5b940e25))
             WorkspaceText("Cinema Studio Pro")
-            WorkspaceText("Проекты и медиа хранятся на устройстве.")
+            WorkspaceText(uiText(R.string.ui_3b496d5a3140))
             WorkspaceDivider()
-            WorkspaceText("Cinema 3D · движок ещё не подключён")
+            WorkspaceAction(uiText(R.string.ui_8ac26090a459),Modifier.fillMaxWidth()){
+                scope.launch {
+                    val bytes=withContext(Dispatchers.IO){
+                        listOf("media-cache","proxies").sumOf {name->
+                            val folder=java.io.File(context.cacheDir,name)
+                            val size=if(folder.isDirectory)folder.walkTopDown().filter {it.isFile}.sumOf {it.length()} else 0L
+                            folder.deleteRecursively();size
+                        }
+                    }
+                    cacheMessage=uiText(R.string.ui_c020671350b4 ,bytes/1024/1024)
+                }
+            }
+            if(cacheMessage.isNotEmpty())WorkspaceText(cacheMessage)
         }
     }
 }

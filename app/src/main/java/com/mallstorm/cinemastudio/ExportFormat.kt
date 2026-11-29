@@ -38,8 +38,10 @@ internal data class RenderFormat(
     init { require(size.width >= 2 && size.height >= 2 && fps in setOf(24, 25, 30)) }
 }
 
-internal enum class ExportQuality(val label: String, val bitsPerPixel: Double) {
-    STANDARD("Стандарт", .16), HIGH("Высокое", .26);
+internal enum class ExportQuality(private val labelKey: String, val bitsPerPixel: Double) {
+    STANDARD("standard", .16), HIGH("high", .26);
+
+    val label:String get()=uiText(if(this==STANDARD)R.string.quality_standard else R.string.quality_high)
 
     fun bitrate(format: RenderFormat): Int =
         (format.size.width * format.size.height * format.fps * bitsPerPixel).roundToInt()

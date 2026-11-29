@@ -40,7 +40,7 @@ object MediaCompositionEngine {
     ): Composition = build(context, plan, RenderFormat(FrameSize(height * 16 / 9, height)), settings)
 
     internal fun build(context: Context, plan: CompositionPlan, format: RenderFormat, settings: SharedPreferences?): Composition {
-        require(plan.durationUs > 0) { "Добавьте материалы на шкалу" }
+        require(plan.durationUs > 0) { uiText(R.string.ui_cf7bc13bfd6a) }
         val tracks=plan.tracks.filter {it.clips.isNotEmpty()}.map {track->
             track.copy(clips=track.clips.map {clip->if(settings==null) clip else clip.copy(
                 scale=clipParameter(settings,clip.id,"scale").coerceIn(.1f,4f),
@@ -119,7 +119,7 @@ object MediaCompositionEngine {
 
         var end = 0L
         track.clips.sortedBy { it.startUs }.forEach { clip ->
-            require(clip.startUs >= end) { "Дорожка содержит пересечение клипов: ${track.id}" }
+            require(clip.startUs >= end) { uiText(R.string.ui_4278d10abcdc ,track.id) }
             if (clip.startUs > end) gap(clip.startUs - end)
             builder.addItem(item(clip))
             end = clip.endUs
@@ -155,7 +155,7 @@ object MediaCompositionEngine {
         val temporary = File.createTempFile("timeline-clock-", ".png", context.cacheDir)
         try {
             temporary.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
-            check(temporary.renameTo(image)) { "Не удалось собрать фон проекта" }
+            check(temporary.renameTo(image)) { uiText(R.string.ui_79981c696296) }
             return image
         } finally {
             bitmap.recycle()

@@ -90,4 +90,42 @@ class StudioFeaturesTest {
             source.delete()
         }
     }
+
+    @Test fun titlesStayEditableAndUndoKeepsOriginalAssets() {
+        ProjectStore(context).use {store->
+            val project=store.create("Титры и история","Шоу")
+            val id=store.createTitle(project.id,"Первый титр",true,0,9_000_000)
+            val first=store.timeline(project.id).single {it.id==id}
+            assertEquals(9_000_000L,store.takes(project.id).single {it.id==first.source}.durationUs)
+            val original=java.io.File(first.path).readBytes()
+            store.createTitle(project.id,"Изменённый титр",false,0,7_000_000,first)
+            val second=store.timeline(project.id).single {it.id==id}
+            assertNotEquals(first.source,second.source)
+            assertEquals("Изменённый титр",org.json.JSONObject(store.takeInfo(second.source).metadata).getString("text"))
+            store.undoEdit(project.id)
+            assertEquals(first,store.timeline(project.id).single {it.id==id})
+            assertArrayEquals(original,java.io.File(first.path).readBytes())
+            assertTrue(java.io.File(second.path).exists())
+            store.redoEdit(project.id)
+            assertEquals(second,store.timeline(project.id).single {it.id==id})
+            store.addMarker(project.id,1_000_000,"Синхронизация")
+            assertEquals(1_000_000L,store.markers(project.id).single().timeUs)
+        }
+    }
+    @Test fun migrationFromVersionFourPreservesRowsAndCreatesNewTables() {
+        val db=android.database.sqlite.SQLiteDatabase.create(null)
+        try {
+            db.execSQL("CREATE TABLE project(id TEXT PRIMARY KEY,name TEXT,mode TEXT)")
+            db.execSQL("CREATE TABLE track(id TEXT PRIMARY KEY,project TEXT,name TEXT,kind TEXT,locked INTEGER DEFAULT 0,placement TEXT DEFAULT 'full')")
+            db.execSQL("CREATE TABLE pending_take(id TEXT PRIMARY KEY,project TEXT,path TEXT,videoTrack TEXT,atUs INTEGER)")
+            db.execSQL("INSERT INTO project VALUES('p','Старый проект','Фильм')")
+            db.execSQL("INSERT INTO track(id,project,name,kind) VALUES('t','p','План','video')")
+            ProjectStore(context).use {it.onUpgrade(db,4,6)}
+            db.rawQuery("SELECT name FROM project WHERE id='p'",null).use {assertTrue(it.moveToFirst());assertEquals("Старый проект",it.getString(0))}
+            db.rawQuery("SELECT hidden,sortIndex FROM track WHERE id='t'",null).use {assertTrue(it.moveToFirst());assertEquals(0,it.getInt(0));assertEquals(0,it.getInt(1))}
+            listOf("scene","take_info","studio_setting","export_job","marker").forEach {table->
+                db.rawQuery("SELECT name FROM sqlite_master WHERE type='table' AND name=?",arrayOf(table)).use {assertTrue(it.moveToFirst())}
+            }
+        } finally {db.close()}
+    }
 }
