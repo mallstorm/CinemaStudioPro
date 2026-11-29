@@ -401,7 +401,7 @@ internal fun CameraScreen(
  val tileHeight=if(portrait)maxHeight*.08f else maxHeight*.113f
  val captureBottomPadding=if(portrait)0.dp else maxHeight*.065f
  val controlWidth=if(portrait)maxWidth-13.dp else maxWidth*.245f
- FlowRow(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(start=7.dp,end=6.dp,top=5.dp,bottom=10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+ CameraWorkLayout(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(start=7.dp,end=6.dp,top=5.dp,bottom=10.dp)) {
  Column(Modifier.width(railWidth).height(cameraHeight),verticalArrangement=Arrangement.spacedBy(4.dp)){
   CinemaTool("camera",Modifier.fillMaxWidth().height(tileHeight),front,!busy&&canSwitch,
     label=uiText(R.string.ui_e8c1f2520aa8)){cameraId=null;front=!front;manual=ManualCameraSettings();focusPoint=null}
@@ -418,7 +418,7 @@ internal fun CameraScreen(
   CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true,label=uiText(R.string.ui_826af7917a84)){toolsOpen=true}
   CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),histogram,true,label=uiText(R.string.ui_9593ff4ab956)){histogram=true}
  }
- Box(Modifier.weight(1f).height(cameraHeight).clip(RoundedCornerShape(5.dp)).background(Color.Black)){
+ Box(Modifier.height(cameraHeight).clip(RoundedCornerShape(5.dp)).background(Color.Black)){
   AndroidView(factory={view},modifier=Modifier.fillMaxSize(),update={preview->
    val matrix=android.graphics.ColorMatrix(floatArrayOf(1+profile*.25f,0f,0f,0f,0f,0f,1f,0f,0f,0f,
       0f,0f,1-profile*.25f,0f,0f,0f,0f,0f,1f,0f))
