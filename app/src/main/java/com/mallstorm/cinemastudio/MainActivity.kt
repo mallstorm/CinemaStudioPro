@@ -74,7 +74,9 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
     var controlError by remember { mutableStateOf("") }
     var section by rememberSaveable { mutableStateOf(StudioSection.Projects) }
     var projects by remember { mutableStateOf(store.projects()) }
-    var projectId by rememberSaveable { mutableStateOf(projects.firstOrNull()?.id) }
+    val workspace=remember {store.context.getSharedPreferences("workspace",android.content.Context.MODE_PRIVATE)}
+    var projectId by rememberSaveable {mutableStateOf(workspace.getString("project",null)?.takeIf {id->projects.any {it.id==id}} ?: projects.firstOrNull()?.id)}
+    LaunchedEffect(projectId){workspace.edit().putString("project",projectId).apply()}
     var cameraBusy by remember { mutableStateOf(false) }
     var exportBusy by remember { mutableStateOf(false) }
     var mediaId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -119,6 +121,7 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
             when {
                 section == StudioSection.Settings -> SettingsScreen(readDiagnostics)
                 section == StudioSection.Projects -> ProjectsScreen(
+                    store=store,onChanged={projects=store.projects()},
                     projects = projects, selected = project,
                     onCreate = { name, mode ->
                         val created = store.create(name, mode)

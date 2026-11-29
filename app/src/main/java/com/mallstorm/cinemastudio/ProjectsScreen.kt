@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun ProjectsScreen(
+    store:ProjectStore, onChanged:()->Unit,
     projects: List<Project>,
     selected: Project?,
     onCreate: (String, String) -> Unit,
@@ -25,6 +26,8 @@ internal fun ProjectsScreen(
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var mode by rememberSaveable { mutableStateOf("Фильм") }
+    var settings by remember {mutableStateOf(false)}
+    if(settings && selected!=null) ProjectSettingsDialog(store,selected,{settings=false},onChanged)
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight()) {
             WorkspaceHeading("Проекты", projects.size.toString())
@@ -44,6 +47,7 @@ internal fun ProjectsScreen(
             if (selected != null) Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 WorkspaceAction("Снять", icon = "camera", active = true, onClick = onCamera)
                 WorkspaceAction("Монтаж", icon = "split", onClick = onEditor)
+                WorkspaceAction("Сцены",icon="settings"){settings=true}
                 WorkspaceAction("Медиатека", icon = "film", onClick = onMedia)
             }
         }
@@ -97,6 +101,12 @@ internal fun MediaScreen(
         }
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight()) {
             if (selected != null) {
+                var info by remember(selected.id){mutableStateOf(store.takeInfo(selected.id))}
+                WorkspaceText("Дубль ${info.number}"+store.scenes(project.id).firstOrNull {it.id==info.scene}?.let {" · ${it.name}"}.orEmpty())
+                WorkspaceAction(if(info.good)"★ Удачный дубль" else "☆ Пометить удачным",active=info.good){
+                    info=info.copy(good=!info.good);store.saveTakeInfo(selected.id,info)
+                }
+                if(info.metadata!="{}") WorkspaceText(info.metadata)
                 val linked = selected.id in inTimeline
                 WorkspaceHeading("Исходник", if (linked) "На шкале" else "В медиатеке")
                 ClipMonitor(MonitorSource(selected.path), Modifier.weight(1f).fillMaxWidth(),

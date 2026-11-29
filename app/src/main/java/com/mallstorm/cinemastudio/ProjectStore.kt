@@ -107,7 +107,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
 
  fun projects():List<Project> = readableDatabase.rawQuery("SELECT id,name,mode FROM project ORDER BY rowid DESC",null).use { c -> buildList { while(c.moveToNext()) add(Project(c.getString(0),c.getString(1),c.getString(2))) } }
  fun takes(project:String):List<Take> = readableDatabase.rawQuery("SELECT id,path,duration FROM source WHERE project=? ORDER BY rowid DESC",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Take(c.getString(0),c.getString(1),c.getLong(2))) } }
- fun videoTracks(project:String):List<Pair<String,String>> = readableDatabase.rawQuery("SELECT id,name FROM track WHERE project=? AND kind='video' AND locked=0 ORDER BY rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(c.getString(0) to c.getString(1)) } }
+ fun videoTracks(project:String):List<Pair<String,String>> = readableDatabase.rawQuery("SELECT id,name FROM track WHERE project=? AND kind='video' AND locked=0 ORDER BY sortIndex,rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(c.getString(0) to c.getString(1)) } }
  fun newTake(project:String):File = File(context.filesDir,"projects/$project").apply { mkdirs() }.resolve(UUID.randomUUID().toString()+".mp4")
  fun register(project:String,file:File,track:String?,kind:String="video"):Take {
   val duration=if(kind=="graphic"){
@@ -253,14 +253,21 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
     updated.first().id
  })
 
- private fun copyClipColor(project: String, from: String, to: String) {
-    val settings = StudioSettings.prefs(context, project)
-    val copy = settings.edit()
-    CLIP_COLOR_PARAMETERS.forEach { parameter ->
-        copy.putFloat("${parameter}_$to", settings.getFloat("${parameter}_$from", 0f))
-    }
-    check(copy.commit()) { "Не удалось сохранить цветокоррекцию копии" }
+ private fun copyClipColor(project:String,from:String,to:String) {
+    copyClipParameters(StudioSettings.prefs(context,project),from,to)
  }
+ internal fun setClipParameters(id:String,values:Map<String,Float>)=editHistory.command(id) {
+    val selected=editableGroup(id).first()
+    val edit=StudioSettings.prefs(context,selected.project).edit()
+    values.forEach {(key,value)->
+        require(key in CLIP_PARAMETER_DEFAULTS && value.isFinite())
+        edit.putFloat("${key}_$id",value)
+    }
+    check(edit.commit())
+    id
+ }
+ internal fun projectCommand(project:String,selection:String?,operation:SQLiteDatabase.()->String?) =
+    editHistory.projectCommand(project,selection,operation)
 
  private data class EditableClip(
     val id:String,val source:String,val track:String,val project:String,val kind:String,val locked:Boolean,
@@ -271,7 +278,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
  private fun SQLiteDatabase.editableGroup(id:String):List<EditableClip> {
     val group = rawQuery(
         """SELECT c.id,c.source,c.track,t.project,t.kind,t.locked,
-            CASE WHEN t.kind='audio' AND s.audioDuration>0 THEN s.audioDuration ELSE s.duration END,c.start,c.duration,c.offset,
+            CASE WHEN t.kind='graphic' THEN 9223372036854775807 WHEN t.kind='audio' AND s.audioDuration>0 THEN s.audioDuration ELSE s.duration END,c.start,c.duration,c.offset,
             c.fadeIn,c.fadeOut,c.linkGroup,c.embeddedAudio
             FROM clip c JOIN track t ON t.id=c.track JOIN source s ON s.id=c.source
             WHERE c.id=? OR c.linkGroup=(SELECT linkGroup FROM clip WHERE id=?)

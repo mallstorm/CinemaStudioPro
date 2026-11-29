@@ -4,10 +4,10 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.database.sqlite.SQLiteDatabase
 
-internal val CLIP_COLOR_PARAMETERS = listOf("brightness", "contrast", "saturation")
+internal val CLIP_COLOR_PARAMETERS get()=CLIP_PARAMETER_DEFAULTS.keys.toList()
 
 internal fun clipColorValues(settings: SharedPreferences, id: String): List<Float> =
-    CLIP_COLOR_PARAMETERS.map { settings.getFloat("${it}_$id", 0f).coerceIn(-1f, 1f) }
+    CLIP_COLOR_PARAMETERS.map {clipParameter(settings,id,it)}
 
 internal data class TimelineHistoryState(val canUndo: Boolean, val canRedo: Boolean)
 
@@ -20,7 +20,7 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
     private data class Edit(
         val before: Snapshot,
         val after: Snapshot,
-        val beforeSelection: String,
+        val beforeSelection: String?,
         val afterSelection: String?,
     )
 
@@ -32,28 +32,28 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
     private val projects = mutableMapOf<String, Commands>()
 
     @Synchronized
-    fun command(id: String, operation: SQLiteDatabase.() -> String?): String? {
-        var project = ""
-        var edit: Edit? = null
-        val selected = store.writableDatabase.writeTransaction {
-            project = rawQuery(
-                "SELECT t.project FROM clip c JOIN track t ON t.id=c.track WHERE c.id=?", arrayOf(id),
-            ).use {
-                require(it.moveToFirst()) { "Клип отсутствует на шкале" }
-                it.getString(0)
-            }
-            val before = snapshot(project)
-            val afterSelection = operation()
-            val after = snapshot(project)
-            if (before != after) edit = Edit(before, after, id, afterSelection)
+    fun command(id:String,operation:SQLiteDatabase.()->String?):String? {
+        val project=store.readableDatabase.rawQuery("SELECT t.project FROM clip c JOIN track t ON t.id=c.track WHERE c.id=?",arrayOf(id)).use {
+            require(it.moveToFirst()) {"Клип отсутствует на шкале"}
+            it.getString(0)
+        }
+        return projectCommand(project,id,operation)
+    }
+
+    @Synchronized
+    fun projectCommand(project:String,selection:String?,operation:SQLiteDatabase.()->String?):String? {
+        var edit:Edit?=null
+        val selected=store.writableDatabase.writeTransaction {
+            val before=snapshot(project)
+            val afterSelection=operation()
+            val after=snapshot(project)
+            if(before!=after) edit=Edit(before,after,selection,afterSelection)
             afterSelection
         }
-        edit?.let { command ->
-            val history = projects.getOrPut(project) { Commands() }
-            if (history.undo.lastOrNull()?.after?.let { it != command.before } == true ||
-                history.redo.lastOrNull()?.before?.let { it != command.before } == true) {
-                history.undo.clear()
-            }
+        edit?.let {command->
+            val history=projects.getOrPut(project){Commands()}
+            if(history.undo.lastOrNull()?.after?.let {it!=command.before}==true ||
+               history.redo.lastOrNull()?.before?.let {it!=command.before}==true) history.undo.clear()
             history.redo.clear()
             history.undo.add(command)
         }
@@ -119,6 +119,11 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
                 "Исходник или дорожка команды недоступны"
             }
             execSQL("DELETE FROM clip WHERE track IN (SELECT id FROM track WHERE project=?)", arrayOf(project))
+            val preferences=StudioSettings.prefs(context,project).edit()
+            target.colors.forEach {(id,values)->
+                CLIP_COLOR_PARAMETERS.forEachIndexed {index,key->preferences.putFloat("${key}_$id",values[index])}
+            }
+            check(preferences.commit())
             target.clips.forEach { clip ->
                 execSQL(
                     "INSERT INTO clip(id,source,track,start,duration,offset,fadeIn,fadeOut,linkGroup,embeddedAudio) VALUES(?,?,?,?,?,?,?,?,?,?)",

@@ -41,9 +41,15 @@ object MediaCompositionEngine {
 
     internal fun build(context: Context, plan: CompositionPlan, format: RenderFormat, settings: SharedPreferences?): Composition {
         require(plan.durationUs > 0) { "Добавьте материалы на шкалу" }
-        val tracks = plan.tracks.filter { it.clips.isNotEmpty() }
-        val visual = tracks.filter { it.kind == "graphic" }.asReversed() +
-            tracks.filter { it.kind == "video" }.asReversed()
+        val tracks=plan.tracks.filter {it.clips.isNotEmpty()}.map {track->
+            track.copy(clips=track.clips.map {clip->if(settings==null) clip else clip.copy(
+                scale=clipParameter(settings,clip.id,"scale").coerceIn(.1f,4f),
+                x=clipParameter(settings,clip.id,"x").coerceIn(-1f,1f),y=clipParameter(settings,clip.id,"y").coerceIn(-1f,1f),
+                rotation=clipParameter(settings,clip.id,"rotation").coerceIn(-180f,180f),
+                opacity=clipParameter(settings,clip.id,"opacity").coerceIn(0f,1f),
+                gain=clipParameter(settings,clip.id,"clipGain").coerceIn(0f,2f))})
+        }
+        val visual=tracks.filter {it.kind!="audio" && it.visible}.asReversed()
 
         val duration = plan.durationUs
         val canvas = Size(format.size.width, format.size.height)
@@ -73,11 +79,7 @@ object MediaCompositionEngine {
                 else Presentation.LAYOUT_SCALE_TO_FIT
             val fit = Presentation.createForWidthAndHeight(layerWidth, layerHeight, layout)
             sequence(track, duration, C.TRACK_TYPE_VIDEO, blank) { clip ->
-                val color = colorEffects(
-                    settings?.getFloat("brightness_${clip.id}", 0f) ?: 0f,
-                    settings?.getFloat("contrast_${clip.id}", 0f) ?: 0f,
-                    settings?.getFloat("saturation_${clip.id}", 0f) ?: 0f,
-                )
+                val color=settings?.let {clipColorEffects(it,clip.id)} ?: emptyList()
                 if (track.kind == "graphic") imageItem(File(clip.path), clip.durationUs, format.fps, color + fit)
                 else mediaItem(clip, audioOnly = false, effects = Effects(emptyList(), color + fit))
             }
@@ -91,8 +93,8 @@ object MediaCompositionEngine {
             if (playing.isEmpty()) return@mapNotNull null
             val gain = settings?.getFloat("gain_${track.id}", 1f)?.coerceIn(0f, 2f) ?: 1f
             sequence(track.copy(clips = playing), duration, C.TRACK_TYPE_AUDIO) { clip ->
-                val audio = if (gain != 1f || clip.fadeInUs > 0 || clip.fadeOutUs > 0) {
-                    listOf(ClipAudioEnvelope(clip, gain))
+                val audio = if (gain*clip.gain != 1f || clip.fadeInUs > 0 || clip.fadeOutUs > 0) {
+                    listOf(ClipAudioEnvelope(clip, gain*clip.gain))
                 } else emptyList()
                 mediaItem(clip, audioOnly = true, effects = Effects(audio, emptyList()))
             }
@@ -186,11 +188,13 @@ private class StudioCompositor(
     override fun getOverlaySettings(inputId: Int, presentationTimeUs: Long): OverlaySettings {
         val layer = layers.getOrNull(inputId - 1)
         val clip = layer?.clips?.firstOrNull { it.contains(presentationTimeUs) }
-        val alpha = clip?.opacityAtOffset(presentationTimeUs - clip.startUs) ?: 0f
+        val alpha=clip?.let {it.opacityAtOffset(presentationTimeUs-it.startUs)*it.opacity} ?: 0f
         val placement = layer?.placement ?: FramePlacement.FULL
         return StaticOverlaySettings.Builder()
             .setAlphaScale(alpha)
-            .setBackgroundFrameAnchor(placement.x, placement.y)
+            .setScale(clip?.scale ?: 1f,clip?.scale ?: 1f)
+            .setRotationDegrees(clip?.rotation ?: 0f)
+            .setBackgroundFrameAnchor((placement.x+(clip?.x ?: 0f)).coerceIn(-1f,1f),(placement.y+(clip?.y ?: 0f)).coerceIn(-1f,1f))
             .build()
     }
 }
