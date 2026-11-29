@@ -183,12 +183,9 @@ private fun readTakeStreams(file: File): TakeStreams? {
         for (index in 0 until extractor.trackCount) {
             val format = extractor.getTrackFormat(index)
             val mime = format.getString(MediaFormat.KEY_MIME).orEmpty()
-            if (!format.containsKey(MediaFormat.KEY_DURATION)) continue
-            extractor.selectTrack(index)
-            extractor.seekTo(0, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
-            val hasSample = extractor.sampleTime >= 0
-            extractor.unselectTrack(index)
-            if (!hasSample) continue
+            if ((!mime.startsWith("video/") && !mime.startsWith("audio/")) ||
+                !format.containsKey(MediaFormat.KEY_DURATION)) continue
+            if (!hasTakeSample(file, index)) continue
             val duration = format.getLong(MediaFormat.KEY_DURATION)
             if (mime.startsWith("video/")) videoUs = maxOf(videoUs, duration)
             if (mime.startsWith("audio/")) audioUs = maxOf(audioUs, duration)
@@ -200,5 +197,16 @@ private fun readTakeStreams(file: File): TakeStreams? {
         null
     } finally {
         extractor.release()
+    }
+}
+
+private fun hasTakeSample(file: File, track: Int): Boolean {
+    val samples = MediaExtractor()
+    return try {
+        samples.setDataSource(file.absolutePath)
+        samples.selectTrack(track)
+        samples.sampleTrackIndex == track
+    } finally {
+        samples.release()
     }
 }

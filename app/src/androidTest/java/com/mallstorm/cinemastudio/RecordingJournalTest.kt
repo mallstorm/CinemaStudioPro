@@ -94,11 +94,12 @@ class RecordingJournalTest {
             val data = ByteBuffer.allocate(256 * 1024)
             val info = MediaCodec.BufferInfo()
             sources.forEach { (extractor, track) ->
-                while (extractor.sampleTime >= 0) {
+                val startUs = extractor.sampleTime.coerceAtMost(0)
+                while (extractor.sampleTrackIndex >= 0) {
                     data.clear()
                     val size = extractor.readSampleData(data, 0)
                     if (size < 0) break
-                    info.set(0, size, extractor.sampleTime, extractor.sampleFlags)
+                    info.set(0, size, extractor.sampleTime - startUs, extractor.sampleFlags)
                     muxer.writeSampleData(track, data, info)
                     extractor.advance()
                 }
