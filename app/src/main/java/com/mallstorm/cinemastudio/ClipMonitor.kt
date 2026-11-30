@@ -1,5 +1,9 @@
 package com.mallstorm.cinemastudio
 
+import androidx.compose.ui.graphics.Color
+import androidx.media3.common.VideoSize
+import android.view.SurfaceView
+import android.view.SurfaceHolder
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -63,9 +67,14 @@ internal fun ClipMonitor(
     val player = remember(context, source, applied) { ExoPlayer.Builder(context).build() }
     var playing by remember(player) { mutableStateOf(false) }
     var error by remember(player) { mutableStateOf<String?>(null) }
+    var surfaceReady by remember(player) { mutableStateOf(false) }
+    var aspect by remember(source) { mutableFloatStateOf(16f / 9f) }
     DisposableEffect(player, lifecycle) {
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
+            override fun onVideoSizeChanged(size: VideoSize) {
+                if (size.width > 0 && size.height > 0) aspect = size.width * size.pixelWidthHeightRatio / size.height
+            }
             override fun onPlayerError(failure: PlaybackException) {
                 error = failure.localizedMessage ?: uiText(R.string.ui_f53ab5548622)
             }
@@ -87,8 +96,8 @@ internal fun ClipMonitor(
         // The effects pipeline has to exist before prepare, even while the list is still empty.
         if (!audioOnly && (graded || applied.isNotEmpty())) player.setVideoEffects(applied)
         player.setMediaItem(media.build(), resume.positionMs)
-        player.prepare()
         player.playWhenReady = resume.playing
+        if (!graded) player.prepare()
         onDispose {
             resume.positionMs = player.currentPosition
             resume.playing = player.playWhenReady && player.playbackState != Player.STATE_ENDED
@@ -98,6 +107,8 @@ internal fun ClipMonitor(
         }
     }
 
+    // With effects the first frame is lost if it is produced before the output surface exists.
+    LaunchedEffect(player, surfaceReady) { if (graded && surfaceReady) player.prepare() }
     LaunchedEffect(player, seek) {
         if (seek != null && resume.handledSeek !== seek) {
             resume.handledSeek = seek
@@ -125,6 +136,28 @@ internal fun ClipMonitor(
         if (audioOnly) {
             Box(area.background(CinemaPalette.Background), contentAlignment = Alignment.Center) {
                 CinemaIcon("audio", Modifier.size(36.dp), CinemaPalette.Accent)
+            }
+        } else if (graded) {
+            BoxWithConstraints(area.background(Color.Black), contentAlignment = Alignment.Center) {
+                val frame = cameraFrame(maxWidth.value, maxHeight.value, aspect)
+                key(player) {
+                    AndroidView(
+                        factory = { viewContext ->
+                            SurfaceView(viewContext).also { view ->
+                                // Registered first, so the player knows the surface size before we prepare.
+                                player.setVideoSurfaceView(view)
+                                view.holder.addCallback(object : SurfaceHolder.Callback {
+                                    override fun surfaceCreated(holder: SurfaceHolder) = Unit
+                                    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+                                        if (width > 0 && height > 0) surfaceReady = true
+                                    }
+                                    override fun surfaceDestroyed(holder: SurfaceHolder) = Unit
+                                })
+                            }
+                        },
+                        modifier = Modifier.size(frame.width.dp, frame.height.dp),
+                    )
+                }
             }
         } else key(player) {
             AndroidView(

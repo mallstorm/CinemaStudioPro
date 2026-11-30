@@ -131,7 +131,7 @@ class UiScreenshotTest {
             Thread.sleep(5_000)
             shot("16-look-noir", 0)
             val noir = picture(.28f, .50f)
-            check(noir.colourfulness < 8) { "Фильтр не виден на паузе: $original -> $noir" }
+            check(noir.brightness > 12 && noir.colourfulness < 8) { "Фильтр не виден на паузе: $original -> $noir" }
             tap(By.text("До"))
             Thread.sleep(5_000)
             val before = picture(.28f, .50f)
@@ -139,6 +139,8 @@ class UiScreenshotTest {
             tap(By.text("После"))
             tap(By.text("Комикс"))
             shot("17-look-comic", 5_000)
+            val comic = picture(.28f, .50f)
+            check(comic.brightness > 12 && comic.colourfulness > 20) { "Комикс не отрисован: $comic" }
         } finally {
             val edit = settings.edit()
             ids.forEach { edit.remove("look_$it").remove("lookStrength_$it") }
