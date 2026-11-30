@@ -52,6 +52,8 @@ class UiScreenshotTest {
                 tap(By.desc("Остановить запись"))
                 requireNotNull(device.wait(Until.findObject(By.text("Шкала времени")), 40_000))
                 shot("06-editor", 12_000)
+                // The take recorded above arrives selected; drawers are checked from the idle wheel.
+                tap(By.text("✕"))
                 tap(By.text("Слой")); shot("06b-layer-drawer")
                 tap(By.desc("Закрыть"))
                 tap(By.text("Ещё")); shot("06c-more-drawer")
@@ -62,7 +64,7 @@ class UiScreenshotTest {
                 tap(By.text("Шкала времени"))
                 tap(By.text("Звук")); shot("07-sound", 4000)
                 tap(By.text("Цвет")); shot("08-color-looks", 4000)
-                tap(By.text("Ещё фильтры")); shot("08c-all-looks", 2500)
+                tap(By.text("Каталог")); shot("08c-all-looks", 2500)
                 tap(By.desc("Закрыть"))
                 tap(By.text("ИИ-цвет")); shot("08d-ai-color", 2500)
                 tap(By.desc("Закрыть"))
