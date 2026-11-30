@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -54,26 +55,16 @@ internal fun SoundScreen(store: ProjectStore, project: Project) {
             if (visibleTracks.isEmpty()) {
                 WorkspaceEmpty(uiText(R.string.ui_fc72fab68c3e))
             } else {
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.weight(1f).fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                     visibleTracks.forEach { track ->
                         val (gain, mute, solo) = channels.getValue(track.id)
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            WorkspaceAction(track.name, Modifier.weight(1.35f),
-                                icon = if (track.kind == "audio") "audio" else "film",
-                                active = track.id == selected?.id) { selectedId = track.id }
-                            WorkspaceProgress(gain / 2, Modifier.weight(.6f))
-                            WorkspaceValue("${(gain * 100).roundToInt()}%", Modifier.width(36.dp))
-                            WorkspaceAction("M", Modifier.width(32.dp), active = mute) {
-                                prefs.edit().putBoolean("mute_${track.id}", !mute).apply()
-                                version++
-                            }
-                            WorkspaceAction("S", Modifier.width(32.dp), active = solo) {
-                                prefs.edit().putBoolean("solo_${track.id}", !solo).apply()
-                                version++
-                            }
-                        }
+                        MixerStrip(track.name, if (track.kind == "audio") "audio" else "film", gain,
+                            track.id == selected?.id, mute, solo,
+                            onSelect = { selectedId = track.id },
+                            onGain = { prefs.edit().putFloat("gain_${track.id}", it).apply(); selectedId = track.id; version++ },
+                            onMute = { prefs.edit().putBoolean("mute_${track.id}", !mute).apply(); version++ },
+                            onSolo = { prefs.edit().putBoolean("solo_${track.id}", !solo).apply(); version++ })
                     }
                 }
             }

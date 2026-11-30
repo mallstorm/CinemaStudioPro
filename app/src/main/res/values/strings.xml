@@ -412,4 +412,20 @@
     <string name="ui_99bd3c0a5ff4">DMX-каналы источников пересекаются</string>
     <string name="ui_de0541c8800a">Укажите разные DMX-каналы 1–512</string>
     <string name="video_dimensions_unavailable">Не удалось определить размер готового видео</string>
+    <string name="hud_still">Сохранить кадр из превью</string>
+    <string name="hud_still_saved">Кадр сохранён в галерею</string>
+    <string name="hud_still_failed">Не удалось сохранить кадр</string>
+    <string name="hud_log_unavailable">LOG пока недоступен: запись идёт в SDR</string>
+    <string name="hud_hdr_unavailable">HDR пока недоступен: запись идёт в SDR</string>
+    <string name="hud_audio">Звук</string>
+    <string name="hud_manual_unavailable">Эта камера не поддерживает ручную экспозицию</string>
+    <string name="hud_mf_unavailable">Ручной фокус не поддерживается этой камерой</string>
+    <string name="hud_focus_distance">Дистанция фокуса</string>
+    <string name="hud_torch">Подсветка</string>
+    <string name="hud_guides">Кадр и направляющие</string>
+    <string name="hud_overlays">Направляющие</string>
+    <string name="hud_grid">Сетка третей</string>
+    <string name="hud_destination">Куда записывать дубль</string>
+    <string name="hud_countdown">Таймер старта</string>
+    <string name="hud_redo">Повтор</string>
 </resources>

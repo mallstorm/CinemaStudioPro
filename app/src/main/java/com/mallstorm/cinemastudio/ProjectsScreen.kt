@@ -9,6 +9,15 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 
 @Composable
 internal fun ProjectsScreen(
@@ -40,8 +49,7 @@ internal fun ProjectsScreen(
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 if (projects.isEmpty()) item { WorkspaceText(uiText(R.string.ui_d55f5e239e8b)) }
                 items(projects, key = { it.id }) { project ->
-                    WorkspaceAction("${project.name}  ·  ${project.mode}", Modifier.fillMaxWidth(),
-                        icon = "folder", active = project.id == selected?.id) { onSelect(project) }
+                    ProjectCard(project, project.id == selected?.id) { onSelect(project) }
                 }
             }
             if (selected != null) Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -106,7 +114,7 @@ internal fun MediaScreen(
                 WorkspaceAction(if(info.good)uiText(R.string.ui_5e4cd8541b55) else uiText(R.string.ui_0f20b56c1928),active=info.good){
                     info=info.copy(good=!info.good);store.saveTakeInfo(selected.id,info)
                 }
-                if(info.metadata!="{}") WorkspaceText(info.metadata)
+                TakeFacts(info.metadata)
                 val linked = selected.id in inTimeline
                 WorkspaceHeading(uiText(R.string.ui_0b5267f774e0), if (linked) uiText(R.string.ui_5c562a705fcb) else uiText(R.string.ui_6c211c4335f0))
                 ClipMonitor(MonitorSource(selected.path), Modifier.weight(1f).fillMaxWidth(),
@@ -122,4 +130,43 @@ private fun sourceKind(path: String) = when (path.substringAfterLast('.').lowerc
     "audio", "wav", "m4a" -> "audio"
     "png", "jpg", "jpeg" -> "graphic"
     else -> "video"
+}
+
+@Composable
+private fun ProjectCard(project: Project, active: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().height(52.dp).clip(CinemaPalette.PanelShape)
+            .background(if (active) CinemaPalette.ActiveFill else CinemaPalette.IdleFill)
+            .border(1.dp, if (active) CinemaPalette.Accent else CinemaPalette.Border, CinemaPalette.PanelShape)
+            .clickable(onClick = onClick).padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        CinemaIcon(if (project.mode == "Шоу") "mic" else "film", Modifier.size(24.dp), CinemaPalette.Accent)
+        Text(project.name, Modifier.weight(1f), fontSize = 13.sp, fontWeight = FontWeight.Bold,
+            color = CinemaPalette.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(projectModeLabel(project.mode).uppercase(), Modifier.clip(CinemaPalette.Shape)
+            .background(CinemaPalette.Background).padding(horizontal = 9.dp, vertical = 4.dp),
+            fontSize = 9.sp, fontWeight = FontWeight.Bold, color = CinemaPalette.Accent)
+    }
+}
+
+/** Human readable capture facts instead of the stored JSON. */
+@Composable
+private fun TakeFacts(metadata: String) {
+    val facts = remember(metadata) {
+        val json = runCatching { org.json.JSONObject(metadata) }.getOrNull() ?: return@remember emptyList()
+        buildList {
+            if (json.optInt("width") > 0) add("${json.optInt("width")}×${json.optInt("height")}")
+            if (json.optInt("requestedFps") > 0) add("${json.optInt("requestedFps")} FPS")
+            if (json.optInt("isoAtStart") > 0) add("ISO ${json.optInt("isoAtStart")}")
+            val exposure = json.optLong("exposureNsAtStart")
+            if (exposure in 1 until 1_000_000_000L) add("1/${1_000_000_000L / exposure}")
+        }
+    }
+    if (facts.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        facts.forEach {
+            Text(it, Modifier.clip(CinemaPalette.Shape).background(CinemaPalette.Control)
+                .padding(horizontal = 8.dp, vertical = 3.dp), fontSize = 10.sp, color = CinemaPalette.Text)
+        }
+    }
 }

@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.mallstorm.cinemastudio
 
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -169,30 +171,28 @@ internal fun EditorScreen(
     }
 
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-        WorkspaceRail(Modifier.width(88.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-            WorkspaceAction(uiText(R.string.ui_d4b51f7a04de), Modifier.fillMaxWidth(), icon = "camera", active = true) {
+        EditorToolGrid(Modifier.width(104.dp).fillMaxHeight()) {
+            EditorTool("camera", uiText(R.string.ui_d4b51f7a04de), active = true) {
                 onCamera(cursor, track?.id?.takeIf { track.kind == "video" && !track.locked })
             }
-            WorkspaceAction(if (importing) uiText(R.string.ui_f684c1377b96) else uiText(R.string.ui_6e5142c48f0b), Modifier.fillMaxWidth(), icon = "folder",
-                enabled = !importing) { importDialog = true }
-            WorkspaceAction(uiText(R.string.ui_2a5a360bba66),Modifier.fillMaxWidth(),icon="audio"){voiceDialog=true}
-            WorkspaceAction(uiText(R.string.ui_c8bb583b5ce7),Modifier.fillMaxWidth()){markerDialog=true}
-            WorkspaceAction(uiText(R.string.ui_7a72a766f2d7),Modifier.fillMaxWidth(),icon="grid"){editTitle=null;titleDialog=true}
+            EditorTool("download", if (importing) uiText(R.string.ui_f684c1377b96) else uiText(R.string.ui_6e5142c48f0b), enabled = !importing) { importDialog = true }
+            EditorTool("mic",uiText(R.string.ui_2a5a360bba66)){voiceDialog=true}
+            EditorTool("flag",uiText(R.string.ui_c8bb583b5ce7)){markerDialog=true}
+            EditorTool("text",uiText(R.string.ui_7a72a766f2d7)){editTitle=null;titleDialog=true}
             val titleClip=clips.firstOrNull {it.id==selected && tracks.any {track->track.id==it.track&&track.kind=="graphic"}}
             if(titleClip!=null && org.json.JSONObject(store.takeInfo(titleClip.source).metadata).optString("type")=="title")
-                WorkspaceAction(uiText(R.string.ui_8248a2b89300),Modifier.fillMaxWidth()) {editTitle=titleClip;titleDialog=true}
-            WorkspaceAction(uiText(R.string.ui_6c86f9284ec8),Modifier.fillMaxWidth(),active=snapping){
+                EditorTool("settings",uiText(R.string.ui_8248a2b89300)) {editTitle=titleClip;titleDialog=true}
+            EditorTool("magnet",uiText(R.string.ui_6c86f9284ec8),active=snapping){
                 snapping=!snapping;workspace.edit().putBoolean("snap",snapping).apply()
             }
-            WorkspaceAction(uiText(R.string.ui_f222014a04df),Modifier.fillMaxWidth()){
+            EditorTool("gap",uiText(R.string.ui_f222014a04df)){
                 runCatching {store.closeGap(project.id,cursor)}.onSuccess {
                     cursor=it;clips=store.timeline(project.id);projectSeek=MonitorSeek(cursor)
                 }.onFailure {status=it.message ?: uiText(R.string.ui_87262e1a0944)}
             }
-            WorkspaceAction(uiText(R.string.ui_2f2bfeb36e93), Modifier.fillMaxWidth(), icon = "film", onClick = onMedia)
-            WorkspaceDivider()
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                WorkspaceAction("↶", Modifier.weight(1f).semantics { contentDescription = uiText(R.string.ui_818038df769e) }, enabled = history.canUndo) {
+            EditorTool("gallery", uiText(R.string.ui_2f2bfeb36e93), action = onMedia)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                EditorTool("undo", uiText(R.string.ui_7c47f7292ba4), Modifier.weight(1f), description = uiText(R.string.ui_818038df769e), enabled = history.canUndo) {
                     runCatching { store.undoEdit(project.id) }.onSuccess { id ->
                         selected = id
                         clips = store.timeline(project.id)
@@ -200,7 +200,7 @@ internal fun EditorScreen(
                         status = uiText(R.string.ui_44826993f618)
                     }.onFailure { status = it.message ?: uiText(R.string.ui_203a8338436b) }
                 }
-                WorkspaceAction("↷", Modifier.weight(1f).semantics { contentDescription = uiText(R.string.ui_93db04e2d928) }, enabled = history.canRedo) {
+                EditorTool("redo", uiText(R.string.hud_redo), Modifier.weight(1f), description = uiText(R.string.ui_93db04e2d928), enabled = history.canRedo) {
                     runCatching { store.redoEdit(project.id) }.onSuccess { id ->
                         selected = id
                         clips = store.timeline(project.id)
@@ -209,33 +209,33 @@ internal fun EditorScreen(
                     }.onFailure { status = it.message ?: uiText(R.string.ui_d04c767e8775) }
                 }
             }
-            WorkspaceAction(uiText(R.string.ui_b34f0e64a208), Modifier.fillMaxWidth(), icon = "split",
+            EditorTool("split", uiText(R.string.ui_b34f0e64a208),
                 enabled = clip != null && track?.locked == false && cursor > clip.start && cursor < clip.start + clip.duration) {
-                val current = clip ?: return@WorkspaceAction
+                val current = clip ?: return@EditorTool
                 runCatching { store.split(current.id, cursor) }
                     .onSuccess { clips = store.timeline(project.id); status = uiText(R.string.ui_0355b5ac11f2) }
                     .onFailure { status = it.message ?: uiText(R.string.ui_198c77f3b4b6) }
             }
-            WorkspaceAction(uiText(R.string.ui_a012df658774), Modifier.fillMaxWidth(), enabled = clip != null && track?.locked == false) {
+            EditorTool("join", uiText(R.string.ui_a012df658774), enabled = clip != null && track?.locked == false) {
                 if (clip != null) runCatching { store.joinClips(clip.id) }.onSuccess { id ->
                     selected = id
                     clips = store.timeline(project.id)
                     status = uiText(R.string.ui_f63643294a04)
                 }.onFailure { status = it.message ?: uiText(R.string.ui_a07d03d528ce) }
             }
-            WorkspaceAction(uiText(R.string.ui_320af97271a0), Modifier.fillMaxWidth(), icon = "settings", enabled = clip != null,
+            EditorTool("sliders", uiText(R.string.ui_320af97271a0), enabled = clip != null,
                 active = inspector && clip != null) { inspector = !inspector }
-            WorkspaceAction(uiText(R.string.ui_7412f69c2d72), Modifier.fillMaxWidth(), icon = "plus") { trackDialog = true }
-            if (clip?.linkGroup != null) WorkspaceAction(
-                uiText(R.string.ui_c099f279b0d8), Modifier.fillMaxWidth(), enabled = track?.locked == false,
+            EditorTool("tracks", uiText(R.string.ui_7412f69c2d72)) { trackDialog = true }
+            if (clip?.linkGroup != null) EditorTool(
+                "unlink", uiText(R.string.ui_c099f279b0d8), enabled = track?.locked == false,
             ) {
                 runCatching { store.unlinkClip(clip.id) }.onSuccess {
                     clips = store.timeline(project.id)
                     status = uiText(R.string.ui_5ab1c51c0736)
                 }.onFailure { status = it.message ?: uiText(R.string.ui_db2927bd7140) }
             }
-            WorkspaceAction(if (fromCapture && clip?.id == sourceId) uiText(R.string.ui_ee47e4cb7125) else uiText(R.string.ui_be99b1361201),
-                Modifier.fillMaxWidth(), icon = "trash", danger = true,
+            EditorTool("trash", if (fromCapture && clip?.id == sourceId) uiText(R.string.ui_ee47e4cb7125) else uiText(R.string.ui_be99b1361201),
+                danger = true,
                 enabled = clip != null && track?.locked == false) {
                 if (clip != null) runCatching { store.deleteClip(clip.id) }.onSuccess {
                     clips = store.timeline(project.id)
@@ -351,7 +351,7 @@ private fun Timeline(
 ) {
     val latestZoom by rememberUpdatedState(zoom)
     val zoomCallback by rememberUpdatedState(onZoom)
-    val height = 36.dp
+    val height = 40.dp
     val latestSeek by rememberUpdatedState(onSeek)
     val grouped = remember(clips) { clips.groupBy { it.track } }
     BoxWithConstraints(modifier.pointerInput(Unit){

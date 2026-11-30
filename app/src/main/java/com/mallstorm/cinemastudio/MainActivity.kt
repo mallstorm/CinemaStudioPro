@@ -48,7 +48,11 @@ class MainActivity : ComponentActivity() {
                 surface = CinemaPalette.Panel, onSurface = CinemaPalette.Text,
                 onSurfaceVariant = CinemaPalette.Muted, outline = CinemaPalette.Border,
             )) {
-                Studio(remember { ProjectStore(applicationContext) }, ::cameraDiagnostics)
+                val store = remember { ProjectStore(applicationContext) }
+                Box(Modifier.fillMaxSize().background(CinemaPalette.Background)
+                    .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))) {
+                    DesignCanvas { Studio(store, ::cameraDiagnostics) }
+                }
             }
         }
     }
@@ -132,13 +136,12 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
         if (!exportBusy && !cameraBusy) section = StudioSection.Projects
     }
 
-    Column(Modifier.fillMaxSize().background(CinemaPalette.Background)
-        .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))) {
+    Column(Modifier.fillMaxSize().background(CinemaPalette.Background)) {
         CinemaTopBar(section, navigationEnabled = !exportBusy && !cameraBusy && !openingControl) {
             if (it != StudioSection.Editor) editorMediaId = null
             if (it == StudioSection.Camera && section != it) openCamera() else section = it
         }
-        Box(Modifier.weight(1f).fillMaxWidth().padding(if (section == StudioSection.Camera) 0.dp else 7.dp)) {
+        Box(Modifier.weight(1f).fillMaxWidth().padding(if (section == StudioSection.Camera) 0.dp else 8.dp)) {
             when {
                 section == StudioSection.Settings -> SettingsScreen(readDiagnostics)
                 section == StudioSection.Projects -> ProjectsScreen(
@@ -218,8 +221,10 @@ private fun SettingsScreen(readDiagnostics: () -> List<String>) {
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
             WorkspaceHeading(uiText(R.string.ui_62b16130d93a), cameras.size.toString())
             cameras.forEach {
-                WorkspaceDivider()
-                WorkspaceText(it, color = CinemaPalette.Text)
+                SheetSection(it.substringBefore('\n')) {
+                    val details = it.substringAfter('\n', "")
+                    if (details.isNotEmpty()) WorkspaceText(details.replace("  ·  ", "\n"), color = CinemaPalette.Text)
+                }
             }
         }
         WorkspacePanel(Modifier.weight(.55f).fillMaxHeight()) {

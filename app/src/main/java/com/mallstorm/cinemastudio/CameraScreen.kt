@@ -118,6 +118,9 @@ internal fun CameraScreen(
  var limits by remember {mutableStateOf<CameraLimits?>(null)}
  var manual by remember {mutableStateOf(ManualCameraSettings())}
  var manualOpen by remember {mutableStateOf(false)}
+ var guidesOpen by remember {mutableStateOf(false)}
+ var notice by remember {mutableStateOf("")}
+ LaunchedEffect(notice){if(notice.isNotEmpty()){delay(2600);notice=""}}
  var targetFps by remember {mutableIntStateOf(projectFrameRate(projectSettings,project.mode))}
  var profile by remember {mutableFloatStateOf(0f)}
  var canvasFormat by remember {mutableStateOf(CanvasFormat.from(projectSettings.getString("export_canvas",null)))}
@@ -245,7 +248,6 @@ internal fun CameraScreen(
   val camera=boundCamera;val support=limits
   if(camera!=null && support!=null) applyCameraSettings(camera,support,manual,targetFps,executor){status=it}
  }
- if(manualOpen) ManualCameraDialog(limits,manual,{manual=it},{manualOpen=false},projectSettings)
  if(sceneOpen) ProjectSettingsDialog(store,project,{sceneOpen=false;sceneList=store.scenes(project.id)},{})
  LaunchedEffect(zebra,histogram,view) {
   while(zebra||histogram) {
@@ -267,17 +269,6 @@ internal fun CameraScreen(
    } finally {bitmap.recycle()}
   }
  }
- if(histogram) AlertDialog(onDismissRequest={histogram=false},title={Text(uiText(R.string.ui_9593ff4ab956))},text={
-  Canvas(Modifier.fillMaxWidth().height(140.dp)) {
-   val colors=listOf(Color.Red,Color.Green,Color.Cyan)
-   histogramBins.forEachIndexed {channel,bins->
-    val maximum=(bins.maxOrNull() ?: 1).coerceAtLeast(1)
-    for(i in 0 until bins.lastIndex) drawLine(colors[channel],
-      Offset(size.width*i/31,size.height*(1-bins[i].toFloat()/maximum)),
-      Offset(size.width*(i+1)/31,size.height*(1-bins[i+1].toFloat()/maximum)),2.dp.toPx())
-   }
-  }
- },confirmButton={WorkspaceAction(uiText(R.string.ui_ef05d57959cf)){histogram=false}})
  fun startRecording() {
     if(busy||recording!=null) return
     val session = capture ?: return
@@ -390,7 +381,6 @@ internal fun CameraScreen(
   confirmButton={TextButton(onClick={microphoneChoice=false;silent=true;beginWithCountdown()}){Text(uiText(R.string.ui_dba3db552c29))}},
   dismissButton={TextButton(onClick={microphoneChoice=false}){Text(uiText(R.string.ui_8fbe9b75cbdf))}},
  )
- val panel=CinemaPalette.Panel
  val batteryService=remember {context.getSystemService(BatteryManager::class.java)}
  var battery by remember {mutableIntStateOf(batteryService?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1)}
  var freeBytes by remember {mutableLongStateOf(context.filesDir.usableSpace)}
@@ -402,35 +392,60 @@ internal fun CameraScreen(
    }
  }
  val free=freeBytes/1073741824.0
- val qLabel=when(actualQuality){Quality.UHD->"4K";Quality.FHD->"1080";Quality.HD->"720";Quality.SD->"SD";else->"—"}
+ val qLabel=when(actualQuality){Quality.UHD->"4K";Quality.FHD->"1080p";Quality.HD->"720p";Quality.SD->"SD";else->"—"}
  val resolutionLabel=profileSize?.let { "${it.width}×${it.height}" } ?: uiText(R.string.ui_d541bc04bcf7)
  val expState=boundCamera?.cameraInfo?.exposureState
- BoxWithConstraints(Modifier.fillMaxSize()) {
- val portrait=maxHeight>maxWidth
- val cameraHeight=if(portrait)(maxHeight-26.dp)*.64f else maxHeight-15.dp
- val controlsHeight=if(portrait)(maxHeight-26.dp)*.36f else maxHeight-15.dp
- val railWidth=if(portrait)48.dp else maxWidth*0.053f
- val tileHeight=if(portrait)maxHeight*.08f else maxHeight*.113f
- val captureBottomPadding=if(portrait)0.dp else maxHeight*.065f
- val controlWidth=if(portrait)maxWidth-13.dp else maxWidth*.245f
- CameraWorkLayout(Modifier.fillMaxSize().background(Color(0xFF0B1017)).padding(start=7.dp,end=6.dp,top=5.dp,bottom=10.dp)) {
- Column(Modifier.width(railWidth).height(cameraHeight),verticalArrangement=Arrangement.spacedBy(4.dp)){
-  CinemaTool("camera",Modifier.fillMaxWidth().height(tileHeight),front,!busy&&canSwitch,
-    label=uiText(R.string.ui_e8c1f2520aa8)){cameraId=null;front=!front;manual=ManualCameraSettings();focusPoint=null}
-  CameraTile(qLabel+"\n"+resolutionLabel,actualQuality!=null,!busy&&available.size>1,tileHeight){
+ val usableBytes=(freeBytes-STOP_RECORDING_SPACE).coerceAtLeast(0)
+ // Before REC the remaining time uses a nominal bitrate; during REC the measured one.
+ val bytesPerSecond=if(recording!=null&&elapsed>0&&bytesRecorded>0)bytesRecorded/elapsed
+   else when(actualQuality){Quality.UHD->6_000_000L;Quality.HD->1_300_000L;Quality.SD->600_000L;else->2_600_000L}
+ val remaining=formatCinemaTime(usableBytes/bytesPerSecond.coerceAtLeast(1))
+ val manualActive=manual.manual||manual.focus!=null||manual.kelvin!=null
+ val sensorIso=limits?.iso
+ val sensorExposure=limits?.exposure
+ val canExpose=limits?.manual==true&&sensorIso!=null&&sensorExposure!=null
+ // Switching to manual exposure starts from the values the sensor is using right now.
+ fun manualExposure():ManualCameraSettings=if(manual.manual)manual else manual.copy(manual=true,
+   iso=readings?.iso ?: manual.iso,exposureNs=readings?.exposureNs ?: manual.exposureNs)
+ val isoValue=if(manual.manual)manual.iso else readings?.iso
+ val exposureValue=if(manual.manual)manual.exposureNs else readings?.exposureNs
+ val shutterText=exposureValue?.takeIf {it>0}?.let {
+   if(it<1_000_000_000L) "1/"+(1_000_000_000.0/it).roundToInt()
+   else String.format(Locale.ROOT,uiText(R.string.ui_cd7165d2c94d),it/1_000_000_000.0)
+ } ?: uiText(R.string.ui_767739fab295)
+ fun saveStill() {
+  val bitmap=view.bitmap
+  if(bitmap==null){notice=uiText(R.string.hud_still_failed);return}
+  screenScope.launch {
+   val saved=withContext(Dispatchers.IO){runCatching {savePreviewStill(context,bitmap)}.also {bitmap.recycle()}}
+   notice=uiText(if(saved.isSuccess)R.string.hud_still_saved else R.string.hud_still_failed)
+  }
+ }
+ fun onRecordClick() {
+  if(counting>0) countdownJob?.cancel()
+  else if(recording!=null) stopRecording(uiText(R.string.ui_7cad2f0cadc8))
+  else if(audio||silent) beginWithCountdown()
+  else {
+   awaitingMicrophone=true
+   permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))
+  }
+ }
+ Box(Modifier.fillMaxSize().background(CinemaPalette.Background)) {
+ CameraWorkLayout(Modifier.fillMaxSize().padding(start=7.dp,end=6.dp,top=6.dp,bottom=11.dp)) {
+ Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)){
+  val tile=Modifier.height(42.dp)
+  RailTile(tile,icon="switch",enabled=!busy&&canSwitch,label=uiText(R.string.ui_e8c1f2520aa8)){cameraId=null;front=!front;manual=ManualCameraSettings();focusPoint=null}
+  RailTile(tile,title=qLabel,caption=resolutionLabel,active=actualQuality!=null,enabled=!busy&&available.size>1){
     quality=available[((actualQuality?.let(available::indexOf) ?: -1)+1)%available.size]
   }
-  val measuredFps=readings?.frameNs?.takeIf {it>0}?.let {(1_000_000_000.0/it).roundToInt()}
-  CameraTile("${measuredFps ?: "—"}\nFPS",true,!busy,tileHeight){targetFps=when(targetFps){24->25;25->30;30->60;else->24}}
-  CameraTile(canvasFormat.label,true,!busy,tileHeight){
-    canvasFormat=if(canvasFormat==CanvasFormat.CINEMA)CanvasFormat.WIDE else CanvasFormat.CINEMA
-    projectSettings.edit().putString("export_canvas",canvasFormat.name).apply()
-  }
-  CameraTile(uiText(R.string.ui_a370eb4c5d3d),zebra,true,tileHeight){zebra=!zebra}
-  CinemaTool("audio",Modifier.fillMaxWidth().height(tileHeight),false,true,label=uiText(R.string.ui_826af7917a84)){toolsOpen=true}
-  CinemaTool("histogram",Modifier.fillMaxWidth().height(tileHeight),histogram,true,label=uiText(R.string.ui_9593ff4ab956)){histogram=true}
+  RailTile(tile,title="$targetFps",caption="FPS",active=true,enabled=!busy){targetFps=when(targetFps){24->25;25->30;30->60;else->24}}
+  // LOG and HDR keep their reference places but stay off: the recording pipeline is SDR only.
+  RailTile(tile,title="LOG",dimmed=true){notice=uiText(R.string.hud_log_unavailable)}
+  RailTile(tile,title="HDR",dimmed=true){notice=uiText(R.string.hud_hdr_unavailable)}
+  RailTile(tile,icon="audio",active=silent,label=uiText(R.string.hud_audio)){toolsOpen=true}
+  RailTile(tile,icon="histogram",active=histogram,label=uiText(R.string.ui_9593ff4ab956)){histogram=!histogram}
  }
- BoxWithConstraints(Modifier.height(cameraHeight).clip(RoundedCornerShape(5.dp)).background(Color.Black)){
+ BoxWithConstraints(Modifier.clip(CinemaPalette.Shape).background(Color.Black)){
   val bounds=cameraFrame(maxWidth.value,maxHeight.value,canvasFormat.aspect.toFloat())
   AndroidView(factory={view},modifier=Modifier.align(Alignment.Center).size(bounds.width.dp,bounds.height.dp),update={preview->
    preview.scaleType=if(canvasFormat==CanvasFormat.WIDE)PreviewView.ScaleType.FIT_CENTER else PreviewView.ScaleType.FILL_CENTER
@@ -453,8 +468,8 @@ internal fun CameraScreen(
    val frame=cameraFrame(size.width,size.height,canvasFormat.aspect.toFloat())
    if(grid)for(i in 1..2){
      val x=frame.left+frame.width*i/3;val y=frame.top+frame.height*i/3
-     drawLine(Color.White.copy(alpha=.35f),Offset(x,frame.top),Offset(x,frame.top+frame.height))
-     drawLine(Color.White.copy(alpha=.35f),Offset(frame.left,y),Offset(frame.left+frame.width,y))
+     drawLine(Color.White.copy(alpha=.5f),Offset(x,frame.top),Offset(x,frame.top+frame.height))
+     drawLine(Color.White.copy(alpha=.5f),Offset(frame.left,y),Offset(frame.left+frame.width,y))
    }
    if(safeZones) drawRect(Color.White.copy(alpha=.45f),Offset(frame.left+frame.width*.05f,frame.top+frame.height*.05f),
      androidx.compose.ui.geometry.Size(frame.width*.9f,frame.height*.9f),style=androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
@@ -464,58 +479,102 @@ internal fun CameraScreen(
        for(i in -2..5) drawLine(Color.Yellow.copy(alpha=.6f),Offset(left+i*8.dp.toPx(),top),Offset(left+i*8.dp.toPx()+height,top+height),3.dp.toPx())
      }
    }
-   val p=center; val d=10.dp.toPx()
-   drawLine(Color.White.copy(alpha=.8f),Offset(p.x-d,p.y),Offset(p.x+d,p.y))
-   drawLine(Color.White.copy(alpha=.8f),Offset(p.x,p.y-d),Offset(p.x,p.y+d))
-   focusPoint?.let{f->val a=22.dp.toPx();val k=8.dp.toPx();for(x in listOf(-1,1))for(y in listOf(-1,1)){val corner=Offset(f.x+x*a,f.y+y*a);drawLine(Color(0xFFFFC447),corner,Offset(corner.x-x*k,corner.y),2.dp.toPx());drawLine(Color(0xFFFFC447),corner,Offset(corner.x,corner.y-y*k),2.dp.toPx())}}
+   val p=center; val d=11.dp.toPx()
+   drawLine(Color.White.copy(alpha=.85f),Offset(p.x-d,p.y),Offset(p.x+d,p.y),1.2.dp.toPx())
+   drawLine(Color.White.copy(alpha=.85f),Offset(p.x,p.y-d),Offset(p.x,p.y+d),1.2.dp.toPx())
+   focusPoint?.let{f->val a=30.dp.toPx();val k=11.dp.toPx();for(x in listOf(-1,1))for(y in listOf(-1,1)){val corner=Offset(f.x+x*a,f.y+y*a);drawLine(CinemaPalette.Focus,corner,Offset(corner.x-x*k,corner.y),2.dp.toPx());drawLine(CinemaPalette.Focus,corner,Offset(corner.x,corner.y-y*k),2.dp.toPx())}}
   }
-  Row(Modifier.align(Alignment.TopStart).padding(5.dp).background(Color.Black.copy(alpha=.65f),RoundedCornerShape(12.dp)).padding(horizontal=8.dp,vertical=4.dp),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-   Text(if(counting>0)uiText(R.string.ui_968d7ae7b2c3 ,counting) else if(recording!=null)"● REC" else status,Modifier.widthIn(max=105.dp),color=if(recording!=null)CinemaPalette.Danger else Color.White,fontSize=11.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
-   Text(String.format(Locale.US,"%02d:%02d:%02d",elapsed/3600,elapsed/60%60,elapsed%60),fontSize=13.sp,color=Color.White,fontWeight=FontWeight.Bold)
+  HudPill(Modifier.align(Alignment.TopStart).padding(8.dp)){
+   Box(Modifier.size(10.dp).clip(CircleShape).background(if(recording!=null)CinemaPalette.Record else Color(0xFF8A939C)))
+   HudText(if(counting>0)uiText(R.string.ui_968d7ae7b2c3 ,counting) else "REC",
+     color=if(recording!=null)CinemaPalette.Danger else Color.White,size=13,bold=true)
+   HudText(formatCinemaTime(elapsed),size=13,bold=true)
   }
-  Row(Modifier.align(Alignment.TopEnd).padding(7.dp),horizontalArrangement=Arrangement.spacedBy(7.dp)){CinemaPill("disk",String.format(Locale.US,uiText(R.string.ui_20e99150188a),free));CinemaPill("battery",if(battery>=0)"$battery%" else "—")}
-  Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal=8.dp,vertical=6.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-   Row(Modifier.background(Color.Black.copy(alpha=.58f),RoundedCornerShape(20.dp)).padding(horizontal=7.dp,vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
-    Text(if(audio&&!silent)"${if(amplitude>0)(20*kotlin.math.log10(amplitude)).roundToInt() else -120} dBFS · PK ${peakDb.roundToInt()}" else "OFF",fontSize=8.sp,color=Color.White)
-    Row(Modifier.padding(start=4.dp),horizontalArrangement=Arrangement.spacedBy(1.dp)){repeat(20){i->Box(Modifier.size(4.dp,8.dp).background(if(amplitude*20>i)when{ i<12->Color(0xFF8DE72A);i<17->Color(0xFFD9D93A);else->Color(0xFFF5A23A)}else Color(0xFF45494D)))}}
+  Row(Modifier.align(Alignment.TopEnd).padding(8.dp),horizontalArrangement=Arrangement.spacedBy(10.dp)){
+   HudPill{CinemaIcon("disk",Modifier.size(13.dp));HudText(String.format(Locale.US,uiText(R.string.ui_20e99150188a),free))}
+   HudPill{CinemaIcon("battery",Modifier.size(15.dp));HudText(if(battery>=0)"$battery%" else "—")}
+  }
+  if(histogram) Canvas(Modifier.align(Alignment.CenterStart).padding(start=8.dp).size(140.dp,64.dp)
+    .clip(CinemaPalette.Shape).background(Color(0xB30A0D11)).padding(5.dp)) {
+   val colors=listOf(Color.Red,Color.Green,Color.Cyan)
+   histogramBins.forEachIndexed {channel,bins->
+    val maximum=(bins.maxOrNull() ?: 1).coerceAtLeast(1)
+    for(i in 0 until bins.lastIndex) drawLine(colors[channel],
+      Offset(size.width*i/31,size.height*(1-bins[i].toFloat()/maximum)),
+      Offset(size.width*(i+1)/31,size.height*(1-bins[i+1].toFloat()/maximum)),1.5.dp.toPx())
    }
-   CinemaPill("film",qLabel+" · "+(readings?.frameNs?.takeIf {it>0}?.let {(1_000_000_000.0/it).roundToInt()} ?: "—")+" FPS")
-   CinemaPill("","SDR")
-   CinemaPill("clock",if(elapsed>0&&recording!=null&&bytesRecorded>0)formatCinemaTime((free*1073741824.0*elapsed/bytesRecorded).toLong()) else "—:—:—")
+  }
+  val statusVisible=status!=uiText(R.string.ui_ef05d57959cf)&&status!="REC"
+  val message=notice.ifEmpty {if(statusVisible)status else ""}
+  if(message.isNotEmpty()) HudPill(Modifier.align(Alignment.BottomCenter).padding(start=12.dp,end=12.dp,bottom=44.dp)){
+   HudText(message)
+   if(capture==null&&statusVisible) Box(Modifier.clickable {status=uiText(R.string.ui_7ca3c076ad91);bindingAttempt++}){
+     HudText(uiText(R.string.ui_557ca639e930),color=CinemaPalette.Accent,bold=true)
+   }
+  }
+  val wideHud=maxWidth>=520.dp
+  Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal=8.dp,vertical=8.dp),
+    verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
+   HudMeter(amplitude,peakDb,if(audio&&!silent)"${if(amplitude>0)(20*kotlin.math.log10(amplitude)).roundToInt() else -120} dB\nPK ${peakDb.roundToInt()}" else "MIC\nOFF")
+   if(wideHud) HudPill{
+    HudText("$qLabel $targetFps");HudText("|",CinemaPalette.Muted);HudText("H.264");HudText("|",CinemaPalette.Muted)
+    HudText(if(silent||!audio)uiText(R.string.ui_b50aa55c0b78) else "AAC")
+   }
+   if(wideHud) Box(Modifier.border(1.dp,Color.White,RoundedCornerShape(4.dp)).background(Color(0x990A0D11))
+     .padding(horizontal=8.dp,vertical=2.dp)){HudText("SDR",bold=true)}
+   HudPill{CinemaIcon("clock",Modifier.size(14.dp));HudText(if(recording!=null)remaining else "≈ $remaining",size=12)}
   }
  }
- Column(Modifier.width(controlWidth).height(controlsHeight).clip(CinemaPalette.Shape)
-   .background(panel).border(1.dp,CinemaPalette.Border,CinemaPalette.Shape).padding(5.dp),
-   verticalArrangement=Arrangement.spacedBy(5.dp)){
-  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)){
-   Box(Modifier.weight(1f)){CameraTile(uiText(R.string.ui_2a3fe0963579),manual.manual||manual.focus!=null||manual.kelvin!=null,!busy||recording!=null){manualOpen=true}}
-   Box(Modifier.weight(1f)){CameraTile(uiText(R.string.ui_8dca2f783130),!manual.manual&&manual.focus==null&&manual.kelvin==null,!busy){manual=ManualCameraSettings()}}
-   Box(Modifier.weight(1f)){CameraTile(uiText(R.string.ui_15fd286fa9c5),manualOpen,!busy){manualOpen=true}}
-  }
-  Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(6.dp)){
-   val shutter=readings?.exposureNs?.takeIf { it>0 }?.let {
-     if(it<1_000_000_000L) "1/"+(1_000_000_000.0/it).roundToInt()
-     else String.format(Locale.ROOT,uiText(R.string.ui_cd7165d2c94d),it/1_000_000_000.0)
+ BoxWithConstraints {
+ val compact=maxHeight<330.dp
+ Column(Modifier.fillMaxSize()){
+  Column(Modifier.weight(1f).fillMaxWidth().clip(CinemaPalette.PanelShape).background(CinemaPalette.Panel)
+    .border(1.dp,CinemaPalette.Border,CinemaPalette.PanelShape).padding(4.dp)){
+   PanelTabs(listOf(uiText(R.string.ui_2a3fe0963579),uiText(R.string.ui_8dca2f783130),uiText(R.string.ui_15fd286fa9c5)),
+     if(manualOpen)2 else if(manualActive)0 else 1,true){tab->
+    when(tab){
+     0->if(canExpose)manual=manualExposure() else {notice=uiText(R.string.hud_manual_unavailable)}
+     1->manual=ManualCameraSettings()
+     else->manualOpen=true
+    }
    }
-   listOf(
-     "ISO" to (readings?.iso?.toString() ?: uiText(R.string.ui_767739fab295)),
-     uiText(R.string.ui_9786e245c180) to (shutter ?: uiText(R.string.ui_767739fab295)),
-     uiText(R.string.ui_d6ca50e37a82) to (manual.kelvin?.let {"$it K"} ?: if(readings?.wbLocked==true)"LOCK" else uiText(R.string.ui_767739fab295)),
-   ).forEach { (label,value) ->
-     Row(Modifier.fillMaxWidth().padding(vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
-       WorkspaceText(label,Modifier.weight(1f),CinemaPalette.Text)
-       WorkspaceValue(value)
+   Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){
+    val row=Modifier.height(if(compact)42.dp else 45.dp)
+    val isoRange=if(sensorIso!=null)sensorIso.lower.toFloat()..sensorIso.upper.toFloat() else 100f..3200f
+    CameraParameter("ISO",isoValue?.toString() ?: uiText(R.string.ui_767739fab295),
+      (isoValue?.toFloat() ?: isoRange.start).coerceIn(isoRange),isoRange,canExpose,row){
+      manual=manualExposure().copy(iso=it.roundToInt())
+    }
+    val shutterMin=kotlin.math.ln((sensorExposure?.lower ?: 100_000L).coerceAtLeast(100_000L).toDouble()).toFloat()
+    val shutterMax=kotlin.math.ln((sensorExposure?.upper ?: 100_000_000L).coerceAtMost(1_000_000_000L).toDouble()).toFloat()
+      .coerceAtLeast(shutterMin+.01f)
+    CameraParameter(uiText(R.string.ui_9786e245c180),shutterText,
+      kotlin.math.ln((exposureValue ?: 20_000_000L).coerceAtLeast(1L).toDouble()).toFloat().coerceIn(shutterMin,shutterMax),
+      shutterMin..shutterMax,canExpose,row){
+      manual=manualExposure().copy(exposureNs=kotlin.math.exp(it.toDouble()).toLong())
+    }
+    CameraParameter(uiText(R.string.ui_d6ca50e37a82),
+      manual.kelvin?.let {"$it K"} ?: if(readings?.wbLocked==true)"LOCK" else uiText(R.string.ui_767739fab295),
+      (manual.kelvin ?: 5600).toFloat(),2500f..9000f,limits?.wb==true,row,temperature=true){
+      manual=manual.copy(kelvin=(it/100).roundToInt()*100)
+    }
+    val focusLimit=limits?.focus ?: 0f
+    Row(Modifier.fillMaxWidth().height(34.dp).padding(horizontal=5.dp),verticalAlignment=Alignment.CenterVertically,
+      horizontalArrangement=Arrangement.spacedBy(6.dp)){
+     Text(uiText(R.string.ui_1913a1d2e9a9),fontSize=10.sp,color=CinemaPalette.Text)
+     if(manual.focus!=null&&focusLimit>0) CinemaSlider(manual.focus!!.coerceIn(0f,focusLimit),0f,focusLimit,
+       Modifier.weight(1f),label=uiText(R.string.hud_focus_distance)){manual=manual.copy(focus=it)}
+     else Spacer(Modifier.weight(1f))
+     Box(Modifier.width(110.dp)){
+      PanelTabs(listOf("AF","MF"),if(manual.focus!=null)1 else 0,true){index->
+       if(index==0)manual=manual.copy(focus=null)
+       else if(focusLimit>0)manual=manual.copy(focus=(readings?.focus ?: 0f).coerceIn(0f,focusLimit))
+       else notice=uiText(R.string.hud_mf_unavailable)
+      }
      }
-     WorkspaceDivider()
+    }
    }
-   Row(Modifier.fillMaxWidth().padding(vertical=4.dp),verticalAlignment=Alignment.CenterVertically){
-     WorkspaceText(uiText(R.string.ui_1913a1d2e9a9),Modifier.weight(1f),CinemaPalette.Text)
-     WorkspaceValue(if(manual.focus!=null)"MF" else if(boundCamera!=null)"AF" else "—")
-   }
-   Row(Modifier.fillMaxWidth().height(40.dp).border(1.dp,Color(0xFF26323E),RoundedCornerShape(6.dp)).padding(3.dp),horizontalArrangement=Arrangement.spacedBy(4.dp)){Box(Modifier.weight(1f)){CameraTile("EV "+(expState?.exposureCompensationStep?.toFloat()?.times(exposure)
-     ?.let{String.format(Locale.ROOT,"%+.1f",it)} ?: "—"),evOpen,expState?.isExposureCompensationSupported==true){evOpen=!evOpen}};CinemaTool("sun",Modifier.weight(1f).fillMaxHeight(),torch,boundCamera?.cameraInfo?.hasFlashUnit()==true){val next=!torch;boundCamera?.cameraControl?.enableTorch(next)?.addListener({torch=boundCamera?.cameraInfo?.torchState?.value==androidx.camera.core.TorchState.ON},executor)};CinemaTool("grid",Modifier.weight(1f).fillMaxHeight(),grid){grid=!grid};CinemaTool("more",Modifier.weight(1f).fillMaxHeight()){toolsOpen=true}}
-   if(evOpen)
-   if(expState?.isExposureCompensationSupported==true){
+   if(evOpen&&expState?.isExposureCompensationSupported==true){
     val range=expState.exposureCompensationRange
     if(range.lower<range.upper)CinemaSlider(exposure.toFloat(),range.lower.toFloat(),range.upper.toFloat()){ value ->
       val camera=boundCamera
@@ -526,9 +585,62 @@ internal fun CameraScreen(
       }
     }
    }
-   if(toolsOpen) AlertDialog(onDismissRequest={toolsOpen=false},title={Text(uiText(R.string.ui_826af7917a84))},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)){
+   WorkspaceDivider()
+   Row(Modifier.fillMaxWidth().height(36.dp),horizontalArrangement=Arrangement.spacedBy(3.dp)){
+    QuickButton("ev",uiText(R.string.ui_c8291c734e7c),Modifier.weight(1.35f),
+      text=expState?.exposureCompensationStep?.toFloat()?.times(exposure)?.let{String.format(Locale.ROOT,"%+.1f",it)} ?: "—",
+      active=evOpen,enabled=expState?.isExposureCompensationSupported==true){evOpen=!evOpen}
+    QuickButton("sun",uiText(R.string.hud_torch),Modifier.weight(1f),active=torch,enabled=boundCamera?.cameraInfo?.hasFlashUnit()==true){
+      val next=!torch
+      boundCamera?.cameraControl?.enableTorch(next)?.addListener({torch=boundCamera?.cameraInfo?.torchState?.value==androidx.camera.core.TorchState.ON},executor)
+    }
+    QuickButton("frame",uiText(R.string.hud_guides),Modifier.weight(1f),active=guidesOpen){guidesOpen=true}
+    QuickButton("more",uiText(R.string.ui_826af7917a84),Modifier.weight(1f),active=toolsOpen){toolsOpen=true}
+   }
+  }
+  Row(Modifier.fillMaxWidth().height(if(compact)88.dp else 110.dp).padding(horizontal=8.dp),
+    verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
+   RoundCameraButton("camera",uiText(R.string.hud_still),boundCamera!=null){saveStill()}
+   RecordButton(recording!=null,recording!=null||counting>0||(!busy&&capture!=null),
+     if(recording!=null) uiText(R.string.ui_93d003133c0f) else uiText(R.string.ui_10b7c794e64d),
+     if(compact)68.dp else 74.dp){onRecordClick()}
+   RoundCameraButton("film",uiText(R.string.ui_e875e94a5115),!busy){onEditor(null)}
+  }
+ }
+ }
+ }
+ if(guidesOpen) CameraSheet(uiText(R.string.hud_guides),uiText(R.string.ui_a7a4033657e8),{guidesOpen=false}){
+  SheetSection(uiText(R.string.ui_53290f88fc89)){
+   Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){
+    listOf(CanvasFormat.WIDE,CanvasFormat.CINEMA).forEach {format->
+     WorkspaceAction(format.label,Modifier.weight(1f),active=canvasFormat==format,enabled=!busy){
+      canvasFormat=format
+      projectSettings.edit().putString("export_canvas",format.name).apply()
+     }
+    }
+   }
+  }
+  SheetSection(uiText(R.string.hud_overlays)){
+   WorkspaceAction(uiText(R.string.hud_grid),Modifier.fillMaxWidth(),icon="grid",active=grid){grid=!grid}
+   WorkspaceAction(uiText(R.string.ui_a370eb4c5d3d),Modifier.fillMaxWidth(),icon="sun",active=zebra){zebra=!zebra}
+   WorkspaceAction(uiText(R.string.ui_f2ec5cf63b82),Modifier.fillMaxWidth(),icon="frame",active=safeZones){safeZones=!safeZones}
+  }
+  SheetSection(uiText(R.string.ui_9643e94e507a)){
+   Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){
+    listOf(0f to uiText(R.string.ui_8b3362ae1711),.4f to uiText(R.string.ui_6776211f73e2),-.4f to uiText(R.string.ui_a7df0bbd9c58)).forEach {(value,label)->
+     WorkspaceAction(label,Modifier.weight(1f),active=profile==value){profile=value}
+    }
+   }
+   WorkspaceText(uiText(R.string.ui_9732e14cf34b))
+  }
+ }
+ if(manualOpen) CameraSheet(uiText(R.string.ui_a2456c962505),uiText(R.string.ui_a7a4033657e8),{manualOpen=false}){
+  ManualCameraControls(limits,manual,{manual=it},projectSettings)
+ }
+ if(toolsOpen) CameraSheet(uiText(R.string.ui_826af7917a84),uiText(R.string.ui_a7a4033657e8),{toolsOpen=false}){
+  SheetSection(uiText(R.string.hud_destination)){
    Box{
-    CameraTile(tracks.firstOrNull{it.first==track}?.second?:uiText(R.string.ui_0a20ddc9928f),false,!busy){trackMenu=true}
+    WorkspaceAction(tracks.firstOrNull{it.first==track}?.second?:uiText(R.string.ui_0a20ddc9928f),Modifier.fillMaxWidth(),icon="tracks",enabled=!busy){trackMenu=true}
     DropdownMenu(trackMenu,{trackMenu=false}){tracks.forEach{(id,name)->DropdownMenuItem(text={Text(name)},onClick={track=id;trackMenu=false})};DropdownMenuItem(text={Text(uiText(R.string.ui_0a20ddc9928f))},onClick={track=null;trackMenu=false})}
    }
    if (track != null && cursorUs != null) {
@@ -556,9 +668,27 @@ internal fun CameraScreen(
      }
     }
    }
-   WorkspaceText(uiText(R.string.ui_ac9b1450af7a))
-   cameras.forEach {(id,label)->WorkspaceAction(label,Modifier.fillMaxWidth(),active=limits?.id==id,enabled=!busy){cameraId=id;manual=ManualCameraSettings()}}
-   WorkspaceAction(uiText(R.string.ui_18b5d6956dae),active=projectSettings.getBoolean("capture_portrait",false),enabled=!busy) {
+   WorkspaceText(uiText(R.string.ui_8643d91d3e51))
+   WorkspaceAction(uiText(R.string.ui_353cf589e95b),Modifier.fillMaxWidth(),active=audioTrack==null){audioTrack=null}
+   store.tracks(project.id).filter {it.kind=="audio"&&!it.locked}.forEach {channel->
+     WorkspaceAction(channel.name,Modifier.fillMaxWidth(),icon="audio",active=audioTrack==channel.id){audioTrack=channel.id}
+   }
+  }
+  SheetSection(uiText(R.string.hud_audio)){
+   if(!audio)WorkspaceAction(uiText(R.string.ui_f03841529528),Modifier.fillMaxWidth(),icon="mic"){permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}
+   WorkspaceAction(if(silent)uiText(R.string.ui_b50aa55c0b78) else uiText(R.string.ui_6a40ca96136a),Modifier.fillMaxWidth(),icon="mic",active=!silent,enabled=!busy){silent=!silent}
+  }
+  SheetSection(uiText(R.string.ui_252c8d47775f)){
+   WorkspaceAction(uiText(R.string.ui_94a31bf35613),Modifier.fillMaxWidth(),active=selectedScene.isBlank()){selectedScene=""}
+   sceneList.forEach {scene->WorkspaceAction(scene.name,Modifier.fillMaxWidth(),active=selectedScene==scene.id){
+     selectedScene=scene.id;takeNumber=(store.takes(project.id).count {store.takeInfo(it.id).scene==scene.id}+1).toString()
+   }}
+   WorkspaceAction(uiText(R.string.ui_3f6860d7baba),Modifier.fillMaxWidth(),enabled=!busy){sceneOpen=true}
+   WorkspaceField(takeNumber,uiText(R.string.ui_8c5ef435822b),{takeNumber=it.filter(Char::isDigit)},Modifier.fillMaxWidth())
+  }
+  SheetSection(uiText(R.string.ui_ac9b1450af7a)){
+   cameras.forEach {(id,label)->WorkspaceAction(label,Modifier.fillMaxWidth(),icon="camera",active=limits?.id==id,enabled=!busy){cameraId=id;manual=ManualCameraSettings()}}
+   WorkspaceAction(uiText(R.string.ui_18b5d6956dae),Modifier.fillMaxWidth(),active=projectSettings.getBoolean("capture_portrait",false),enabled=!busy) {
      val next=!projectSettings.getBoolean("capture_portrait",false)
      canvasFormat=if(next)CanvasFormat.PORTRAIT else CanvasFormat.WIDE
      projectSettings.edit().putBoolean("capture_portrait",next).putString("export_canvas",canvasFormat.name).apply()
@@ -570,72 +700,23 @@ internal fun CameraScreen(
      WorkspaceText(uiText(R.string.ui_fdc641ae98da ,it.lower,it.upper))
    }
    if(replacement.isNotEmpty()) WorkspaceText(replacement)
-   WorkspaceAction(uiText(R.string.ui_f2ec5cf63b82),active=safeZones){safeZones=!safeZones}
-   WorkspaceText(uiText(R.string.ui_252c8d47775f))
-   WorkspaceAction(uiText(R.string.ui_94a31bf35613),active=selectedScene.isBlank()){selectedScene=""}
-   sceneList.forEach {scene->WorkspaceAction(scene.name,active=selectedScene==scene.id){
-     selectedScene=scene.id;takeNumber=(store.takes(project.id).count {store.takeInfo(it.id).scene==scene.id}+1).toString()
+   WorkspaceText(uiText(R.string.ui_9732e14cf34b))
+  }
+  SheetSection(uiText(R.string.hud_countdown)){
+   Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){listOf(0,3,5,10).forEach {seconds->
+     WorkspaceAction(uiText(R.string.ui_52f7bfa49bd5 ,seconds),Modifier.weight(1f),active=countdown==seconds,enabled=!busy){countdown=seconds}
    }}
-   WorkspaceAction(uiText(R.string.ui_3f6860d7baba),enabled=!busy){sceneOpen=true}
-   WorkspaceField(takeNumber,uiText(R.string.ui_8c5ef435822b),{takeNumber=it.filter(Char::isDigit)},Modifier.fillMaxWidth())
-   WorkspaceText(uiText(R.string.ui_8643d91d3e51))
-   WorkspaceAction(uiText(R.string.ui_353cf589e95b),active=audioTrack==null){audioTrack=null}
-   store.tracks(project.id).filter {it.kind=="audio"&&!it.locked}.forEach {channel->
-     WorkspaceAction(channel.name,active=audioTrack==channel.id){audioTrack=channel.id}
-   }
-   WorkspaceText(uiText(R.string.ui_e399c7e612ad))
+  }
+  SheetSection(uiText(R.string.ui_e399c7e612ad)){
    WorkspaceField(prompter,uiText(R.string.ui_3091aca226ef),{prompter=it;projectSettings.edit().putString("prompter_text",it).apply()},Modifier.fillMaxWidth(),singleLine=false)
-   WorkspaceAction(uiText(R.string.ui_ff520a973c03),active=prompterOn,enabled=prompter.isNotBlank()){prompterOn=!prompterOn}
+   WorkspaceAction(uiText(R.string.ui_ff520a973c03),Modifier.fillMaxWidth(),active=prompterOn,enabled=prompter.isNotBlank()){prompterOn=!prompterOn}
    WorkspaceSlider(uiText(R.string.ui_64dbfe55dc69),uiText(R.string.ui_3bab5f90e3cb ,prompterSpeed.roundToInt()),prompterSpeed,5f..60f,{
      prompterSpeed=it;projectSettings.edit().putFloat("prompter_speed",it).apply()
    })
-   WorkspaceText(uiText(R.string.ui_9643e94e507a))
-   listOf(0f to uiText(R.string.ui_8b3362ae1711),.4f to uiText(R.string.ui_6776211f73e2),-.4f to uiText(R.string.ui_a7df0bbd9c58)).forEach {(value,label)->
-     WorkspaceAction(label,active=profile==value){profile=value}
-   }
-   WorkspaceText(uiText(R.string.ui_9732e14cf34b))
-   Row(horizontalArrangement=Arrangement.spacedBy(3.dp)){listOf(0,3,5,10).forEach {seconds->
-     WorkspaceAction(uiText(R.string.ui_52f7bfa49bd5 ,seconds),Modifier.weight(1f),active=countdown==seconds,enabled=!busy){countdown=seconds}
-   }}
-   if(!audio)TextButton(onClick={permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}){Text(uiText(R.string.ui_f03841529528),fontSize=10.sp)}
-   CameraTile(if(silent)uiText(R.string.ui_b50aa55c0b78) else uiText(R.string.ui_6a40ca96136a),silent,!busy){silent=!silent}
-   }},confirmButton={TextButton(onClick={toolsOpen=false}){Text(uiText(R.string.ui_ef05d57959cf))}})
-  }
-  if(recording==null && status!=uiText(R.string.ui_ef05d57959cf) && status!=uiText(R.string.ui_7ca3c076ad91)) {
-   Text(status,Modifier.fillMaxWidth(),fontSize=10.sp,color=CinemaPalette.Text)
-   if(capture==null) TextButton(onClick={status=uiText(R.string.ui_7ca3c076ad91);bindingAttempt++}) { Text(uiText(R.string.ui_557ca639e930)) }
-  }
-  Row(Modifier.fillMaxWidth().padding(bottom=captureBottomPadding),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
-   CinemaTool("camera",Modifier.size(44.dp),false,false,round=true,label=uiText(R.string.ui_8c5dbd6dd768)){}
-   val enabled=recording!=null||counting>0||(!busy&&capture!=null)
-   Box(Modifier.size(68.dp).clip(CircleShape)
-    .semantics { contentDescription=if(recording!=null) uiText(R.string.ui_93d003133c0f) else uiText(R.string.ui_10b7c794e64d) }
-    .clickable(enabled=enabled){
- if(counting>0) countdownJob?.cancel()
- else if(recording!=null) stopRecording(uiText(R.string.ui_7cad2f0cadc8))
- else {
-    if(audio||silent) beginWithCountdown()
-    else {
-     awaitingMicrophone=true
-     permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))
-    }
- }
-
-   }.border(3.dp,Color.White,CircleShape).padding(6.dp).clip(CircleShape)
-    .background(if(enabled)Color(0xFFDF2029) else Color(0xFF733438)),
-    contentAlignment=Alignment.Center){if(recording!=null)Box(Modifier.size(19.dp).background(Color.White,RoundedCornerShape(3.dp))) else Box(Modifier.size(8.dp).background(Color(0xFFFF7777),CircleShape))}
-   CinemaTool("film",Modifier.size(44.dp),false,!busy,round=true,label=uiText(R.string.ui_e875e94a5115)){onEditor(null)}
   }
  }
  }
 }
-}
-@Composable private fun CameraTile(label:String,active:Boolean,enabled:Boolean,height:androidx.compose.ui.unit.Dp=28.dp,onClick:()->Unit){
- Box(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(5.dp)).background(if(active)Color(0xFF163747) else Color(0xFF141C25)).border(1.dp,if(active)Color(0xFF38BCEB) else Color(0xFF26323E),RoundedCornerShape(5.dp)).clickable(enabled=enabled,onClick=onClick).padding(2.dp),contentAlignment=Alignment.Center){
- Column(horizontalAlignment=Alignment.CenterHorizontally){Text(label.substringBefore("\n"),fontSize=if(label.contains("\n"))15.sp else 12.sp,fontWeight=FontWeight.Bold,color=if(!enabled&&!active)Color.Gray else Color.White,maxLines=1);if(label.contains("\n"))Text(label.substringAfter("\n"),fontSize=8.sp,color=Color.LightGray,maxLines=1)}
- }
-}
-
 @Composable
 internal fun CinemaSlider(
     value: Float,
@@ -688,7 +769,5 @@ internal fun CinemaSlider(
         drawCircle(CinemaPalette.Text, inset, Offset(x, center.y))
     }
 }
-
-@Composable private fun CinemaPill(icon:String,label:String){Row(Modifier.background(Color.Black.copy(alpha=.58f),RoundedCornerShape(20.dp)).padding(horizontal=8.dp,vertical=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){if(icon.isNotEmpty())CinemaIcon(icon,Modifier.size(13.dp));Text(label,fontSize=11.sp,color=Color.White)}}
 
 private fun formatCinemaTime(s:Long)=String.format(Locale.US,"%02d:%02d:%02d",s/3600,s/60%60,s%60)

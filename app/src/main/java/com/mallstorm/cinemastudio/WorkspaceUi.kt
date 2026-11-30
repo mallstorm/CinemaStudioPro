@@ -10,6 +10,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,19 +28,38 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 internal object CinemaPalette {
-    val Background = Color(0xFF0B1017)
-    val Panel = Color(0xFF0B1118)
-    val Control = Color(0xFF131C24)
-    val Border = Color(0xFF263440)
-    val Active = Color(0xFF133541)
-    val Accent = Color(0xFF49C7F0)
-    val Text = Color(0xFFF3F6FA)
+    val Background = Color(0xFF090E15)
+    val Panel = Color(0xFF0E151E)
+    val Control = Color(0xFF151E28)
+    val Border = Color(0xFF232F3C)
+    val Active = Color(0xFF12384A)
+    val Accent = Color(0xFF3EC5F5)
+    val Text = Color(0xFFF4F7FA)
     val Muted = Color(0xFFA3AFBC)
-    val Disabled = Color(0xFF778390)
-    val Track = Color(0xFF303943)
-    val Danger = Color(0xFFFF6976)
+    val Disabled = Color(0xFF65717E)
+    val Track = Color(0xFF313B47)
+    val Danger = Color(0xFFFF5A66)
+    val Record = Color(0xFFE5141B)
     val Success = Color(0xFF90DD90)
-    val Shape = RoundedCornerShape(6.dp)
+    val Focus = Color(0xFFFFCB3D)
+    val Shape = RoundedCornerShape(8.dp)
+    val PanelShape = RoundedCornerShape(10.dp)
+    val ActiveFill = Brush.verticalGradient(listOf(Color(0xFF1B516B), Color(0xFF0F2C3D)))
+    val IdleFill = Brush.verticalGradient(listOf(Color(0xFF18222D), Color(0xFF111923)))
+}
+
+/**
+ * The interface is laid out on the reference artboard (935 x 420 units, Redmi 20:9),
+ * so every screen keeps the same proportions regardless of the physical density.
+ */
+@Composable
+internal fun DesignCanvas(content: @Composable () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val w = constraints.maxWidth.toFloat()
+        val h = constraints.maxHeight.toFloat()
+        val scale = if (w >= h) minOf(w / 935f, h / 400f) else minOf(w / 420f, h / 800f)
+        CompositionLocalProvider(LocalDensity provides Density(scale.coerceAtLeast(1f), 1f), content = content)
+    }
 }
 
 @Composable
@@ -47,9 +69,9 @@ internal fun WorkspacePanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier.clip(CinemaPalette.Shape)
+        modifier.clip(CinemaPalette.PanelShape)
             .background(CinemaPalette.Panel)
-            .border(1.dp, CinemaPalette.Border, CinemaPalette.Shape)
+            .border(1.dp, CinemaPalette.Border, CinemaPalette.PanelShape)
             .padding(inset),
         verticalArrangement = Arrangement.spacedBy(7.dp),
         content = content,
@@ -62,6 +84,7 @@ internal fun WorkspaceHeading(title: String, detail: String? = null) {
         Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        Box(Modifier.size(3.dp, 14.dp).clip(RoundedCornerShape(2.dp)).background(CinemaPalette.Accent))
         Text(title, Modifier.weight(1f), color = CinemaPalette.Text, fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (detail != null) Text(detail, color = CinemaPalette.Muted, fontSize = 10.sp, maxLines = 1)
@@ -96,7 +119,7 @@ internal fun WorkspaceAction(
     }
     Row(
         modifier.height(34.dp).clip(CinemaPalette.Shape)
-            .background(if (active && enabled) CinemaPalette.Active else CinemaPalette.Control)
+            .background(if (active && enabled) CinemaPalette.ActiveFill else CinemaPalette.IdleFill)
             .border(1.dp, if (active && enabled) CinemaPalette.Accent else CinemaPalette.Border, CinemaPalette.Shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 7.dp),

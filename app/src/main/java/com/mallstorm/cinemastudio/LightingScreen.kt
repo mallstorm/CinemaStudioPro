@@ -90,13 +90,15 @@ internal fun LightingScreen(project: Project) {
                     note = it
                     prefs.edit().putString("note$index", it).apply()
                 }, Modifier.fillMaxWidth(), singleLine = false)
+                var artnetOpen by rememberSaveable { mutableStateOf(false) }
+                WorkspaceAction("Art-Net / DMX", Modifier.fillMaxWidth(), icon = "sliders", active = artnetOpen) { artnetOpen = !artnetOpen }
+                if (artnetOpen) {
                 var host by remember {mutableStateOf(prefs.getString("host$index","").orEmpty())}
                 var universe by remember {mutableStateOf(prefs.getInt("universe$index",0).toString())}
                 var dimmer by remember {mutableStateOf(prefs.getInt("dimmer$index",1+index*2).toString())}
                 var cct by remember {mutableStateOf(prefs.getInt("cct$index",2+index*2).toString())}
                 var result by remember {mutableStateOf("")}
                 var sending by remember {mutableStateOf(false)}
-                WorkspaceHeading("Art-Net / DMX")
                 WorkspaceText(uiText(R.string.ui_2c9d4f7cfb8d))
                 WorkspaceField(host,uiText(R.string.ui_7a10651a13b6),{host=it},Modifier.fillMaxWidth())
                 WorkspaceField(universe,"Universe",{universe=it},Modifier.fillMaxWidth())
@@ -127,6 +129,7 @@ internal fun LightingScreen(project: Project) {
                     }
                 }
                 if(result.isNotEmpty())WorkspaceText(result)
+                }
             }
         }
     }

@@ -13,10 +13,6 @@ import androidx.camera.camera2.interop.CaptureRequestOptions
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraInfo
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -87,7 +83,7 @@ internal fun applyCameraSettings(camera:Camera,limits:CameraLimits,value:ManualC
 }
 
 @Composable
-internal fun ManualCameraDialog(limits:CameraLimits?,value:ManualCameraSettings,change:(ManualCameraSettings)->Unit,dismiss:()->Unit,settings:android.content.SharedPreferences?=null) {
+internal fun ManualCameraControls(limits:CameraLimits?,value:ManualCameraSettings,change:(ManualCameraSettings)->Unit,settings:android.content.SharedPreferences?=null) {
     val scope=rememberCoroutineScope()
     var focusJob by remember {mutableStateOf<kotlinx.coroutines.Job?>(null)}
     val prefix="focus_${limits?.id}_"
@@ -101,8 +97,7 @@ internal fun ManualCameraDialog(limits:CameraLimits?,value:ManualCameraSettings,
             repeat(60){step->change(latest.copy(focus=(from+(target-from)*(step+1)/60).coerceIn(0f,limits?.focus ?: 0f)));kotlinx.coroutines.delay(16)}
         }
     }
-    AlertDialog(onDismissRequest=dismiss,title={Text(uiText(R.string.ui_a2456c962505))},text={
-        Column(Modifier.heightIn(max=300.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+        Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
             WorkspaceText(limits?.label ?: uiText(R.string.ui_26e1f7ab7cb3))
             WorkspaceAction(uiText(R.string.ui_70abd2117e38),active=value.manual,enabled=limits?.manual==true){change(value.copy(manual=!value.manual))}
             if(value.manual && limits?.iso!=null && limits.exposure!=null) {
@@ -137,5 +132,4 @@ internal fun ManualCameraDialog(limits:CameraLimits?,value:ManualCameraSettings,
             WorkspaceAction("WB Lock",active=value.awbLock,enabled=limits?.awbLock==true && value.kelvin==null){change(value.copy(awbLock=!value.awbLock))}
             WorkspaceAction(uiText(R.string.ui_63866d8a0112),active=value.stabilization,enabled=limits?.stabilization==true){change(value.copy(stabilization=!value.stabilization))}
         }
-    },confirmButton={WorkspaceAction(uiText(R.string.ui_ef05d57959cf),onClick=dismiss)})
 }
