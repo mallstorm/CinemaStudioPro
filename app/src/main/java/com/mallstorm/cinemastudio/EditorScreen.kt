@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -48,6 +50,7 @@ internal fun EditorScreen(
     onCamera: (Long, String?) -> Unit,
     onMedia: () -> Unit,
     switcher: @Composable () -> Unit,
+    onFilter: (String) -> Unit,
 ) {
     var clips by remember { mutableStateOf(store.timeline(project.id)) }
     var tracks by remember { mutableStateOf(store.tracks(project.id)) }
@@ -96,6 +99,8 @@ internal fun EditorScreen(
     var importing by remember { mutableStateOf(false) }
     var importTrackId by rememberSaveable { mutableStateOf<String?>(null) }
     var importDialog by rememberSaveable { mutableStateOf(false) }
+    var importKinds by rememberSaveable { mutableStateOf("video") }
+    var moreOpen by remember { mutableStateOf(false) }
     var inspector by rememberSaveable { mutableStateOf(false) }
     var trackDialog by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -141,7 +146,7 @@ internal fun EditorScreen(
                 Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
-                val destinations = tracks.filter { !it.locked }
+                val destinations = tracks.filter { !it.locked && it.kind in importKinds.split(",") }
                 if (destinations.isEmpty()) WorkspaceText(uiText(R.string.ui_1c06c33b61e3))
                 destinations.forEach { track ->
                     WorkspaceAction(track.name, Modifier.fillMaxWidth(), icon = if (track.kind == "audio") "audio" else "film") {
@@ -161,7 +166,7 @@ internal fun EditorScreen(
 
     val clip = clips.firstOrNull { it.id == selected }
     val track = tracks.firstOrNull { it.id == clip?.track }
-    val history = remember(clips, tracks,parameterVersion) { store.historyState(project.id) }
+    val historyState = remember(clips, tracks,parameterVersion) { store.historyState(project.id) }
     val end = (clips.maxOfOrNull { it.start + it.duration } ?: 0L).coerceAtLeast(1_000_000L)
     fun moveCursor(time: Long) {
         cursor = time.coerceIn(0L, end)
@@ -171,82 +176,105 @@ internal fun EditorScreen(
         }
     }
 
+    fun reload(message: String) { clips = store.timeline(project.id); status = message }
+    fun history(redo: Boolean) {
+        runCatching { if (redo) store.redoEdit(project.id) else store.undoEdit(project.id) }.onSuccess { id ->
+            selected = id
+            reload(uiText(if (redo) R.string.ui_19da41ff2299 else R.string.ui_44826993f618))
+            clips.firstOrNull { it.id == id }?.let { moveCursor(it.start) }
+        }.onFailure { status = it.message ?: uiText(if (redo) R.string.ui_d04c767e8775 else R.string.ui_203a8338436b) }
+    }
+    fun split() {
+        val current = clip ?: return
+        runCatching { store.split(current.id, cursor) }
+            .onSuccess { reload(uiText(R.string.ui_0355b5ac11f2)) }
+            .onFailure { status = it.message ?: uiText(R.string.ui_198c77f3b4b6) }
+    }
+    fun join() {
+        val current = clip ?: return
+        runCatching { store.joinClips(current.id) }
+            .onSuccess { selected = it; reload(uiText(R.string.ui_f63643294a04)) }
+            .onFailure { status = it.message ?: uiText(R.string.ui_a07d03d528ce) }
+    }
+    fun unlink() {
+        val current = clip ?: return
+        runCatching { store.unlinkClip(current.id) }
+            .onSuccess { reload(uiText(R.string.ui_5ab1c51c0736)) }
+            .onFailure { status = it.message ?: uiText(R.string.ui_db2927bd7140) }
+    }
+    fun delete() {
+        val current = clip ?: return
+        runCatching { store.deleteClip(current.id) }
+            .onSuccess { selected = null; inspector = false; reload(uiText(R.string.ui_e0cc6f419786)) }
+            .onFailure { status = it.message ?: uiText(R.string.ui_da19c8c8cc2d) }
+    }
+    fun closeGap() {
+        runCatching { store.closeGap(project.id, cursor) }.onSuccess {
+            cursor = it; clips = store.timeline(project.id); projectSeek = MonitorSeek(cursor)
+        }.onFailure { status = it.message ?: uiText(R.string.ui_87262e1a0944) }
+    }
+    fun importInto(kinds: String) { importKinds = kinds; importDialog = true }
+
+    val editable = clip != null && track?.locked == false
+    val titleClip = clip?.takeIf { track?.kind == "graphic" &&
+        org.json.JSONObject(store.takeInfo(it.source).metadata).optString("type") == "title" }
+    val moreItems = buildList {
+        add(WheelMenuItem(uiText(R.string.ui_c8bb583b5ce7)) { markerDialog = true })
+        add(WheelMenuItem(uiText(R.string.hud_gap)) { closeGap() })
+        add(WheelMenuItem(uiText(R.string.ui_7412f69c2d72)) { trackDialog = true })
+        add(WheelMenuItem(uiText(R.string.ui_2f2bfeb36e93), action = onMedia))
+        add(WheelMenuItem(uiText(R.string.ui_a012df658774), editable) { join() })
+        if (titleClip != null) add(WheelMenuItem(uiText(R.string.ui_8248a2b89300)) { editTitle = titleClip; titleDialog = true })
+        if (clip?.linkGroup != null) add(WheelMenuItem(uiText(R.string.hud_unlink), editable) { unlink() })
+    }
+    val wheel: @Composable (Modifier) -> Unit = { area ->
+        val shoot = { onCamera(cursor, track?.id?.takeIf { track.kind == "video" && !track.locked }) }
+        if (clip == null) ActionWheel(
+            top = WheelAction("gallery", uiText(R.string.wheel_media), enabled = !importing) { importInto("video") },
+            left = WheelAction("tracks", uiText(R.string.wheel_layer), enabled = !importing, menu = listOf(
+                WheelMenuItem(uiText(R.string.ui_7a72a766f2d7)) { editTitle = null; titleDialog = true },
+                WheelMenuItem(uiText(R.string.wheel_picture)) { importInto("graphic") },
+                WheelMenuItem(uiText(R.string.wheel_video_layer)) { importInto("video") },
+            )),
+            right = WheelAction("audio", uiText(R.string.wheel_audio), enabled = !importing) { importInto("audio") },
+            bottom = WheelAction("mic", uiText(R.string.ui_2a5a360bba66)) { voiceDialog = true },
+            centerLabel = uiText(R.string.ui_d4b51f7a04de), onCenter = shoot, modifier = area,
+        ) else ActionWheel(
+            top = WheelAction("sun", uiText(R.string.wheel_filter), enabled = track?.kind != "audio") { onFilter(clip.id) },
+            left = WheelAction("split", uiText(R.string.ui_b34f0e64a208),
+                enabled = editable && cursor > clip.start && cursor < clip.start + clip.duration) { split() },
+            right = WheelAction("trash", if (fromCapture && clip.id == sourceId) uiText(R.string.hud_remove)
+                else uiText(R.string.ui_be99b1361201), enabled = editable, danger = true) { delete() },
+            bottom = WheelAction("sliders", uiText(R.string.ui_320af97271a0)) { inspector = !inspector },
+            centerLabel = uiText(R.string.ui_d4b51f7a04de), onCenter = shoot, modifier = area,
+            onClose = { selected = null; inspector = false; previewProject = true; projectSeek = MonitorSeek(cursor) },
+        )
+    }
+
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-        EditorToolGrid(Modifier.width(104.dp).fillMaxHeight()) {
-            EditorTool("camera", uiText(R.string.ui_d4b51f7a04de), active = true) {
-                onCamera(cursor, track?.id?.takeIf { track.kind == "video" && !track.locked })
-            }
-            EditorTool("download", if (importing) uiText(R.string.ui_f684c1377b96) else uiText(R.string.ui_6e5142c48f0b), enabled = !importing) { importDialog = true }
-            EditorTool("mic",uiText(R.string.ui_2a5a360bba66)){voiceDialog=true}
-            EditorTool("flag",uiText(R.string.ui_c8bb583b5ce7)){markerDialog=true}
-            EditorTool("text",uiText(R.string.ui_7a72a766f2d7)){editTitle=null;titleDialog=true}
-            val titleClip=clips.firstOrNull {it.id==selected && tracks.any {track->track.id==it.track&&track.kind=="graphic"}}
-            if(titleClip!=null && org.json.JSONObject(store.takeInfo(titleClip.source).metadata).optString("type")=="title")
-                EditorTool("settings",uiText(R.string.ui_8248a2b89300)) {editTitle=titleClip;titleDialog=true}
-            EditorTool("magnet",uiText(R.string.ui_6c86f9284ec8),active=snapping){
-                snapping=!snapping;workspace.edit().putBoolean("snap",snapping).apply()
-            }
-            EditorTool("gap",uiText(R.string.hud_gap)){
-                runCatching {store.closeGap(project.id,cursor)}.onSuccess {
-                    cursor=it;clips=store.timeline(project.id);projectSeek=MonitorSeek(cursor)
-                }.onFailure {status=it.message ?: uiText(R.string.ui_87262e1a0944)}
-            }
-            EditorTool("gallery", uiText(R.string.ui_2f2bfeb36e93), action = onMedia)
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                EditorTool("undo", uiText(R.string.ui_7c47f7292ba4), Modifier.weight(1f), description = uiText(R.string.ui_818038df769e), enabled = history.canUndo) {
-                    runCatching { store.undoEdit(project.id) }.onSuccess { id ->
-                        selected = id
-                        clips = store.timeline(project.id)
-                        clips.firstOrNull { it.id == id }?.let { moveCursor(it.start) }
-                        status = uiText(R.string.ui_44826993f618)
-                    }.onFailure { status = it.message ?: uiText(R.string.ui_203a8338436b) }
-                }
-                EditorTool("redo", uiText(R.string.hud_redo), Modifier.weight(1f), description = uiText(R.string.ui_93db04e2d928), enabled = history.canRedo) {
-                    runCatching { store.redoEdit(project.id) }.onSuccess { id ->
-                        selected = id
-                        clips = store.timeline(project.id)
-                        clips.firstOrNull { it.id == id }?.let { moveCursor(it.start) }
-                        status = uiText(R.string.ui_19da41ff2299)
-                    }.onFailure { status = it.message ?: uiText(R.string.ui_d04c767e8775) }
-                }
-            }
-            EditorTool("split", uiText(R.string.ui_b34f0e64a208),
-                enabled = clip != null && track?.locked == false && cursor > clip.start && cursor < clip.start + clip.duration) {
-                val current = clip ?: return@EditorTool
-                runCatching { store.split(current.id, cursor) }
-                    .onSuccess { clips = store.timeline(project.id); status = uiText(R.string.ui_0355b5ac11f2) }
-                    .onFailure { status = it.message ?: uiText(R.string.ui_198c77f3b4b6) }
-            }
-            EditorTool("join", uiText(R.string.ui_a012df658774), enabled = clip != null && track?.locked == false) {
-                if (clip != null) runCatching { store.joinClips(clip.id) }.onSuccess { id ->
-                    selected = id
-                    clips = store.timeline(project.id)
-                    status = uiText(R.string.ui_f63643294a04)
-                }.onFailure { status = it.message ?: uiText(R.string.ui_a07d03d528ce) }
-            }
-            EditorTool("sliders", uiText(R.string.ui_320af97271a0), enabled = clip != null,
-                active = inspector && clip != null) { inspector = !inspector }
-            EditorTool("tracks", uiText(R.string.ui_7412f69c2d72)) { trackDialog = true }
-            if (clip?.linkGroup != null) EditorTool(
-                "unlink", uiText(R.string.hud_unlink), enabled = track?.locked == false,
-            ) {
-                runCatching { store.unlinkClip(clip.id) }.onSuccess {
-                    clips = store.timeline(project.id)
-                    status = uiText(R.string.ui_5ab1c51c0736)
-                }.onFailure { status = it.message ?: uiText(R.string.ui_db2927bd7140) }
-            }
-            EditorTool("trash", if (fromCapture && clip?.id == sourceId) uiText(R.string.hud_remove) else uiText(R.string.ui_be99b1361201),
-                danger = true,
-                enabled = clip != null && track?.locked == false) {
-                if (clip != null) runCatching { store.deleteClip(clip.id) }.onSuccess {
-                    clips = store.timeline(project.id)
-                    selected = null
-                    status = uiText(R.string.ui_e0cc6f419786)
-                }.onFailure { status = it.message ?: uiText(R.string.ui_da19c8c8cc2d) }
-            }
-        }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
+            Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val state = historyState
+            Column(Modifier.width(50.dp).fillMaxHeight().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                EditorTool("undo", uiText(R.string.ui_7c47f7292ba4), description = uiText(R.string.ui_818038df769e),
+                    enabled = state.canUndo) { history(false) }
+                EditorTool("redo", uiText(R.string.hud_redo), description = uiText(R.string.ui_93db04e2d928),
+                    enabled = state.canRedo) { history(true) }
+                EditorTool("magnet", uiText(R.string.ui_6c86f9284ec8), active = snapping) {
+                    snapping = !snapping; workspace.edit().putBoolean("snap", snapping).apply()
+                }
+                Box {
+                    EditorTool("more", uiText(R.string.wheel_more), active = moreOpen) { moreOpen = true }
+                    DropdownMenu(moreOpen, { moreOpen = false }) {
+                        moreItems.forEach { item ->
+                            DropdownMenuItem(text = { Text(item.label) }, enabled = item.enabled,
+                                onClick = { moreOpen = false; item.action() })
+                        }
+                    }
+                }
+            }
+            WorkspacePanel(Modifier.weight(1f).fillMaxHeight(), PaddingValues(6.dp)) {
                 val controls: @Composable ColumnScope.() -> Unit = {
                     switcher()
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -279,6 +307,8 @@ internal fun EditorScreen(
                         onPosition = { position -> if (clip != null) cursor = clip.start + position.coerceIn(0L, clip.duration) },
                     )
                 }
+            }
+            if (!inspector || clip == null) wheel(Modifier.align(Alignment.CenterVertically))
             }
             WorkspacePanel(Modifier.height(184.dp).fillMaxWidth(), PaddingValues(6.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -320,7 +350,7 @@ internal fun EditorScreen(
         }
         if (inspector && clip != null && track != null) {
             key(clip) {
-                ClipInspector(store,project,clip, track, tracks, Modifier.weight(.48f).fillMaxHeight()) { target, start, offset, duration, duplicate, fadeIn, fadeOut ->
+                ClipInspector(store,project,clip, track, tracks, Modifier.weight(.48f).fillMaxHeight(), { inspector = false }) { target, start, offset, duration, duplicate, fadeIn, fadeOut ->
                     val aligned=if(snapping) store.snapPlacement(project.id,start,duration,cursor,clip.id,40_000) else start
                     val id = store.editClip(clip.id, target, aligned, offset, duration, duplicate, fadeIn, fadeOut)
                     clips = store.timeline(project.id)
@@ -481,6 +511,7 @@ private fun ClipInspector(
     track: ProjectStore.Track,
     tracks: List<ProjectStore.Track>,
     modifier: Modifier,
+    onClose: () -> Unit,
     onApply: (target: String, start: Long, offset: Long, duration: Long, duplicate: Boolean,
         fadeIn: Long, fadeOut: Long) -> Unit,
 ) {
@@ -503,6 +534,7 @@ private fun ClipInspector(
     }
     WorkspacePanel(modifier.verticalScroll(rememberScrollState())) {
         WorkspaceHeading(uiText(R.string.ui_5f6456fad7b4))
+        WorkspaceAction(uiText(R.string.ui_a7a4033657e8), Modifier.fillMaxWidth(), onClick = onClose)
         if (track.locked) {
             WorkspaceText(uiText(R.string.ui_e8661e1c2377))
         } else {

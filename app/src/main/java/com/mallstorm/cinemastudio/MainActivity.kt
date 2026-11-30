@@ -196,7 +196,11 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                             when (editorMode) {
                                 EditorMode.MONTAGE -> EditorScreen(store, project, editorMediaId, fromCapture,
                                     onCamera = { cursor, track -> openCamera(cursor, track) },
-                                    onMedia = { section = StudioSection.Media }, switcher = switcher)
+                                    onMedia = { section = StudioSection.Media }, switcher = switcher,
+                                    onFilter = { clip ->
+                                        StudioSettings.prefs(store.context, project.id).edit().putString("color_clip", clip).apply()
+                                        editorMode = EditorMode.COLOR
+                                    })
                                 EditorMode.SOUND -> SoundScreen(store, project, switcher)
                                 EditorMode.COLOR -> LaboratoryScreen(store, project, switcher)
                             }

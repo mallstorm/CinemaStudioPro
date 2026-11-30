@@ -112,7 +112,11 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project,switcher:@Compo
         val tracks=store.tracks(project.id).filter {it.kind=="video"}.associateBy {it.id}
         store.timeline(project.id).mapNotNull {clip->tracks[clip.track]?.let {clip to it.name}}
     }
-    var selected by rememberSaveable {mutableStateOf(clips.firstOrNull()?.first?.id)}
+    var selected by rememberSaveable {mutableStateOf(prefs.getString("color_clip",null) ?: clips.firstOrNull()?.first?.id)}
+    // A clip chosen with "Filter" in the timeline wins over the one remembered by this screen.
+    LaunchedEffect(Unit) {
+        prefs.getString("color_clip",null)?.let {selected=it;prefs.edit().remove("color_clip").apply()}
+    }
     val current=clips.firstOrNull {it.first.id==selected} ?: clips.firstOrNull()
     var lutError by remember {mutableStateOf("")}
     var lutVersion by remember {mutableIntStateOf(0)}

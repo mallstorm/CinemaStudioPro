@@ -103,6 +103,17 @@ class UiScreenshotTest {
         Thread.sleep(5_000)
         shot("15-preview-playing", 0)
         assertNoPlaybackError()
+        tap(By.text("Пауза"))
+        // The wheel switches to clip actions once a clip is selected.
+        requireNotNull(device.findObject(By.text("Слой")))
+        tap(By.text("Видео · Fade"))
+        requireNotNull(device.wait(Until.findObject(By.text("Разрез")), 10_000))
+        requireNotNull(device.findObject(By.text("Фильтр")))
+        shot("18-wheel-clip", 4_000)
+        tap(By.text("✕"))
+        requireNotNull(device.wait(Until.findObject(By.text("Слой")), 10_000))
+        shot("19-wheel-idle", 4_000)
+        assertNoPlaybackError()
     }
 
     /** A look picked on a paused clip must change the visible frame, and "До" must restore it. */

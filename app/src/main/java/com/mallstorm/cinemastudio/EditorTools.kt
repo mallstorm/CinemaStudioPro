@@ -20,14 +20,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-internal fun EditorToolGrid(modifier: Modifier, content: @Composable FlowRowScope.() -> Unit) {
-    FlowRow(modifier.verticalScroll(rememberScrollState()), maxItemsInEachRow = 2,
-        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
-        content = content)
-}
-
 @Composable
 internal fun EditorTool(
     icon: String, caption: String, modifier: Modifier = Modifier.width(50.dp), description: String? = null,

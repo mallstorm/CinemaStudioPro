@@ -448,4 +448,11 @@
     <string name="look_strength">Сила фильтра</string>
     <string name="light_back">Камера</string>
     <string name="light_scheme">Схема света</string>
+    <string name="wheel_media">Медиа</string>
+    <string name="wheel_layer">Слой</string>
+    <string name="wheel_audio">Аудио</string>
+    <string name="wheel_picture">Картинка</string>
+    <string name="wheel_video_layer">Видео поверх</string>
+    <string name="wheel_filter">Фильтр</string>
+    <string name="wheel_more">Ещё</string>
 </resources>
