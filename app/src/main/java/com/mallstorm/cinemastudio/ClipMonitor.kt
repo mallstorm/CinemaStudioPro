@@ -89,10 +89,12 @@ internal fun ClipMonitor(
     LaunchedEffect(player, effects) {
         if (audioOnly || appliedEffects === effects) return@LaunchedEffect
         delay(90)
+        // New effects reach the frames only with a new input stream, so the renderers are restarted
+        // in place. This also redraws the frame of a paused player.
+        player.stop()
         player.setVideoEffects(effects)
+        player.prepare()
         appliedEffects = effects
-        // A paused player keeps the old frame on screen until it renders again.
-        if (!player.isPlaying) player.seekTo(player.currentPosition)
     }
     LaunchedEffect(player, seek) { if (seek != null) player.seekTo(seek.positionUs / 1000) }
     LaunchedEffect(player, playing) {

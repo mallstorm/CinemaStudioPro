@@ -16,7 +16,7 @@ internal val EDITOR_LOWER_PANEL = 184.dp
 internal fun EditorModeSwitch(mode: EditorMode, onMode: (EditorMode) -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         EditorMode.entries.forEach { item ->
-            WorkspaceAction(uiText(item.labelRes), Modifier.weight(1f), active = item == mode) { onMode(item) }
+            WorkspaceAction(uiText(item.labelRes), Modifier.weight(if (item == EditorMode.MONTAGE) 1.45f else 1f), active = item == mode) { onMode(item) }
         }
     }
 }
