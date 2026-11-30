@@ -50,7 +50,17 @@ internal fun ClipMonitor(
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val reportPosition by rememberUpdatedState(onPosition)
-    val player = remember(context, source) { ExoPlayer.Builder(context).build() }
+    // Media3 does not re-render a paused frame with new effects, so a changed grade gets a fresh
+    // player that resumes at the same place. The delay keeps a slider drag from rebuilding it on
+    // every step.
+    var applied by remember(source) { mutableStateOf(effects) }
+    LaunchedEffect(source, effects) {
+        if (audioOnly || applied === effects) return@LaunchedEffect
+        delay(220)
+        applied = effects
+    }
+    val resume = remember(source) { PlaybackResume() }
+    val player = remember(context, source, applied) { ExoPlayer.Builder(context).build() }
     var playing by remember(player) { mutableStateOf(false) }
     var error by remember(player) { mutableStateOf<String?>(null) }
     DisposableEffect(player, lifecycle) {
@@ -75,28 +85,25 @@ internal fun ClipMonitor(
                 .setStartPositionMs(startMs).setEndPositionMs(endMs).build())
         }
         // The effects pipeline has to exist before prepare, even while the list is still empty.
-        if (!audioOnly && (graded || effects.isNotEmpty())) player.setVideoEffects(effects)
-        player.setMediaItem(media.build())
+        if (!audioOnly && (graded || applied.isNotEmpty())) player.setVideoEffects(applied)
+        player.setMediaItem(media.build(), resume.positionMs)
         player.prepare()
+        player.playWhenReady = resume.playing
         onDispose {
+            resume.positionMs = player.currentPosition
+            resume.playing = player.playWhenReady && player.playbackState != Player.STATE_ENDED
             lifecycle.removeObserver(observer)
             player.removeListener(listener)
             player.release()
         }
     }
 
-    var appliedEffects by remember(player) { mutableStateOf(effects) }
-    LaunchedEffect(player, effects) {
-        if (audioOnly || appliedEffects === effects) return@LaunchedEffect
-        delay(90)
-        // New effects reach the frames only with a new input stream, so the renderers are restarted
-        // in place. This also redraws the frame of a paused player.
-        player.stop()
-        player.setVideoEffects(effects)
-        player.prepare()
-        appliedEffects = effects
+    LaunchedEffect(player, seek) {
+        if (seek != null && resume.handledSeek !== seek) {
+            resume.handledSeek = seek
+            player.seekTo(seek.positionUs / 1000)
+        }
     }
-    LaunchedEffect(player, seek) { if (seek != null) player.seekTo(seek.positionUs / 1000) }
     LaunchedEffect(player, playing) {
         while (playing) {
             reportPosition?.invoke(player.currentPosition * 1000)
@@ -130,4 +137,10 @@ internal fun ClipMonitor(
             )
         }
     }
+}
+
+private class PlaybackResume {
+    var positionMs = 0L
+    var playing = false
+    var handledSeek: MonitorSeek? = null
 }
