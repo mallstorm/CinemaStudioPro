@@ -46,11 +46,16 @@ internal class CameraLimits(info:CameraInfo) {
     }
     fun range(requested:Int):Range<Int>? = fps.minByOrNull {abs(it.lower-requested)+abs(it.upper-requested)+if(it.lower!=it.upper)3 else 0}
 }
+/** Video cannot expose a frame longer than the frame interval without slowing the picture down. */
+internal fun longestExposureNs(fps:Int):Long=1_000_000_000L/fps.coerceAtLeast(1)
+private fun isSupersededRequest(error:Throwable):Boolean=generateSequence(error) {it.cause}.any {
+    it is java.util.concurrent.CancellationException || it is androidx.camera.core.CameraControl.OperationCanceledException
+}
 internal fun applyCameraSettings(camera:Camera,limits:CameraLimits,value:ManualCameraSettings,fps:Int,
     executor:java.util.concurrent.Executor,error:(String)->Unit) {
     val options=CaptureRequestOptions.Builder()
     if(value.manual && limits.manual && limits.iso!=null && limits.exposure!=null) {
-        val duration=limits.exposure.clamp(value.exposureNs)
+        val duration=limits.exposure.clamp(minOf(value.exposureNs,longestExposureNs(fps)))
         options.setCaptureRequestOption(CaptureRequest.CONTROL_AE_MODE,CaptureRequest.CONTROL_AE_MODE_OFF)
         options.setCaptureRequestOption(CaptureRequest.SENSOR_SENSITIVITY,limits.iso.clamp(value.iso))
         options.setCaptureRequestOption(CaptureRequest.SENSOR_EXPOSURE_TIME,duration)
@@ -79,11 +84,14 @@ internal fun applyCameraSettings(camera:Camera,limits:CameraLimits,value:ManualC
     if(limits.stabilization) options.setCaptureRequestOption(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE,
         if(value.stabilization) CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE_ON else CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE_OFF)
     val future=Camera2CameraControl.from(camera.cameraControl).setCaptureRequestOptions(options.build())
-    future.addListener({runCatching {future.get()}.onFailure {error(it.cause?.message ?: it.message ?: uiText(R.string.ui_d6ee365f765a))}},executor)
+    future.addListener({runCatching {future.get()}.onFailure {
+        // A newer set of options cancels the previous request; that is normal while a slider moves.
+        if(!isSupersededRequest(it)) error(it.cause?.message ?: it.message ?: uiText(R.string.ui_d6ee365f765a))
+    }},executor)
 }
 
 @Composable
-internal fun ManualCameraControls(limits:CameraLimits?,value:ManualCameraSettings,change:(ManualCameraSettings)->Unit,settings:android.content.SharedPreferences?=null) {
+internal fun ManualCameraControls(limits:CameraLimits?,value:ManualCameraSettings,change:(ManualCameraSettings)->Unit,settings:android.content.SharedPreferences?=null,fps:Int=24) {
     val scope=rememberCoroutineScope()
     var focusJob by remember {mutableStateOf<kotlinx.coroutines.Job?>(null)}
     val prefix="focus_${limits?.id}_"
@@ -104,7 +112,7 @@ internal fun ManualCameraControls(limits:CameraLimits?,value:ManualCameraSetting
                 WorkspaceSlider("ISO",value.iso.toString(),value.iso.toFloat().coerceIn(limits.iso.lower.toFloat(),limits.iso.upper.toFloat()),
                     limits.iso.lower.toFloat()..limits.iso.upper.toFloat(),{change(value.copy(iso=it.roundToInt()))})
                 val min=ln(limits.exposure.lower.coerceAtLeast(100_000).toDouble()).toFloat()
-                val max=ln(limits.exposure.upper.coerceAtMost(1_000_000_000).toDouble()).toFloat()
+                val max=ln(limits.exposure.upper.coerceAtMost(longestExposureNs(fps)).toDouble()).toFloat()
                 if(min<max) WorkspaceSlider(uiText(R.string.ui_9786e245c180),"1/${(1_000_000_000.0/value.exposureNs).roundToInt()}",
                     ln(value.exposureNs.toDouble()).toFloat().coerceIn(min,max),min..max,{change(value.copy(exposureNs=exp(it.toDouble()).toLong()))})
             }

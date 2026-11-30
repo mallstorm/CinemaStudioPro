@@ -9,10 +9,6 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -26,8 +22,7 @@ internal fun ProjectSettingsDialog(store:ProjectStore,project:Project,dismiss:()
     var mode by remember {mutableStateOf(project.mode)}
     var scenes by remember {mutableStateOf(store.scenes(project.id))}
     var name by remember {mutableStateOf("")}
-    AlertDialog(onDismissRequest=dismiss,title={Text(uiText(R.string.ui_cb8231498560))},text={
-        Column(Modifier.heightIn(max=280.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+    StudioDrawer(uiText(R.string.ui_cb8231498560),dismiss) {
             Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
                 listOf("Фильм","Шоу").forEach {value->WorkspaceAction(projectModeLabel(value),Modifier.weight(1f),active=mode==value){
                     store.setProjectMode(project.id,value);mode=value;changed()
@@ -39,8 +34,7 @@ internal fun ProjectSettingsDialog(store:ProjectStore,project:Project,dismiss:()
             WorkspaceAction(uiText(R.string.ui_71038c53bbc4),enabled=name.isNotBlank()){
                 store.addScene(project.id,name);name="";scenes=store.scenes(project.id)
             }
-        }
-    },confirmButton={WorkspaceAction(uiText(R.string.ui_ef05d57959cf),onClick=dismiss)})
+    }
 }
 
 internal fun ProjectStore.createTitle(project:String,text:String,lowerThird:Boolean,start:Long,duration:Long,existing:ProjectStore.TimelineClip?=null):String {
@@ -87,8 +81,17 @@ internal fun TitleDialog(store:ProjectStore,project:Project,cursor:Long,existing
     var error by remember {mutableStateOf("")}
     var busy by remember {mutableStateOf(false)}
     val scope=rememberCoroutineScope()
-    AlertDialog(onDismissRequest={if(!busy)dismiss()},title={Text(uiText(R.string.ui_ad8392eff928))},text={
-        Column(Modifier.heightIn(max=260.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+    StudioDrawer(uiText(R.string.ui_ad8392eff928),dismiss,locked=busy,footer={
+        WorkspaceAction(if(busy)uiText(R.string.ui_da55d0e18ecd) else uiText(R.string.ui_71038c53bbc4),Modifier.fillMaxWidth(),active=true,enabled=!busy&&text.isNotBlank()){
+            val length=parseTimelineSeconds(duration)
+            if(length==null || length<=0) error=uiText(R.string.ui_24485fa6cbfc)
+            else {busy=true;scope.launch {
+                runCatching {withContext(Dispatchers.IO){store.createTitle(project.id,text,lowerThird,existing?.start ?: cursor,length,existing)}}
+                    .onSuccess(saved).onFailure {error=it.message ?: uiText(R.string.ui_1dcb35f828d1)}
+                busy=false
+            }}
+        }
+    }) {
             WorkspaceField(text,uiText(R.string.ui_3091aca226ef),{text=it},Modifier.fillMaxWidth(),singleLine=false)
             WorkspaceField(duration,uiText(R.string.ui_9073a2bab01c),{duration=it},Modifier.fillMaxWidth())
             Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
@@ -97,14 +100,5 @@ internal fun TitleDialog(store:ProjectStore,project:Project,cursor:Long,existing
             }
             WorkspaceText(uiText(R.string.ui_15f4743dd3d8 ,cinemaTimeUs(cursor)))
             if(error.isNotEmpty()) WorkspaceText(error,color=CinemaPalette.Danger)
-        }
-    },confirmButton={WorkspaceAction(if(busy)uiText(R.string.ui_da55d0e18ecd) else uiText(R.string.ui_71038c53bbc4),enabled=!busy&&text.isNotBlank()){
-        val length=parseTimelineSeconds(duration)
-        if(length==null || length<=0) error=uiText(R.string.ui_24485fa6cbfc)
-        else {busy=true;scope.launch {
-            runCatching {withContext(Dispatchers.IO){store.createTitle(project.id,text,lowerThird,existing?.start ?: cursor,length,existing)}}
-                .onSuccess(saved).onFailure {error=it.message ?: uiText(R.string.ui_1dcb35f828d1)}
-            busy=false
-        }}
-    }},dismissButton={WorkspaceAction(uiText(R.string.ui_8fbe9b75cbdf),enabled=!busy,onClick=dismiss)})
+    }
 }

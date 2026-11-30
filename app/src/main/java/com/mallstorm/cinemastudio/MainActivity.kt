@@ -38,10 +38,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        WindowInsetsControllerCompat(window, window.decorView).apply {
-            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            hide(WindowInsetsCompat.Type.systemBars())
-        }
+        hideSystemBars()
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(
                 primary = CinemaPalette.Accent, background = CinemaPalette.Background,
@@ -54,6 +51,19 @@ class MainActivity : ComponentActivity() {
                     DesignCanvas { Studio(store, ::cameraDiagnostics) }
                 }
             }
+        }
+    }
+
+    // Dialogs, pickers and permission prompts bring the bars back; hide them again on return.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideSystemBars()
+    }
+
+    private fun hideSystemBars() {
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
         }
     }
 
@@ -175,6 +185,17 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                         }
                     },
                     onSelect = { openProject(it.id) },
+                    onDelete = { doomed ->
+                        scope.launch {
+                            val result = runCatching { withContext(Dispatchers.IO) { store.deleteProject(doomed.id) } }
+                            projects = store.projects()
+                            if (projectId == doomed.id) projects.firstOrNull()?.id.let { next ->
+                                projectId = next; mediaId = null; editorMediaId = null; fromCapture = false
+                            }
+                            StudioSection.entries.forEach { viewState.removeState("${doomed.id}:${it.name}") }
+                            result.onFailure { notices.showSnackbar(it.message ?: uiText(R.string.project_delete_failed)) }
+                        }
+                    },
                     onCamera = { openCamera() },
                     onEditor = { section = StudioSection.Editor },
                     onMedia = { section = StudioSection.Media },
@@ -231,6 +252,8 @@ private fun SettingsScreen(readDiagnostics: () -> List<String>) {
     val context=androidx.compose.ui.platform.LocalContext.current
     var cacheMessage by remember {mutableStateOf("")}
     val scope=rememberCoroutineScope()
+    var aiSetup by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxSize()) {
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
             WorkspaceHeading(uiText(R.string.ui_62b16130d93a), cameras.size.toString())
@@ -246,6 +269,7 @@ private fun SettingsScreen(readDiagnostics: () -> List<String>) {
             WorkspaceText("Cinema Studio Pro")
             WorkspaceText(uiText(R.string.ui_3b496d5a3140))
             WorkspaceDivider()
+            WorkspaceAction(uiText(R.string.ai_connection), Modifier.fillMaxWidth(), icon = "settings") { aiSetup = true }
             WorkspaceAction(uiText(R.string.ui_8ac26090a459),Modifier.fillMaxWidth()){
                 scope.launch {
                     val bytes=withContext(Dispatchers.IO){
@@ -260,5 +284,7 @@ private fun SettingsScreen(readDiagnostics: () -> List<String>) {
             }
             if(cacheMessage.isNotEmpty())WorkspaceText(cacheMessage)
         }
+    }
+    if (aiSetup) AiConnectionDrawer { aiSetup = false }
     }
 }

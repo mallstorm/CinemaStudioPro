@@ -33,6 +33,9 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
     private val projects = mutableMapOf<String, Commands>()
 
     @Synchronized
+    fun forget(project:String) { projects.remove(project) }
+
+    @Synchronized
     fun command(id:String,operation:SQLiteDatabase.()->String?):String? {
         val project=store.readableDatabase.rawQuery("SELECT t.project FROM clip c JOIN track t ON t.id=c.track WHERE c.id=?",arrayOf(id)).use {
             require(it.moveToFirst()) {uiText(R.string.ui_64eb8e73645c)}

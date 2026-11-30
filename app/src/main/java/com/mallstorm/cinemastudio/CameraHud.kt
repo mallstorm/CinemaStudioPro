@@ -190,31 +190,10 @@ internal fun RecordButton(recording: Boolean, enabled: Boolean, label: String, s
     }
 }
 
-/** Slide-over sheet used for camera options instead of a system dialog. */
+/** Camera options use the same slide-out plate as the rest of the studio. */
 @Composable
-internal fun CameraSheet(
-    title: String, closeLabel: String, onClose: () -> Unit, modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Box(Modifier.fillMaxSize().background(Color(0x66000000))
-        .clickable(interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-            indication = null, onClick = onClose)) {
-        Column(
-            modifier.align(Alignment.CenterEnd).fillMaxHeight().width(330.dp).clip(CinemaPalette.PanelShape)
-                .background(CinemaPalette.Panel).border(1.dp, CinemaPalette.Border, CinemaPalette.PanelShape)
-                .clickable(interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                    indication = null) {}
-                .padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) { WorkspaceHeading(title) }
-                QuickButton("close", closeLabel, Modifier.size(30.dp), onClick = onClose)
-            }
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
-        }
-    }
+internal fun CameraSheet(title: String, onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    StudioDrawer(title, onClose, width = 320.dp, dim = false, content = content)
 }
 
 @Composable

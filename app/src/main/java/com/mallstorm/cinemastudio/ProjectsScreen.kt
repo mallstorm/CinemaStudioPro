@@ -29,6 +29,7 @@ internal fun ProjectsScreen(
     controlError: String,
     onControl: () -> Unit,
     onSelect: (Project) -> Unit,
+    onDelete: (Project) -> Unit,
     onCamera: () -> Unit,
     onEditor: () -> Unit,
     onMedia: () -> Unit,
@@ -36,7 +37,8 @@ internal fun ProjectsScreen(
     var name by rememberSaveable { mutableStateOf("") }
     var mode by rememberSaveable { mutableStateOf("Фильм") }
     var settings by remember {mutableStateOf(false)}
-    if(settings && selected!=null) ProjectSettingsDialog(store,selected,{settings=false},onChanged)
+    var doomed by remember {mutableStateOf<Project?>(null)}
+    Box(Modifier.fillMaxSize()) {
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight()) {
             WorkspaceHeading(uiText(R.string.ui_5029f02d0a94), projects.size.toString())
@@ -49,7 +51,7 @@ internal fun ProjectsScreen(
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 if (projects.isEmpty()) item { WorkspaceText(uiText(R.string.ui_d55f5e239e8b)) }
                 items(projects, key = { it.id }) { project ->
-                    ProjectCard(project, project.id == selected?.id) { onSelect(project) }
+                    ProjectCard(project, project.id == selected?.id, { doomed = project }) { onSelect(project) }
                 }
             }
             if (selected != null) Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -73,6 +75,17 @@ internal fun ProjectsScreen(
                 name = ""
             }
         }
+    }
+    if(settings && selected!=null) ProjectSettingsDialog(store,selected,{settings=false},onChanged)
+    }
+    doomed?.let { project ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { doomed = null },
+            title = { Text(uiText(R.string.project_delete_title, project.name)) },
+            text = { Text(uiText(R.string.project_delete_warning)) },
+            confirmButton = { WorkspaceAction(uiText(R.string.project_delete), icon = "trash", danger = true) { doomed = null; onDelete(project) } },
+            dismissButton = { WorkspaceAction(uiText(R.string.ui_8fbe9b75cbdf)) { doomed = null } },
+        )
     }
 }
 
@@ -133,7 +146,7 @@ private fun sourceKind(path: String) = when (path.substringAfterLast('.').lowerc
 }
 
 @Composable
-private fun ProjectCard(project: Project, active: Boolean, onClick: () -> Unit) {
+private fun ProjectCard(project: Project, active: Boolean, onDelete: () -> Unit, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().height(52.dp).clip(CinemaPalette.PanelShape)
             .background(if (active) CinemaPalette.ActiveFill else CinemaPalette.IdleFill)
@@ -147,6 +160,7 @@ private fun ProjectCard(project: Project, active: Boolean, onClick: () -> Unit) 
         Text(projectModeLabel(project.mode).uppercase(), Modifier.clip(CinemaPalette.Shape)
             .background(CinemaPalette.Background).padding(horizontal = 9.dp, vertical = 4.dp),
             fontSize = 9.sp, fontWeight = FontWeight.Bold, color = CinemaPalette.Accent)
+        CinemaTool("close", Modifier.size(32.dp), label = uiText(R.string.project_delete_named, project.name), action = onDelete)
     }
 }
 

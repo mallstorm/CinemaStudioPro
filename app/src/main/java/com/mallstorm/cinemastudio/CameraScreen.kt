@@ -21,6 +21,7 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.foundation.border
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -30,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.camera.core.FocusMeteringAction
 import android.os.BatteryManager
 import java.util.Locale
@@ -184,6 +186,9 @@ internal fun CameraScreen(
  var focusPoint by remember { mutableStateOf<Offset?>(null) }
  var trackMenu by remember { mutableStateOf(false) }
  var toolsOpen by remember { mutableStateOf(false) }
+ var toolsTab by remember { mutableIntStateOf(0) }
+ var histogramAt by remember { mutableStateOf(Offset(8f,38f)) }
+ var histogramLarge by remember { mutableStateOf(false) }
  var unplacedTakeId by remember { mutableStateOf<String?>(null) }
  var bindingAttempt by remember { mutableIntStateOf(0) }
  var evOpen by remember { mutableStateOf(false) }
@@ -248,7 +253,6 @@ internal fun CameraScreen(
   val camera=boundCamera;val support=limits
   if(camera!=null && support!=null) applyCameraSettings(camera,support,manual,targetFps,executor){status=it}
  }
- if(sceneOpen) ProjectSettingsDialog(store,project,{sceneOpen=false;sceneList=store.scenes(project.id)},{})
  LaunchedEffect(zebra,histogram,view) {
   while(zebra||histogram) {
    delay(500)
@@ -331,6 +335,7 @@ internal fun CameraScreen(
                                 }
                                 if(finished.placement==TakePlacement.TARGET_UNAVAILABLE) {
                                     unplacedTakeId = finished.take?.id
+                                    toolsTab = 0
                                     toolsOpen = true
                                 }
                                 if(finished.placement==TakePlacement.TIMELINE &&
@@ -406,9 +411,10 @@ internal fun CameraScreen(
  val canExpose=limits?.manual==true&&sensorIso!=null&&sensorExposure!=null
  // Switching to manual exposure starts from the values the sensor is using right now.
  fun manualExposure():ManualCameraSettings=if(manual.manual)manual else manual.copy(manual=true,
-   iso=readings?.iso ?: manual.iso,exposureNs=readings?.exposureNs ?: manual.exposureNs)
+   iso=readings?.iso ?: manual.iso,
+   exposureNs=minOf(readings?.exposureNs ?: manual.exposureNs,longestExposureNs(targetFps)))
  val isoValue=if(manual.manual)manual.iso else readings?.iso
- val exposureValue=if(manual.manual)manual.exposureNs else readings?.exposureNs
+ val exposureValue=if(manual.manual)minOf(manual.exposureNs,longestExposureNs(targetFps)) else readings?.exposureNs
  val shutterText=exposureValue?.takeIf {it>0}?.let {
    if(it<1_000_000_000L) "1/"+(1_000_000_000.0/it).roundToInt()
    else String.format(Locale.ROOT,uiText(R.string.ui_cd7165d2c94d),it/1_000_000_000.0)
@@ -431,7 +437,7 @@ internal fun CameraScreen(
   }
  }
  Box(Modifier.fillMaxSize().background(CinemaPalette.Background)) {
- CameraWorkLayout(Modifier.fillMaxSize().padding(start=7.dp,end=6.dp,top=6.dp,bottom=11.dp)) {
+ CameraWorkLayout(Modifier.fillMaxSize().padding(start=7.dp,end=16.dp,top=6.dp,bottom=11.dp)) {
  Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)){
   val tile=Modifier.height(42.dp)
   RailTile(tile,icon="switch",enabled=!busy&&canSwitch,label=uiText(R.string.ui_e8c1f2520aa8)){cameraId=null;front=!front;manual=ManualCameraSettings();focusPoint=null}
@@ -442,7 +448,7 @@ internal fun CameraScreen(
   // LOG and HDR keep their reference places but stay off: the recording pipeline is SDR only.
   RailTile(tile,title="LOG",dimmed=true){notice=uiText(R.string.hud_log_unavailable)}
   RailTile(tile,title="HDR",dimmed=true){notice=uiText(R.string.hud_hdr_unavailable)}
-  RailTile(tile,icon="audio",active=silent,label=uiText(R.string.hud_audio)){toolsOpen=true}
+  RailTile(tile,icon="audio",active=silent,label=uiText(R.string.hud_audio)){toolsTab=2;toolsOpen=true}
   RailTile(tile,icon="histogram",active=histogram,label=uiText(R.string.ui_9593ff4ab956)){histogram=!histogram}
  }
  Box(contentAlignment=Alignment.Center){
@@ -497,8 +503,20 @@ internal fun CameraScreen(
    HudPill{CinemaIcon("disk",Modifier.size(13.dp));HudText(String.format(Locale.US,uiText(R.string.ui_20e99150188a),free))}
    HudPill{CinemaIcon("battery",Modifier.size(15.dp));HudText(if(battery>=0)"$battery%" else "—")}
   }
-  if(histogram) Canvas(Modifier.align(Alignment.CenterStart).padding(start=8.dp).size(140.dp,64.dp)
-    .clip(CinemaPalette.Shape).background(Color(0xB30A0D11)).padding(5.dp)) {
+  // The histogram is a small plate: drag it away from the subject, tap to change its size.
+  val plateWidth=if(histogramLarge)150f else 96f
+  val plateHeight=if(histogramLarge)68f else 44f
+  val roomX=(maxWidth.value-plateWidth).coerceAtLeast(0f)
+  val roomY=(maxHeight.value-plateHeight).coerceAtLeast(0f)
+  if(histogram) Canvas(Modifier.offset(histogramAt.x.coerceIn(0f,roomX).dp,histogramAt.y.coerceIn(0f,roomY).dp)
+    .size(plateWidth.dp,plateHeight.dp)
+    .pointerInput(Unit){detectTapGestures {histogramLarge=!histogramLarge}}
+    .pointerInput(roomX,roomY){detectDragGestures {change,amount->
+      change.consume()
+      histogramAt=Offset((histogramAt.x.coerceIn(0f,roomX)+amount.x/density).coerceIn(0f,roomX),
+        (histogramAt.y.coerceIn(0f,roomY)+amount.y/density).coerceIn(0f,roomY))
+    }}
+    .clip(CinemaPalette.Shape).background(Color(0x990A0D11)).padding(5.dp)) {
    val colors=listOf(Color.Red,Color.Green,Color.Cyan)
    histogramBins.forEachIndexed {channel,bins->
     val maximum=(bins.maxOrNull() ?: 1).coerceAtLeast(1)
@@ -506,6 +524,11 @@ internal fun CameraScreen(
       Offset(size.width*i/31,size.height*(1-bins[i].toFloat()/maximum)),
       Offset(size.width*(i+1)/31,size.height*(1-bins[i+1].toFloat()/maximum)),1.5.dp.toPx())
    }
+  }
+  // Rebinding after a resolution, rate or lens change leaves the viewfinder black for a moment.
+  if(readings==null && status!=uiText(R.string.ui_d6ee365f765a)) HudPill(Modifier.align(Alignment.Center)){
+   androidx.compose.material3.CircularProgressIndicator(Modifier.size(13.dp),CinemaPalette.Accent,2.dp)
+   HudText(uiText(R.string.camera_switching))
   }
   val statusVisible=status!=uiText(R.string.ui_ef05d57959cf)&&status!="REC"
   val message=notice.ifEmpty {if(statusVisible)status else ""}
@@ -550,7 +573,7 @@ internal fun CameraScreen(
       manual=manualExposure().copy(iso=it.roundToInt())
     }
     val shutterMin=kotlin.math.ln((sensorExposure?.lower ?: 100_000L).coerceAtLeast(100_000L).toDouble()).toFloat()
-    val shutterMax=kotlin.math.ln((sensorExposure?.upper ?: 100_000_000L).coerceAtMost(1_000_000_000L).toDouble()).toFloat()
+    val shutterMax=kotlin.math.ln((sensorExposure?.upper ?: 100_000_000L).coerceAtMost(longestExposureNs(targetFps)).toDouble()).toFloat()
       .coerceAtLeast(shutterMin+.01f)
     CameraParameter(uiText(R.string.ui_9786e245c180),shutterText,
       kotlin.math.ln((exposureValue ?: 20_000_000L).coerceAtLeast(1L).toDouble()).toFloat().coerceIn(shutterMin,shutterMax),
@@ -599,7 +622,7 @@ internal fun CameraScreen(
       boundCamera?.cameraControl?.enableTorch(next)?.addListener({torch=boundCamera?.cameraInfo?.torchState?.value==androidx.camera.core.TorchState.ON},executor)
     }
     QuickButton("frame",uiText(R.string.hud_guides),Modifier.weight(1f),active=guidesOpen){guidesOpen=true}
-    QuickButton("more",uiText(R.string.ui_826af7917a84),Modifier.weight(1f),active=toolsOpen){toolsOpen=true}
+    QuickButton("more",uiText(R.string.ui_826af7917a84),Modifier.weight(1f),active=toolsOpen){toolsTab=0;toolsOpen=true}
    }
   }
   Row(Modifier.fillMaxWidth().height(if(compact)88.dp else 110.dp).padding(horizontal=8.dp),
@@ -613,7 +636,7 @@ internal fun CameraScreen(
  }
  }
  }
- if(guidesOpen) CameraSheet(uiText(R.string.hud_guides),uiText(R.string.ui_a7a4033657e8),{guidesOpen=false}){
+ if(guidesOpen) CameraSheet(uiText(R.string.hud_guides),{guidesOpen=false}){
   SheetSection(uiText(R.string.ui_53290f88fc89)){
    Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){
     listOf(CanvasFormat.WIDE,CanvasFormat.CINEMA).forEach {format->
@@ -638,15 +661,20 @@ internal fun CameraScreen(
    WorkspaceText(uiText(R.string.ui_9732e14cf34b))
   }
  }
- if(manualOpen) CameraSheet(uiText(R.string.ui_a2456c962505),uiText(R.string.ui_a7a4033657e8),{manualOpen=false}){
-  ManualCameraControls(limits,manual,{manual=it},projectSettings)
+ if(manualOpen) CameraSheet(uiText(R.string.ui_a2456c962505),{manualOpen=false}){
+  ManualCameraControls(limits,manual,{manual=it},projectSettings,targetFps)
  }
- if(toolsOpen) CameraSheet(uiText(R.string.ui_826af7917a84),uiText(R.string.ui_a7a4033657e8),{toolsOpen=false}){
+ if(toolsOpen) StudioDrawer(uiText(R.string.ui_826af7917a84),{toolsOpen=false},width=320.dp,
+   tabs=listOf(uiText(R.string.drawer_tab_take),uiText(R.string.drawer_tab_video),uiText(R.string.drawer_tab_sound),uiText(R.string.drawer_tab_prompter)),
+   tab=toolsTab,onTab={toolsTab=it}){
+  when(toolsTab){
+   0->{
   WorkspaceAction(uiText(R.string.light_scheme),Modifier.fillMaxWidth(),icon="sun",enabled=!busy){toolsOpen=false;onLighting()}
   SheetSection(uiText(R.string.hud_destination)){
-   Box{
-    WorkspaceAction(tracks.firstOrNull{it.first==track}?.second?:uiText(R.string.ui_0a20ddc9928f),Modifier.fillMaxWidth(),icon="tracks",enabled=!busy){trackMenu=true}
-    DropdownMenu(trackMenu,{trackMenu=false}){tracks.forEach{(id,name)->DropdownMenuItem(text={Text(name)},onClick={track=id;trackMenu=false})};DropdownMenuItem(text={Text(uiText(R.string.ui_0a20ddc9928f))},onClick={track=null;trackMenu=false})}
+   // The list unfolds inside the drawer instead of opening a floating menu.
+   WorkspaceAction(tracks.firstOrNull{it.first==track}?.second?:uiText(R.string.ui_0a20ddc9928f),Modifier.fillMaxWidth(),icon="tracks",active=trackMenu,enabled=!busy){trackMenu=!trackMenu}
+   if(trackMenu)(tracks.map{it.first as String? to it.second}+(null to uiText(R.string.ui_0a20ddc9928f))).filter{it.first!=track}.forEach{(id,name)->
+    WorkspaceAction(name,Modifier.fillMaxWidth(),enabled=!busy){track=id;trackMenu=false}
    }
    if (track != null && cursorUs != null) {
     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
@@ -673,15 +701,6 @@ internal fun CameraScreen(
      }
     }
    }
-   WorkspaceText(uiText(R.string.ui_8643d91d3e51))
-   WorkspaceAction(uiText(R.string.ui_353cf589e95b),Modifier.fillMaxWidth(),active=audioTrack==null){audioTrack=null}
-   store.tracks(project.id).filter {it.kind=="audio"&&!it.locked}.forEach {channel->
-     WorkspaceAction(channel.name,Modifier.fillMaxWidth(),icon="audio",active=audioTrack==channel.id){audioTrack=channel.id}
-   }
-  }
-  SheetSection(uiText(R.string.hud_audio)){
-   if(!audio)WorkspaceAction(uiText(R.string.ui_f03841529528),Modifier.fillMaxWidth(),icon="mic"){permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}
-   WorkspaceAction(if(silent)uiText(R.string.ui_b50aa55c0b78) else uiText(R.string.ui_6a40ca96136a),Modifier.fillMaxWidth(),icon="mic",active=!silent,enabled=!busy){silent=!silent}
   }
   SheetSection(uiText(R.string.ui_252c8d47775f)){
    WorkspaceAction(uiText(R.string.ui_94a31bf35613),Modifier.fillMaxWidth(),active=selectedScene.isBlank()){selectedScene=""}
@@ -691,6 +710,13 @@ internal fun CameraScreen(
    WorkspaceAction(uiText(R.string.ui_3f6860d7baba),Modifier.fillMaxWidth(),enabled=!busy){sceneOpen=true}
    WorkspaceField(takeNumber,uiText(R.string.ui_8c5ef435822b),{takeNumber=it.filter(Char::isDigit)},Modifier.fillMaxWidth())
   }
+  SheetSection(uiText(R.string.hud_countdown)){
+   Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){listOf(0,3,5,10).forEach {seconds->
+     WorkspaceAction(uiText(R.string.ui_52f7bfa49bd5 ,seconds),Modifier.weight(1f),active=countdown==seconds,enabled=!busy){countdown=seconds}
+   }}
+  }
+   }
+   1->{
   SheetSection(uiText(R.string.ui_ac9b1450af7a)){
    cameras.forEach {(id,label)->WorkspaceAction(label,Modifier.fillMaxWidth(),icon="camera",active=limits?.id==id,enabled=!busy){cameraId=id;manual=ManualCameraSettings()}}
    WorkspaceAction(uiText(R.string.ui_18b5d6956dae),Modifier.fillMaxWidth(),active=projectSettings.getBoolean("capture_portrait",false),enabled=!busy) {
@@ -707,11 +733,21 @@ internal fun CameraScreen(
    if(replacement.isNotEmpty()) WorkspaceText(replacement)
    WorkspaceText(uiText(R.string.ui_9732e14cf34b))
   }
-  SheetSection(uiText(R.string.hud_countdown)){
-   Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){listOf(0,3,5,10).forEach {seconds->
-     WorkspaceAction(uiText(R.string.ui_52f7bfa49bd5 ,seconds),Modifier.weight(1f),active=countdown==seconds,enabled=!busy){countdown=seconds}
-   }}
+   }
+   2->{
+  SheetSection(uiText(R.string.hud_audio)){
+   if(!audio)WorkspaceAction(uiText(R.string.ui_f03841529528),Modifier.fillMaxWidth(),icon="mic"){permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO))}
+   WorkspaceAction(if(silent)uiText(R.string.ui_b50aa55c0b78) else uiText(R.string.ui_6a40ca96136a),Modifier.fillMaxWidth(),icon="mic",active=!silent,enabled=!busy){silent=!silent}
   }
+  SheetSection(uiText(R.string.drawer_audio_track)){
+   WorkspaceText(uiText(R.string.ui_8643d91d3e51))
+   WorkspaceAction(uiText(R.string.ui_353cf589e95b),Modifier.fillMaxWidth(),active=audioTrack==null){audioTrack=null}
+   store.tracks(project.id).filter {it.kind=="audio"&&!it.locked}.forEach {channel->
+     WorkspaceAction(channel.name,Modifier.fillMaxWidth(),icon="audio",active=audioTrack==channel.id){audioTrack=channel.id}
+   }
+  }
+   }
+   else->{
   SheetSection(uiText(R.string.ui_e399c7e612ad)){
    WorkspaceField(prompter,uiText(R.string.ui_3091aca226ef),{prompter=it;projectSettings.edit().putString("prompter_text",it).apply()},Modifier.fillMaxWidth(),singleLine=false)
    WorkspaceAction(uiText(R.string.ui_ff520a973c03),Modifier.fillMaxWidth(),active=prompterOn,enabled=prompter.isNotBlank()){prompterOn=!prompterOn}
@@ -719,9 +755,13 @@ internal fun CameraScreen(
      prompterSpeed=it;projectSettings.edit().putFloat("prompter_speed",it).apply()
    })
   }
+   }
+  }
  }
+ if(sceneOpen) ProjectSettingsDialog(store,project,{sceneOpen=false;sceneList=store.scenes(project.id)},{})
  }
 }
+
 @Composable
 internal fun CinemaSlider(
     value: Float,
@@ -737,6 +777,7 @@ internal fun CinemaSlider(
     val finished by rememberUpdatedState(onFinished)
     val current = value.coerceIn(min, max)
     Canvas(modifier.fillMaxWidth().height(25.dp)
+        .systemGestureExclusion()
         .semantics {
             contentDescription = label
             progressBarRangeInfo = ProgressBarRangeInfo(current, min..max)

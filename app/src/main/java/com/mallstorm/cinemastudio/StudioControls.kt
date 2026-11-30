@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.layout.Box
 import kotlinx.coroutines.launch
 
 private data class MixerChannel(val gain: Float, val mute: Boolean, val solo: Boolean)
@@ -39,6 +41,7 @@ internal fun SoundScreen(store: ProjectStore, project: Project, switcher: @Compo
     }
     var master by remember { mutableStateOf(MasterReading()) }
     LaunchedEffect(project.id) { while(true) { master=MasterMeters.read(project.id);kotlinx.coroutines.delay(100) } }
+    var deckOpen by rememberSaveable { mutableStateOf(true) }
     var mixCursor by rememberSaveable(project.id){mutableLongStateOf(0L)}
     val plan=remember(project.id,version){CompositionPlan.from(store.tracks(project.id),store.timeline(project.id))}
     val hasSolo = channels.any { (id, channel) -> id in activeTracks && channel.solo && !channel.mute }
@@ -56,8 +59,10 @@ internal fun SoundScreen(store: ProjectStore, project: Project, switcher: @Compo
                 }
             }) { mixCursor = it }
         }
-        WorkspacePanel(Modifier.height(EDITOR_LOWER_PANEL).fillMaxWidth(), PaddingValues(6.dp)) {
-            Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        WorkspacePanel(Modifier.height(if (deckOpen) EDITOR_LOWER_PANEL + 22.dp else 36.dp).fillMaxWidth()
+            .animateContentSize(), PaddingValues(horizontal = 6.dp, vertical = 4.dp)) {
+            DeckHandle(uiText(R.string.deck_mixer), deckOpen, Modifier.fillMaxWidth()) { deckOpen = !deckOpen }
+            if (deckOpen) Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (visibleTracks.isEmpty()) {
                     Box(Modifier.weight(1f)) { WorkspaceEmpty(uiText(R.string.ui_fc72fab68c3e)) }
                 } else {
@@ -152,7 +157,7 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project,switcher:@Compo
     }
     key(current.first.id) {
         val clip=current.first
-        val position=clips.indexOfFirst {it.first.id==clip.id}
+        val index=clips.indexOfFirst {it.first.id==clip.id}
         val values=remember {mutableStateMapOf<String,Float>().apply {
             CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->put(key,prefs.getFloat("${key}_${clip.id}",default))}
         }}
@@ -164,80 +169,51 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project,switcher:@Compo
             prefs.getString("lut_${clip.id}",null)?.let {listOf(readCubeLut(java.io.File(it)))}.orEmpty()}
         val colorKeys=controls.map {it.first}+listOf("brightness","look","lookStrength")
         fun save(vararg keys:String) = store.setClipParameters(clip.id,keys.associateWith {values.getValue(it)})
-        Column(Modifier.fillMaxSize(),verticalArrangement=Arrangement.spacedBy(6.dp)) {
-            WorkspacePanel(Modifier.weight(1f).fillMaxWidth(),PaddingValues(6.dp)) {
-                ClipMonitor(MonitorSource(clip.path,clip.offset,clip.duration),Modifier.weight(1f).fillMaxWidth(),effects=effects,graded=true,side={
-                    switcher()
-                    Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){
-                        WorkspaceAction(uiText(R.string.ui_4a38273155aa),Modifier.weight(1f),active=before){before=true}
-                        WorkspaceAction(uiText(R.string.ui_d39f228868d1),Modifier.weight(1f),active=!before){before=false}
-                    }
-                    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
-                        WorkspaceAction("‹",enabled=position>0){selected=clips[position-1].first.id}
-                        Column(Modifier.weight(1f),horizontalAlignment=Alignment.CenterHorizontally) {
-                            WorkspaceText("${position+1}/${clips.size} · ${current.second}",color=CinemaPalette.Text,maxLines=1)
-                            WorkspaceValue(cinemaTimeUs(clip.start),color=CinemaPalette.Accent)
-                        }
-                        WorkspaceAction("›",enabled=position<clips.lastIndex){selected=clips[position+1].first.id}
-                    }
-                })
-            }
-            WorkspacePanel(Modifier.height(EDITOR_LOWER_PANEL).fillMaxWidth(),PaddingValues(6.dp)) {
-                Row(Modifier.fillMaxSize(),horizontalArrangement=Arrangement.spacedBy(9.dp)) {
-                    Column(Modifier.width(104.dp),verticalArrangement=Arrangement.spacedBy(5.dp)) {
-                        listOf(R.string.color_tab_looks,R.string.color_tab_adjust,R.string.color_tab_more).forEachIndexed {index,label->
-                            WorkspaceAction(uiText(label),Modifier.fillMaxWidth(),active=tab==index){tab=index}
-                        }
-                        WorkspaceAction(uiText(R.string.ui_407f871778d3),Modifier.fillMaxWidth()){
-                            val reset=colorKeys.associateWith {CLIP_PARAMETER_DEFAULTS.getValue(it)}
-                            store.setClipParameters(clip.id,reset,updateLut=true)
-                            lutVersion++
-                            values.putAll(reset)
-                        }
-                    }
-                    Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
-                        verticalArrangement=Arrangement.spacedBy(7.dp)) {
+        val thumbnails=rememberLookThumbnails(clip.path,clip.offset+clip.duration/2)
+        var allLooks by remember {mutableStateOf(false)}
+        var assistant by remember {mutableStateOf(false)}
+        var position by remember {mutableLongStateOf(0L)}
+        val active=StudioLook.from(values.getValue("look"))
+        fun pick(look:StudioLook) {values["look"]=look.code.toFloat();before=false;save("look")}
+        @Composable fun strength() {
+            if(active!=StudioLook.NONE) WorkspaceSlider(uiText(R.string.look_strength),
+                "${(values.getValue("lookStrength")*100).roundToInt()}%",values.getValue("lookStrength"),0f..1f,
+                {values["lookStrength"]=it},onFinished={save("lookStrength")})
+        }
+        Box(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxSize(),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+            WorkspacePanel(Modifier.width(216.dp).fillMaxHeight(),PaddingValues(6.dp)) {
+                switcher()
+                PanelTabs(listOf(uiText(R.string.color_tab_looks),uiText(R.string.color_tab_adjust),uiText(R.string.color_tab_more)),tab,true){tab=it}
+                key(tab) {
+                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+                        verticalArrangement=Arrangement.spacedBy(6.dp)) {
                         when(tab) {
-                            0->{
-                                val active=StudioLook.from(values.getValue("look"))
-                                LookPicker(active) {look->values["look"]=look.code.toFloat();before=false;save("look")}
-                                if(active!=StudioLook.NONE) WorkspaceSlider(uiText(R.string.look_strength),
-                                    "${(values.getValue("lookStrength")*100).roundToInt()}%",values.getValue("lookStrength"),0f..1f,
-                                    {values["lookStrength"]=it},onFinished={save("lookStrength")})
-                            }
-                            1->controls.chunked(3).forEach {group->
-                                Row(horizontalArrangement=Arrangement.spacedBy(18.dp)) {
-                                    group.forEach {(key,label)->Box(Modifier.weight(1f)) {
-                                        WorkspaceSlider(label,"%.2f".format(values.getValue(key)),values.getValue(key),
-                                            if(key=="exposure") -4f..4f else -1f..1f,{values[key]=it},temperature=key=="temperature",
-                                            onFinished={save(key)})
-                                    }}
-                                    repeat(3-group.size) {Spacer(Modifier.weight(1f))}
-                                }
+                            0->LookGrid(StudioLook.entries,3,active,thumbnails,::pick)
+                            1->controls.forEach {(key,label)->
+                                WorkspaceSlider(label,"%.2f".format(values.getValue(key)),values.getValue(key),
+                                    if(key=="exposure") -4f..4f else -1f..1f,{values[key]=it},temperature=key=="temperature",
+                                    onFinished={save(key)})
                             }
                             else->{
-                                Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
-                                    WorkspaceAction(uiText(R.string.ui_cf46af6fa866),Modifier.weight(1f)){lutPicker.launch(arrayOf("*/*"))}
-                                    WorkspaceAction(uiText(R.string.ui_7c14a439d052),Modifier.weight(1f),enabled=prefs.getString("lut_${clip.id}",null)!=null){store.setClipLut(clip.id,null);lutVersion++}
-                                }
+                                WorkspaceAction(uiText(R.string.ui_cf46af6fa866),Modifier.fillMaxWidth()){lutPicker.launch(arrayOf("*/*"))}
+                                WorkspaceAction(uiText(R.string.ui_7c14a439d052),Modifier.fillMaxWidth(),enabled=prefs.getString("lut_${clip.id}",null)!=null){store.setClipLut(clip.id,null);lutVersion++}
                                 if(lutError.isNotEmpty()) WorkspaceText(lutError,color=CinemaPalette.Danger)
-                                Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
-                                    WorkspaceAction(if(proxyBusy)uiText(R.string.ui_4329fdc630f8) else uiText(R.string.ui_94398328dc41),Modifier.weight(1f),enabled=!proxyBusy) {
-                                        proxyBusy=true
-                                        lutScope.launch {
-                                            runCatching {createStudioProxy(store.context,clip.path)}
-                                                .onSuccess {file->
-                                                    prefs.edit().putString(proxyKey(clip.path),file.absolutePath).putBoolean("proxy_enabled",true).apply()
-                                                    proxyEnabled=true;proxyError=uiText(R.string.ui_d1035d2c6ebe)
-                                                }.onFailure {error->
-                                                    if(error is kotlinx.coroutines.CancellationException)throw error
-                                                    proxyError=error.message ?: uiText(R.string.ui_1a28bd444a00)
-                                                }
-                                            proxyBusy=false
-                                        }
+                                WorkspaceAction(if(proxyBusy)uiText(R.string.ui_4329fdc630f8) else uiText(R.string.ui_94398328dc41),Modifier.fillMaxWidth(),enabled=!proxyBusy) {
+                                    proxyBusy=true
+                                    lutScope.launch {
+                                        runCatching {createStudioProxy(store.context,clip.path)}
+                                            .onSuccess {file->
+                                                prefs.edit().putString(proxyKey(clip.path),file.absolutePath).putBoolean("proxy_enabled",true).apply()
+                                                proxyEnabled=true;proxyError=uiText(R.string.ui_d1035d2c6ebe)
+                                            }.onFailure {error->
+                                                if(error is kotlinx.coroutines.CancellationException)throw error
+                                                proxyError=error.message ?: uiText(R.string.ui_1a28bd444a00)
+                                            }
+                                        proxyBusy=false
                                     }
-                                    WorkspaceAction(uiText(R.string.ui_6063fcb65fc1),Modifier.weight(1f),active=proxyEnabled){proxyEnabled=!proxyEnabled;prefs.edit().putBoolean("proxy_enabled",proxyEnabled).apply()}
                                 }
+                                WorkspaceAction(uiText(R.string.ui_6063fcb65fc1),Modifier.fillMaxWidth(),active=proxyEnabled){proxyEnabled=!proxyEnabled;prefs.edit().putBoolean("proxy_enabled",proxyEnabled).apply()}
                                 if(proxyError.isNotEmpty())WorkspaceText(proxyError)
                                 if(clips.size>1) WorkspaceHeading(uiText(R.string.ui_a7c84518cd74))
                                 clips.filter {it.first.id!=clip.id}.forEach {(other,name)->
@@ -249,6 +225,76 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project,switcher:@Compo
                             }
                         }
                     }
+                }
+                if(tab==0) {
+                    strength()
+                    WorkspaceAction(uiText(R.string.look_all),Modifier.fillMaxWidth(),icon="grid"){allLooks=true}
+                }
+                Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                    WorkspaceAction(uiText(R.string.ai_color_short),Modifier.weight(1f),icon="sun"){assistant=true}
+                    WorkspaceAction(uiText(R.string.ui_407f871778d3),Modifier.weight(1f)){
+                        val reset=colorKeys.associateWith {CLIP_PARAMETER_DEFAULTS.getValue(it)}
+                        store.setClipParameters(clip.id,reset,updateLut=true)
+                        lutVersion++
+                        values.putAll(reset)
+                    }
+                }
+            }
+            WorkspacePanel(Modifier.weight(1f).fillMaxHeight(),PaddingValues(6.dp)) {
+                ClipMonitor(MonitorSource(clip.path,clip.offset,clip.duration),Modifier.weight(1f).fillMaxWidth(),effects=effects,graded=true,
+                    onPosition={position=it.coerceIn(0L,clip.duration)},bar={
+                    WorkspaceAction("‹",enabled=index>0){selected=clips[index-1].first.id}
+                    Column(Modifier.weight(1f),horizontalAlignment=Alignment.CenterHorizontally) {
+                        WorkspaceText("${index+1}/${clips.size} · ${current.second}",color=CinemaPalette.Text,maxLines=1)
+                        WorkspaceValue(cinemaTimeUs(clip.start+position),color=CinemaPalette.Accent)
+                    }
+                    WorkspaceAction("›",enabled=index<clips.lastIndex){selected=clips[index+1].first.id}
+                    WorkspaceAction(uiText(R.string.ui_4a38273155aa),Modifier.width(66.dp),active=before){before=true}
+                    WorkspaceAction(uiText(R.string.ui_d39f228868d1),Modifier.width(66.dp),active=!before){before=false}
+                })
+            }
+        }
+        if(allLooks) StudioDrawer(uiText(R.string.look_all),{allLooks=false},side=DrawerSide.LEFT,width=430.dp,dim=false,
+            footer={strength()}) {
+            LOOK_GROUPS.forEach {(title,looks)->
+                WorkspaceHeading(uiText(title))
+                LookGrid(looks,5,active,thumbnails,::pick)
+            }
+        }
+        if(assistant) AiColorDrawer(clip.path,clip.offset+clip.duration/2,onApply={proposal->
+            val changed=proposal.parameters()
+            values.putAll(changed);before=false
+            store.setClipParameters(clip.id,changed)
+        }) {assistant=false}
+        }
+    }
+}
+
+@Composable
+internal fun SoundDrawer(store: ProjectStore, project: Project, onClose: () -> Unit) {
+    val context = LocalContext.current
+    val prefs = remember(project.id) { StudioSettings.prefs(context, project.id) }
+    val tracks = remember(project.id) { store.tracks(project.id).filter { it.kind == "audio" || it.kind == "video" } }
+    var version by remember { mutableIntStateOf(0) }
+    StudioDrawer(uiText(R.string.drawer_sound), onClose, side = DrawerSide.LEFT, width = 290.dp, dim = false) {
+        key(version) {
+            val master = remember { mutableFloatStateOf(prefs.getFloat("master_gain", 1f)) }
+            WorkspaceSlider(uiText(R.string.ui_16be77660c5b), "${(master.floatValue * 100).roundToInt()}%",
+                master.floatValue, 0f..2f, { master.floatValue = it },
+                onFinished = { prefs.edit().putFloat("master_gain", master.floatValue).apply() })
+            val limiter = prefs.getBoolean("master_limiter", true)
+            WorkspaceAction(uiText(R.string.ui_840a1e3ecf91), Modifier.fillMaxWidth(), active = limiter) {
+                prefs.edit().putBoolean("master_limiter", !limiter).commit(); version++
+            }
+            tracks.forEach { track ->
+                val gain = remember(track.id) { mutableFloatStateOf(prefs.getFloat("gain_${track.id}", 1f).coerceIn(0f, 2f)) }
+                val muted = prefs.getBoolean("mute_${track.id}", false)
+                WorkspaceDivider()
+                WorkspaceSlider(track.name, "${(gain.floatValue * 100).roundToInt()}%", gain.floatValue, 0f..2f,
+                    { gain.floatValue = it }, onFinished = { prefs.edit().putFloat("gain_${track.id}", gain.floatValue).apply() })
+                WorkspaceAction(uiText(if (muted) R.string.sound_muted else R.string.sound_mute), Modifier.fillMaxWidth(),
+                    icon = "audio", active = muted) {
+                    prefs.edit().putBoolean("mute_${track.id}", !muted).commit(); version++
                 }
             }
         }

@@ -4,6 +4,7 @@ package com.mallstorm.cinemastudio
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,9 +19,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -101,6 +99,11 @@ internal fun EditorScreen(
     var importDialog by rememberSaveable { mutableStateOf(false) }
     var importKinds by rememberSaveable { mutableStateOf("video") }
     var moreOpen by remember { mutableStateOf(false) }
+    var layerOpen by remember { mutableStateOf(false) }
+    var soundOpen by remember { mutableStateOf(false) }
+    var aiOpen by remember { mutableStateOf(false) }
+    var inspectorTab by rememberSaveable { mutableIntStateOf(0) }
+    var timelineOpen by rememberSaveable { mutableStateOf(workspace.getBoolean("deck_timeline", true)) }
     var inspector by rememberSaveable { mutableStateOf(false) }
     var trackDialog by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -129,39 +132,6 @@ internal fun EditorScreen(
                 }
             }
         }
-    }
-
-    if(markerDialog) MarkerDialog(store,project,cursor,{markerDialog=false},{cursor=it;projectSeek=MonitorSeek(it)},{markers=store.markers(project.id)})
-    if(voiceDialog) VoiceoverDialog(store,project,cursor,{voiceDialog=false}) {id->
-        voiceDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status=uiText(R.string.ui_eefcaca01974)
-    }
-    if(titleDialog) TitleDialog(store,project,cursor,editTitle,{titleDialog=false}) {id->
-        titleDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status=uiText(R.string.ui_4a9eb0a3ed76)
-    }
-    if (importDialog) AlertDialog(
-        onDismissRequest = { importDialog = false },
-        title = { Text(uiText(R.string.ui_c0a4d7d11749)) },
-        text = {
-            Column(
-                Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(5.dp),
-            ) {
-                val destinations = tracks.filter { !it.locked && it.kind in importKinds.split(",") }
-                if (destinations.isEmpty()) WorkspaceText(uiText(R.string.ui_1c06c33b61e3))
-                destinations.forEach { track ->
-                    WorkspaceAction(track.name, Modifier.fillMaxWidth(), icon = if (track.kind == "audio") "audio" else "film") {
-                        importTrackId = track.id
-                        importDialog = false
-                        picker.launch(if (track.kind == "graphic") arrayOf("image/png", "image/jpeg") else arrayOf("${track.kind}/*"))
-                    }
-                }
-            }
-        },
-        confirmButton = { WorkspaceAction(uiText(R.string.ui_a7a4033657e8)) { importDialog = false } },
-    )
-    if (trackDialog) TrackDialog(store, project, tracks, onDismiss = { trackDialog = false }) {
-        tracks = store.tracks(project.id)
-        trackDialog = false
     }
 
     val clip = clips.firstOrNull { it.id == selected }
@@ -218,24 +188,11 @@ internal fun EditorScreen(
     val editable = clip != null && track?.locked == false
     val titleClip = clip?.takeIf { track?.kind == "graphic" &&
         org.json.JSONObject(store.takeInfo(it.source).metadata).optString("type") == "title" }
-    val moreItems = buildList {
-        add(WheelMenuItem(uiText(R.string.ui_c8bb583b5ce7)) { markerDialog = true })
-        add(WheelMenuItem(uiText(R.string.hud_gap)) { closeGap() })
-        add(WheelMenuItem(uiText(R.string.ui_7412f69c2d72)) { trackDialog = true })
-        add(WheelMenuItem(uiText(R.string.ui_2f2bfeb36e93), action = onMedia))
-        add(WheelMenuItem(uiText(R.string.ui_a012df658774), editable) { join() })
-        if (titleClip != null) add(WheelMenuItem(uiText(R.string.ui_8248a2b89300)) { editTitle = titleClip; titleDialog = true })
-        if (clip?.linkGroup != null) add(WheelMenuItem(uiText(R.string.hud_unlink), editable) { unlink() })
-    }
     val wheel: @Composable (Modifier) -> Unit = { area ->
         val shoot = { onCamera(cursor, track?.id?.takeIf { track.kind == "video" && !track.locked }) }
         if (clip == null) ActionWheel(
             top = WheelAction("gallery", uiText(R.string.wheel_media), enabled = !importing) { importInto("video") },
-            left = WheelAction("tracks", uiText(R.string.wheel_layer), enabled = !importing, menu = listOf(
-                WheelMenuItem(uiText(R.string.ui_7a72a766f2d7)) { editTitle = null; titleDialog = true },
-                WheelMenuItem(uiText(R.string.wheel_picture)) { importInto("graphic") },
-                WheelMenuItem(uiText(R.string.wheel_video_layer)) { importInto("video") },
-            )),
+            left = WheelAction("tracks", uiText(R.string.wheel_layer), enabled = !importing) { layerOpen = true },
             right = WheelAction("audio", uiText(R.string.wheel_audio), enabled = !importing) { importInto("audio") },
             bottom = WheelAction("mic", uiText(R.string.ui_2a5a360bba66)) { voiceDialog = true },
             centerLabel = uiText(R.string.ui_d4b51f7a04de), onCenter = shoot, modifier = area,
@@ -251,8 +208,8 @@ internal fun EditorScreen(
         )
     }
 
-    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             val state = historyState
             Column(Modifier.width(50.dp).fillMaxHeight().verticalScroll(rememberScrollState()),
@@ -264,15 +221,9 @@ internal fun EditorScreen(
                 EditorTool("magnet", uiText(R.string.ui_6c86f9284ec8), active = snapping) {
                     snapping = !snapping; workspace.edit().putBoolean("snap", snapping).apply()
                 }
-                Box {
-                    EditorTool("more", uiText(R.string.wheel_more), active = moreOpen) { moreOpen = true }
-                    DropdownMenu(moreOpen, { moreOpen = false }) {
-                        moreItems.forEach { item ->
-                            DropdownMenuItem(text = { Text(item.label) }, enabled = item.enabled,
-                                onClick = { moreOpen = false; item.action() })
-                        }
-                    }
-                }
+                EditorTool("sliders", uiText(R.string.deck_mixer), description = uiText(R.string.drawer_sound),
+                    active = soundOpen) { soundOpen = true }
+                EditorTool("more", uiText(R.string.wheel_more), active = moreOpen) { moreOpen = true }
             }
             WorkspacePanel(Modifier.weight(1f).fillMaxHeight(), PaddingValues(6.dp)) {
                 val controls: @Composable ColumnScope.() -> Unit = {
@@ -308,20 +259,27 @@ internal fun EditorScreen(
                     )
                 }
             }
-            if (!inspector || clip == null) wheel(Modifier.align(Alignment.CenterVertically))
+            wheel(Modifier.align(Alignment.CenterVertically))
             }
-            WorkspacePanel(Modifier.height(184.dp).fillMaxWidth(), PaddingValues(6.dp)) {
+            WorkspacePanel(Modifier.height(if (timelineOpen) 166.dp else 36.dp).fillMaxWidth().animateContentSize(),
+                PaddingValues(horizontal = 6.dp, vertical = 4.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    WorkspaceText(uiText(R.string.ui_bedb38dda9db), Modifier.weight(1f), CinemaPalette.Text)
+                    DeckHandle(uiText(R.string.ui_bedb38dda9db), timelineOpen, Modifier.weight(1f)) {
+                        timelineOpen = !timelineOpen
+                        workspace.edit().putBoolean("deck_timeline", timelineOpen).apply()
+                    }
                     if (status.isNotEmpty()) {
                         Text(status, Modifier.weight(1f), fontSize = 10.sp, color = CinemaPalette.Muted,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    WorkspaceText(uiText(R.string.ui_e037e967d3d8))
-                    CinemaSlider(zoom, 12f, 120f, Modifier.width(78.dp), label = uiText(R.string.ui_85512bb959bb)) { zoom = it }
+                    if (timelineOpen) {
+                        WorkspaceText(uiText(R.string.ui_e037e967d3d8))
+                        CinemaSlider(zoom, 12f, 120f, Modifier.width(78.dp), label = uiText(R.string.ui_85512bb959bb)) { zoom = it }
+                    } else CinemaSlider((cursor / 1000f).coerceIn(0f, end / 1000f), 0f, end / 1000f, Modifier.width(520.dp),
+                        label = uiText(R.string.deck_scrub)) { moveCursor(it.toLong() * 1000) }
                 }
-                Timeline(
+                if (timelineOpen) Timeline(
                     tracks, clips, end, cursor, zoom, selected, Modifier.fillMaxWidth().weight(1f),
                     focusCursor=focusCursor,onZoom={zoom=it},
                     markers=markers,
@@ -350,7 +308,7 @@ internal fun EditorScreen(
         }
         if (inspector && clip != null && track != null) {
             key(clip) {
-                ClipInspector(store,project,clip, track, tracks, Modifier.weight(.48f).fillMaxHeight(), { inspector = false }) { target, start, offset, duration, duplicate, fadeIn, fadeOut ->
+                ClipInspector(store,project,clip, track, tracks, inspectorTab, { inspectorTab = it }, { inspector = false }) { target, start, offset, duration, duplicate, fadeIn, fadeOut ->
                     val aligned=if(snapping) store.snapPlacement(project.id,start,duration,cursor,clip.id,40_000) else start
                     val id = store.editClip(clip.id, target, aligned, offset, duration, duplicate, fadeIn, fadeOut)
                     clips = store.timeline(project.id)
@@ -362,6 +320,56 @@ internal fun EditorScreen(
                     inspector = false
                 }
             }
+        }
+        if (layerOpen) StudioDrawer(uiText(R.string.wheel_layer), { layerOpen = false }, width = 260.dp) {
+            DrawerChoice("text", uiText(R.string.ui_7a72a766f2d7), uiText(R.string.layer_title_detail)) {
+                layerOpen = false; editTitle = null; titleDialog = true
+            }
+            DrawerChoice("gallery", uiText(R.string.wheel_picture), uiText(R.string.layer_picture_detail)) {
+                layerOpen = false; importInto("graphic")
+            }
+            DrawerChoice("film", uiText(R.string.wheel_video_layer), uiText(R.string.layer_video_detail)) {
+                layerOpen = false; importInto("video")
+            }
+        }
+        if (moreOpen) StudioDrawer(uiText(R.string.wheel_more), { moreOpen = false }, side = DrawerSide.LEFT, width = 270.dp) {
+            DrawerChoice("flag", uiText(R.string.ui_c8bb583b5ce7)) { moreOpen = false; markerDialog = true }
+            DrawerChoice("gap", uiText(R.string.hud_gap)) { moreOpen = false; closeGap() }
+            DrawerChoice("tracks", uiText(R.string.ui_7412f69c2d72)) { moreOpen = false; trackDialog = true }
+            DrawerChoice("gallery", uiText(R.string.ui_2f2bfeb36e93)) { moreOpen = false; onMedia() }
+            DrawerChoice("join", uiText(R.string.ui_a012df658774), enabled = editable) { moreOpen = false; join() }
+            if (titleClip != null) DrawerChoice("text", uiText(R.string.ui_8248a2b89300)) {
+                moreOpen = false; editTitle = titleClip; titleDialog = true
+            }
+            if (clip?.linkGroup != null) DrawerChoice("unlink", uiText(R.string.hud_unlink), enabled = editable) {
+                moreOpen = false; unlink()
+            }
+            DrawerChoice("sliders", uiText(R.string.ai_writer), uiText(R.string.ai_writer_detail)) {
+                moreOpen = false; aiOpen = true
+            }
+        }
+        if (soundOpen) SoundDrawer(store, project) { soundOpen = false }
+        if (aiOpen) AiWriterDrawer(project) { aiOpen = false }
+        if (importDialog) StudioDrawer(uiText(R.string.ui_c0a4d7d11749), { importDialog = false }, width = 280.dp) {
+            val destinations = tracks.filter { !it.locked && it.kind in importKinds.split(",") }
+            if (destinations.isEmpty()) WorkspaceText(uiText(R.string.ui_1c06c33b61e3))
+            destinations.forEach { track ->
+                DrawerChoice(when (track.kind) { "audio" -> "audio"; "graphic" -> "gallery"; else -> "film" }, track.name) {
+                    importTrackId = track.id
+                    importDialog = false
+                    picker.launch(if (track.kind == "graphic") arrayOf("image/png", "image/jpeg") else arrayOf("${track.kind}/*"))
+                }
+            }
+        }
+        if (markerDialog) MarkerDialog(store,project,cursor,{markerDialog=false},{cursor=it;projectSeek=MonitorSeek(it)},{markers=store.markers(project.id)})
+        if (voiceDialog) VoiceoverDialog(store,project,cursor,{voiceDialog=false}) {id->
+            voiceDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status=uiText(R.string.ui_eefcaca01974)
+        }
+        if (titleDialog) TitleDialog(store,project,cursor,editTitle,{titleDialog=false}) {id->
+            titleDialog=false;clips=store.timeline(project.id);tracks=store.tracks(project.id);selected=id;status=uiText(R.string.ui_4a9eb0a3ed76)
+        }
+        if (trackDialog) TrackDialog(store, project, tracks, onDismiss = { trackDialog = false }) {
+            tracks = store.tracks(project.id)
         }
     }
 }
@@ -385,7 +393,7 @@ private fun Timeline(
 ) {
     val latestZoom by rememberUpdatedState(zoom)
     val zoomCallback by rememberUpdatedState(onZoom)
-    val height = 31.dp
+    val height = 27.dp
     val latestSeek by rememberUpdatedState(onSeek)
     val grouped = remember(clips) { clips.groupBy { it.track } }
     BoxWithConstraints(modifier.pointerInput(Unit){
@@ -510,7 +518,8 @@ private fun ClipInspector(
     clip: ProjectStore.TimelineClip,
     track: ProjectStore.Track,
     tracks: List<ProjectStore.Track>,
-    modifier: Modifier,
+    tab: Int,
+    onTab: (Int) -> Unit,
     onClose: () -> Unit,
     onApply: (target: String, start: Long, offset: Long, duration: Long, duplicate: Boolean,
         fadeIn: Long, fadeOut: Long) -> Unit,
@@ -532,43 +541,58 @@ private fun ClipInspector(
             onApply(target, values[0], values[1], values[2], duplicate, values[3], values[4])
         }.onFailure { error = it.message ?: uiText(R.string.ui_354f0fb38ae2) }
     }
-    WorkspacePanel(modifier.verticalScroll(rememberScrollState())) {
-        WorkspaceHeading(uiText(R.string.ui_5f6456fad7b4))
-        WorkspaceAction(uiText(R.string.ui_a7a4033657e8), Modifier.fillMaxWidth(), onClick = onClose)
+    val prefs=remember(project.id){StudioSettings.prefs(store.context,project.id)}
+    val parameters=remember(clip.id){mutableStateMapOf<String,Float>().apply {
+        CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->put(key,prefs.getFloat("${key}_${clip.id}",default))}
+    }}
+    DisposableEffect(prefs,clip.id) {
+        val listener=android.content.SharedPreferences.OnSharedPreferenceChangeListener {_,_->
+            CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->parameters[key]=prefs.getFloat("${key}_${clip.id}",default)}
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose {prefs.unregisterOnSharedPreferenceChangeListener(listener)}
+    }
+    val audioOnly = track.kind == "audio"
+    val titles = if (audioOnly) listOf(uiText(R.string.drawer_tab_sound), uiText(R.string.drawer_tab_timing))
+        else listOf(uiText(R.string.drawer_tab_video), uiText(R.string.drawer_tab_sound), uiText(R.string.drawer_tab_timing))
+    val current = tab.coerceIn(0, titles.lastIndex)
+    val page = if (audioOnly) current + 1 else current
+    @Composable fun parameter(key: String, label: String, range: ClosedFloatingPointRange<Float>) {
+        WorkspaceSlider(label,"%.2f".format(parameters.getValue(key)),
+            parameters.getValue(key).coerceIn(range),range,{parameters[key]=it},
+            onFinished={store.setClipParameters(clip.id,mapOf(key to parameters.getValue(key)))})
+    }
+    StudioDrawer(uiText(R.string.ui_5f6456fad7b4), onClose, width = 290.dp, dim = false,
+        tabs = if (track.locked) emptyList() else titles, tab = current, onTab = onTab,
+        footer = if (track.locked || page != 2) null else {
+            {
+                if (error.isNotEmpty()) WorkspaceText(error, color = CinemaPalette.Danger)
+                WorkspaceAction(uiText(R.string.ui_b4d30cae5289), Modifier.fillMaxWidth(), active = true) { apply(false) }
+                WorkspaceAction(uiText(R.string.ui_00fea8a656bd), Modifier.fillMaxWidth(), icon = "plus") { apply(true) }
+            }
+        }) {
         if (track.locked) {
             WorkspaceText(uiText(R.string.ui_e8661e1c2377))
-        } else {
-            WorkspaceField(start, uiText(R.string.ui_8b84e0494243), { start = it }, Modifier.fillMaxWidth())
-            WorkspaceField(offset, uiText(R.string.ui_5221bc68b8ee), { offset = it }, Modifier.fillMaxWidth())
-            WorkspaceField(duration, uiText(R.string.ui_dad79656d336), { duration = it }, Modifier.fillMaxWidth())
-            WorkspaceField(fadeIn, uiText(R.string.ui_a0f737b7d304), { fadeIn = it }, Modifier.fillMaxWidth())
-            WorkspaceField(fadeOut, uiText(R.string.ui_ad4526977520), { fadeOut = it }, Modifier.fillMaxWidth())
-            val prefs=remember(project.id){StudioSettings.prefs(store.context,project.id)}
-            val parameters=remember(clip.id){mutableStateMapOf<String,Float>().apply {
-                CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->put(key,prefs.getFloat("${key}_${clip.id}",default))}
-            }}
-            DisposableEffect(prefs,clip.id) {
-                val listener=android.content.SharedPreferences.OnSharedPreferenceChangeListener {_,_->
-                    CLIP_PARAMETER_DEFAULTS.forEach {(key,default)->parameters[key]=prefs.getFloat("${key}_${clip.id}",default)}
+        } else when (page) {
+            0 -> {
+                parameter("scale", uiText(R.string.ui_e037e967d3d8), .1f..4f)
+                parameter("x", uiText(R.string.ui_b3623749f82b), -1f..1f)
+                parameter("y", uiText(R.string.ui_444abafa73a0), -1f..1f)
+                parameter("rotation", uiText(R.string.ui_2d4cea926054), -180f..180f)
+                parameter("opacity", uiText(R.string.ui_94a43d8b2012), 0f..1f)
+            }
+            1 -> parameter("clipGain", uiText(R.string.ui_2e0b986d244a), 0f..2f)
+            else -> {
+                WorkspaceField(start, uiText(R.string.ui_8b84e0494243), { start = it }, Modifier.fillMaxWidth())
+                WorkspaceField(offset, uiText(R.string.ui_5221bc68b8ee), { offset = it }, Modifier.fillMaxWidth())
+                WorkspaceField(duration, uiText(R.string.ui_dad79656d336), { duration = it }, Modifier.fillMaxWidth())
+                WorkspaceField(fadeIn, uiText(R.string.ui_a0f737b7d304), { fadeIn = it }, Modifier.fillMaxWidth())
+                WorkspaceField(fadeOut, uiText(R.string.ui_ad4526977520), { fadeOut = it }, Modifier.fillMaxWidth())
+                WorkspaceText(uiText(R.string.ui_3ecf2ec6a40c))
+                tracks.filter { it.kind == track.kind && !it.locked }.forEach {
+                    WorkspaceAction(it.name, Modifier.fillMaxWidth(), active = target == it.id) { target = it.id }
                 }
-                prefs.registerOnSharedPreferenceChangeListener(listener)
-                onDispose {prefs.unregisterOnSharedPreferenceChangeListener(listener)}
             }
-            val properties=if(track.kind=="audio") listOf(Triple("clipGain",uiText(R.string.ui_2e0b986d244a),0f..2f)) else listOf(
-                Triple("scale",uiText(R.string.ui_e037e967d3d8),.1f..4f),Triple("x",uiText(R.string.ui_b3623749f82b),-1f..1f),
-                Triple("y",uiText(R.string.ui_444abafa73a0),-1f..1f),Triple("rotation",uiText(R.string.ui_2d4cea926054),-180f..180f),
-                Triple("opacity",uiText(R.string.ui_94a43d8b2012),0f..1f),Triple("clipGain",uiText(R.string.ui_2e0b986d244a),0f..2f))
-            properties.forEach {(key,label,range)-> WorkspaceSlider(label,"%.2f".format(parameters.getValue(key)),
-                parameters.getValue(key).coerceIn(range),range,{parameters[key]=it},
-                onFinished={store.setClipParameters(clip.id,mapOf(key to parameters.getValue(key)))})
-            }
-            WorkspaceText(uiText(R.string.ui_3ecf2ec6a40c))
-            tracks.filter { it.kind == track.kind && !it.locked }.forEach {
-                WorkspaceAction(it.name, Modifier.fillMaxWidth(), active = target == it.id) { target = it.id }
-            }
-            if (error.isNotEmpty()) WorkspaceText(error, color = CinemaPalette.Danger)
-            WorkspaceAction(uiText(R.string.ui_b4d30cae5289), Modifier.fillMaxWidth(), active = true) { apply(false) }
-            WorkspaceAction(uiText(R.string.ui_00fea8a656bd), Modifier.fillMaxWidth(), icon = "plus") { apply(true) }
         }
     }
 }
@@ -584,11 +608,14 @@ private fun TrackDialog(
     var name by rememberSaveable { mutableStateOf("") }
     var kind by rememberSaveable { mutableStateOf("video") }
     var rename by rememberSaveable { mutableStateOf<String?>(null) }
-    AlertDialog(
-        onDismissRequest = onDismiss, title = { Text(uiText(R.string.ui_7412f69c2d72)) },
-        text = {
-            Column(Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    StudioDrawer(uiText(R.string.ui_7412f69c2d72), onDismiss, side = DrawerSide.LEFT, width = 300.dp, footer = {
+        WorkspaceAction(uiText(R.string.ui_b4d30cae5289), Modifier.fillMaxWidth(), active = true, enabled = name.isNotBlank()) {
+            val id = rename
+            if (id == null) store.addTrack(project.id, name, kind) else store.renameTrack(id, name)
+            name = ""; rename = null
+            onSaved()
+        }
+    }) {
                 WorkspaceField(name, uiText(R.string.ui_0918b4ba9268), { name = it }, Modifier.fillMaxWidth())
                 Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     listOf("video" to uiText(R.string.ui_f92fafb4c00a), "graphic" to uiText(R.string.ui_f573c252a73d), "audio" to uiText(R.string.ui_6a40ca96136a)).forEach { (value, label) ->
@@ -612,15 +639,5 @@ private fun TrackDialog(
                         name = track.name
                     }
                 }
-            }
-        },
-        confirmButton = {
-            WorkspaceAction(uiText(R.string.ui_b4d30cae5289), active = true, enabled = name.isNotBlank()) {
-                val id = rename
-                if (id == null) store.addTrack(project.id, name, kind) else store.renameTrack(id, name)
-                onSaved()
-            }
-        },
-        dismissButton = { WorkspaceAction(uiText(R.string.ui_8fbe9b75cbdf), onClick = onDismiss) },
-    )
+    }
 }

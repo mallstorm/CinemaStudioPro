@@ -109,6 +109,25 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   }
  }
 
+ /** Removes the project with its recordings and settings. Videos already exported to the gallery stay. */
+ @Synchronized
+ fun deleteProject(id:String) {
+  require(id.isNotBlank() && '/' !in id && id != "." && id != "..")
+  writableDatabase.writeTransaction {
+   val key=arrayOf(id)
+   execSQL("DELETE FROM clip WHERE track IN (SELECT id FROM track WHERE project=?)",key)
+   execSQL("DELETE FROM take_info WHERE source IN (SELECT id FROM source WHERE project=?)",key)
+   listOf("track","source","scene","marker","pending_take","pending_pcm","export_job","studio_setting").forEach {
+    execSQL("DELETE FROM $it WHERE project=?",key)
+   }
+   execSQL("DELETE FROM project WHERE id=?",key)
+  }
+  editHistory.forget(id)
+  StudioSettings.forget(id)
+  listOf("studio_fx_$id","lighting_$id").forEach {context.deleteSharedPreferences(it)}
+  File(context.filesDir,"projects/$id").deleteRecursively()
+ }
+
  fun projects():List<Project> = readableDatabase.rawQuery("SELECT id,name,mode FROM project ORDER BY rowid DESC",null).use { c -> buildList { while(c.moveToNext()) add(Project(c.getString(0),c.getString(1),c.getString(2))) } }
  fun takes(project:String):List<Take> = readableDatabase.rawQuery("SELECT id,path,duration FROM source WHERE project=? ORDER BY rowid DESC",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(Take(c.getString(0),c.getString(1),c.getLong(2))) } }
  fun videoTracks(project:String):List<Pair<String,String>> = readableDatabase.rawQuery("SELECT id,name FROM track WHERE project=? AND kind='video' AND locked=0 ORDER BY sortIndex,rowid",arrayOf(project)).use { c -> buildList { while(c.moveToNext()) add(c.getString(0) to c.getString(1)) } }

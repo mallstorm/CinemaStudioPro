@@ -31,6 +31,10 @@ class UiScreenshotTest {
             ActivityScenario.launch<MainActivity>(Intent(context, MainActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)).use {
                 shot("01-projects")
+                tap(By.desc("Удалить проект ${project.name}"))
+                requireNotNull(device.wait(Until.findObject(By.text("Удалить")), 5_000))
+                shot("01b-project-delete")
+                tap(By.text("Отмена"))
                 tap(By.text("CAM"))
                 requireNotNull(device.wait(Until.findObject(By.desc("Начать запись").enabled(true)), 30_000))
                 shot("02-camera", 3500)
@@ -39,6 +43,8 @@ class UiScreenshotTest {
                 tap(By.desc("Закрыть"))
                 tap(By.desc("Параметры записи"))
                 shot("04-camera-options")
+                tap(By.text("Звук"))
+                shot("04b-camera-sound")
                 tap(By.desc("Закрыть"))
                 tap(By.desc("Начать запись"))
                 requireNotNull(device.wait(Until.findObject(By.desc("Остановить запись")), 20_000))
@@ -46,8 +52,20 @@ class UiScreenshotTest {
                 tap(By.desc("Остановить запись"))
                 requireNotNull(device.wait(Until.findObject(By.text("Шкала времени")), 40_000))
                 shot("06-editor", 12_000)
+                tap(By.text("Слой")); shot("06b-layer-drawer")
+                tap(By.desc("Закрыть"))
+                tap(By.text("Ещё")); shot("06c-more-drawer")
+                tap(By.desc("Закрыть"))
+                tap(By.desc("Настройки звука")); shot("06d-mixer-drawer")
+                tap(By.desc("Закрыть"))
+                tap(By.text("Шкала времени")); shot("06e-timeline-folded", 3000)
+                tap(By.text("Шкала времени"))
                 tap(By.text("Звук")); shot("07-sound", 4000)
                 tap(By.text("Цвет")); shot("08-color-looks", 4000)
+                tap(By.text("Все фильтры")); shot("08c-all-looks", 2500)
+                tap(By.desc("Закрыть"))
+                tap(By.text("ИИ-цвет")); shot("08d-ai-color", 2500)
+                tap(By.desc("Закрыть"))
                 tap(By.text("Коррекция")); shot("08b-color-adjust", 2000)
                 tap(By.text("CAM"))
                 tap(By.desc("Параметры записи"))
@@ -97,7 +115,7 @@ class UiScreenshotTest {
         Thread.sleep(15_000)
         shot("14-preview-paused", 0)
         assertNoPlaybackError()
-        val still = picture(.34f, .56f)
+        val still = picture(.34f, .56f, .17f, .46f)
         check(still.brightness > 12) { "Чёрное превью проекта: ${still.brightness}" }
         tap(By.text("Воспроизвести проект"))
         Thread.sleep(5_000)
@@ -110,6 +128,9 @@ class UiScreenshotTest {
         requireNotNull(device.wait(Until.findObject(By.text("Разрез")), 10_000))
         requireNotNull(device.findObject(By.text("Фильтр")))
         shot("18-wheel-clip", 4_000)
+        tap(By.text("Клип"))
+        shot("18b-clip-drawer", 2_000)
+        tap(By.desc("Закрыть"))
         tap(By.text("✕"))
         requireNotNull(device.wait(Until.findObject(By.text("Слой")), 10_000))
         shot("19-wheel-idle", 4_000)
@@ -125,21 +146,21 @@ class UiScreenshotTest {
             tap(By.text("Цвет"))
             requireNotNull(device.wait(Until.findObject(By.text("Фильтры")), 20_000))
             Thread.sleep(6_000)
-            val original = picture(.28f, .50f)
+            val original = picture(.50f, .72f)
             check(original.colourfulness > 20) { "Нет исходного кадра: $original" }
             tap(By.text("Нуар"))
             Thread.sleep(5_000)
             shot("16-look-noir", 0)
-            val noir = picture(.28f, .50f)
+            val noir = picture(.50f, .72f)
             check(noir.brightness > 12 && noir.colourfulness < 8) { "Фильтр не виден на паузе: $original -> $noir" }
             tap(By.text("До"))
             Thread.sleep(5_000)
-            val before = picture(.28f, .50f)
+            val before = picture(.50f, .72f)
             check(before.colourfulness > 20) { "«До» не вернуло исходник: $before" }
             tap(By.text("После"))
             tap(By.text("Комикс"))
             shot("17-look-comic", 5_000)
-            val comic = picture(.28f, .50f)
+            val comic = picture(.50f, .72f)
             check(comic.brightness > 12 && comic.colourfulness > 20) { "Комикс не отрисован: $comic" }
         } finally {
             val edit = settings.edit()
@@ -151,13 +172,13 @@ class UiScreenshotTest {
     private data class Picture(val brightness: Int, val colourfulness: Int)
 
     /** Mean brightness and channel spread of a patch inside the monitor. */
-    private fun picture(fromX: Float, toX: Float): Picture {
+    private fun picture(fromX: Float, toX: Float, fromY: Float = .22f, toY: Float = .55f): Picture {
         val bitmap = requireNotNull(instrument.uiAutomation.takeScreenshot())
         var light = 0L
         var spread = 0L
         var count = 0
-        var y = (bitmap.height * .17f).toInt()
-        while (y < bitmap.height * .46f) {
+        var y = (bitmap.height * fromY).toInt()
+        while (y < bitmap.height * toY) {
             var x = (bitmap.width * fromX).toInt()
             while (x < bitmap.width * toX) {
                 val c = bitmap.getPixel(x, y)

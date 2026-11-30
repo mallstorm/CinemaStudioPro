@@ -20,7 +20,13 @@ internal enum class StudioLook(val code: Int, val labelRes: Int) {
     THRILLER(4, R.string.look_thriller),
     BLEACH(5, R.string.look_bleach),
     COMIC(6, R.string.look_comic),
-    ANAGLYPH(7, R.string.look_anaglyph);
+    ANAGLYPH(7, R.string.look_anaglyph),
+    FILM(8, R.string.look_film),
+    VHS(9, R.string.look_vhs),
+    NEON(10, R.string.look_neon),
+    WATERCOLOR(11, R.string.look_watercolor),
+    SKETCH(12, R.string.look_sketch),
+    MINIATURE(13, R.string.look_miniature);
 
     val label: String get() = uiText(labelRes)
 
@@ -58,6 +64,22 @@ float vignette(float amount) {
   return 1.0 - amount * smoothstep(0.28, 0.75, d);
 }
 
+float edgeAt() {
+  float tl = luma(pick(vec2(-1.5, 1.5))), t = luma(pick(vec2(0.0, 1.5))), tr = luma(pick(vec2(1.5, 1.5)));
+  float l = luma(pick(vec2(-1.5, 0.0))), r = luma(pick(vec2(1.5, 0.0)));
+  float bl = luma(pick(vec2(-1.5, -1.5))), b = luma(pick(vec2(0.0, -1.5))), br = luma(pick(vec2(1.5, -1.5)));
+  float gx = -tl - 2.0 * l - bl + tr + 2.0 * r + br;
+  float gy = tl + 2.0 * t + tr - bl - 2.0 * b - br;
+  return length(vec2(gx, gy));
+}
+vec3 soft(float radius) {
+  vec3 sum = vec3(0.0);
+  for (int i = -2; i <= 2; i++) {
+    for (int j = -2; j <= 2; j++) sum += pick(vec2(float(i), float(j)) * radius * 0.5);
+  }
+  return sum / 25.0;
+}
+
 void main() {
   vec4 source = texture2D(uTexSampler, vUv);
   vec3 c = source.rgb;
@@ -80,25 +102,57 @@ void main() {
     vec3 hard = mix(2.0 * c * grey, 1.0 - 2.0 * (1.0 - c) * (1.0 - grey), step(0.5, y));
     o = mix(mix(hard, grey, 0.45), c, 0.15);
   } else if (uLook < 6.5) {
-    float tl = luma(pick(vec2(-1.5, 1.5))), t = luma(pick(vec2(0.0, 1.5))), tr = luma(pick(vec2(1.5, 1.5)));
-    float l = luma(pick(vec2(-1.5, 0.0))), r = luma(pick(vec2(1.5, 0.0)));
-    float bl = luma(pick(vec2(-1.5, -1.5))), b = luma(pick(vec2(0.0, -1.5))), br = luma(pick(vec2(1.5, -1.5)));
-    float gx = -tl - 2.0 * l - bl + tr + 2.0 * r + br;
-    float gy = tl + 2.0 * t + tr - bl - 2.0 * b - br;
-    float ink = smoothstep(0.30, 0.62, length(vec2(gx, gy)));
+    float ink = smoothstep(0.30, 0.62, edgeAt());
     vec3 vivid = clamp(mix(vec3(y), c, 1.45), 0.0, 1.0);
     float level = max(luma(vivid), 0.001);
-    float banded = (floor(level * 5.0) + 0.65) / 5.0;
+    // The top band stays below pure white so bright walls keep their colour.
+    float banded = (min(floor(level * 5.0), 4.0) + 0.55) / 5.0;
     o = clamp(vivid * (banded / level), 0.0, 1.0);
     // Diagonal hatching in the shadows.
     vec2 px = vUv / uTexel;
     float hatch = step(0.68, fract((px.x + px.y) / 7.0));
     o *= 1.0 - 0.38 * hatch * (1.0 - smoothstep(0.18, 0.40, y));
     o = mix(o, vec3(0.03, 0.02, 0.03), ink);
-  } else {
+  } else if (uLook < 7.5) {
     vec3 left = pick(vec2(-5.0, 0.0));
     vec3 right = pick(vec2(5.0, 0.0));
     o = vec3(left.r, right.g, right.b);
+  } else if (uLook < 8.5) {
+    // Film stock: warm contrast, a drifting light leak and coarse grain.
+    o = curve(c, 1.08) * vec3(1.05, 1.0, 0.90);
+    float leak = 1.0 - smoothstep(0.0, 0.65, distance(vUv, vec2(0.04 * sin(uTime * 1.7), 0.8)));
+    o += vec3(1.0, 0.45, 0.15) * leak * 0.45;
+    float grain = noise(floor(vUv / (uTexel * 1.6)) + fract(uTime * 5.13)) - 0.5;
+    o = (o + grain * 0.12) * vignette(0.35);
+  } else if (uLook < 9.5) {
+    vec2 px = vUv / uTexel;
+    float jitter = (noise(vec2(floor(px.y / 3.0), floor(uTime * 12.0))) - 0.5) * 3.0;
+    vec3 shifted = vec3(pick(vec2(jitter - 4.0, 0.0)).r, pick(vec2(jitter, 0.0)).g, pick(vec2(jitter + 4.0, 0.0)).b);
+    o = mix(vec3(luma(shifted)), shifted, 1.2) * 0.92 + vec3(0.05, 0.05, 0.07);
+    o *= 0.84 + 0.16 * step(0.5, fract(px.y / 4.0));
+    o += (noise(floor(px / 2.0) + fract(uTime * 9.7)) - 0.5) * 0.07;
+  } else if (uLook < 10.5) {
+    float glow = smoothstep(0.15, 0.70, edgeAt());
+    vec3 tube = mix(vec3(0.05, 0.95, 1.0), vec3(1.0, 0.15, 1.0), vUv.x);
+    o = c * vec3(0.16, 0.12, 0.24) + tube * glow;
+  } else if (uLook < 11.5) {
+    vec3 wash = soft(4.0);
+    float level = max(luma(wash), 0.001);
+    float banded = (min(floor(level * 6.0), 5.0) + 0.65) / 6.0;
+    o = mix(clamp(wash * (banded / level), 0.0, 1.0), vec3(0.97, 0.95, 0.90), 0.16);
+    o *= 1.0 - 0.35 * smoothstep(0.35, 0.90, edgeAt());
+    o += (noise(floor(vUv / (uTexel * 2.0))) - 0.5) * 0.04;
+  } else if (uLook < 12.5) {
+    vec2 px = vUv / uTexel;
+    float paper = 0.96 - 0.85 * smoothstep(0.12, 0.65, edgeAt());
+    paper -= 0.35 * step(0.62, fract((px.x + px.y) / 6.0)) * (1.0 - smoothstep(0.15, 0.55, y));
+    paper -= 0.18 * (1.0 - y);
+    o = vec3(paper) * vec3(1.0, 0.99, 0.95);
+  } else {
+    // Tilt-shift: only a horizontal band stays sharp.
+    float blur = smoothstep(0.12, 0.36, abs(vUv.y - 0.5));
+    vec3 mixed = mix(c, soft(7.0), blur);
+    o = curve(mix(vec3(luma(mixed)), mixed, 1.4), 1.1);
   }
   gl_FragColor = vec4(mix(c, clamp(o, 0.0, 1.0), uStrength), source.a);
 }

@@ -32,7 +32,7 @@ internal fun EditorTool(
         else -> CinemaPalette.Text
     }
     Column(
-        modifier.height(42.dp).clip(CinemaPalette.Shape)
+        modifier.height(37.dp).clip(CinemaPalette.Shape)
             .background(if (active && enabled) CinemaPalette.ActiveFill else CinemaPalette.IdleFill)
             .border(1.dp, if (active && enabled) CinemaPalette.Accent else CinemaPalette.Border, CinemaPalette.Shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = action)

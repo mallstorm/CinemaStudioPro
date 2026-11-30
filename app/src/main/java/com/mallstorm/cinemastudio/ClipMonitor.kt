@@ -42,6 +42,7 @@ internal fun ClipMonitor(
     side: (@Composable ColumnScope.() -> Unit)? = null,
     graded: Boolean = false,
     onPosition: ((Long) -> Unit)? = null,
+    bar: (@Composable RowScope.() -> Unit)? = null,
 ) {
     if (source == null) {
         MonitorLayout(modifier, side, {}) {
@@ -61,12 +62,13 @@ internal fun ClipMonitor(
     var applied by remember(source) { mutableStateOf(effects) }
     LaunchedEffect(source, effects) {
         if (audioOnly || applied === effects) return@LaunchedEffect
-        delay(220)
+        delay(150)
         applied = effects
     }
     val resume = remember(source) { PlaybackResume() }
     val player = remember(context, source, applied) { ExoPlayer.Builder(context).build() }
     var playing by remember(player) { mutableStateOf(false) }
+    var rendered by remember(player) { mutableStateOf(false) }
     var error by remember(player) { mutableStateOf<String?>(null) }
     // One surface serves every rebuilt player of this clip.
     var output by remember(source) { mutableStateOf<SurfaceHolder?>(null) }
@@ -74,6 +76,7 @@ internal fun ClipMonitor(
     DisposableEffect(player, lifecycle) {
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
+            override fun onRenderedFirstFrame() { rendered = true }
             override fun onVideoSizeChanged(size: VideoSize) {
                 if (size.width > 0 && size.height > 0) aspect = size.width * size.pixelWidthHeightRatio / size.height
             }
@@ -131,10 +134,10 @@ internal fun ClipMonitor(
         }
     }
 
-    MonitorLayout(modifier, side, transport = {
+    MonitorLayout(modifier, side, bar = bar, transport = {
         if (error != null) WorkspaceText(error.orEmpty(), color = CinemaPalette.Danger)
         WorkspaceAction(if (playing) uiText(R.string.ui_65530fd463ea) else uiText(R.string.ui_bdd37eb21746),
-            Modifier.then(if (side != null) Modifier.fillMaxWidth() else Modifier),
+            Modifier.then(if (side != null || bar != null) Modifier.fillMaxWidth() else Modifier),
             icon = if (playing) "pause" else "play", enabled = error == null) {
             if (playing) player.pause() else {
                 if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
@@ -163,6 +166,11 @@ internal fun ClipMonitor(
                     },
                     modifier = Modifier.size(frame.width.dp, frame.height.dp),
                 )
+                // The old picture stays on screen while the new grade starts, so say that it is coming.
+                if ((applied !== effects || !rendered) && error == null) HudPill(Modifier.align(Alignment.TopStart).padding(7.dp)) {
+                    androidx.compose.material3.CircularProgressIndicator(Modifier.size(12.dp), CinemaPalette.Accent, 2.dp)
+                    HudText(uiText(R.string.look_applying))
+                }
             }
         } else key(player) {
             AndroidView(

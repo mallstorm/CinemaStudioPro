@@ -25,8 +25,7 @@ internal fun ProjectStore.deleteMarker(id:String){writableDatabase.execSQL("DELE
 internal fun MarkerDialog(store:ProjectStore,project:Project,cursor:Long,dismiss:()->Unit,seek:(Long)->Unit,changed:()->Unit) {
     var markers by remember {mutableStateOf(store.markers(project.id))}
     var name by remember {mutableStateOf("")}
-    AlertDialog(onDismissRequest=dismiss,title={Text(uiText(R.string.ui_c8bb583b5ce7))},text={
-        Column(Modifier.heightIn(max=260.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+    StudioDrawer(uiText(R.string.ui_c8bb583b5ce7),dismiss) {
             markers.forEach {marker->Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){
                 WorkspaceAction("${cinemaTimeUs(marker.timeUs)} · ${marker.name}",Modifier.weight(1f)){seek(marker.timeUs);dismiss()}
                 WorkspaceAction("×"){store.deleteMarker(marker.id);markers=store.markers(project.id);changed()}
@@ -36,6 +35,5 @@ internal fun MarkerDialog(store:ProjectStore,project:Project,cursor:Long,dismiss
             WorkspaceAction(uiText(R.string.ui_e3c43d7f2397),enabled=name.isNotBlank()){
                 store.addMarker(project.id,cursor,name);name="";markers=store.markers(project.id);changed()
             }
-        }
-    },confirmButton={WorkspaceAction(uiText(R.string.ui_ef05d57959cf),onClick=dismiss)})
+    }
 }

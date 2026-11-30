@@ -8,8 +8,6 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -105,16 +103,16 @@ internal fun VoiceoverDialog(store:ProjectStore,project:Project,cursor:Long,dism
         onDispose {mounted=false;session?.stop();lifecycle.removeObserver(observer)}
     }
     LaunchedEffect(session){while(session!=null){level=session?.level ?: 0f;elapsed=session?.elapsedUs ?: 0;kotlinx.coroutines.delay(70)}}
-    AlertDialog(onDismissRequest={if(session==null)dismiss()},title={Text(uiText(R.string.ui_2a5a360bba66))},text={
-        Column(verticalArrangement=Arrangement.spacedBy(7.dp)) {
-            WorkspaceText(uiText(R.string.ui_5c4d8bf2fcca ,cinemaTimeUs(cursor)))
-            WorkspaceValue(cinemaTimeUs(elapsed));WorkspaceProgress(level,Modifier.fillMaxWidth())
-            WorkspaceText(uiText(R.string.ui_55af0345647f))
-            if(message.isNotEmpty())WorkspaceText(message,color=CinemaPalette.Danger)
+    StudioDrawer(uiText(R.string.ui_2a5a360bba66),dismiss,locked=session!=null,footer={
+        WorkspaceAction(if(session==null)uiText(R.string.ui_2b5ecd9aec09) else if(stopping)uiText(R.string.ui_bd97450c8556) else uiText(R.string.ui_44e56520e6c7),Modifier.fillMaxWidth(),icon="mic",active=true,enabled=!stopping){
+            if(session!=null){stopping=true;session?.stop()}
+            else if(ContextCompat.checkSelfPermission(store.context,Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)begin()
+            else permission.launch(Manifest.permission.RECORD_AUDIO)
         }
-    },confirmButton={WorkspaceAction(if(session==null)uiText(R.string.ui_2b5ecd9aec09) else if(stopping)uiText(R.string.ui_bd97450c8556) else uiText(R.string.ui_44e56520e6c7),enabled=!stopping){
-        if(session!=null){stopping=true;session?.stop()}
-        else if(ContextCompat.checkSelfPermission(store.context,Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)begin()
-        else permission.launch(Manifest.permission.RECORD_AUDIO)
-    }},dismissButton={WorkspaceAction(uiText(R.string.ui_a7a4033657e8),enabled=session==null,onClick=dismiss)})
+    }) {
+        WorkspaceText(uiText(R.string.ui_5c4d8bf2fcca ,cinemaTimeUs(cursor)))
+        WorkspaceValue(cinemaTimeUs(elapsed));WorkspaceProgress(level,Modifier.fillMaxWidth())
+        WorkspaceText(uiText(R.string.ui_55af0345647f))
+        if(message.isNotEmpty())WorkspaceText(message,color=CinemaPalette.Danger)
+    }
 }
