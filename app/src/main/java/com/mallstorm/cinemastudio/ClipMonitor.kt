@@ -34,11 +34,14 @@ internal fun ClipMonitor(
     seek: MonitorSeek? = null,
     audioOnly: Boolean = false,
     imageOnly: Boolean = false,
+    side: (@Composable ColumnScope.() -> Unit)? = null,
     onPosition: ((Long) -> Unit)? = null,
 ) {
     if (source == null) {
-        Box(modifier.background(CinemaPalette.Background), contentAlignment = Alignment.Center) {
-            WorkspaceText(uiText(R.string.ui_e047276130f0))
+        MonitorLayout(modifier, side, {}) {
+            Box(it.background(CinemaPalette.Background), contentAlignment = Alignment.Center) {
+                WorkspaceText(uiText(R.string.ui_e047276130f0))
+            }
         }
         return
     }
@@ -89,10 +92,19 @@ internal fun ClipMonitor(
         }
     }
 
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    MonitorLayout(modifier, side, transport = {
+        if (error != null) WorkspaceText(error.orEmpty(), color = CinemaPalette.Danger)
+        WorkspaceAction(if (playing) uiText(R.string.ui_65530fd463ea) else uiText(R.string.ui_bdd37eb21746),
+            Modifier.then(if (side != null) Modifier.fillMaxWidth() else Modifier),
+            icon = if (playing) "pause" else "play", enabled = error == null) {
+            if (playing) player.pause() else {
+                if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+                player.play()
+            }
+        }
+    }) { area ->
         if (audioOnly) {
-            Box(Modifier.weight(1f).fillMaxWidth().background(CinemaPalette.Background),
-                contentAlignment = Alignment.Center) {
+            Box(area.background(CinemaPalette.Background), contentAlignment = Alignment.Center) {
                 CinemaIcon("audio", Modifier.size(36.dp), CinemaPalette.Accent)
             }
         } else key(player) {
@@ -101,17 +113,9 @@ internal fun ClipMonitor(
                     useController = false
                     this.player = player
                 } },
-                modifier = Modifier.weight(1f).fillMaxWidth(),
+                modifier = area,
                 onRelease = { it.player = null },
             )
-        }
-        if (error != null) WorkspaceText(error.orEmpty(), color = CinemaPalette.Danger)
-        WorkspaceAction(if (playing) uiText(R.string.ui_65530fd463ea) else uiText(R.string.ui_bdd37eb21746),
-            icon = if (playing) "pause" else "play", enabled = error == null) {
-            if (playing) player.pause() else {
-                if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
-                player.play()
-            }
         }
     }
 }

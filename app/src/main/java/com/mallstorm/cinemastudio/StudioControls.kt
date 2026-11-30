@@ -72,7 +72,7 @@ internal fun SoundScreen(store: ProjectStore, project: Project) {
         WorkspacePanel(Modifier.weight(.55f).fillMaxHeight().verticalScroll(rememberScrollState())) {
             WorkspaceHeading(uiText(R.string.ui_16be77660c5b))
             WorkspaceAction(uiText(R.string.ui_5e0e8272362e),Modifier.fillMaxWidth(),active=listen){listen=!listen}
-            if(listen) ProjectMonitor(project,plan,mixCursor,null,Modifier.fillMaxWidth().height(100.dp),{mixCursor=it})
+            if(listen) ProjectMonitor(project,plan,mixCursor,null,Modifier.fillMaxWidth().height(100.dp)){mixCursor=it}
             WorkspaceProgress(master.peak,Modifier.fillMaxWidth())
             WorkspaceValue(if(master.peak>0) "%.1f dBFS%s".format(20*kotlin.math.log10(master.peak),if(master.limited)" · LIMIT" else "") else "−∞ dBFS")
             val masterGain=prefs.getFloat("master_gain",1f)

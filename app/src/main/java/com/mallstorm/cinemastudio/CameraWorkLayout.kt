@@ -8,7 +8,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Three explicit regions keep the viewfinder and REC panel measurable during rotation.
- * Landscape follows the reference artboard: rail 49, gap 11, preview, gap 9, controls 227.
+ * Landscape follows the reference artboard: rail 49, gap 8, preview, gap 7, controls 214.
  */
 @Composable
 internal fun CameraWorkLayout(modifier:Modifier=Modifier,content:@Composable ()->Unit) {
@@ -18,9 +18,9 @@ internal fun CameraWorkLayout(modifier:Modifier=Modifier,content:@Composable ()-
         val height=bounds.maxHeight
         val portrait=height>width
         val rail=49.dp.roundToPx()
-        val railGap=(if(portrait)8 else 11).dp.roundToPx()
-        val panelGap=9.dp.roundToPx()
-        val controls=if(portrait)width else 227.dp.roundToPx()
+        val railGap=8.dp.roundToPx()
+        val panelGap=7.dp.roundToPx()
+        val controls=if(portrait)width else 214.dp.roundToPx()
         val controlsHeight=if(portrait)367.dp.roundToPx().coerceAtMost(height/2) else height
         val pictureHeight=if(portrait)height-panelGap-controlsHeight else height
         val pictureWidth=(width-rail-railGap-if(portrait)0 else controls+panelGap).coerceAtLeast(1)

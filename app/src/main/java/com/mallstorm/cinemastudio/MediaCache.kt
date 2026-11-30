@@ -8,14 +8,16 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -30,6 +32,7 @@ import java.nio.ByteOrder
 import java.security.MessageDigest
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.sqrt
 
 internal data class PcmFormat(val rate:Int,val channels:Int,val encoding:Int)
 internal suspend fun decodePcm(path:String,startUs:Long=0,stopUs:Long=Long.MAX_VALUE,
@@ -157,26 +160,78 @@ internal object MediaCache {
     }
 }
 
+private const val STRIP_FRAMES=12
+private val stripCache=android.util.LruCache<String,List<Bitmap>>(8)
+/** Evenly spaced frames of the whole source; a still image yields a single frame. */
+internal fun MediaCache.filmstrip(context:Context,path:String):List<Bitmap> {
+    val source=File(path)
+    val key="$path:${source.length()}:${source.lastModified()}"
+    stripCache.get(key)?.let {return it}
+    val still=path.substringAfterLast('.').lowercase() in listOf("png","jpg","jpeg")
+    val frames=if(still) listOfNotNull(thumbnail(context,path)) else MediaMetadataRetriever().let {reader->
+        try {
+            reader.setDataSource(path)
+            val durationMs=reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+            (0 until STRIP_FRAMES).mapNotNull {index->
+                val timeUs=durationMs*1000*(2*index+1)/(2*STRIP_FRAMES)
+                if(android.os.Build.VERSION.SDK_INT>=27)
+                    reader.getScaledFrameAtTime(timeUs,MediaMetadataRetriever.OPTION_CLOSEST_SYNC,160,160)
+                else reader.getFrameAtTime(timeUs,MediaMetadataRetriever.OPTION_CLOSEST_SYNC)?.let {full->
+                    Bitmap.createScaledBitmap(full,160,(full.height*160f/full.width).toInt().coerceAtLeast(1),true)
+                        .also {if(it!==full)full.recycle()}
+                }
+            }
+        } finally {reader.release()}
+    }
+    if(frames.isNotEmpty()) stripCache.put(key,frames)
+    return frames
+}
+
 @Composable
 internal fun ClipCachePreview(clip:ProjectStore.TimelineClip,audio:Boolean,modifier:Modifier=Modifier) {
     val context=LocalContext.current
     var wave by remember(clip.path){mutableStateOf<Waveform?>(null)}
-    var thumbnail by remember(clip.path){mutableStateOf<Bitmap?>(null)}
+    var strip by remember(clip.path){mutableStateOf<Pair<List<Bitmap>,Long>?>(null)}
     LaunchedEffect(clip.path,audio) {
         withContext(Dispatchers.IO) {
             if(audio) runCatching {MediaCache.waveform(context,clip.path)}.onSuccess {wave=it}
-            else runCatching {MediaCache.thumbnail(context,clip.path)}.onSuccess {thumbnail=it}
+            else runCatching {
+                val frames=MediaCache.filmstrip(context,clip.path)
+                val reader=MediaMetadataRetriever()
+                val durationUs=try {
+                    reader.setDataSource(clip.path)
+                    (reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L)*1000
+                } catch(_:RuntimeException) {0L} finally {reader.release()}
+                frames to durationUs
+            }.onSuccess {strip=it}
         }
     }
     if(audio) Canvas(modifier) {
         val data=wave ?: return@Canvas
         if(data.duration<=0)return@Canvas
-        for(i in 0 until 80) {
-            val sourceTime=clip.offset+clip.duration*i/80
-            val index=(sourceTime*data.peaks.size/data.duration).toInt().coerceIn(data.peaks.indices)
-            val height=data.peaks[index]*size.height*.45f
-            val x=size.width*i/80
-            drawLine(Color(0xFF6ADDAD),Offset(x,center.y-height),Offset(x,center.y+height),1f)
+        val step=3.dp.toPx()
+        val bars=(size.width/step).toInt().coerceIn(1,1500)
+        fun peakIndex(bar:Int)=((clip.offset+clip.duration*bar/bars)*data.peaks.size/data.duration)
+            .toInt().coerceIn(data.peaks.indices)
+        for(i in 0 until bars) {
+            var peak=0f
+            for(index in peakIndex(i)..peakIndex(i+1)) peak=max(peak,data.peaks[index])
+            // Square root keeps quiet speech visible without hiding the difference in loudness.
+            val height=max(sqrt(peak)*size.height*.42f,.5.dp.toPx())
+            val x=size.width*(i+.5f)/bars
+            drawLine(Color(0xFF6ADDAD),Offset(x,center.y-height),Offset(x,center.y+height),size.width/bars*.6f)
         }
-    } else thumbnail?.let {Image(it.asImageBitmap(),null,modifier,contentScale=ContentScale.Crop)}
+    } else Canvas(modifier.clipToBounds()) {
+        val (frames,sourceUs)=strip ?: return@Canvas
+        if(frames.isEmpty())return@Canvas
+        val tileHeight=size.height.toInt().coerceAtLeast(1)
+        val tileWidth=(tileHeight*frames[0].width/frames[0].height.toFloat()).toInt().coerceAtLeast(1)
+        var left=0
+        while(left<size.width) {
+            val time=clip.offset+(clip.duration*((left+tileWidth/2f)/size.width).coerceIn(0f,1f)).toLong()
+            val index=if(sourceUs>0)(time*frames.size/sourceUs).toInt().coerceIn(frames.indices) else 0
+            drawImage(frames[index].asImageBitmap(),dstOffset=IntOffset(left,0),dstSize=IntSize(tileWidth,tileHeight))
+            left+=tileWidth
+        }
+    }
 }

@@ -30,10 +30,11 @@ internal fun ProjectMonitor(
     cursorUs: Long,
     seek: MonitorSeek?,
     modifier: Modifier = Modifier,
+    side: (@Composable ColumnScope.() -> Unit)? = null,
     onPosition: (Long) -> Unit,
 ) {
     if (plan.tracks.none { it.clips.isNotEmpty() }) {
-        Box(modifier) { WorkspaceEmpty(uiText(R.string.ui_cf7bc13bfd6a)) }
+        MonitorLayout(modifier, side, {}) { Box(it) { WorkspaceEmpty(uiText(R.string.ui_cf7bc13bfd6a)) } }
         return
     }
 
@@ -65,7 +66,7 @@ internal fun ProjectMonitor(
     if (composition == null) {
         val message = if (prepared == null) uiText(R.string.ui_32e954866209) else
             prepared?.exceptionOrNull()?.localizedMessage ?: uiText(R.string.ui_5c4d4d0c64e1)
-        Box(modifier) { WorkspaceEmpty(message) }
+        MonitorLayout(modifier, side, {}) { Box(it) { WorkspaceEmpty(message) } }
         return
     }
 
@@ -113,21 +114,23 @@ internal fun ProjectMonitor(
         }
     }
 
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        key(player) {
-            AndroidView(
-                factory = { PlayerView(it).apply { useController = false; this.player = player } },
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                onRelease = { it.player = null },
-            )
-        }
+    MonitorLayout(modifier, side, transport = {
         if (failure != null) WorkspaceText(failure.orEmpty(), color = CinemaPalette.Danger)
         WorkspaceAction(if (playing) uiText(R.string.ui_65530fd463ea) else uiText(R.string.ui_24da02f006ac),
+            Modifier.then(if (side != null) Modifier.fillMaxWidth() else Modifier),
             icon = if (playing) "pause" else "play", enabled = failure == null) {
             if (player.playWhenReady) player.pause() else {
                 if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
                 player.play()
             }
+        }
+    }) { area ->
+        key(player) {
+            AndroidView(
+                factory = { PlayerView(it).apply { useController = false; this.player = player } },
+                modifier = area,
+                onRelease = { it.player = null },
+            )
         }
     }
 }

@@ -70,7 +70,7 @@ import androidx.compose.ui.text.font.FontWeight
    "mic"->{drawRoundRect(tint,p(9f,2f),Size(6f*u,12f*u),androidx.compose.ui.geometry.CornerRadius(3f*u),style=Stroke(1.6f*u));drawArc(tint,0f,180f,false,p(5f,5f),Size(14f*u,13f*u),style=Stroke(1.6f*u));line(12f,18f,12f,22f);line(8f,22f,16f,22f)}
    "flag"->{line(5f,3f,5f,21f);line(5f,4f,19f,4f);line(19f,4f,15f,8.5f);line(15f,8.5f,19f,13f);line(19f,13f,5f,13f)}
    "text"->{line(4f,5f,20f,5f);line(12f,5f,12f,20f);line(8f,20f,16f,20f);line(4f,5f,4f,8f);line(20f,5f,20f,8f)}
-   "magnet"->{line(5f,4f,5f,13f);line(10f,4f,10f,13f);line(14f,4f,14f,13f);line(19f,4f,19f,13f);drawArc(tint,0f,180f,false,p(5f,6f),Size(14f*u,14f*u),style=Stroke(1.6f*u));drawArc(tint,0f,180f,false,p(10f,11f),Size(4f*u,4f*u),style=Stroke(1.6f*u))}
+   "magnet"->{line(5f,8f,10f,8f);line(14f,8f,19f,8f);line(5f,4f,5f,13f);line(10f,4f,10f,13f);line(14f,4f,14f,13f);line(19f,4f,19f,13f);drawArc(tint,0f,180f,false,p(5f,6f),Size(14f*u,14f*u),style=Stroke(1.6f*u));drawArc(tint,0f,180f,false,p(10f,11f),Size(4f*u,4f*u),style=Stroke(1.6f*u))}
    "gap"->{line(3f,5f,3f,19f);line(21f,5f,21f,19f);line(6f,12f,10f,12f);line(10f,12f,7f,9f);line(10f,12f,7f,15f);line(18f,12f,14f,12f);line(14f,12f,17f,9f);line(14f,12f,17f,15f)}
    "join"->{rect(2f,8f,9f,8f);rect(13f,8f,9f,8f);line(8f,12f,16f,12f)}
    "unlink"->{rect(2f,9f,8f,6f);rect(14f,9f,8f,6f);line(10f,4f,14f,20f)}

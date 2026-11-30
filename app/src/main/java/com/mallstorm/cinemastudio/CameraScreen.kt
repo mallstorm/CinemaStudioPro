@@ -445,7 +445,10 @@ internal fun CameraScreen(
   RailTile(tile,icon="audio",active=silent,label=uiText(R.string.hud_audio)){toolsOpen=true}
   RailTile(tile,icon="histogram",active=histogram,label=uiText(R.string.ui_9593ff4ab956)){histogram=!histogram}
  }
- BoxWithConstraints(Modifier.clip(CinemaPalette.Shape).background(Color.Black)){
+ Box(contentAlignment=Alignment.Center){
+ // The 16:9 viewfinder hugs the recorded frame, so the HUD sits on the picture instead of black bars.
+ val viewfinder=if(canvasFormat==CanvasFormat.WIDE)Modifier.aspectRatio(16f/9f) else Modifier.fillMaxSize()
+ BoxWithConstraints(viewfinder.clip(CinemaPalette.Shape).background(Color.Black)){
   val bounds=cameraFrame(maxWidth.value,maxHeight.value,canvasFormat.aspect.toFloat())
   AndroidView(factory={view},modifier=Modifier.align(Alignment.Center).size(bounds.width.dp,bounds.height.dp),update={preview->
    preview.scaleType=if(canvasFormat==CanvasFormat.WIDE)PreviewView.ScaleType.FIT_CENTER else PreviewView.ScaleType.FILL_CENTER
@@ -524,6 +527,7 @@ internal fun CameraScreen(
      .padding(horizontal=8.dp,vertical=2.dp)){HudText("SDR",bold=true)}
    HudPill{CinemaIcon("clock",Modifier.size(14.dp));HudText(if(recording!=null)remaining else "≈ $remaining",size=12)}
   }
+ }
  }
  BoxWithConstraints {
  val compact=maxHeight<330.dp

@@ -246,37 +246,39 @@ internal fun EditorScreen(
         }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    WorkspaceAction(uiText(R.string.ui_f45edf006851), active = previewProject) {
-                        projectSeek = MonitorSeek(cursor)
-                        previewProject = true
-                    }
-                    WorkspaceAction(uiText(R.string.ui_0b5267f774e0), enabled = clip != null, active = !previewProject) {
-                        if (clip != null) seek = MonitorSeek((cursor - clip.start).coerceIn(0L, clip.duration))
-                        previewProject = false
+                val controls: @Composable ColumnScope.() -> Unit = {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        WorkspaceAction(uiText(R.string.ui_f45edf006851), Modifier.weight(1f), active = previewProject) {
+                            projectSeek = MonitorSeek(cursor)
+                            previewProject = true
+                        }
+                        WorkspaceAction(uiText(R.string.ui_0b5267f774e0), Modifier.weight(1f), enabled = clip != null, active = !previewProject) {
+                            if (clip != null) seek = MonitorSeek((cursor - clip.start).coerceIn(0L, clip.duration))
+                            previewProject = false
+                        }
                     }
                     val frameRate=FrameRate(projectFrameRate(workspace,project.mode))
-                    WorkspaceAction("‹"){moveCursor(frameRate.adjacentFrame(cursor,-1))}
-                    WorkspaceAction("›"){moveCursor(frameRate.adjacentFrame(cursor,1))}
-                    WorkspaceAction(uiText(R.string.ui_e078a0edfe24)){focusCursor++}
-                    Spacer(Modifier.weight(1f))
-                    WorkspaceValue(cinemaTimeUs(cursor))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        WorkspaceAction("‹"){moveCursor(frameRate.adjacentFrame(cursor,-1))}
+                        WorkspaceAction("›"){moveCursor(frameRate.adjacentFrame(cursor,1))}
+                        WorkspaceAction(uiText(R.string.ui_e078a0edfe24), Modifier.weight(1f)){focusCursor++}
+                    }
+                    WorkspaceValue(cinemaTimeUs(cursor), Modifier.align(Alignment.CenterHorizontally), CinemaPalette.Accent)
                 }
                 if (previewProject) {
-                    ProjectMonitor(project, composition, cursor, projectSeek, Modifier.weight(1f).fillMaxWidth()) {
+                    ProjectMonitor(project, composition, cursor, projectSeek, Modifier.weight(1f).fillMaxWidth(), controls) {
                         cursor = it.coerceIn(0L, end)
                     }
                 } else {
                     ClipMonitor(
                         clip?.let { MonitorSource(it.path, it.offset, it.duration) },
                         Modifier.weight(1f).fillMaxWidth(), seek = seek, audioOnly = track?.kind == "audio",
-                        imageOnly = track?.kind == "graphic",
+                        imageOnly = track?.kind == "graphic", side = controls,
                         onPosition = { position -> if (clip != null) cursor = clip.start + position.coerceIn(0L, clip.duration) },
                     )
                 }
             }
-            WorkspacePanel(Modifier.weight(1.15f).fillMaxWidth(), PaddingValues(6.dp)) {
+            WorkspacePanel(Modifier.height(184.dp).fillMaxWidth(), PaddingValues(6.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                     WorkspaceText(uiText(R.string.ui_bedb38dda9db), Modifier.weight(1f), CinemaPalette.Text)
@@ -351,7 +353,7 @@ private fun Timeline(
 ) {
     val latestZoom by rememberUpdatedState(zoom)
     val zoomCallback by rememberUpdatedState(onZoom)
-    val height = 34.dp
+    val height = 31.dp
     val latestSeek by rememberUpdatedState(onSeek)
     val grouped = remember(clips) { clips.groupBy { it.track } }
     BoxWithConstraints(modifier.pointerInput(Unit){
@@ -380,7 +382,7 @@ private fun Timeline(
         }
         Row(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             Column(Modifier.width(labelWidth)) {
-                Box(Modifier.height(23.dp).padding(start = 4.dp), contentAlignment = Alignment.CenterStart) {
+                Box(Modifier.height(20.dp).padding(start = 4.dp), contentAlignment = Alignment.CenterStart) {
                     WorkspaceText(uiText(R.string.ui_7412f69c2d72))
                 }
                 tracks.forEach { track ->
@@ -404,7 +406,7 @@ private fun Timeline(
             }
             Box(Modifier.weight(1f).horizontalScroll(horizontal)) {
                 Column(Modifier.width(plotWidth.dp)) {
-                    Box(Modifier.fillMaxWidth().height(23.dp).background(CinemaPalette.Control)
+                    Box(Modifier.fillMaxWidth().height(20.dp).background(CinemaPalette.Control)
                         .pointerInput(end) {
                             detectTapGestures { point -> latestSeek((end * (point.x / size.width).toDouble()).toLong()) }
                         }) {
@@ -451,7 +453,9 @@ private fun Timeline(
                                 ) {
                                     ClipCachePreview(clip,track.kind=="audio",Modifier.matchParentSize())
                                     Text(when (track.kind) { "audio" -> uiText(R.string.ui_1718e90d59c5); "graphic" -> uiText(R.string.ui_7a72a766f2d7); else -> uiText(R.string.ui_f92fafb4c00a) } +
-                                        if (clip.fadeInUs > 0 || clip.fadeOutUs > 0) " · Fade" else "", fontSize = 10.sp,
+                                        if (clip.fadeInUs > 0 || clip.fadeOutUs > 0) " · Fade" else "",
+                                        Modifier.clip(CinemaPalette.Shape).background(Color(0x99000000)).padding(horizontal = 4.dp),
+                                        fontSize = 9.sp,
                                         color = CinemaPalette.Text, maxLines = 1, overflow = TextOverflow.Clip)
                                 }
                             }
