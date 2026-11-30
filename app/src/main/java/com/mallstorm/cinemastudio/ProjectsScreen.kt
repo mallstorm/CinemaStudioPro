@@ -171,7 +171,10 @@ private fun TakeFacts(metadata: String) {
         val json = runCatching { org.json.JSONObject(metadata) }.getOrNull() ?: return@remember emptyList()
         buildList {
             if (json.optInt("width") > 0) add("${json.optInt("width")}×${json.optInt("height")}")
-            if (json.optInt("requestedFps") > 0) add("${json.optInt("requestedFps")} FPS")
+            // The rate measured in the file is the fact; the requested one is only a fallback.
+            val measured = json.optJSONObject("fileStreams")?.optJSONObject("video")?.optDouble("timestampFps") ?: 0.0
+            if (measured > 0) add("${Math.round(measured)} FPS")
+            else if (json.optInt("requestedFps") > 0) add("${json.optInt("requestedFps")} FPS")
             if (json.optInt("isoAtStart") > 0) add("ISO ${json.optInt("isoAtStart")}")
             val exposure = json.optLong("exposureNsAtStart")
             if (exposure in 1 until 1_000_000_000L) add("1/${1_000_000_000L / exposure}")

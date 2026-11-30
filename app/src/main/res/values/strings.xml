@@ -418,6 +418,8 @@
     <string name="hud_log_unavailable">LOG пока недоступен: запись идёт в SDR</string>
     <string name="hud_hdr_unavailable">Камера не отдаёт приложениям HDR. Подробно: Настройки → Отчёт о телефоне</string>
     <string name="hud_hdr_not_built">Камера объявляет HDR, но запись HDR ещё не сделана. Пришлите отчёт из настроек</string>
+    <string name="hud_fps_replaced">Камера не даёт %1$d кадр/с, снимает %2$d. Частота экспорта не меняется</string>
+    <string name="hud_fps_only">Эта камера в текущем режиме снимает только %1$d кадр/с</string>
     <string name="report_title">Отчёт о телефоне</string>
     <string name="report_share">Отправить</string>
     <string name="report_copied">Отчёт скопирован</string>

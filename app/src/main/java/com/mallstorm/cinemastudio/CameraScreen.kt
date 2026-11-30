@@ -249,6 +249,12 @@ internal fun CameraScreen(
   },executor)
   onDispose { disposed=true; stopRecording(uiText(R.string.ui_7cad2f0cadc8)); boundCamera?.cameraControl?.enableTorch(false); provider?.unbindAll(); capture=null; boundCamera=null; torch=false; readings=null; actualQuality=null; profileSize=null; focusPoint=null }
  }
+ val fpsRanges=limits?.fps.orEmpty().map {it.lower to it.upper}
+ val manualSensor=manual.manual && limits?.manual==true
+ val cameraFps=deliveredFrameRate(targetFps,fpsRanges,manualSensor)
+ val fpsChoices=CAMERA_FRAME_RATES.filter {deliveredFrameRate(it,fpsRanges,manualSensor)==it}
+ val fpsReplaced=uiText(R.string.hud_fps_replaced,targetFps,cameraFps)
+ LaunchedEffect(boundCamera,cameraFps!=targetFps){if(boundCamera!=null && cameraFps!=targetFps)notice=fpsReplaced}
  LaunchedEffect(boundCamera,manual,targetFps) {
   val camera=boundCamera;val support=limits
   if(camera!=null && support!=null) applyCameraSettings(camera,support,manual,targetFps,executor){status=it}
@@ -278,7 +284,7 @@ internal fun CameraScreen(
     val session = capture ?: return
     val destination=TakeDestination(track,cursorUs.takeIf {atCursor && track!=null},audioTrack)
     val info=org.json.JSONObject().put("scene",selectedScene).put("take",takeNumber.toIntOrNull()?.coerceAtLeast(1) ?: 1)
-      .put("camera",limits?.id).put("requestedFps",targetFps).put("profileTemperature",profile)
+      .put("camera",limits?.id).put("requestedFps",targetFps).put("cameraFps",cameraFps).put("profileTemperature",profile)
       .put("sensorFpsAtStart",readings?.frameNs?.takeIf {it>0}?.let {1_000_000_000.0/it})
       .put("isoAtStart",readings?.iso).put("exposureNsAtStart",readings?.exposureNs)
       .put("wbModeAtStart",readings?.wbMode).put("focusAtStart",readings?.focus)
@@ -412,9 +418,9 @@ internal fun CameraScreen(
  // Switching to manual exposure starts from the values the sensor is using right now.
  fun manualExposure():ManualCameraSettings=if(manual.manual)manual else manual.copy(manual=true,
    iso=readings?.iso ?: manual.iso,
-   exposureNs=minOf(readings?.exposureNs ?: manual.exposureNs,longestExposureNs(targetFps)))
+   exposureNs=minOf(readings?.exposureNs ?: manual.exposureNs,longestExposureNs(cameraFps)))
  val isoValue=if(manual.manual)manual.iso else readings?.iso
- val exposureValue=if(manual.manual)minOf(manual.exposureNs,longestExposureNs(targetFps)) else readings?.exposureNs
+ val exposureValue=if(manual.manual)minOf(manual.exposureNs,longestExposureNs(cameraFps)) else readings?.exposureNs
  val shutterText=exposureValue?.takeIf {it>0}?.let {
    if(it<1_000_000_000L) "1/"+(1_000_000_000.0/it).roundToInt()
    else String.format(Locale.ROOT,uiText(R.string.ui_cd7165d2c94d),it/1_000_000_000.0)
@@ -444,7 +450,11 @@ internal fun CameraScreen(
   RailTile(tile,title=qLabel,caption=resolutionLabel,active=actualQuality!=null,enabled=!busy&&available.size>1){
     quality=available[((actualQuality?.let(available::indexOf) ?: -1)+1)%available.size]
   }
-  RailTile(tile,title="$targetFps",caption="FPS",active=true,enabled=!busy){targetFps=when(targetFps){24->25;25->30;30->60;else->24}}
+  // Only rates this camera can deliver are offered; the tile never shows one it will not record.
+  RailTile(tile,title="$cameraFps",caption="FPS",active=true,enabled=!busy){
+    val next=fpsChoices.firstOrNull {it>cameraFps} ?: fpsChoices.firstOrNull() ?: cameraFps
+    if(next==cameraFps) notice=uiText(R.string.hud_fps_only,cameraFps) else targetFps=next
+  }
   // LOG and HDR keep their reference places but stay off: the recording pipeline is SDR only.
   RailTile(tile,title="LOG",dimmed=true){notice=uiText(R.string.hud_log_unavailable)}
   RailTile(tile,title="HDR",dimmed=true){notice=uiText(if(limits?.tenBit==true)R.string.hud_hdr_not_built else R.string.hud_hdr_unavailable)}
@@ -543,7 +553,7 @@ internal fun CameraScreen(
     verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
    HudMeter(amplitude,peakDb,if(audio&&!silent)"${if(amplitude>0)(20*kotlin.math.log10(amplitude)).roundToInt() else -120} dB\nPK ${peakDb.roundToInt()}" else "MIC\nOFF")
    if(wideHud) HudPill{
-    HudText("$qLabel $targetFps");HudText("|",CinemaPalette.Muted);HudText("H.264");HudText("|",CinemaPalette.Muted)
+    HudText("$qLabel $cameraFps");HudText("|",CinemaPalette.Muted);HudText("H.264");HudText("|",CinemaPalette.Muted)
     HudText(if(silent||!audio)uiText(R.string.ui_b50aa55c0b78) else "AAC")
    }
    if(wideHud) Box(Modifier.border(1.dp,Color.White,RoundedCornerShape(4.dp)).background(Color(0x990A0D11))
@@ -573,7 +583,7 @@ internal fun CameraScreen(
       manual=manualExposure().copy(iso=it.roundToInt())
     }
     val shutterMin=kotlin.math.ln((sensorExposure?.lower ?: 100_000L).coerceAtLeast(100_000L).toDouble()).toFloat()
-    val shutterMax=kotlin.math.ln((sensorExposure?.upper ?: 100_000_000L).coerceAtMost(longestExposureNs(targetFps)).toDouble()).toFloat()
+    val shutterMax=kotlin.math.ln((sensorExposure?.upper ?: 100_000_000L).coerceAtMost(longestExposureNs(cameraFps)).toDouble()).toFloat()
       .coerceAtLeast(shutterMin+.01f)
     CameraParameter(uiText(R.string.ui_9786e245c180),shutterText,
       kotlin.math.ln((exposureValue ?: 20_000_000L).coerceAtLeast(1L).toDouble()).toFloat().coerceIn(shutterMin,shutterMax),
@@ -662,7 +672,7 @@ internal fun CameraScreen(
   }
  }
  if(manualOpen) CameraSheet(uiText(R.string.ui_a2456c962505),{manualOpen=false}){
-  ManualCameraControls(limits,manual,{manual=it},projectSettings,targetFps)
+  ManualCameraControls(limits,manual,{manual=it},projectSettings,cameraFps)
  }
  if(toolsOpen) StudioDrawer(uiText(R.string.ui_826af7917a84),{toolsOpen=false},width=320.dp,
    tabs=listOf(uiText(R.string.drawer_tab_take),uiText(R.string.drawer_tab_video),uiText(R.string.drawer_tab_sound),uiText(R.string.drawer_tab_prompter)),
@@ -730,6 +740,7 @@ internal fun CameraScreen(
    limits?.range(targetFps)?.takeIf {it.lower!=targetFps||it.upper!=targetFps}?.let {
      WorkspaceText(uiText(R.string.ui_fdc641ae98da ,it.lower,it.upper))
    }
+   if(cameraFps!=targetFps) WorkspaceText(fpsReplaced,color=CinemaPalette.Accent)
    if(replacement.isNotEmpty()) WorkspaceText(replacement)
    WorkspaceText(uiText(R.string.ui_9732e14cf34b))
   }

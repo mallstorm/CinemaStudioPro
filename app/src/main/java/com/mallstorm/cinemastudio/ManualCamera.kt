@@ -52,6 +52,18 @@ internal fun longestExposureNs(fps:Int):Long=1_000_000_000L/fps.coerceAtLeast(1)
 private fun isSupersededRequest(error:Throwable):Boolean=generateSequence(error) {it.cause}.any {
     it is java.util.concurrent.CancellationException || it is androidx.camera.core.CameraControl.OperationCanceledException
 }
+/**
+ * The rate the camera is expected to deliver. In auto exposure only a fixed range the camera declares
+ * guarantees a rate; with a manual sensor the frame duration is set directly, up to 30 frames.
+ */
+internal fun deliveredFrameRate(requested:Int,ranges:List<Pair<Int,Int>>,manualSensor:Boolean):Int {
+    if(manualSensor && requested<=30) return requested
+    if(ranges.isEmpty() || requested to requested in ranges) return requested
+    return ranges.minBy {(lower,upper)->abs(lower-requested)+abs(upper-requested)+if(lower!=upper)3 else 0}.second
+}
+
+internal val CAMERA_FRAME_RATES=listOf(24,25,30,60)
+
 internal fun applyCameraSettings(camera:Camera,limits:CameraLimits,value:ManualCameraSettings,fps:Int,
     executor:java.util.concurrent.Executor,error:(String)->Unit) {
     val options=CaptureRequestOptions.Builder()
