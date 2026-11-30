@@ -16,12 +16,17 @@ class LightingPersistenceTest {
         val instrument=InstrumentationRegistry.getInstrumentation()
         val context=instrument.targetContext
         val device=UiDevice.getInstance(instrument)
+        listOf(android.Manifest.permission.CAMERA,android.Manifest.permission.RECORD_AUDIO).forEach {
+            instrument.uiAutomation.grantRuntimePermission(context.packageName,it)
+        }
         ProjectStore(context).use {store->
             val project=store.create("Сохранение света","Шоу")
             context.getSharedPreferences("workspace",0).edit().putString("project",project.id).commit()
             ActivityScenario.launch<MainActivity>(Intent(context,MainActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)).use {scenario->
-                requireNotNull(device.wait(Until.findObject(By.text("СВЕТ")),20_000)).click()
+                requireNotNull(device.wait(Until.findObject(By.text("CAM")),20_000)).click()
+                requireNotNull(device.wait(Until.findObject(By.desc("Параметры записи")),20_000)).click()
+                requireNotNull(device.wait(Until.findObject(By.text("Схема света")),20_000)).click()
                 setProgress("Мощность",75f)
                 setProgress("Температура",6200f)
                 val preferences=context.getSharedPreferences("lighting_${project.id}",0)

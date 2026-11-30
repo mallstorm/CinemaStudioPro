@@ -85,6 +85,7 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
     LaunchedEffect(projectId){workspace.edit().putString("project",projectId).apply()}
     var cameraBusy by remember { mutableStateOf(false) }
     var exportBusy by remember { mutableStateOf(false) }
+    var editorMode by rememberSaveable { mutableStateOf(EditorMode.MONTAGE) }
     var mediaId by rememberSaveable { mutableStateOf<String?>(null) }
     var editorMediaId by rememberSaveable { mutableStateOf<String?>(null) }
     var cameraCursor by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -162,6 +163,7 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                                 val sample = withContext(Dispatchers.IO) { store.openControlProject() }
                                 projects = store.projects()
                                 openProject(sample.id)
+                                editorMode = EditorMode.MONTAGE
                                 section = StudioSection.Editor
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
@@ -182,21 +184,29 @@ private fun Studio(store: ProjectStore, readDiagnostics: () -> List<String>) {
                 }
                 else -> viewState.SaveableStateProvider("${project.id}:${section.name}") {
                     when (section) {
-                        StudioSection.Camera -> CameraScreen(store, project, cameraCursor, cameraTrack, onEditor = { take ->
+                        StudioSection.Camera -> CameraScreen(store, project, cameraCursor, cameraTrack,
+                            onLighting = { section = StudioSection.Lighting }, onEditor = { take ->
+                            editorMode = EditorMode.MONTAGE
                             editorMediaId = take
                             fromCapture = take != null
                             section = StudioSection.Editor
                         }, onBusy = { cameraBusy = it })
-                        StudioSection.Editor -> EditorScreen(store, project, editorMediaId, fromCapture,
-                            onCamera = { cursor, track -> openCamera(cursor, track) },
-                            onMedia = { section = StudioSection.Media })
-                        StudioSection.Sound -> SoundScreen(store, project)
-                        StudioSection.Laboratory -> LaboratoryScreen(store, project)
-                        StudioSection.Lighting -> LightingScreen(project)
+                        StudioSection.Editor -> {
+                            val switcher: @Composable () -> Unit = { EditorModeSwitch(editorMode) { editorMode = it } }
+                            when (editorMode) {
+                                EditorMode.MONTAGE -> EditorScreen(store, project, editorMediaId, fromCapture,
+                                    onCamera = { cursor, track -> openCamera(cursor, track) },
+                                    onMedia = { section = StudioSection.Media }, switcher = switcher)
+                                EditorMode.SOUND -> SoundScreen(store, project, switcher)
+                                EditorMode.COLOR -> LaboratoryScreen(store, project, switcher)
+                            }
+                        }
+                        StudioSection.Lighting -> LightingScreen(project) { section = StudioSection.Camera }
                         StudioSection.Export -> ExportScreen(store, project) { exportBusy = it }
                         StudioSection.Media -> MediaScreen(store, project, mediaId,
                             onSelect = { mediaId = it },
                             onEditor = { sourceId ->
+                                editorMode = EditorMode.MONTAGE
                                 editorMediaId = sourceId
                                 fromCapture = false
                                 section = StudioSection.Editor

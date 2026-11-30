@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 private val lightingNames = listOf(uiText(R.string.ui_0c029b5d745d), uiText(R.string.ui_52a4fa06b046), uiText(R.string.ui_f67ce82160aa))
 
 @Composable
-internal fun LightingScreen(project: Project) {
+internal fun LightingScreen(project: Project, onBack: () -> Unit) {
     val context = LocalContext.current
     val prefs = remember(project.id) { context.getSharedPreferences("lighting_${project.id}", Context.MODE_PRIVATE) }
     val scope=rememberCoroutineScope()
@@ -28,6 +28,7 @@ internal fun LightingScreen(project: Project) {
 
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspaceRail(Modifier.width(116.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
+            WorkspaceAction(uiText(R.string.light_back), Modifier.fillMaxWidth(), icon = "back", onClick = onBack)
             lightingNames.forEachIndexed { index, name ->
                 WorkspaceAction(name, Modifier.fillMaxWidth(), icon = "sun", active = index == selected) {
                     selected = index
@@ -54,7 +55,7 @@ internal fun LightingScreen(project: Project) {
                             Offset(x * size.width, y * size.height), center, strokeWidth = 1.5.dp.toPx(),
                         )
                     }
-                    drawCircle(Color(0xFF213F4D), 15.dp.toPx(), center)
+                    drawCircle(Color(0xFF453719), 15.dp.toPx(), center)
                     drawCircle(CinemaPalette.Text, 3.dp.toPx(), center)
                 }
                 WorkspaceText(uiText(R.string.ui_cedecb919c3a), Modifier.align(Alignment.Center).offset(y = 24.dp))

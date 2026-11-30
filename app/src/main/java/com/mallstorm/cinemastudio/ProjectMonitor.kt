@@ -16,7 +16,13 @@ import androidx.media3.common.util.ExperimentalApi
 import androidx.media3.effect.MultipleInputVideoGraph
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.CompositionPlayer
-import androidx.media3.ui.PlayerView
+import androidx.media3.common.util.Size
+import android.view.Surface
+import android.view.SurfaceHolder
+import android.view.SurfaceView
+import androidx.compose.foundation.background
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -51,6 +57,7 @@ internal fun ProjectMonitor(
     }
     var prepared by remember(plan, project.id) { mutableStateOf<Result<Composition>?>(null) }
     LaunchedEffect(plan,project.id,version) {
+        if (prepared != null) delay(350)
         prepared = try {
             withContext(Dispatchers.IO) {
                 val settings = StudioSettings.prefs(context, project.id)
@@ -72,31 +79,30 @@ internal fun ProjectMonitor(
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val callback by rememberUpdatedState(onPosition)
+    val format = remember(composition) { projectPreviewFormat(settings, project.mode) }
     var resumePlayback by remember(project.id){mutableStateOf(false)}
-    val player = remember(context, composition) {
+    var attempt by remember(composition) { mutableIntStateOf(0) }
+    val player = remember(context, composition, attempt) {
         CompositionPlayer.Builder(context).setAudioMixerFactory(StudioMixerFactory(settings)).setVideoGraphFactory(MultipleInputVideoGraph.Factory()).build()
     }
     var playing by remember(player) { mutableStateOf(false) }
     var failure by remember(player) { mutableStateOf<String?>(null) }
+    var surface by remember(player) { mutableStateOf<Pair<Surface, Size>?>(null) }
+    var ready by remember(player) { mutableStateOf(false) }
+    fun report(message: String?) {
+        // A GPU stall while the pipeline starts is transient: rebuild once before showing an error.
+        if (attempt == 0) attempt = 1 else failure = message ?: uiText(R.string.ui_dcd8d028d74c)
+    }
     DisposableEffect(player, lifecycle) {
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
-            override fun onPlayerError(error: PlaybackException) {
-                failure = error.localizedMessage ?: uiText(R.string.ui_dcd8d028d74c)
-            }
+            override fun onPlayerError(error: PlaybackException) { report(error.localizedMessage) }
         }
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) player.pause()
         }
         player.addListener(listener)
         lifecycle.addObserver(observer)
-        try {
-            player.setComposition(composition, cursorUs.coerceIn(0L, plan.durationUs - 1) / 1000)
-            player.prepare()
-            if(resumePlayback)player.play()
-        } catch (error: Exception) {
-            failure = error.localizedMessage ?: uiText(R.string.ui_dcd8d028d74c)
-        }
         onDispose {
             resumePlayback=player.isPlaying
             lifecycle.removeObserver(observer)
@@ -104,8 +110,24 @@ internal fun ProjectMonitor(
             player.release()
         }
     }
+    // The composition is prepared only once the output surface exists, so the video graph
+    // never has to swap its output while the first frames are in flight.
+    LaunchedEffect(player, surface) {
+        val output = surface ?: return@LaunchedEffect
+        try {
+            player.setVideoSurface(output.first, output.second)
+            if (!ready) {
+                player.setComposition(composition, cursorUs.coerceIn(0L, plan.durationUs - 1) / 1000)
+                player.prepare()
+                ready = true
+                if(resumePlayback)player.play()
+            }
+        } catch (error: Exception) {
+            report(error.localizedMessage)
+        }
+    }
     LaunchedEffect(player, seek) {
-        if (seek != null && failure == null) player.seekTo(seek.positionUs.coerceIn(0L, plan.durationUs - 1) / 1000)
+        if (seek != null && failure == null && ready) player.seekTo(seek.positionUs.coerceIn(0L, plan.durationUs - 1) / 1000)
     }
     LaunchedEffect(player, playing) {
         while (playing) {
@@ -118,19 +140,36 @@ internal fun ProjectMonitor(
         if (failure != null) WorkspaceText(failure.orEmpty(), color = CinemaPalette.Danger)
         WorkspaceAction(if (playing) uiText(R.string.ui_65530fd463ea) else uiText(R.string.ui_24da02f006ac),
             Modifier.then(if (side != null) Modifier.fillMaxWidth() else Modifier),
-            icon = if (playing) "pause" else "play", enabled = failure == null) {
+            icon = if (playing) "pause" else "play", enabled = failure == null && ready) {
             if (player.playWhenReady) player.pause() else {
                 if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
                 player.play()
             }
         }
     }) { area ->
-        key(player) {
-            AndroidView(
-                factory = { PlayerView(it).apply { useController = false; this.player = player } },
-                modifier = area,
-                onRelease = { it.player = null },
-            )
+        BoxWithConstraints(area.background(Color.Black), contentAlignment = Alignment.Center) {
+            val frame = cameraFrame(maxWidth.value, maxHeight.value, format.size.width.toFloat() / format.size.height)
+            key(player) {
+                AndroidView(
+                    factory = { viewContext ->
+                        SurfaceView(viewContext).apply {
+                            // A fixed buffer size keeps layout changes from reconfiguring the GPU output.
+                            holder.setFixedSize(format.size.width, format.size.height)
+                            holder.addCallback(object : SurfaceHolder.Callback {
+                                override fun surfaceCreated(holder: SurfaceHolder) = Unit
+                                override fun surfaceChanged(holder: SurfaceHolder, pixelFormat: Int, width: Int, height: Int) {
+                                    if (width > 0 && height > 0) surface = holder.surface to Size(width, height)
+                                }
+                                override fun surfaceDestroyed(holder: SurfaceHolder) {
+                                    surface = null
+                                    runCatching { player.clearVideoSurface() }
+                                }
+                            })
+                        }
+                    },
+                    modifier = Modifier.size(frame.width.dp, frame.height.dp),
+                )
+            }
         }
     }
 }

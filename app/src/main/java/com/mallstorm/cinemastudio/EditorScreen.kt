@@ -47,6 +47,7 @@ internal fun EditorScreen(
     fromCapture: Boolean,
     onCamera: (Long, String?) -> Unit,
     onMedia: () -> Unit,
+    switcher: @Composable () -> Unit,
 ) {
     var clips by remember { mutableStateOf(store.timeline(project.id)) }
     var tracks by remember { mutableStateOf(store.tracks(project.id)) }
@@ -247,6 +248,7 @@ internal fun EditorScreen(
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
                 val controls: @Composable ColumnScope.() -> Unit = {
+                    switcher()
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         WorkspaceAction(uiText(R.string.ui_f45edf006851), Modifier.weight(1f), active = previewProject) {
                             projectSeek = MonitorSeek(cursor)

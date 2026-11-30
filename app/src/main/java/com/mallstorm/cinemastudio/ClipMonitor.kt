@@ -35,6 +35,7 @@ internal fun ClipMonitor(
     audioOnly: Boolean = false,
     imageOnly: Boolean = false,
     side: (@Composable ColumnScope.() -> Unit)? = null,
+    graded: Boolean = false,
     onPosition: ((Long) -> Unit)? = null,
 ) {
     if (source == null) {
@@ -73,7 +74,8 @@ internal fun ClipMonitor(
             media.setClippingConfiguration(MediaItem.ClippingConfiguration.Builder()
                 .setStartPositionMs(startMs).setEndPositionMs(endMs).build())
         }
-        if (!audioOnly && effects.isNotEmpty()) player.setVideoEffects(effects)
+        // The effects pipeline has to exist before prepare, even while the list is still empty.
+        if (!audioOnly && (graded || effects.isNotEmpty())) player.setVideoEffects(effects)
         player.setMediaItem(media.build())
         player.prepare()
         onDispose {
@@ -83,7 +85,15 @@ internal fun ClipMonitor(
         }
     }
 
-    LaunchedEffect(player, effects) { if (!audioOnly) player.setVideoEffects(effects) }
+    var appliedEffects by remember(player) { mutableStateOf(effects) }
+    LaunchedEffect(player, effects) {
+        if (audioOnly || appliedEffects === effects) return@LaunchedEffect
+        delay(90)
+        player.setVideoEffects(effects)
+        appliedEffects = effects
+        // A paused player keeps the old frame on screen until it renders again.
+        if (!player.isPlaying) player.seekTo(player.currentPosition)
+    }
     LaunchedEffect(player, seek) { if (seek != null) player.seekTo(seek.positionUs / 1000) }
     LaunchedEffect(player, playing) {
         while (playing) {

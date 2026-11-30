@@ -46,9 +46,12 @@ class UiScreenshotTest {
                 tap(By.desc("Остановить запись"))
                 requireNotNull(device.wait(Until.findObject(By.text("Шкала времени")), 40_000))
                 shot("06-editor", 12_000)
-                tap(By.text("ЗВУК")); shot("07-sound")
-                tap(By.text("ЛАБОРАТОРИЯ")); shot("08-laboratory", 3000)
-                tap(By.text("СВЕТ")); shot("09-light")
+                tap(By.text("Звук")); shot("07-sound", 4000)
+                tap(By.text("Цвет")); shot("08-color-looks", 4000)
+                tap(By.text("Коррекция")); shot("08b-color-adjust", 2000)
+                tap(By.text("CAM"))
+                tap(By.desc("Параметры записи"))
+                tap(By.text("Схема света")); shot("09-light")
                 tap(By.text("ЭКСПОРТ")); shot("10-export", 3000)
                 tap(By.desc("Медиатека")); shot("11-media", 3000)
                 tap(By.desc("Настройки")); shot("12-settings")
@@ -75,7 +78,7 @@ class UiScreenshotTest {
                     requireNotNull(device.wait(Until.findObject(By.desc("Начать запись").enabled(true)), 30_000))
                     shot("13-camera-portrait", 3500)
                     // Every section tab must remain reachable in the narrow layout.
-                    listOf("CAM", "МОНТАЖ", "ЗВУК", "ЛАБОРАТОРИЯ", "СВЕТ", "ЭКСПОРТ").forEach { label ->
+                    listOf("CAM", "МОНТАЖ", "ЭКСПОРТ").forEach { label ->
                         val tab = requireNotNull(device.wait(Until.findObject(By.text(label)), 5_000)) { label }
                         check(tab.visibleBounds.right <= device.displayWidth && tab.visibleBounds.left >= 0) { label }
                     }
@@ -84,6 +87,96 @@ class UiScreenshotTest {
                 settings.edit().putBoolean("capture_portrait", false)
                     .putString("export_canvas", previousCanvas).commit()
             }
+        }
+    }
+
+    /** The four-layer project must render and play inside the real editor layout. */
+    @Test fun editorPreviewRendersAndPlays() = onControlProject(4_300_000L) { _, _ ->
+        tap(By.text("МОНТАЖ"))
+        requireNotNull(device.wait(Until.findObject(By.text("Воспроизвести проект")), 30_000))
+        Thread.sleep(15_000)
+        shot("14-preview-paused", 0)
+        assertNoPlaybackError()
+        val still = picture(.34f, .56f)
+        check(still.brightness > 12) { "Чёрное превью проекта: ${still.brightness}" }
+        tap(By.text("Воспроизвести проект"))
+        Thread.sleep(5_000)
+        shot("15-preview-playing", 0)
+        assertNoPlaybackError()
+    }
+
+    /** A look picked on a paused clip must change the visible frame, and "До" must restore it. */
+    @Test fun looksReachThePausedPreview() = onControlProject(0L) { store, project ->
+        val ids = store.timeline(project.id).map { it.id }
+        val settings = StudioSettings.prefs(instrument.targetContext, project.id)
+        try {
+            tap(By.text("МОНТАЖ"))
+            tap(By.text("Цвет"))
+            requireNotNull(device.wait(Until.findObject(By.text("Фильтры")), 20_000))
+            Thread.sleep(6_000)
+            val original = picture(.28f, .50f)
+            check(original.colourfulness > 20) { "Нет исходного кадра: $original" }
+            tap(By.text("Нуар"))
+            Thread.sleep(5_000)
+            shot("16-look-noir", 0)
+            val noir = picture(.28f, .50f)
+            check(noir.colourfulness < 8) { "Фильтр не виден на паузе: $original -> $noir" }
+            tap(By.text("До"))
+            Thread.sleep(5_000)
+            val before = picture(.28f, .50f)
+            check(before.colourfulness > 20) { "«До» не вернуло исходник: $before" }
+            tap(By.text("После"))
+            tap(By.text("Комикс"))
+            shot("17-look-comic", 5_000)
+        } finally {
+            val edit = settings.edit()
+            ids.forEach { edit.remove("look_$it").remove("lookStrength_$it") }
+            edit.commit()
+        }
+    }
+
+    private data class Picture(val brightness: Int, val colourfulness: Int)
+
+    /** Mean brightness and channel spread of a patch inside the monitor. */
+    private fun picture(fromX: Float, toX: Float): Picture {
+        val bitmap = requireNotNull(instrument.uiAutomation.takeScreenshot())
+        var light = 0L
+        var spread = 0L
+        var count = 0
+        var y = (bitmap.height * .17f).toInt()
+        while (y < bitmap.height * .46f) {
+            var x = (bitmap.width * fromX).toInt()
+            while (x < bitmap.width * toX) {
+                val c = bitmap.getPixel(x, y)
+                val rgb = intArrayOf(c shr 16 and 255, c shr 8 and 255, c and 255)
+                light += rgb.sum() / 3
+                spread += rgb.max() - rgb.min()
+                count++
+                x += 6
+            }
+            y += 6
+        }
+        bitmap.recycle()
+        return Picture((light / count).toInt(), (spread / count).toInt())
+    }
+
+    private fun assertNoPlaybackError() {
+        check(device.findObject(By.textContains("Error")) == null) {
+            "Ошибка превью: ${device.findObject(By.textContains("Error"))?.text}"
+        }
+    }
+
+    private fun onControlProject(cursorUs: Long, block: (ProjectStore, Project) -> Unit) {
+        val context = instrument.targetContext
+        listOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO).forEach {
+            instrument.uiAutomation.grantRuntimePermission(context.packageName, it)
+        }
+        ProjectStore(context).use { store ->
+            val project = store.openControlProject()
+            context.getSharedPreferences("workspace", 0).edit().putString("project", project.id).commit()
+            StudioSettings.prefs(context, project.id).edit().putLong("cursor", cursorUs).commit()
+            ActivityScenario.launch<MainActivity>(Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)).use { block(store, project) }
         }
     }
 

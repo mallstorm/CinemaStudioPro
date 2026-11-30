@@ -77,7 +77,7 @@ private data class CameraReadings(val iso:Int?,val exposureNs:Long?,val frameNs:
 @Composable
 internal fun CameraScreen(
  store:ProjectStore, project:Project, cursorUs:Long?, preferredTrack:String?,
- onEditor:(String?)->Unit, onBusy:(Boolean)->Unit
+ onEditor:(String?)->Unit, onBusy:(Boolean)->Unit, onLighting:()->Unit
 ) {
  val context=LocalContext.current
  val owner=LocalLifecycleOwner.current
@@ -642,6 +642,7 @@ internal fun CameraScreen(
   ManualCameraControls(limits,manual,{manual=it},projectSettings)
  }
  if(toolsOpen) CameraSheet(uiText(R.string.ui_826af7917a84),uiText(R.string.ui_a7a4033657e8),{toolsOpen=false}){
+  WorkspaceAction(uiText(R.string.light_scheme),Modifier.fillMaxWidth(),icon="sun",enabled=!busy){toolsOpen=false;onLighting()}
   SheetSection(uiText(R.string.hud_destination)){
    Box{
     WorkspaceAction(tracks.firstOrNull{it.first==track}?.second?:uiText(R.string.ui_0a20ddc9928f),Modifier.fillMaxWidth(),icon="tracks",enabled=!busy){trackMenu=true}

@@ -28,24 +28,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 internal object CinemaPalette {
-    val Background = Color(0xFF090E15)
-    val Panel = Color(0xFF0E151E)
-    val Control = Color(0xFF151E28)
-    val Border = Color(0xFF232F3C)
-    val Active = Color(0xFF12384A)
-    val Accent = Color(0xFF3EC5F5)
-    val Text = Color(0xFFF4F7FA)
-    val Muted = Color(0xFFA3AFBC)
-    val Disabled = Color(0xFF65717E)
-    val Track = Color(0xFF313B47)
+    val Background = Color(0xFF0B0C0F)
+    val Panel = Color(0xFF121418)
+    val Control = Color(0xFF1A1D23)
+    val Border = Color(0xFF2A2E36)
+    val Active = Color(0xFF3A2E17)
+    val Accent = Color(0xFFE9B75C)
+    val Text = Color(0xFFF6F4F0)
+    val Muted = Color(0xFFABADB3)
+    val Disabled = Color(0xFF6B6E76)
+    val Track = Color(0xFF363A43)
     val Danger = Color(0xFFFF5A66)
     val Record = Color(0xFFE5141B)
     val Success = Color(0xFF90DD90)
     val Focus = Color(0xFFFFCB3D)
     val Shape = RoundedCornerShape(8.dp)
     val PanelShape = RoundedCornerShape(10.dp)
-    val ActiveFill = Brush.verticalGradient(listOf(Color(0xFF1B516B), Color(0xFF0F2C3D)))
-    val IdleFill = Brush.verticalGradient(listOf(Color(0xFF18222D), Color(0xFF111923)))
+    val ActiveFill = Brush.verticalGradient(listOf(Color(0xFF4A3A1D), Color(0xFF2A2111)))
+    val IdleFill = Brush.verticalGradient(listOf(Color(0xFF20232A), Color(0xFF16181D)))
 }
 
 /**
@@ -92,8 +92,8 @@ internal fun WorkspaceHeading(title: String, detail: String? = null) {
 }
 
 @Composable
-internal fun WorkspaceText(label: String, modifier: Modifier = Modifier, color: Color = CinemaPalette.Muted) {
-    Text(label, modifier, color = color, fontSize = 11.sp, lineHeight = 15.sp)
+internal fun WorkspaceText(label: String, modifier: Modifier = Modifier, color: Color = CinemaPalette.Muted, maxLines: Int = Int.MAX_VALUE) {
+    Text(label, modifier, color = color, fontSize = 11.sp, lineHeight = 15.sp, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
@@ -175,7 +175,7 @@ internal fun WorkspaceSlider(
 internal fun WorkspaceProgress(value: Float, modifier: Modifier = Modifier) {
     Box(modifier.height(5.dp).clip(CinemaPalette.Shape).background(CinemaPalette.Track)) {
         Box(Modifier.fillMaxWidth(value.coerceIn(0f, 1f)).fillMaxHeight().background(
-            Brush.horizontalGradient(listOf(Color(0xFF18779C), CinemaPalette.Accent)),
+            Brush.horizontalGradient(listOf(Color(0xFF9A7431), CinemaPalette.Accent)),
         ))
     }
 }

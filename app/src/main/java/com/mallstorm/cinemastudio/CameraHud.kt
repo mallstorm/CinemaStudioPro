@@ -170,7 +170,7 @@ internal fun QuickButton(
 internal fun RoundCameraButton(icon: String, label: String, enabled: Boolean = true, onClick: () -> Unit) {
     Box(
         Modifier.size(46.dp).clip(CircleShape).background(CinemaPalette.IdleFill)
-            .border(1.dp, Color(0xFF35424F), CircleShape)
+            .border(1.dp, Color(0xFF3D414B), CircleShape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
@@ -220,7 +220,7 @@ internal fun CameraSheet(
 @Composable
 internal fun SheetSection(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(CinemaPalette.PanelShape).background(Color(0xFF111A24)).padding(9.dp),
+        Modifier.fillMaxWidth().clip(CinemaPalette.PanelShape).background(Color(0xFF16181D)).padding(9.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(title.uppercase(), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = CinemaPalette.Accent)

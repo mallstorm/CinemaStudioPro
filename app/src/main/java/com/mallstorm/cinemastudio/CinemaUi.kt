@@ -103,9 +103,12 @@ internal fun CinemaTool(
     }
 }
 
-internal enum class StudioSection(val label: String, val icon: String? = null) {
-    Camera("CAM"), Editor(uiText(R.string.ui_bf42b8108e76)), Sound(uiText(R.string.ui_affc0ffd639b)), Laboratory(uiText(R.string.ui_0e8381b57b6f)),
-    Lighting(uiText(R.string.ui_8024ce33017d)), Export(uiText(R.string.ui_1e9bd14c8cc6)), Projects(uiText(R.string.ui_5029f02d0a94), "folder"),
+internal enum class StudioSection(val label: String, val icon: String? = null, val tab: Boolean = false) {
+    Camera("CAM", tab = true), Editor(uiText(R.string.ui_bf42b8108e76), tab = true),
+    Export(uiText(R.string.ui_1e9bd14c8cc6), tab = true),
+    // Opened from the camera, so it has no tab of its own.
+    Lighting(uiText(R.string.ui_8024ce33017d)),
+    Projects(uiText(R.string.ui_5029f02d0a94), "folder"),
     Media(uiText(R.string.ui_0a20ddc9928f), "gallery"), Settings(uiText(R.string.ui_985b5e0f2ccf), "settings"),
 }
 
@@ -123,7 +126,7 @@ internal fun CinemaTopBar(
                 TopBarIcons(selected, navigationEnabled, 9, onSelect)
             }
         } else {
-            // Portrait: all six tabs stay visible on their own row instead of scrolling out of view.
+            // Portrait: the section tabs get their own row so none of them scrolls out of view.
             Column(Modifier.fillMaxWidth()) {
                 Row(Modifier.fillMaxWidth().height(34.dp).padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically) {
@@ -151,11 +154,11 @@ private fun TopBarTabs(
 ) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(if (wide) 8.dp else 2.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically) {
-        StudioSection.entries.takeWhile { it.icon == null }.forEach { section ->
-            val active = section == selected
+        StudioSection.entries.filter { it.tab }.forEach { section ->
+            val active = section == selected || (section == StudioSection.Camera && selected == StudioSection.Lighting)
             val shape = RoundedCornerShape(6.dp)
             // In the narrow layout the width follows the caption length.
-            val size = if (wide) Modifier.widthIn(min = 63.dp) else
+            val size = if (wide) Modifier.widthIn(min = 110.dp) else
                 Modifier.weight(section.label.length.coerceAtLeast(4).toFloat())
             Box(
                 size.height(28.dp).clip(shape)

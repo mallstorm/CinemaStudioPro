@@ -12,6 +12,7 @@ internal val CLIP_PARAMETER_DEFAULTS=linkedMapOf(
     "brightness" to 0f,"contrast" to 0f,"saturation" to 0f,"exposure" to 0f,
     "shadows" to 0f,"highlights" to 0f,"temperature" to 0f,"tint" to 0f,
     "scale" to 1f,"x" to 0f,"y" to 0f,"rotation" to 0f,"opacity" to 1f,"clipGain" to 1f,
+    "look" to 0f,"lookStrength" to 1f,
 )
 internal fun clipParameter(settings:SharedPreferences?,id:String,key:String):Float =
     settings?.getFloat("${key}_$id",CLIP_PARAMETER_DEFAULTS.getValue(key))?.takeIf {it.isFinite()}
@@ -42,6 +43,8 @@ internal fun colorEffectsFromValues(values:Map<String,Float>):List<Effect> {
         val saturation=value("saturation").coerceIn(-1f,1f)
         if(contrast!=0f) add(Contrast(contrast))
         if(saturation!=0f) add(HslAdjustment.Builder().adjustSaturation(saturation*100).build())
+        val look=StudioLook.from(value("look"))
+        if(look!=StudioLook.NONE && value("lookStrength")>0f) add(LookEffect(look,value("lookStrength")))
     }
 }
 internal fun copyClipParameters(settings:SharedPreferences,from:String,to:String) {

@@ -431,4 +431,21 @@
     <string name="hud_gap">Разрыв</string>
     <string name="hud_unlink">Развязать</string>
     <string name="hud_remove">Убрать</string>
+    <string name="look_none">Без фильтра</string>
+    <string name="look_blockbuster">Блокбастер</string>
+    <string name="look_noir">Нуар</string>
+    <string name="look_retro">Ретроплёнка</string>
+    <string name="look_thriller">Триллер</string>
+    <string name="look_bleach">Жёсткий серебряный</string>
+    <string name="look_comic">Комикс</string>
+    <string name="look_anaglyph">3D-анаглиф</string>
+    <string name="mode_montage">Монтаж</string>
+    <string name="mode_sound">Звук</string>
+    <string name="mode_color">Цвет</string>
+    <string name="color_tab_looks">Фильтры</string>
+    <string name="color_tab_adjust">Коррекция</string>
+    <string name="color_tab_more">LUT и ещё</string>
+    <string name="look_strength">Сила фильтра</string>
+    <string name="light_back">Камера</string>
+    <string name="light_scheme">Схема света</string>
 </resources>

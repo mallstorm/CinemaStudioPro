@@ -114,6 +114,10 @@ internal fun projectFrameRate(settings: SharedPreferences, mode: String): Int {
 internal fun projectPreviewFormat(settings: SharedPreferences, mode: String): RenderFormat {
     val canvas = CanvasFormat.from(settings.getString("export_canvas", null))
     val fps = projectFrameRate(settings, mode)
-    val size = if (canvas == CanvasFormat.WIDE) FrameSize(960, 540) else FrameSize(960, 402)
+    val size = when (canvas) {
+        CanvasFormat.WIDE -> FrameSize(960, 540)
+        CanvasFormat.CINEMA -> FrameSize(960, 402)
+        CanvasFormat.PORTRAIT -> FrameSize(540, 960)
+    }
     return RenderFormat(size, fps, canvas)
 }

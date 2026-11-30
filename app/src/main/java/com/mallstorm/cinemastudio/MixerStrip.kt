@@ -38,7 +38,7 @@ internal fun MixerStrip(
 ) {
     val change by rememberUpdatedState(onGain)
     Column(
-        Modifier.width(76.dp).fillMaxHeight().clip(CinemaPalette.PanelShape).background(Color(0xFF111A24))
+        Modifier.width(76.dp).fillMaxHeight().clip(CinemaPalette.PanelShape).background(Color(0xFF16181D))
             .border(1.dp, if (selected) CinemaPalette.Accent else CinemaPalette.Border, CinemaPalette.PanelShape)
             .clickable(onClick = onSelect).padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -69,7 +69,7 @@ internal fun MixerStrip(
             }
             drawRoundRect(CinemaPalette.Text, Offset(center.x - 13.dp.toPx(), y - 6.dp.toPx()),
                 Size(26.dp.toPx(), 12.dp.toPx()), CornerRadius(3.dp.toPx()))
-            drawLine(Color(0xFF17212B), Offset(center.x - 9.dp.toPx(), y), Offset(center.x + 9.dp.toPx(), y), 2.dp.toPx())
+            drawLine(Color(0xFF1A1D23), Offset(center.x - 9.dp.toPx(), y), Offset(center.x + 9.dp.toPx(), y), 2.dp.toPx())
         }
         WorkspaceValue("${(gain * 100).roundToInt()}%")
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
