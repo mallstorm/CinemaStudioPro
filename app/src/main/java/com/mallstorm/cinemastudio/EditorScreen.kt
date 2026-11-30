@@ -185,7 +185,7 @@ internal fun EditorScreen(
             EditorTool("magnet",uiText(R.string.ui_6c86f9284ec8),active=snapping){
                 snapping=!snapping;workspace.edit().putBoolean("snap",snapping).apply()
             }
-            EditorTool("gap",uiText(R.string.ui_f222014a04df)){
+            EditorTool("gap",uiText(R.string.hud_gap)){
                 runCatching {store.closeGap(project.id,cursor)}.onSuccess {
                     cursor=it;clips=store.timeline(project.id);projectSeek=MonitorSeek(cursor)
                 }.onFailure {status=it.message ?: uiText(R.string.ui_87262e1a0944)}
@@ -227,14 +227,14 @@ internal fun EditorScreen(
                 active = inspector && clip != null) { inspector = !inspector }
             EditorTool("tracks", uiText(R.string.ui_7412f69c2d72)) { trackDialog = true }
             if (clip?.linkGroup != null) EditorTool(
-                "unlink", uiText(R.string.ui_c099f279b0d8), enabled = track?.locked == false,
+                "unlink", uiText(R.string.hud_unlink), enabled = track?.locked == false,
             ) {
                 runCatching { store.unlinkClip(clip.id) }.onSuccess {
                     clips = store.timeline(project.id)
                     status = uiText(R.string.ui_5ab1c51c0736)
                 }.onFailure { status = it.message ?: uiText(R.string.ui_db2927bd7140) }
             }
-            EditorTool("trash", if (fromCapture && clip?.id == sourceId) uiText(R.string.ui_ee47e4cb7125) else uiText(R.string.ui_be99b1361201),
+            EditorTool("trash", if (fromCapture && clip?.id == sourceId) uiText(R.string.hud_remove) else uiText(R.string.ui_be99b1361201),
                 danger = true,
                 enabled = clip != null && track?.locked == false) {
                 if (clip != null) runCatching { store.deleteClip(clip.id) }.onSuccess {
@@ -276,7 +276,7 @@ internal fun EditorScreen(
                     )
                 }
             }
-            WorkspacePanel(Modifier.weight(1f).fillMaxWidth(), PaddingValues(6.dp)) {
+            WorkspacePanel(Modifier.weight(1.15f).fillMaxWidth(), PaddingValues(6.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                     WorkspaceText(uiText(R.string.ui_bedb38dda9db), Modifier.weight(1f), CinemaPalette.Text)
@@ -351,7 +351,7 @@ private fun Timeline(
 ) {
     val latestZoom by rememberUpdatedState(zoom)
     val zoomCallback by rememberUpdatedState(onZoom)
-    val height = 40.dp
+    val height = 34.dp
     val latestSeek by rememberUpdatedState(onSeek)
     val grouped = remember(clips) { clips.groupBy { it.track } }
     BoxWithConstraints(modifier.pointerInput(Unit){

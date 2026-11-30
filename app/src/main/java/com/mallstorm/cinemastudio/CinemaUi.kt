@@ -54,7 +54,13 @@ import androidx.compose.ui.text.font.FontWeight
    "clock"->{drawCircle(tint,9f*u,p(12f,12f),style=Stroke(1.6f*u));line(12f,12f,12f,6f);line(12f,12f,16f,14f)}
    "battery"->{rect(2f,6f,18f,12f);line(22f,10f,22f,14f)}
    "disk"->{rect(5f,2f,14f,20f);rect(8f,5f,8f,6f)}
-   "settings"->{drawCircle(tint,8f*u,p(12f,12f),style=Stroke(2f*u));drawCircle(tint,3f*u,p(12f,12f),style=Stroke(1.5f*u));for(i in 0..3){val a=i*Math.PI/2;line((12+8*kotlin.math.cos(a)).toFloat(),(12+8*kotlin.math.sin(a)).toFloat(),(12+11*kotlin.math.cos(a)).toFloat(),(12+11*kotlin.math.sin(a)).toFloat())}}
+   "settings"->{
+    val gear=Path()
+    for(i in 0 until 32){val a=(i-0.5)*Math.PI/16;val r=if(i%4<2)10.5 else 8.0
+     val x=((12+r*kotlin.math.cos(a))*u).toFloat();val y=((12+r*kotlin.math.sin(a))*u).toFloat()
+     if(i==0)gear.moveTo(x,y) else gear.lineTo(x,y)}
+    gear.close();drawPath(gear,tint,style=Stroke(1.6f*u));drawCircle(tint,3.2f*u,p(12f,12f),style=Stroke(1.6f*u))
+   }
    "gallery"->{rect(3f,4f,18f,16f);drawCircle(tint,1.8f*u,p(8.5f,9f));line(4f,18f,10f,12.5f);line(10f,12.5f,14f,16f);line(14f,16f,17f,13.5f);line(17f,13.5f,21f,17f)}
    "switch"->{rect(2f,7f,20f,14f);line(7f,7f,9f,3f);line(9f,3f,15f,3f);line(15f,3f,17f,7f);drawArc(tint,200f,140f,false,p(8f,10f),Size(8f*u,8f*u),style=Stroke(1.5f*u));drawArc(tint,20f,140f,false,p(8f,10f),Size(8f*u,8f*u),style=Stroke(1.5f*u))}
    "frame"->{for(x in listOf(3f,21f))for(y in listOf(3f,21f)){line(x,y,if(x<12f)x+5 else x-5,y);line(x,y,x,if(y<12f)y+5 else y-5)};line(8f,12f,16f,12f);line(12f,8f,12f,16f)}

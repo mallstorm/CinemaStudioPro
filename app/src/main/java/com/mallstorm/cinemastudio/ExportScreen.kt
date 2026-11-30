@@ -242,6 +242,18 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
             if (progressKnown) WorkspaceProgress(progress / 100f, Modifier.fillMaxWidth())
             WorkspaceText(if (visualCount == 0) uiText(R.string.ui_c155c5989b5f) else status,
                 color = if (failed) CinemaPalette.Danger else CinemaPalette.Text)
+            WorkspaceAction(uiText(R.string.ui_9e72168f0490), Modifier.fillMaxWidth().height(44.dp), icon = "download",
+                active = true, enabled = !busy && visualCount > 0 && validRange && encoder != null) { startExport() }
+            if (preparing || transformer != null) WorkspaceAction(uiText(R.string.ui_7c47f7292ba4), Modifier.fillMaxWidth(), danger = true) {
+                preparation?.cancel()
+                transformer?.cancel()
+                transformer = null
+                output?.delete()
+                output = null
+                progressKnown = false
+                store.exportState(exportJobId,"cancelled")
+                status = uiText(R.string.ui_8bb7174e4a1a)
+            }
             result?.let { file ->
                 WorkspaceText(file.name, color = CinemaPalette.Success)
                 if (file.uri == null) WorkspaceText(file.path)
@@ -305,18 +317,6 @@ internal fun ExportScreen(store: ProjectStore, project: Project, onBusy: (Boolea
                         WorkspaceText(uiText(R.string.ui_0563db98ce58 ,cinemaTimeUs(endUs - startUs)))
                     }
                 }
-            }
-            WorkspaceAction(uiText(R.string.ui_9e72168f0490), Modifier.fillMaxWidth(), icon = "download",
-                active = true, enabled = !busy && visualCount > 0 && validRange && encoder != null) { startExport() }
-            if (preparing || transformer != null) WorkspaceAction(uiText(R.string.ui_7c47f7292ba4), Modifier.fillMaxWidth(), danger = true) {
-                preparation?.cancel()
-                transformer?.cancel()
-                transformer = null
-                output?.delete()
-                output = null
-                progressKnown = false
-                store.exportState(exportJobId,"cancelled")
-                status = uiText(R.string.ui_8bb7174e4a1a)
             }
         }
     }

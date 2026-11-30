@@ -52,7 +52,7 @@ internal fun RailTile(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        val tint = if (!enabled || dimmed) CinemaPalette.Disabled else CinemaPalette.Text
+        val tint = if (dimmed || (!enabled && caption == null)) CinemaPalette.Disabled else CinemaPalette.Text
         if (icon != null) CinemaIcon(icon, Modifier.size(22.dp), if (active) CinemaPalette.Accent else tint)
         if (title != null) Text(title, fontSize = if (caption != null) 15.sp else 13.sp, lineHeight = 17.sp,
             fontWeight = FontWeight.Bold, color = tint, maxLines = 1)
@@ -97,7 +97,8 @@ internal fun HudMeter(level: Float, peakDb: Float, reading: String, modifier: Mo
                 }
             }
         }
-        HudText(reading, size = 8)
+        Text(reading, Modifier.width(40.dp), color = Color.White, fontSize = 7.sp, lineHeight = 9.sp,
+            fontWeight = FontWeight.Medium, maxLines = 2)
     }
 }
 

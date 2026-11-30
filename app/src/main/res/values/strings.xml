@@ -428,4 +428,7 @@
     <string name="hud_destination">Куда записывать дубль</string>
     <string name="hud_countdown">Таймер старта</string>
     <string name="hud_redo">Повтор</string>
+    <string name="hud_gap">Разрыв</string>
+    <string name="hud_unlink">Развязать</string>
+    <string name="hud_remove">Убрать</string>
 </resources>
