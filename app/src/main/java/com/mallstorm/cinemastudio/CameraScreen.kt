@@ -447,7 +447,7 @@ internal fun CameraScreen(
   RailTile(tile,title="$targetFps",caption="FPS",active=true,enabled=!busy){targetFps=when(targetFps){24->25;25->30;30->60;else->24}}
   // LOG and HDR keep their reference places but stay off: the recording pipeline is SDR only.
   RailTile(tile,title="LOG",dimmed=true){notice=uiText(R.string.hud_log_unavailable)}
-  RailTile(tile,title="HDR",dimmed=true){notice=uiText(R.string.hud_hdr_unavailable)}
+  RailTile(tile,title="HDR",dimmed=true){notice=uiText(if(limits?.tenBit==true)R.string.hud_hdr_not_built else R.string.hud_hdr_unavailable)}
   RailTile(tile,icon="audio",active=silent,label=uiText(R.string.hud_audio)){toolsTab=2;toolsOpen=true}
   RailTile(tile,icon="histogram",active=histogram,label=uiText(R.string.ui_9593ff4ab956)){histogram=!histogram}
  }

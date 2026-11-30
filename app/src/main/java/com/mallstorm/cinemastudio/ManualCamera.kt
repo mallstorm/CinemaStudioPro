@@ -28,6 +28,7 @@ internal class CameraLimits(info:CameraInfo) {
     val id=camera.cameraId
     private val features=(camera.getCameraCharacteristic(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES) ?: intArrayOf())
     val manual=CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR in features
+    val tenBit=declaresTenBit(features)
     val iso=camera.getCameraCharacteristic(CameraCharacteristics.SENSOR_INFO_SENSITIVITY_RANGE)
     val exposure=camera.getCameraCharacteristic(CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE)
     val focus=if(CaptureRequest.CONTROL_AF_MODE_OFF in (camera.getCameraCharacteristic(CameraCharacteristics.CONTROL_AF_AVAILABLE_MODES) ?: intArrayOf()))

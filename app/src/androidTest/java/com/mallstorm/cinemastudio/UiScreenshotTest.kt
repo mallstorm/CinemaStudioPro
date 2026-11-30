@@ -75,6 +75,9 @@ class UiScreenshotTest {
                 tap(By.text("ЭКСПОРТ")); shot("10-export", 3000)
                 tap(By.desc("Медиатека")); shot("11-media", 3000)
                 tap(By.desc("Настройки")); shot("12-settings")
+                tap(By.text("Отчёт о телефоне"))
+                requireNotNull(device.wait(Until.findObject(By.textStartsWith("ИТОГ HDR")), 20_000))
+                shot("12b-device-report")
             }
         }
     }

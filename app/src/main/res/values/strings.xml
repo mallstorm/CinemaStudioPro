@@ -416,7 +416,12 @@
     <string name="hud_still_saved">Кадр сохранён в галерею</string>
     <string name="hud_still_failed">Не удалось сохранить кадр</string>
     <string name="hud_log_unavailable">LOG пока недоступен: запись идёт в SDR</string>
-    <string name="hud_hdr_unavailable">HDR пока недоступен: запись идёт в SDR</string>
+    <string name="hud_hdr_unavailable">Камера не отдаёт приложениям HDR. Подробно: Настройки → Отчёт о телефоне</string>
+    <string name="hud_hdr_not_built">Камера объявляет HDR, но запись HDR ещё не сделана. Пришлите отчёт из настроек</string>
+    <string name="report_title">Отчёт о телефоне</string>
+    <string name="report_share">Отправить</string>
+    <string name="report_copied">Отчёт скопирован</string>
+    <string name="report_reading">Читаю характеристики камер…</string>
     <string name="hud_audio">Звук</string>
     <string name="hud_manual_unavailable">Эта камера не поддерживает ручную экспозицию</string>
     <string name="hud_mf_unavailable">Ручной фокус не поддерживается этой камерой</string>

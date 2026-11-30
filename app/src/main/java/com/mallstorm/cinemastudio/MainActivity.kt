@@ -253,6 +253,7 @@ private fun SettingsScreen(readDiagnostics: () -> List<String>) {
     var cacheMessage by remember {mutableStateOf("")}
     val scope=rememberCoroutineScope()
     var aiSetup by remember { mutableStateOf(false) }
+    var reportOpen by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         WorkspacePanel(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())) {
@@ -269,6 +270,7 @@ private fun SettingsScreen(readDiagnostics: () -> List<String>) {
             WorkspaceText("Cinema Studio Pro")
             WorkspaceText(uiText(R.string.ui_3b496d5a3140))
             WorkspaceDivider()
+            WorkspaceAction(uiText(R.string.report_title), Modifier.fillMaxWidth(), icon = "camera", active = true) { reportOpen = true }
             WorkspaceAction(uiText(R.string.ai_connection), Modifier.fillMaxWidth(), icon = "settings") { aiSetup = true }
             WorkspaceAction(uiText(R.string.ui_8ac26090a459),Modifier.fillMaxWidth()){
                 scope.launch {
@@ -286,5 +288,6 @@ private fun SettingsScreen(readDiagnostics: () -> List<String>) {
         }
     }
     if (aiSetup) AiConnectionDrawer { aiSetup = false }
+    if (reportOpen) DeviceReportDrawer { reportOpen = false }
     }
 }
