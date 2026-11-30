@@ -95,7 +95,10 @@ internal fun ProjectMonitor(
     }
     DisposableEffect(player, lifecycle) {
         val listener = object : Player.Listener {
-            override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
+            override fun onEvents(source: Player, events: Player.Events) {
+                playing = source.playWhenReady && (source.playbackState == Player.STATE_READY ||
+                    source.playbackState == Player.STATE_BUFFERING)
+            }
             override fun onPlayerError(error: PlaybackException) { report(error.localizedMessage) }
         }
         val observer = LifecycleEventObserver { _, event ->

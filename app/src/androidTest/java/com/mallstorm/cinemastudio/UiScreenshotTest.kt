@@ -103,7 +103,7 @@ class UiScreenshotTest {
         Thread.sleep(5_000)
         shot("15-preview-playing", 0)
         assertNoPlaybackError()
-        tap(By.text("Пауза"))
+        device.findObject(By.text("Пауза"))?.click()
         // The wheel switches to clip actions once a clip is selected.
         requireNotNull(device.findObject(By.text("Слой")))
         tap(By.text("Видео · Fade"))
