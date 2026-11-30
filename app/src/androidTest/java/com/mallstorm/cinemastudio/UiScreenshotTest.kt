@@ -45,7 +45,7 @@ class UiScreenshotTest {
                 shot("05-camera-rec", 2500)
                 tap(By.desc("Остановить запись"))
                 requireNotNull(device.wait(Until.findObject(By.text("Шкала времени")), 40_000))
-                shot("06-editor", 3500)
+                shot("06-editor", 12_000)
                 tap(By.text("ЗВУК")); shot("07-sound")
                 tap(By.text("ЛАБОРАТОРИЯ")); shot("08-laboratory", 3000)
                 tap(By.text("СВЕТ")); shot("09-light")
@@ -84,6 +84,19 @@ class UiScreenshotTest {
                 settings.edit().putBoolean("capture_portrait", false)
                     .putString("export_canvas", previousCanvas).commit()
             }
+        }
+    }
+
+    @Test fun timelineFilmstripDecodesVideoAndStillSources() {
+        val context = instrument.targetContext
+        ProjectStore(context).use { store ->
+            val project = store.openControlProject()
+            val paths = store.timeline(project.id).map { it.path }.distinct()
+            val video = paths.first { it.endsWith(".mp4") }
+            val frames = MediaCache.filmstrip(context, video)
+            check(frames.size == 12) { "Кадров видео: ${frames.size}" }
+            check(frames.all { it.width == 160 && it.height > 0 })
+            check(MediaCache.filmstrip(context, paths.first { it.endsWith(".png") }).size == 1)
         }
     }
 

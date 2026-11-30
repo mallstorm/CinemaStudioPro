@@ -162,8 +162,12 @@ internal object MediaCache {
 
 private const val STRIP_FRAMES=12
 private val stripCache=android.util.LruCache<String,List<Bitmap>>(8)
+private val stripLocks=java.util.concurrent.ConcurrentHashMap<String,Any>()
 /** Evenly spaced frames of the whole source; a still image yields a single frame. */
-internal fun MediaCache.filmstrip(context:Context,path:String):List<Bitmap> {
+internal fun MediaCache.filmstrip(context:Context,path:String):List<Bitmap> =
+    // Several clips may share one source: decode it once and let the rest read the cache.
+    synchronized(stripLocks.getOrPut(path){Any()}) {loadFilmstrip(context,path)}
+private fun MediaCache.loadFilmstrip(context:Context,path:String):List<Bitmap> {
     val source=File(path)
     val key="$path:${source.length()}:${source.lastModified()}"
     stripCache.get(key)?.let {return it}
@@ -196,7 +200,9 @@ internal fun ClipCachePreview(clip:ProjectStore.TimelineClip,audio:Boolean,modif
         withContext(Dispatchers.IO) {
             if(audio) runCatching {MediaCache.waveform(context,clip.path)}.onSuccess {wave=it}
             else runCatching {
-                val frames=MediaCache.filmstrip(context,clip.path)
+                // The cached poster appears at once; the full strip replaces it when decoded.
+                MediaCache.thumbnail(context,clip.path)?.let {strip=listOf(it) to 0L}
+                val frames=MediaCache.filmstrip(context,clip.path).ifEmpty {strip?.first.orEmpty()}
                 val reader=MediaMetadataRetriever()
                 val durationUs=try {
                     reader.setDataSource(clip.path)

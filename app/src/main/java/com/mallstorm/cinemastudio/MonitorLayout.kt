@@ -20,7 +20,7 @@ internal fun MonitorLayout(
         if (side != null && maxWidth >= 430.dp) {
             Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 picture(Modifier.weight(1f).fillMaxHeight())
-                Column(Modifier.width(158.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Column(Modifier.width(180.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     side()
                     Spacer(Modifier.weight(1f))
                     transport()
