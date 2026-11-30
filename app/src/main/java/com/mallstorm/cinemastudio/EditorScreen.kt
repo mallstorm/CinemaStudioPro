@@ -213,7 +213,7 @@ internal fun EditorScreen(
             Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             val state = historyState
             Column(Modifier.width(50.dp).fillMaxHeight().verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 EditorTool("undo", uiText(R.string.ui_7c47f7292ba4), description = uiText(R.string.ui_818038df769e),
                     enabled = state.canUndo) { history(false) }
                 EditorTool("redo", uiText(R.string.hud_redo), description = uiText(R.string.ui_93db04e2d928),

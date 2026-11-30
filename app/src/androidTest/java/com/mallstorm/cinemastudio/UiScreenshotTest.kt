@@ -31,7 +31,7 @@ class UiScreenshotTest {
             ActivityScenario.launch<MainActivity>(Intent(context, MainActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)).use {
                 shot("01-projects")
-                tap(By.desc("Удалить проект ${project.name}"))
+                tap(By.descStartsWith("Удалить проект "))
                 requireNotNull(device.wait(Until.findObject(By.text("Удалить")), 5_000))
                 shot("01b-project-delete")
                 tap(By.text("Отмена"))
@@ -62,7 +62,7 @@ class UiScreenshotTest {
                 tap(By.text("Шкала времени"))
                 tap(By.text("Звук")); shot("07-sound", 4000)
                 tap(By.text("Цвет")); shot("08-color-looks", 4000)
-                tap(By.text("Все фильтры")); shot("08c-all-looks", 2500)
+                tap(By.text("Ещё фильтры")); shot("08c-all-looks", 2500)
                 tap(By.desc("Закрыть"))
                 tap(By.text("ИИ-цвет")); shot("08d-ai-color", 2500)
                 tap(By.desc("Закрыть"))

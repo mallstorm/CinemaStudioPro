@@ -18,6 +18,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/** Order of the side panel: the most used looks come first. "Без фильтра" removes the look. */
+internal val PANEL_LOOKS: List<StudioLook> = listOf(
+    StudioLook.NONE, StudioLook.BLOCKBUSTER, StudioLook.NOIR,
+    StudioLook.COMIC, StudioLook.RETRO, StudioLook.THRILLER,
+).let { first -> first + StudioLook.entries.filterNot { it in first } }
+
 /** Groups of the extended filter drawer. */
 internal val LOOK_GROUPS: List<Pair<Int, List<StudioLook>>> = listOf(
     R.string.look_group_cinema to listOf(StudioLook.NONE, StudioLook.BLOCKBUSTER, StudioLook.THRILLER,
@@ -50,7 +56,7 @@ private fun LookTile(look: StudioLook, chosen: Boolean, image: ImageBitmap?, mod
             .clickable(role = Role.Button, onClick = onClick).padding(3.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(CinemaPalette.Shape).background(CinemaPalette.Control)) {
+        Box(Modifier.fillMaxWidth().aspectRatio(2f).clip(CinemaPalette.Shape).background(CinemaPalette.Control)) {
             if (image != null) Image(image, null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
         }
         Text(look.label, fontSize = 8.sp, lineHeight = 10.sp, maxLines = 2, minLines = 2,

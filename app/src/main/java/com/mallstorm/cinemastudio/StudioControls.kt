@@ -189,7 +189,7 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project,switcher:@Compo
                     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
                         verticalArrangement=Arrangement.spacedBy(6.dp)) {
                         when(tab) {
-                            0->LookGrid(StudioLook.entries,3,active,thumbnails,::pick)
+                            0->LookGrid(PANEL_LOOKS,3,active,thumbnails,::pick)
                             1->controls.forEach {(key,label)->
                                 WorkspaceSlider(label,"%.2f".format(values.getValue(key)),values.getValue(key),
                                     if(key=="exposure") -4f..4f else -1f..1f,{values[key]=it},temperature=key=="temperature",
@@ -226,13 +226,11 @@ internal fun LaboratoryScreen(store:ProjectStore,project:Project,switcher:@Compo
                         }
                     }
                 }
-                if(tab==0) {
-                    strength()
-                    WorkspaceAction(uiText(R.string.look_all),Modifier.fillMaxWidth(),icon="grid"){allLooks=true}
-                }
+                if(tab==0) strength()
                 Row(horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                    if(tab==0) WorkspaceAction(uiText(R.string.look_all),Modifier.weight(1f),icon="grid"){allLooks=true}
                     WorkspaceAction(uiText(R.string.ai_color_short),Modifier.weight(1f),icon="sun"){assistant=true}
-                    WorkspaceAction(uiText(R.string.ui_407f871778d3),Modifier.weight(1f)){
+                    if(tab!=0) WorkspaceAction(uiText(R.string.ui_407f871778d3),Modifier.weight(1f)){
                         val reset=colorKeys.associateWith {CLIP_PARAMETER_DEFAULTS.getValue(it)}
                         store.setClipParameters(clip.id,reset,updateLut=true)
                         lutVersion++

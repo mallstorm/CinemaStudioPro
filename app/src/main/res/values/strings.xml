@@ -471,7 +471,7 @@
     <string name="deck_mixer">Микшер</string>
     <string name="sound_mute">Выключить звук дорожки</string>
     <string name="sound_muted">Звук дорожки выключен</string>
-    <string name="look_all">Все фильтры</string>
+    <string name="look_all">Ещё фильтры</string>
     <string name="look_group_cinema">Кино</string>
     <string name="look_group_film">Плёнка</string>
     <string name="look_group_art">Арт</string>
