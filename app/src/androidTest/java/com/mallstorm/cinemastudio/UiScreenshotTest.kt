@@ -56,6 +56,37 @@ class UiScreenshotTest {
         }
     }
 
+    @Test fun capturePortraitCamera() {
+        val context = instrument.targetContext
+        listOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO).forEach {
+            instrument.uiAutomation.grantRuntimePermission(context.packageName, it)
+        }
+        ProjectStore(context).use { store ->
+            val project = store.openControlProject()
+            context.getSharedPreferences("workspace", 0).edit().putString("project", project.id).commit()
+            val settings = StudioSettings.prefs(context, project.id)
+            val previousCanvas = settings.getString("export_canvas", null)
+            settings.edit().putBoolean("capture_portrait", true)
+                .putString("export_canvas", CanvasFormat.PORTRAIT.name).commit()
+            try {
+                ActivityScenario.launch<MainActivity>(Intent(context, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)).use {
+                    tap(By.text("CAM"))
+                    requireNotNull(device.wait(Until.findObject(By.desc("Начать запись").enabled(true)), 30_000))
+                    shot("13-camera-portrait", 3500)
+                    // Every section tab must remain reachable in the narrow layout.
+                    listOf("CAM", "МОНТАЖ", "ЗВУК", "ЛАБОРАТОРИЯ", "СВЕТ", "ЭКСПОРТ").forEach { label ->
+                        val tab = requireNotNull(device.wait(Until.findObject(By.text(label)), 5_000)) { label }
+                        check(tab.visibleBounds.right <= device.displayWidth && tab.visibleBounds.left >= 0) { label }
+                    }
+                }
+            } finally {
+                settings.edit().putBoolean("capture_portrait", false)
+                    .putString("export_canvas", previousCanvas).commit()
+            }
+        }
+    }
+
     private fun tap(selector: androidx.test.uiautomator.BySelector) {
         requireNotNull(device.wait(Until.findObject(selector), 20_000)) { "Нет элемента $selector" }.click()
     }

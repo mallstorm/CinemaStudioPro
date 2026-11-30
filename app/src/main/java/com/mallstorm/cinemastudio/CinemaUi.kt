@@ -3,8 +3,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -117,46 +115,75 @@ internal fun CinemaTopBar(
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth().background(CinemaPalette.Background)) {
         val wide = maxWidth >= 700.dp
-        Row(
-            Modifier.fillMaxWidth().height(36.dp).padding(horizontal = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CinemaIcon("brand", Modifier.size(24.dp), CinemaPalette.Accent)
-            if (wide) Text("Cinema Studio Pro", Modifier.padding(start = 9.dp), fontSize = 15.sp,
-                fontWeight = FontWeight.Bold, color = CinemaPalette.Text, maxLines = 1)
-            Row(
-                Modifier.weight(1f).padding(horizontal = 14.dp).horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically,
+        if (wide) {
+            Row(Modifier.fillMaxWidth().height(36.dp).padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                TopBarBrand()
+                TopBarTabs(selected, navigationEnabled, true, Modifier.weight(1f).padding(horizontal = 14.dp), onSelect)
+                TopBarIcons(selected, navigationEnabled, 9, onSelect)
+            }
+        } else {
+            // Portrait: all six tabs stay visible on their own row instead of scrolling out of view.
+            Column(Modifier.fillMaxWidth()) {
+                Row(Modifier.fillMaxWidth().height(34.dp).padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    TopBarBrand()
+                    Spacer(Modifier.weight(1f))
+                    TopBarIcons(selected, navigationEnabled, 6, onSelect)
+                }
+                TopBarTabs(selected, navigationEnabled, false,
+                    Modifier.fillMaxWidth().padding(horizontal = 6.dp), onSelect)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TopBarBrand() {
+    CinemaIcon("brand", Modifier.size(24.dp), CinemaPalette.Accent)
+    Text("Cinema Studio Pro", Modifier.padding(start = 9.dp), fontSize = 15.sp,
+        fontWeight = FontWeight.Bold, color = CinemaPalette.Text, maxLines = 1)
+}
+
+@Composable
+private fun TopBarTabs(
+    selected: StudioSection, enabled: Boolean, wide: Boolean, modifier: Modifier, onSelect: (StudioSection) -> Unit,
+) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(if (wide) 8.dp else 2.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically) {
+        StudioSection.entries.takeWhile { it.icon == null }.forEach { section ->
+            val active = section == selected
+            val shape = RoundedCornerShape(6.dp)
+            // In the narrow layout the width follows the caption length.
+            val size = if (wide) Modifier.widthIn(min = 63.dp) else
+                Modifier.weight(section.label.length.coerceAtLeast(4).toFloat())
+            Box(
+                size.height(28.dp).clip(shape)
+                    .background(if (active) CinemaPalette.ActiveFill else SolidColor(Color.Transparent))
+                    .border(1.dp, if (active) CinemaPalette.Accent.copy(alpha = .55f) else Color.Transparent, shape)
+                    .clickable(enabled = enabled, role = Role.Tab) { onSelect(section) }
+                    .padding(horizontal = if (wide) 10.dp else 1.dp),
+                contentAlignment = Alignment.Center,
             ) {
-                StudioSection.entries.takeWhile { it.icon == null }.forEach { section ->
-                    val active = section == selected
-                    val shape = RoundedCornerShape(6.dp)
-                    Box(
-                        Modifier.height(28.dp).widthIn(min = if (wide) 63.dp else 44.dp).clip(shape)
-                            .background(if (active) CinemaPalette.ActiveFill else SolidColor(Color.Transparent))
-                            .border(1.dp, if (active) CinemaPalette.Accent.copy(alpha = .55f) else Color.Transparent, shape)
-                            .clickable(enabled = navigationEnabled, role = Role.Tab) { onSelect(section) }
-                            .padding(horizontal = 10.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(section.label, fontSize = 10.sp, fontWeight = FontWeight.Bold,
-                            color = if (active) CinemaPalette.Text else Color(0xFFD5DDE5), maxLines = 1)
-                    }
-                }
+                Text(section.label, fontSize = if (wide) 10.sp else 9.sp, fontWeight = FontWeight.Bold,
+                    color = if (active) CinemaPalette.Text else Color(0xFFD5DDE5), maxLines = 1)
             }
-            StudioSection.entries.filter { it.icon != null }.forEach { section ->
-                Box(
-                    Modifier.padding(start = if (wide) 9.dp else 2.dp).size(32.dp).clip(CinemaPalette.Shape)
-                        .background(if (section == selected) CinemaPalette.Active else Color.Transparent)
-                        .clickable(enabled = navigationEnabled, role = Role.Tab) { onSelect(section) }
-                        .semantics { contentDescription = section.label },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    CinemaIcon(section.icon.orEmpty(), Modifier.size(19.dp),
-                        if (section == selected) CinemaPalette.Accent else CinemaPalette.Text)
-                }
-            }
+        }
+    }
+}
+
+@Composable
+private fun TopBarIcons(selected: StudioSection, enabled: Boolean, gap: Int, onSelect: (StudioSection) -> Unit) {
+    StudioSection.entries.filter { it.icon != null }.forEach { section ->
+        Box(
+            Modifier.padding(start = gap.dp).size(32.dp).clip(CinemaPalette.Shape)
+                .background(if (section == selected) CinemaPalette.Active else Color.Transparent)
+                .clickable(enabled = enabled, role = Role.Tab) { onSelect(section) }
+                .semantics { contentDescription = section.label },
+            contentAlignment = Alignment.Center,
+        ) {
+            CinemaIcon(section.icon.orEmpty(), Modifier.size(19.dp),
+                if (section == selected) CinemaPalette.Accent else CinemaPalette.Text)
         }
     }
 }
