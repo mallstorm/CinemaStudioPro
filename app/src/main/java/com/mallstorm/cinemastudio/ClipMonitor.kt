@@ -22,6 +22,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.util.EventLogger
 import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.delay
 import java.io.File
@@ -67,7 +68,8 @@ internal fun ClipMonitor(
     val player = remember(context, source, applied) { ExoPlayer.Builder(context).build() }
     var playing by remember(player) { mutableStateOf(false) }
     var error by remember(player) { mutableStateOf<String?>(null) }
-    var surfaceReady by remember(player) { mutableStateOf(false) }
+    // One surface serves every rebuilt player of this clip.
+    var output by remember(source) { mutableStateOf<SurfaceHolder?>(null) }
     var aspect by remember(source) { mutableFloatStateOf(16f / 9f) }
     DisposableEffect(player, lifecycle) {
         val listener = object : Player.Listener {
@@ -84,6 +86,7 @@ internal fun ClipMonitor(
         }
         lifecycle.addObserver(observer)
         player.addListener(listener)
+        if (graded) player.addAnalyticsListener(EventLogger("ClipPreview"))
         val media = MediaItem.Builder().setUri(Uri.fromFile(File(source.path)))
         if (imageOnly) {
             media.setImageDurationMs(((source.durationUs ?: 5_000_000L) / 1000).coerceAtLeast(1L))
@@ -108,7 +111,13 @@ internal fun ClipMonitor(
     }
 
     // With effects the first frame is lost if it is produced before the output surface exists.
-    LaunchedEffect(player, surfaceReady) { if (graded && surfaceReady) player.prepare() }
+    LaunchedEffect(player, output) {
+        val holder = output
+        if (graded && holder != null) {
+            player.setVideoSurfaceHolder(holder)
+            if (player.playbackState == Player.STATE_IDLE) player.prepare()
+        }
+    }
     LaunchedEffect(player, seek) {
         if (seek != null && resume.handledSeek !== seek) {
             resume.handledSeek = seek
@@ -140,24 +149,20 @@ internal fun ClipMonitor(
         } else if (graded) {
             BoxWithConstraints(area.background(Color.Black), contentAlignment = Alignment.Center) {
                 val frame = cameraFrame(maxWidth.value, maxHeight.value, aspect)
-                key(player) {
-                    AndroidView(
-                        factory = { viewContext ->
-                            SurfaceView(viewContext).also { view ->
-                                // Registered first, so the player knows the surface size before we prepare.
-                                player.setVideoSurfaceView(view)
-                                view.holder.addCallback(object : SurfaceHolder.Callback {
-                                    override fun surfaceCreated(holder: SurfaceHolder) = Unit
-                                    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-                                        if (width > 0 && height > 0) surfaceReady = true
-                                    }
-                                    override fun surfaceDestroyed(holder: SurfaceHolder) = Unit
-                                })
-                            }
-                        },
-                        modifier = Modifier.size(frame.width.dp, frame.height.dp),
-                    )
-                }
+                AndroidView(
+                    factory = { viewContext ->
+                        SurfaceView(viewContext).also { view ->
+                            view.holder.addCallback(object : SurfaceHolder.Callback {
+                                override fun surfaceCreated(holder: SurfaceHolder) = Unit
+                                override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+                                    if (width > 0 && height > 0) output = holder
+                                }
+                                override fun surfaceDestroyed(holder: SurfaceHolder) { output = null }
+                            })
+                        }
+                    },
+                    modifier = Modifier.size(frame.width.dp, frame.height.dp),
+                )
             }
         } else key(player) {
             AndroidView(
