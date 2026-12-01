@@ -1,0 +1,2 @@
+12-01 11:39:49.358  2449  2469 I TestRunner: started: colourProposalIsClampedAndLimitedToKnownFields(com.mallstorm.cinemastudio.AiAssistantTest)
+12-01 11:39:49.365  2449  2469 I TestRunner: finished: colourProposalIsClampedAndLimitedToKnownFields(com.mallstorm.cinemastudio.AiAssistantTest)

@@ -1,0 +1,2 @@
+12-01 11:53:17.432  2449  2469 I TestRunner: started: titlesStayEditableAndUndoKeepsOriginalAssets(com.mallstorm.cinemastudio.StudioFeaturesTest)
+12-01 11:53:17.676  2449  2469 I TestRunner: finished: titlesStayEditableAndUndoKeepsOriginalAssets(com.mallstorm.cinemastudio.StudioFeaturesTest)

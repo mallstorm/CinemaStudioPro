@@ -1,0 +1,1177 @@
+12-01 11:42:41.798  2449  2469 I TestRunner: started: fixturePreviewShowsFourLayersAtTheSameTime(com.mallstorm.cinemastudio.ControlProjectTest)
+12-01 11:42:41.804   430  2357 I SampleTable: There are reordered frames present.
+12-01 11:42:41.805   430  2357 I chatty  : uid=1040(mediaex) Binder:430_6 identical 1 line
+12-01 11:42:41.808   430  2357 I SampleTable: There are reordered frames present.
+12-01 11:42:41.811   430  2259 I SampleTable: There are reordered frames present.
+12-01 11:42:41.819  2449  2449 I ExoPlayerImpl: Init 23e22b0 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.822  2449  2449 D CompositionPlayer-0: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=1, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.822  2449  2449 D CompositionPlayer-0:   period [?]
+12-01 11:42:41.822  2449  2449 D CompositionPlayer-0:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.822  2449  2449 D CompositionPlayer-0: ]
+12-01 11:42:41.822  2449  2449 D CompositionPlayer-0: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.822  2449  2449 I ExoPlayerImpl: Init 39630ae [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.828  2449  2449 D CompositionPlayer-1: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=5, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.828  2449  2449 D CompositionPlayer-1:   period [?]
+12-01 11:42:41.828  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:41.828  2449  2449 D CompositionPlayer-1:   period [?]
+12-01 11:42:41.828  2449  2449 D CompositionPlayer-1:   ...
+12-01 11:42:41.828  2449  2449 D CompositionPlayer-1:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.828  2449  2449 D CompositionPlayer-1: ]
+12-01 11:42:41.828  2449  2449 D CompositionPlayer-1: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.828  2449  2449 I ExoPlayerImpl: Init ea5ae5 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.830  2449  2449 D CompositionPlayer-2: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=5, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.831  2449  2449 D CompositionPlayer-2:   period [?]
+12-01 11:42:41.831  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:41.831  2449  2449 D CompositionPlayer-2:   period [?]
+12-01 11:42:41.831  2449  2449 D CompositionPlayer-2:   ...
+12-01 11:42:41.831  2449  2449 D CompositionPlayer-2:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.831  2449  2449 D CompositionPlayer-2: ]
+12-01 11:42:41.831  2449  2449 D CompositionPlayer-2: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.831  2449  2449 I ExoPlayerImpl: Init 6ac061 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.834  2449  2449 D CompositionPlayer-3: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=5, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.834  2449  2449 D CompositionPlayer-3:   period [?]
+12-01 11:42:41.834  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:41.834  2449  2449 D CompositionPlayer-3:   period [?]
+12-01 11:42:41.834  2449  2449 D CompositionPlayer-3:   ...
+12-01 11:42:41.834  2449  2449 D CompositionPlayer-3:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.834  2449  2449 D CompositionPlayer-3: ]
+12-01 11:42:41.834  2449  2449 D CompositionPlayer-3: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.834  2449  2449 I ExoPlayerImpl: Init 7226874 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.837  2449  2449 D CompositionPlayer-4: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=5, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.837  2449  2449 D CompositionPlayer-4:   period [?]
+12-01 11:42:41.837  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:41.837  2449  2449 D CompositionPlayer-4:   period [?]
+12-01 11:42:41.837  2449  2449 D CompositionPlayer-4:   ...
+12-01 11:42:41.837  2449  2449 D CompositionPlayer-4:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.837  2449  2449 D CompositionPlayer-4: ]
+12-01 11:42:41.837  2449  2449 D CompositionPlayer-4: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.837  2449  2449 I ExoPlayerImpl: Init 7b131e3 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.840  2449  2449 D CompositionPlayer-5: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=3, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.840  2449  2449 D CompositionPlayer-5:   period [?]
+12-01 11:42:41.840  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:41.840  2449  2449 D CompositionPlayer-5:   period [?]
+12-01 11:42:41.840  2449  2449 D CompositionPlayer-5:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.840  2449  2449 D CompositionPlayer-5: ]
+12-01 11:42:41.840  2449  2449 D CompositionPlayer-5: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.840  2449  2449 I ExoPlayerImpl: Init 3c6215e [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.842  2449  2449 D CompositionPlayer-6: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=3, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.842  2449  2449 D CompositionPlayer-6:   period [?]
+12-01 11:42:41.842  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:41.842  2449  2449 D CompositionPlayer-6:   period [?]
+12-01 11:42:41.842  2449  2449 D CompositionPlayer-6:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.842  2449  2449 D CompositionPlayer-6: ]
+12-01 11:42:41.842  2449  2449 D CompositionPlayer-6: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.842  2449  2449 I ExoPlayerImpl: Init d80c755 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.844  2449  2449 D CompositionPlayer-7: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=5, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.844  2449  2449 D CompositionPlayer-7:   period [?]
+12-01 11:42:41.844  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:41.844  2449  2449 D CompositionPlayer-7:   period [?]
+12-01 11:42:41.844  2449  2449 D CompositionPlayer-7:   ...
+12-01 11:42:41.844  2449  2449 D CompositionPlayer-7:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.844  2449  2449 D CompositionPlayer-7: ]
+12-01 11:42:41.844  2449  2449 D CompositionPlayer-7: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.844  2449  2449 I ExoPlayerImpl: Init 9f482f8 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.846  2449  2449 D CompositionPlayer-8: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=5, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.847  2449  2449 D CompositionPlayer-8:   period [?]
+12-01 11:42:41.847  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:41.847  2449  2449 D CompositionPlayer-8:   period [?]
+12-01 11:42:41.847  2449  2449 D CompositionPlayer-8:   ...
+12-01 11:42:41.847  2449  2449 D CompositionPlayer-8:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.847  2449  2449 D CompositionPlayer-8: ]
+12-01 11:42:41.847  2449  2449 D CompositionPlayer-8: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.847  2449  2449 I ExoPlayerImpl: Init 42ae137 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:41.850  2449  2449 D CompositionPlayer-9: timeline [eventTime=0.00, mediaPos=4.30, window=0, periodCount=5, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.850  2449  2449 D CompositionPlayer-9:   period [?]
+12-01 11:42:41.850  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:41.850  2449  2449 D CompositionPlayer-9:   period [?]
+12-01 11:42:41.850  2449  2449 D CompositionPlayer-9:   ...
+12-01 11:42:41.851  2449  2449 D CompositionPlayer-9:   window [12.00, seekable=true, dynamic=true]
+12-01 11:42:41.851  2449  2449 D CompositionPlayer-9: ]
+12-01 11:42:41.851  2449  2449 D CompositionPlayer-9: mediaItem [eventTime=0.00, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.851  2449  2449 D CompositionPlayer-0: state [eventTime=0.03, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.851  2449  2449 D CompositionPlayer-1: state [eventTime=0.03, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.852  2449  2449 D CompositionPlayer-2: state [eventTime=0.02, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.852  2449  2449 D CompositionPlayer-3: state [eventTime=0.02, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.852  2449  2449 D CompositionPlayer-4: state [eventTime=0.02, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.852  2449  2449 D CompositionPlayer-5: state [eventTime=0.01, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.853  2449  2449 D CompositionPlayer-6: state [eventTime=0.01, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.853  2449  2449 D CompositionPlayer-7: state [eventTime=0.01, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.853  2449  2449 D CompositionPlayer-8: state [eventTime=0.01, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.853  2449  2449 D CompositionPlayer-9: state [eventTime=0.00, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.854  2449  2449 D CompositionPlayer: timeline [eventTime=0.04, mediaPos=4.30, window=0, periodCount=1, windowCount=1, reason=PLAYLIST_CHANGED
+12-01 11:42:41.854  2449  2449 D CompositionPlayer:   period [12.00]
+12-01 11:42:41.854  2449  2449 D CompositionPlayer:   window [12.00, seekable=false, dynamic=false]
+12-01 11:42:41.854  2449  2449 D CompositionPlayer: ]
+12-01 11:42:41.854  2449  2449 D CompositionPlayer: mediaItem [eventTime=0.04, mediaPos=4.30, window=0, reason=PLAYLIST_CHANGED]
+12-01 11:42:41.854  2449  2449 D CompositionPlayer: state [eventTime=0.04, mediaPos=4.30, window=0, BUFFERING]
+12-01 11:42:41.854  2449  2449 D CompositionPlayer-0: playWhenReady [eventTime=0.03, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.854  2449  2449 D CompositionPlayer-1: playWhenReady [eventTime=0.03, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.855  2449  2449 D CompositionPlayer-2: playWhenReady [eventTime=0.03, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.855  2449  2449 D CompositionPlayer-3: playWhenReady [eventTime=0.02, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.855  2449  2449 D CompositionPlayer-4: playWhenReady [eventTime=0.02, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.857  2449  2449 D CompositionPlayer-5: playWhenReady [eventTime=0.02, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.857  2449  2449 D CompositionPlayer-6: playWhenReady [eventTime=0.02, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.857  2449  2449 D CompositionPlayer-7: playWhenReady [eventTime=0.01, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.859  2449  2449 D CompositionPlayer-8: playWhenReady [eventTime=0.01, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.860  2449  2449 D CompositionPlayer-9: playWhenReady [eventTime=0.01, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.861  2449  2449 D CompositionPlayer: playWhenReady [eventTime=0.05, mediaPos=4.30, window=0, true, USER_REQUEST]
+12-01 11:42:41.895  2449  2449 D CompositionPlayer-0: audioSessionId [eventTime=0.08, mediaPos=4.30, window=0, 209]
+12-01 11:42:41.896  2449  2449 D CompositionPlayer-1: audioSessionId [eventTime=0.07, mediaPos=4.30, window=0, 217]
+12-01 11:42:41.896  2449  2449 D CompositionPlayer-2: audioSessionId [eventTime=0.07, mediaPos=4.30, window=0, 225]
+12-01 11:42:41.896  2449  2449 D CompositionPlayer-3: audioSessionId [eventTime=0.06, mediaPos=4.30, window=0, 233]
+12-01 11:42:41.897  2449  2449 D CompositionPlayer-4: audioSessionId [eventTime=0.06, mediaPos=4.30, window=0, 241]
+12-01 11:42:41.897  2449  2449 D CompositionPlayer-5: audioSessionId [eventTime=0.06, mediaPos=4.30, window=0, 249]
+12-01 11:42:41.897  2449  2449 D CompositionPlayer-6: audioSessionId [eventTime=0.06, mediaPos=4.30, window=0, 257]
+12-01 11:42:41.897  2449  2449 D CompositionPlayer-7: audioSessionId [eventTime=0.05, mediaPos=4.30, window=0, 265]
+12-01 11:42:41.898  2449  2449 D CompositionPlayer-8: audioSessionId [eventTime=0.05, mediaPos=4.30, window=0, 273]
+12-01 11:42:41.898  2449  2449 D CompositionPlayer-9: audioSessionId [eventTime=0.05, mediaPos=4.30, window=0, 281]
+12-01 11:42:41.899  2449  2449 D CompositionPlayer-0: timeline [eventTime=0.08, mediaPos=4.30, window=0, period=0, periodCount=1, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.899  2449  2449 D CompositionPlayer-0:   period [12.00]
+12-01 11:42:41.899  2449  2449 D CompositionPlayer-0:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.899  2449  2449 D CompositionPlayer-0: ]
+12-01 11:42:41.899  2449  2449 D CompositionPlayer-0: loading [eventTime=0.08, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:41.903  2449  2449 D CompositionPlayer-1: timeline [eventTime=0.08, mediaPos=4.30, window=0, period=2, periodCount=5, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.903  2449  2449 D CompositionPlayer-1:   period [0.40]
+12-01 11:42:41.903  2449  2449 D CompositionPlayer-1:   period [2.40]
+12-01 11:42:41.904  2449  2449 D CompositionPlayer-1:   period [3.60]
+12-01 11:42:41.904  2449  2449 D CompositionPlayer-1:   ...
+12-01 11:42:41.904  2449  2449 D CompositionPlayer-1:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.904  2449  2449 D CompositionPlayer-1: ]
+12-01 11:42:41.904  2449  2449 D CompositionPlayer-1: loading [eventTime=0.08, mediaPos=4.30, window=0, period=2, true]
+12-01 11:42:41.904  2449  2449 D CompositionPlayer-2: loading [eventTime=0.08, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:41.905  2449  2449 D CompositionPlayer-3: loading [eventTime=0.07, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:41.905  2449  2449 D CompositionPlayer-4: loading [eventTime=0.07, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:41.905  2449  2449 D CompositionPlayer-5: loading [eventTime=0.07, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:41.905  2449  2449 D CompositionPlayer-2: timeline [eventTime=0.08, mediaPos=4.30, window=0, period=1, periodCount=5, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.906  2449  2449 D CompositionPlayer-2:   period [3.00]
+12-01 11:42:41.906  2449  2449 D CompositionPlayer-2:   period [2.00]
+12-01 11:42:41.906  2449  2449 D CompositionPlayer-2:   period [3.00]
+12-01 11:42:41.906  2449  2449 D CompositionPlayer-2:   ...
+12-01 11:42:41.906  2449  2449 D CompositionPlayer-2:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.906  2449  2449 D CompositionPlayer-2: ]
+12-01 11:42:41.906  2449  2449 D CompositionPlayer-6: loading [eventTime=0.06, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:41.906  2449  2449 D CompositionPlayer-7: loading [eventTime=0.06, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:41.907  2449  2449 D CompositionPlayer-8: loading [eventTime=0.06, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:41.907  2449  3381 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1dd510, tid 3381
+12-01 11:42:41.913  2449  3381 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:42:41.913  2449  2449 D CompositionPlayer-9: loading [eventTime=0.06, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:41.914  2449  2449 D CompositionPlayer-3: timeline [eventTime=0.08, mediaPos=4.30, window=0, period=1, periodCount=5, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.914  2449  2449 D CompositionPlayer-3:   period [2.00]
+12-01 11:42:41.914  2449  2449 D CompositionPlayer-3:   period [3.00]
+12-01 11:42:41.914  2449  3381 D EGL_emulation: eglCreateContext: 0x7ad18b243f00: maj 3 min 0 rcv 3
+12-01 11:42:41.915  2449  2449 D CompositionPlayer-3:   period [2.00]
+12-01 11:42:41.915  2449  2449 D CompositionPlayer-3:   ...
+12-01 11:42:41.915  2449  2449 D CompositionPlayer-3:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.915  2449  2449 D CompositionPlayer-3: ]
+12-01 11:42:41.916  2449  2449 D CompositionPlayer-4: timeline [eventTime=0.08, mediaPos=4.30, window=0, period=1, periodCount=5, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.916  2449  2449 D CompositionPlayer-4:   period [1.00]
+12-01 11:42:41.916  2449  2449 D CompositionPlayer-4:   period [4.00]
+12-01 11:42:41.916  2449  2449 D CompositionPlayer-4:   period [1.50]
+12-01 11:42:41.916  2449  2449 D CompositionPlayer-4:   ...
+12-01 11:42:41.916  2449  2449 D CompositionPlayer-4:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.916  2449  2449 D CompositionPlayer-4: ]
+12-01 11:42:41.916  2449  2449 D CompositionPlayer-5: timeline [eventTime=0.08, mediaPos=4.30, window=0, period=0, periodCount=3, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-5:   period [5.00]
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-5:   period [1.00]
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-5:   period [6.00]
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-5:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-5: ]
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0: audioEnabled [eventTime=0.10, mediaPos=4.30, window=0, period=0]
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0: tracks [eventTime=0.10, mediaPos=4.30, window=0, period=0
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0:   group [ id=0:
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0:     [X] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=YES
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0:   ]
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0:   group [ id=1:
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0:     [ ] Track:0, id=1:, mimeType=composition_player_blank_frames, supported=NO
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0:   ]
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0:   group [ id=2:0
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0:     [X] Track:0, id=2:, mimeType=image/png, container=image/png, supported=YES
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0:   ]
+12-01 11:42:41.917  2449  2449 D CompositionPlayer-0: ]
+12-01 11:42:41.918  2449  3381 D EGL_emulation: eglMakeCurrent: 0x7ad18b243f00: ver 3 0 (tinfo 0x7ad12b23d1d0) (first time)
+12-01 11:42:41.918  2449  2449 D CompositionPlayer-0: loading [eventTime=0.10, mediaPos=4.30, window=0, period=0, false]
+12-01 11:42:41.918  2449  2449 D CompositionPlayer-6: timeline [eventTime=0.08, mediaPos=4.30, window=0, period=0, periodCount=3, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.918  2449  2449 D CompositionPlayer-6:   period [5.00]
+12-01 11:42:41.918  2449  2449 D CompositionPlayer-6:   period [1.00]
+12-01 11:42:41.918  2449  2449 D CompositionPlayer-6:   period [6.00]
+12-01 11:42:41.918  2449  2449 D CompositionPlayer-6:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.918  2449  2449 D CompositionPlayer-6: ]
+12-01 11:42:41.918  2449  2449 D CompositionPlayer-7: timeline [eventTime=0.08, mediaPos=4.30, window=0, period=1, periodCount=5, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.919  2449  2449 D CompositionPlayer-7:   period [1.00]
+12-01 11:42:41.919  2449  2449 D CompositionPlayer-7:   period [4.00]
+12-01 11:42:41.919  2449  2449 D CompositionPlayer-7:   period [1.50]
+12-01 11:42:41.919  2449  2449 D CompositionPlayer-7:   ...
+12-01 11:42:41.919  2449  2449 D CompositionPlayer-7:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.919  2449  2449 D CompositionPlayer-7: ]
+12-01 11:42:41.921  2449  3381 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:41.921  2449  3381 E EGL_emulation: tid 3381: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:41.923  2449  2449 D CompositionPlayer-8: timeline [eventTime=0.07, mediaPos=4.30, window=0, period=1, periodCount=5, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.923  2449  2449 D CompositionPlayer-8:   period [2.00]
+12-01 11:42:41.923  2449  2449 D CompositionPlayer-8:   period [3.00]
+12-01 11:42:41.923  2449  2449 D CompositionPlayer-8:   period [2.00]
+12-01 11:42:41.923  2449  2449 D CompositionPlayer-8:   ...
+12-01 11:42:41.923  2449  2449 D CompositionPlayer-8:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.923  2449  2449 D CompositionPlayer-8: ]
+12-01 11:42:41.924  2449  2449 D CompositionPlayer-9: timeline [eventTime=0.08, mediaPos=4.30, window=0, period=1, periodCount=5, windowCount=1, reason=SOURCE_UPDATE
+12-01 11:42:41.924  2449  2449 D CompositionPlayer-9:   period [3.00]
+12-01 11:42:41.924  2449  2449 D CompositionPlayer-9:   period [2.00]
+12-01 11:42:41.924  2449  2449 D CompositionPlayer-9:   period [3.00]
+12-01 11:42:41.924  2449  2449 D CompositionPlayer-9:   ...
+12-01 11:42:41.924  2449  2449 D CompositionPlayer-9:   window [12.00, seekable=true, dynamic=false]
+12-01 11:42:41.924  2449  2449 D CompositionPlayer-9: ]
+12-01 11:42:41.924  2449  2449 D CompositionPlayer-2: audioEnabled [eventTime=0.09, mediaPos=4.30, window=0, period=1]
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2: videoEnabled [eventTime=0.09, mediaPos=4.30, window=0, period=1]
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2: tracks [eventTime=0.10, mediaPos=4.30, window=0, period=1
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:   group [ id=0:
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:     [X] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=YES
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:   ]
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:   group [ id=2:0
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:     [X] Track:0, id=2:1, mimeType=video/avc, container=video/mp4, bitrate=28548, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und, supported=YES
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:   ]
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:   group [ id=1:
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:     [ ] Track:0, id=1:, mimeType=composition_player_blank_frames, supported=YES
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:   ]
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:   Metadata [
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:     TSSE: description=null: values=[Lavf61.7.103]
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:     Mp4Timestamp: creation time=0, modification time=0, timescale=1000
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:     ThumbnailMetadata: presentationTimeUs=0
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2:   ]
+12-01 11:42:41.925  2449  2449 D CompositionPlayer-2: ]
+12-01 11:42:41.925   347   347 E SurfaceFlinger: Attempt to set frame rate on an unrecognized IGraphicBufferProducer
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4: audioEnabled [eventTime=0.09, mediaPos=4.30, window=0, period=1]
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4: videoEnabled [eventTime=0.09, mediaPos=4.30, window=0, period=1]
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4: tracks [eventTime=0.09, mediaPos=4.30, window=0, period=1
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:   group [ id=0:
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:     [X] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=YES
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:   ]
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:   group [ id=2:0
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:     [X] Track:0, id=2:1, mimeType=video/avc, container=video/mp4, bitrate=28974, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und, supported=YES
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:   ]
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:   group [ id=1:
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:     [ ] Track:0, id=1:, mimeType=composition_player_blank_frames, supported=YES
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:   ]
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:   Metadata [
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:     TSSE: description=null: values=[Lavf61.7.103]
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:     Mp4Timestamp: creation time=0, modification time=0, timescale=1000
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:     ThumbnailMetadata: presentationTimeUs=0
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4:   ]
+12-01 11:42:41.926  2449  2449 D CompositionPlayer-4: ]
+12-01 11:42:41.927  2449  2449 D CompositionPlayer-3: audioEnabled [eventTime=0.09, mediaPos=4.30, window=0, period=1]
+12-01 11:42:41.927  2449  2449 D CompositionPlayer-3: videoEnabled [eventTime=0.09, mediaPos=4.30, window=0, period=1]
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3: tracks [eventTime=0.09, mediaPos=4.30, window=0, period=1
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:   group [ id=0:
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:     [X] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=YES
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:   ]
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:   group [ id=2:0
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:     [X] Track:0, id=2:1, mimeType=video/avc, container=video/mp4, bitrate=29357, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und, supported=YES
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:   ]
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:   group [ id=1:
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:     [ ] Track:0, id=1:, mimeType=composition_player_blank_frames, supported=YES
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:   ]
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:   Metadata [
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:     TSSE: description=null: values=[Lavf61.7.103]
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:     Mp4Timestamp: creation time=0, modification time=0, timescale=1000
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:     ThumbnailMetadata: presentationTimeUs=0
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3:   ]
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3: ]
+12-01 11:42:41.928  2449  2449 D CompositionPlayer-3: loading [eventTime=0.10, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:41.929  2449  2449 D CompositionPlayer-0: audioInputFormat [eventTime=0.11, mediaPos=4.30, window=0, period=0, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:41.929  2449  2449 D CompositionPlayer-0: downstreamFormat [eventTime=0.11, mediaPos=4.30, window=0, period=0, id=null, mimeType=image/png, container=image/png]
+12-01 11:42:41.930  2449  3381 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:41.930  2449  3381 E EGL_emulation: tid 3381: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-2: audioInputFormat [eventTime=0.11, mediaPos=4.30, window=0, period=1, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5: audioEnabled [eventTime=0.10, mediaPos=4.30, window=0, period=0]
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5: videoEnabled [eventTime=0.10, mediaPos=4.30, window=0, period=0]
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5: tracks [eventTime=0.10, mediaPos=4.30, window=0, period=0
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:   group [ id=0:
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:     [X] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=YES
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:   ]
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:   group [ id=2:0
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:     [X] Track:0, id=2:1, mimeType=video/avc, container=video/mp4, bitrate=29013, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und, supported=YES
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:   ]
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:   group [ id=1:
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:     [ ] Track:0, id=1:, mimeType=composition_player_blank_frames, supported=YES
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:   ]
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:   Metadata [
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:     TSSE: description=null: values=[Lavf61.7.103]
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:     Mp4Timestamp: creation time=0, modification time=0, timescale=1000
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:     ThumbnailMetadata: presentationTimeUs=0
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5:   ]
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5: ]
+12-01 11:42:41.941  2449  2449 D CompositionPlayer-5: loading [eventTime=0.10, mediaPos=4.30, window=0, period=0, false]
+12-01 11:42:41.942  2449  2449 D CompositionPlayer-4: audioInputFormat [eventTime=0.11, mediaPos=4.30, window=0, period=1, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:41.942  2449  2449 D CompositionPlayer-4: downstreamFormat [eventTime=0.11, mediaPos=4.30, window=0, period=1, id=1, mimeType=video/avc, container=video/mp4, bitrate=28974, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und]
+12-01 11:42:41.956  2449  3381 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:41.956  2449  3381 E EGL_emulation: tid 3381: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:41.957  2449  3384 I OMXClient: IOmx service obtained
+12-01 11:42:41.958   444   799 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:42:41.958   444   799 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:42:41.958   444   799 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:42:41.958   444   799 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf2984790
+12-01 11:42:41.959  2449  3383 D SurfaceUtils: connecting to surface 0x7ad28b211010, reason connectToSurface
+12-01 11:42:41.959  2449  3383 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507797
+12-01 11:42:41.959  2449  3383 D SurfaceUtils: disconnecting from surface 0x7ad28b211010, reason connectToSurface(reconnect)
+12-01 11:42:41.959  2449  3383 D SurfaceUtils: connecting to surface 0x7ad28b211010, reason connectToSurface(reconnect)
+12-01 11:42:41.959  2449  3383 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:41.959   444   799 W OMXNodeInstance: [0xf34c0320:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:41.959  2449  3384 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:42:41.959   444   799 E OMXNodeInstance: getParameter(0xf34c0320:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:41.959   444   799 W OMXNodeInstance: [0xf34c0320:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:41.960   444   799 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:41.960   444   799 E OMXNodeInstance: setConfig(0xf34c0320:android.goldfish.h264.decoder, ConfigPriority(0x6f800002)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:41.960  2449  3384 I ACodec  : codec does not support config priority (err -1010)
+12-01 11:42:41.960   444   799 E OMXNodeInstance: getConfig(0xf34c0320:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:41.960   444   799 E OMXNodeInstance: getConfig(0xf34c0320:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:41.963  2449  3384 D SurfaceUtils: disconnecting from surface 0x7ad28b211010, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:41.963  2449  3384 D SurfaceUtils: connecting to surface 0x7ad28b211010, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:41.963  2449  3384 D SurfaceUtils: set up nativeWindow 0x7ad28b211010 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:41.963   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.964   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5bf1000 0x3f5c21000]
+12-01 11:42:41.967   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.968   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c21000 0x3f5c51000]
+12-01 11:42:41.969   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.969   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c51000 0x3f5c81000]
+12-01 11:42:41.972   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.972   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c81000 0x3f5cb1000]
+12-01 11:42:41.973   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.973   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5cb1000 0x3f5ce1000]
+12-01 11:42:41.974   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.974   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5ce1000 0x3f5d11000]
+12-01 11:42:41.975   435  2358 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:42:41.977  2449  2449 D CompositionPlayer-4: videoDecoderInitialized [eventTime=0.14, mediaPos=4.30, window=0, period=1, OMX.android.goldfish.h264.decoder]
+12-01 11:42:41.977  2449  2449 D CompositionPlayer-4: videoInputFormat [eventTime=0.14, mediaPos=4.30, window=0, period=1, id=1, mimeType=video/avc, container=video/mp4, bitrate=28974, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und]
+12-01 11:42:41.979   444  3385 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:42:41.979  2449  2449 D CompositionPlayer-3: audioInputFormat [eventTime=0.15, mediaPos=4.30, window=0, period=1, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:41.979  2449  2449 D CompositionPlayer-3: downstreamFormat [eventTime=0.15, mediaPos=4.30, window=0, period=1, id=1, mimeType=video/avc, container=video/mp4, bitrate=29357, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und]
+12-01 11:42:41.982  2449  3381 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:41.982  2449  3381 E EGL_emulation: tid 3381: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:41.984  2449  3389 I OMXClient: IOmx service obtained
+12-01 11:42:41.984   444   799 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:42:41.984   444   799 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:42:41.984   444   799 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:42:41.984   444   799 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf2983450
+12-01 11:42:41.985  2449  3388 D SurfaceUtils: connecting to surface 0x7ad28b1f5540, reason connectToSurface
+12-01 11:42:41.985  2449  3388 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507798
+12-01 11:42:41.985  2449  3388 D SurfaceUtils: disconnecting from surface 0x7ad28b1f5540, reason connectToSurface(reconnect)
+12-01 11:42:41.985  2449  3388 D SurfaceUtils: connecting to surface 0x7ad28b1f5540, reason connectToSurface(reconnect)
+12-01 11:42:41.985  2449  3388 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:41.985   444   799 W OMXNodeInstance: [0xf34c0860:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:41.985  2449  3389 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:42:41.986   444   799 E OMXNodeInstance: getParameter(0xf34c0860:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:41.986   444   799 W OMXNodeInstance: [0xf34c0860:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:41.986   444   799 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:41.986   444   799 E OMXNodeInstance: setConfig(0xf34c0860:android.goldfish.h264.decoder, ConfigPriority(0x6f800002)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:41.986  2449  3389 I ACodec  : codec does not support config priority (err -1010)
+12-01 11:42:41.986   444   799 E OMXNodeInstance: getConfig(0xf34c0860:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:41.986   444   799 E OMXNodeInstance: getConfig(0xf34c0860:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:41.990  2449  3389 D SurfaceUtils: disconnecting from surface 0x7ad28b1f5540, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:41.990  2449  3389 D SurfaceUtils: connecting to surface 0x7ad28b1f5540, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:41.990  2449  3389 D SurfaceUtils: set up nativeWindow 0x7ad28b1f5540 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:41.990   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.990   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d11000 0x3f5d41000]
+12-01 11:42:41.991   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.991   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d41000 0x3f5d71000]
+12-01 11:42:41.992   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.992   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d71000 0x3f5da1000]
+12-01 11:42:41.993   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.994   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5da1000 0x3f5dd1000]
+12-01 11:42:41.996   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.997   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5dd1000 0x3f5e01000]
+12-01 11:42:41.998   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:41.999   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5e01000 0x3f5e31000]
+12-01 11:42:42.000   435  2358 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:42:42.000   444  3390 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:42:42.001  2449  2449 D CompositionPlayer-3: videoDecoderInitialized [eventTime=0.17, mediaPos=4.30, window=0, period=1, OMX.android.goldfish.h264.decoder]
+12-01 11:42:42.001  2449  2449 D CompositionPlayer-3: videoInputFormat [eventTime=0.17, mediaPos=4.30, window=0, period=1, id=1, mimeType=video/avc, container=video/mp4, bitrate=29357, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und]
+12-01 11:42:42.005  2449  2449 D CompositionPlayer-3: loading [eventTime=0.17, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.058   444  3390 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:42.059  2449  2449 D CompositionPlayer-6: audioEnabled [eventTime=0.22, mediaPos=4.30, window=0, period=0]
+12-01 11:42:42.059  2449  2449 D CompositionPlayer-6: tracks [eventTime=0.22, mediaPos=4.30, window=0, period=0
+12-01 11:42:42.059  2449  2449 D CompositionPlayer-6:   group [ id=0:
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:     [ ] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=NO
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:   ]
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:   group [ id=1:0
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:     [X] Track:0, id=1:1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32574, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und, supported=YES
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:   ]
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:   Metadata [
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:     Mp4AlternateGroup: 1
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:     TSSE: description=null: values=[Lavf61.7.103]
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:     Mp4Timestamp: creation time=0, modification time=0, timescale=1000
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6:   ]
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6: ]
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-6: loading [eventTime=0.22, mediaPos=4.30, window=0, period=0, false]
+12-01 11:42:42.060  2449  2449 D CompositionPlayer-7: audioEnabled [eventTime=0.22, mediaPos=4.30, window=0, period=1]
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7: tracks [eventTime=0.22, mediaPos=4.30, window=0, period=1
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:   group [ id=0:
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:     [ ] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=NO
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:   ]
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:   group [ id=1:0
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:     [X] Track:0, id=1:1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32566, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und, supported=YES
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:   ]
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:   Metadata [
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:     Mp4AlternateGroup: 1
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:     TSSE: description=null: values=[Lavf61.7.103]
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:     Mp4Timestamp: creation time=0, modification time=0, timescale=1000
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7:   ]
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7: ]
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-7: loading [eventTime=0.22, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.061  2449  2449 D CompositionPlayer-1: audioEnabled [eventTime=0.24, mediaPos=4.30, window=0, period=2]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1: tracks [eventTime=0.24, mediaPos=4.30, window=0, period=2
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1:   group [ id=0:
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1:     [X] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=YES
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1:   ]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1:   group [ id=1:
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1:     [ ] Track:0, id=1:, mimeType=composition_player_blank_frames, supported=NO
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1:   ]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1:   group [ id=2:0
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1:     [X] Track:0, id=2:, mimeType=image/png, container=image/png, supported=YES
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1:   ]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1: ]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-1: loading [eventTime=0.24, mediaPos=4.30, window=0, period=2, false]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8: audioEnabled [eventTime=0.22, mediaPos=4.30, window=0, period=1]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8: tracks [eventTime=0.22, mediaPos=4.30, window=0, period=1
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:   group [ id=0:
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:     [ ] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=NO
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:   ]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:   group [ id=1:0
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:     [X] Track:0, id=1:1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32424, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und, supported=YES
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:   ]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:   Metadata [
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:     Mp4AlternateGroup: 1
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:     TSSE: description=null: values=[Lavf61.7.103]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:     Mp4Timestamp: creation time=0, modification time=0, timescale=1000
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8:   ]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8: ]
+12-01 11:42:42.062  2449  2449 D CompositionPlayer-8: loading [eventTime=0.22, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9: audioEnabled [eventTime=0.21, mediaPos=4.30, window=0, period=1]
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9: tracks [eventTime=0.22, mediaPos=4.30, window=0, period=1
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:   group [ id=0:
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:     [ ] Track:0, id=0:, mimeType=audio/raw, channels=2, sample_rate=44100, supported=NO
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:   ]
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:   group [ id=1:0
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:     [X] Track:0, id=1:1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32267, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und, supported=YES
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:   ]
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:   Metadata [
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:     Mp4AlternateGroup: 1
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:     TSSE: description=null: values=[Lavf61.7.103]
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:     Mp4Timestamp: creation time=0, modification time=0, timescale=1000
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9:   ]
+12-01 11:42:42.063  2449  2449 D CompositionPlayer-9: ]
+12-01 11:42:42.064   444   799 E OMXNodeInstance: getConfig(0xf34c0860:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:42.065  2449  3381 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:42.065  2449  3381 E EGL_emulation: tid 3381: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:42.066  2449  2449 D CompositionPlayer-9: loading [eventTime=0.22, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.067  2449  2449 D CompositionPlayer-2: downstreamFormat [eventTime=0.24, mediaPos=4.30, window=0, period=1, id=1, mimeType=video/avc, container=video/mp4, bitrate=28548, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und]
+12-01 11:42:42.070  2449  3394 I OMXClient: IOmx service obtained
+12-01 11:42:42.070   444   799 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:42:42.070   444   799 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:42:42.070   444   799 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:42:42.070   444   799 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf2982270
+12-01 11:42:42.071  2449  3393 D SurfaceUtils: connecting to surface 0x7ad28b2021a0, reason connectToSurface
+12-01 11:42:42.071  2449  3393 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507799
+12-01 11:42:42.071  2449  3393 D SurfaceUtils: disconnecting from surface 0x7ad28b2021a0, reason connectToSurface(reconnect)
+12-01 11:42:42.071  2449  3393 D SurfaceUtils: connecting to surface 0x7ad28b2021a0, reason connectToSurface(reconnect)
+12-01 11:42:42.071  2449  3393 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:42.071   444   799 W OMXNodeInstance: [0xf34c1120:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:42.072  2449  3394 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:42:42.072   444   799 E OMXNodeInstance: getParameter(0xf34c1120:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:42.072   444   799 W OMXNodeInstance: [0xf34c1120:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:42.072   444   799 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:42.072   444   799 E OMXNodeInstance: setConfig(0xf34c1120:android.goldfish.h264.decoder, ConfigPriority(0x6f800002)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:42.072  2449  3394 I ACodec  : codec does not support config priority (err -1010)
+12-01 11:42:42.072   444   799 E OMXNodeInstance: getConfig(0xf34c1120:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:42.072   444   799 E OMXNodeInstance: getConfig(0xf34c1120:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:42.074  2449  3394 D SurfaceUtils: disconnecting from surface 0x7ad28b2021a0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:42.074  2449  3394 D SurfaceUtils: connecting to surface 0x7ad28b2021a0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:42.074  2449  3394 D SurfaceUtils: set up nativeWindow 0x7ad28b2021a0 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:42.074   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.074   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5e31000 0x3f5e61000]
+12-01 11:42:42.075   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.075   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5e61000 0x3f5e91000]
+12-01 11:42:42.076   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.076   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5e91000 0x3f5ec1000]
+12-01 11:42:42.078   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.078   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5ec1000 0x3f5ef1000]
+12-01 11:42:42.079   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.080   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5ef1000 0x3f5f21000]
+12-01 11:42:42.080   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.080   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5f21000 0x3f5f51000]
+12-01 11:42:42.081   435  2358 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:42:42.082   444  3395 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:42:42.083  2449  2449 D CompositionPlayer-2: videoDecoderInitialized [eventTime=0.25, mediaPos=4.30, window=0, period=1, OMX.android.goldfish.h264.decoder]
+12-01 11:42:42.083  2449  2449 D CompositionPlayer-2: videoInputFormat [eventTime=0.25, mediaPos=4.30, window=0, period=1, id=1, mimeType=video/avc, container=video/mp4, bitrate=28548, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und]
+12-01 11:42:42.085  2449  2449 D CompositionPlayer-5: audioInputFormat [eventTime=0.25, mediaPos=4.30, window=0, period=0, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:42.086  2449  2449 D CompositionPlayer-5: downstreamFormat [eventTime=0.25, mediaPos=4.30, window=0, period=0, id=1, mimeType=video/avc, container=video/mp4, bitrate=29013, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und]
+12-01 11:42:42.140   444  3395 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:42.141   444   444 E OMXNodeInstance: getConfig(0xf34c1120:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:42.143  2449  3381 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:42.143  2449  3381 E EGL_emulation: tid 3381: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:42.145  2449  3399 I OMXClient: IOmx service obtained
+12-01 11:42:42.145   444   444 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:42:42.145   444   444 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:42:42.145   444   444 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:42:42.145   444   444 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf29818d0
+12-01 11:42:42.146  2449  3398 D SurfaceUtils: connecting to surface 0x7ad28b2043b0, reason connectToSurface
+12-01 11:42:42.146  2449  3398 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507800
+12-01 11:42:42.146  2449  3398 D SurfaceUtils: disconnecting from surface 0x7ad28b2043b0, reason connectToSurface(reconnect)
+12-01 11:42:42.146  2449  3398 D SurfaceUtils: connecting to surface 0x7ad28b2043b0, reason connectToSurface(reconnect)
+12-01 11:42:42.146  2449  3398 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:42.146   444   444 W OMXNodeInstance: [0xf34c0fd0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:42.146  2449  3399 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:42:42.146   444   444 E OMXNodeInstance: getParameter(0xf34c0fd0:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:42.146   444   444 W OMXNodeInstance: [0xf34c0fd0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:42.146   444   444 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:42.146   444   444 E OMXNodeInstance: setConfig(0xf34c0fd0:android.goldfish.h264.decoder, ConfigPriority(0x6f800002)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:42.146  2449  3399 I ACodec  : codec does not support config priority (err -1010)
+12-01 11:42:42.146   444   444 E OMXNodeInstance: getConfig(0xf34c0fd0:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:42.147   444   444 E OMXNodeInstance: getConfig(0xf34c0fd0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:42.149  2449  3399 D SurfaceUtils: disconnecting from surface 0x7ad28b2043b0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:42.149  2449  3399 D SurfaceUtils: connecting to surface 0x7ad28b2043b0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:42.149  2449  3399 D SurfaceUtils: set up nativeWindow 0x7ad28b2043b0 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:42.149   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.149   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5f51000 0x3f5f81000]
+12-01 11:42:42.151   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.151   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5f81000 0x3f5fb1000]
+12-01 11:42:42.152   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.152   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5fb1000 0x3f5fe1000]
+12-01 11:42:42.153   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.153   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f33c6000 0x3f33f6000]
+12-01 11:42:42.154   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.154   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f33f6000 0x3f3426000]
+12-01 11:42:42.155   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:42.155   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f3426000 0x3f3456000]
+12-01 11:42:42.156   435  2358 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:42:42.157   444  3400 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:42:42.157  2449  2449 D CompositionPlayer-5: videoDecoderInitialized [eventTime=0.32, mediaPos=4.30, window=0, period=0, OMX.android.goldfish.h264.decoder]
+12-01 11:42:42.158  2449  2449 D CompositionPlayer-5: videoInputFormat [eventTime=0.32, mediaPos=4.30, window=0, period=0, id=1, mimeType=video/avc, container=video/mp4, bitrate=29013, codecs=avc1.640015, res=480x270, color=NA/NA/NA/8/8, fps=30.0, language=und]
+12-01 11:42:42.163  2449  2449 D CompositionPlayer-5: loading [eventTime=0.32, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:42.226  2449  2449 D CompositionPlayer-3: loading [eventTime=0.39, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.227  2449  2449 D CompositionPlayer-6: downstreamFormat [eventTime=0.38, mediaPos=4.30, window=0, period=0, id=1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32574, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und]
+12-01 11:42:42.266   444  3400 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:42.267  2449  3403 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:42:42.267   457   500 V C2Store : in init
+12-01 11:42:42.267   457   500 V C2Store : loading dll
+12-01 11:42:42.267   444  3385 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:42.267   444   799 E OMXNodeInstance: getConfig(0xf34c0320:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:42.268   444   444 E OMXNodeInstance: getConfig(0xf34c0fd0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:42.270  2449  3403 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:42:42.270  2449  3403 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:42:42.272  2449  3403 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:42:42.273  2449  3403 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:42:42.273  2449  3403 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:42:42.273  2449  3403 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:42:42.273  2449  3403 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:42:42.273  2449  3403 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:42:42.273  2449  3403 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:42:42.276  2449  3403 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:42:42.276  2449  3403 D CCodecConfig: c2 config diff is Dict {
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:42:42.276  2449  3403 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:42:42.276  2449  3403 D CCodecConfig: }
+12-01 11:42:42.276  2449  3403 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:42:42.276  2449  3403 D CCodecConfig: no c2 equivalents for flags
+12-01 11:42:42.276  2449  3403 D CCodecConfig: config failed => CORRUPTED
+12-01 11:42:42.276  2449  3403 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:42:42.277  2449  3403 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:42:42.277  2449  3403 D CCodec  : client requested max input size 168, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:42:42.277  2449  3403 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:42:42.277  2449  3403 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t level = 0
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:42:42.277  2449  3403 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t profile = 2
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:42.277  2449  3403 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:42.277  2449  3403 D CCodec  :   string mime = "audio/raw"
+12-01 11:42:42.277  2449  3403 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:42.277  2449  3403 D CCodec  : }
+12-01 11:42:42.278  2449  3403 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:42:42.278  2449  3403 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:42:42.278  2449  3403 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:42:42.278  2449  3403 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.278  2449  3403 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.278  2449  3403 D CCodecBufferChannel: [c2.android.aac.decoder#935] Created input block pool with allocatorID 16 => poolID 29 - OK (0)
+12-01 11:42:42.278   457   457 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d32528 cached: 0/0M, 0/0% in use; allocs: 282, 98% recycled; transfers: 282, 97% unfetched
+12-01 11:42:42.279   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.279   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.279  2449  3403 I CCodecBufferChannel: [c2.android.aac.decoder#935] Created output block pool with allocatorID 16 => poolID 38 - OK
+12-01 11:42:42.279  2449  3403 D CCodecBufferChannel: [c2.android.aac.decoder#935] Configured output block pool ids 38 => OK
+12-01 11:42:42.280  2449  3403 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.280   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.281  2449  2449 D CompositionPlayer-6: audioDecoderInitialized [eventTime=0.44, mediaPos=4.30, window=0, period=0, c2.android.aac.decoder]
+12-01 11:42:42.281  2449  2449 D CompositionPlayer-6: audioInputFormat [eventTime=0.44, mediaPos=4.30, window=0, period=0, id=1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32574, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und]
+12-01 11:42:42.282  2449  2449 D CompositionPlayer-6: loading [eventTime=0.44, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:42.282  2449  2449 D CompositionPlayer-7: downstreamFormat [eventTime=0.44, mediaPos=4.30, window=0, period=1, id=1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32566, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und]
+12-01 11:42:42.283  2449  3405 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:42:42.284  2449  3405 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:42:42.284  2449  3405 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:42:42.284  2449  3405 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:42:42.285  2449  3405 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:42:42.285  2449  3405 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:42:42.285  2449  3405 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:42:42.285  2449  3405 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:42:42.285  2449  3405 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:42:42.285  2449  3405 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:42:42.286  2449  3405 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:42:42.286  2449  3405 D CCodecConfig: c2 config diff is Dict {
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:42:42.286  2449  3405 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:42:42.286  2449  3405 D CCodecConfig: }
+12-01 11:42:42.286  2449  3405 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:42:42.287  2449  3405 D CCodecConfig: no c2 equivalents for flags
+12-01 11:42:42.287  2449  3405 D CCodecConfig: config failed => CORRUPTED
+12-01 11:42:42.287  2449  3405 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:42:42.287   457  3404 D SimpleC2Component: Using output block pool with poolID 38 => got 38 - 0
+12-01 11:42:42.290  2449  3405 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:42:42.290  2449  3405 D CCodec  : client requested max input size 171, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:42:42.290  2449  3405 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:42:42.290  2449  3405 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t level = 0
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:42:42.290  2449  3405 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t profile = 2
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:42.290  2449  3405 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:42.290  2449  3405 D CCodec  :   string mime = "audio/raw"
+12-01 11:42:42.290  2449  3405 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:42.290  2449  3405 D CCodec  : }
+12-01 11:42:42.291  2449  3405 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:42:42.291  2449  3405 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:42:42.291  2449  3405 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:42:42.292  2449  3405 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.292  2449  3405 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.292  2449  3405 D CCodecBufferChannel: [c2.android.aac.decoder#50] Created input block pool with allocatorID 16 => poolID 30 - OK (0)
+12-01 11:42:42.295   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.295   457  3404 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:42:42.295   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.299  2449  3405 I CCodecBufferChannel: [c2.android.aac.decoder#50] Created output block pool with allocatorID 16 => poolID 39 - OK
+12-01 11:42:42.299  2449  3405 D CCodecBufferChannel: [c2.android.aac.decoder#50] Configured output block pool ids 39 => OK
+12-01 11:42:42.300  2449  3405 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.303   457  3406 D SimpleC2Component: Using output block pool with poolID 39 => got 39 - 0
+12-01 11:42:42.307   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.307   457  3404 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.307  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.307  2449  2449 D CompositionPlayer-7: audioDecoderInitialized [eventTime=0.46, mediaPos=4.30, window=0, period=1, c2.android.aac.decoder]
+12-01 11:42:42.308  2449  2449 D CompositionPlayer-7: audioInputFormat [eventTime=0.46, mediaPos=4.30, window=0, period=1, id=1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32566, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und]
+12-01 11:42:42.311  2449  3403 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:42:42.311  2449  3403 D CCodecBuffers: [c2.android.aac.decoder#935:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:42:42.311  2449  3403 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:42:42.311  2449  3403 D CCodecBuffers: }
+12-01 11:42:42.318  2449  2449 D CompositionPlayer-7: loading [eventTime=0.47, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.319  2449  2449 D CompositionPlayer-1: audioInputFormat [eventTime=0.50, mediaPos=4.30, window=0, period=2, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:42.322  2449  3381 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:42.322  2449  3381 E EGL_emulation: tid 3381: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:42.325  2449  2449 D CompositionPlayer-1: downstreamFormat [eventTime=0.50, mediaPos=4.30, window=0, period=2, id=null, mimeType=image/png, container=image/png]
+12-01 11:42:42.326  2449  2449 D CompositionPlayer-1: loading [eventTime=0.50, mediaPos=4.30, window=0, period=2, true]
+12-01 11:42:42.326  2449  2449 D CompositionPlayer-8: downstreamFormat [eventTime=0.48, mediaPos=4.30, window=0, period=1, id=1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32424, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und]
+12-01 11:42:42.331  2449  3409 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:42:42.333   457  3406 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:42:42.337  2449  3409 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:42:42.337  2449  3409 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:42:42.338  2449  3409 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:42:42.338  2449  3409 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:42:42.338  2449  3409 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:42:42.338  2449  3409 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:42:42.338  2449  3409 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:42:42.338  2449  3409 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:42:42.338  2449  3409 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:42:42.341  2449  3409 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:42:42.341  2449  3409 D CCodecConfig: c2 config diff is Dict {
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:42:42.341  2449  3409 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:42:42.341  2449  3409 D CCodecConfig: }
+12-01 11:42:42.341  2449  3409 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:42:42.341  2449  3409 D CCodecConfig: no c2 equivalents for flags
+12-01 11:42:42.341  2449  3409 D CCodecConfig: config failed => CORRUPTED
+12-01 11:42:42.341  2449  3409 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:42:42.342  2449  3409 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:42:42.342  2449  3409 D CCodec  : client requested max input size 162, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:42:42.342  2449  3409 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:42:42.342  2449  3409 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t level = 0
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:42:42.342  2449  3409 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t profile = 2
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:42.342  2449  3409 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:42.342  2449  3409 D CCodec  :   string mime = "audio/raw"
+12-01 11:42:42.342  2449  3409 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:42.342  2449  3409 D CCodec  : }
+12-01 11:42:42.345   457  3406 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.345  2449  3409 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:42:42.345  2449  3409 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:42:42.345  2449  3409 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:42:42.345  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.345  2449  3405 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:42:42.345  2449  3405 D CCodecBuffers: [c2.android.aac.decoder#50:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:42:42.345  2449  3405 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:42:42.345  2449  3405 D CCodecBuffers: }
+12-01 11:42:42.352  2449  3409 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.352  2449  3409 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.352  2449  3409 D CCodecBufferChannel: [c2.android.aac.decoder#347] Created input block pool with allocatorID 16 => poolID 31 - OK (0)
+12-01 11:42:42.356   457   457 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.356   457   457 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.356  2449  3409 I CCodecBufferChannel: [c2.android.aac.decoder#347] Created output block pool with allocatorID 16 => poolID 40 - OK
+12-01 11:42:42.356  2449  3409 D CCodecBufferChannel: [c2.android.aac.decoder#347] Configured output block pool ids 40 => OK
+12-01 11:42:42.360   457  3410 D SimpleC2Component: Using output block pool with poolID 40 => got 40 - 0
+12-01 11:42:42.360  2449  3409 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.360   457   457 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.363  2449  2449 D CompositionPlayer-8: audioDecoderInitialized [eventTime=0.52, mediaPos=4.30, window=0, period=1, c2.android.aac.decoder]
+12-01 11:42:42.364  2449  2449 D CompositionPlayer-8: audioInputFormat [eventTime=0.52, mediaPos=4.30, window=0, period=1, id=1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32424, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und]
+12-01 11:42:42.368   457  3410 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:42:42.373  2449  2449 D CompositionPlayer-8: loading [eventTime=0.53, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.373  2449  2449 D CompositionPlayer-9: downstreamFormat [eventTime=0.52, mediaPos=4.30, window=0, period=1, id=1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32267, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und]
+12-01 11:42:42.374  2449  3411 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:42:42.379   457  3410 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.379  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.381  2449  3411 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:42:42.381  2449  3411 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:42:42.381  2449  3411 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:42:42.381  2449  3411 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:42:42.381  2449  3411 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:42:42.381  2449  3411 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:42:42.381  2449  3411 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:42:42.381  2449  3411 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:42:42.381  2449  3411 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:42:42.383  2449  3409 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:42:42.383  2449  3409 D CCodecBuffers: [c2.android.aac.decoder#347:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:42:42.383  2449  3409 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:42:42.383  2449  3409 D CCodecBuffers: }
+12-01 11:42:42.397  2449  3411 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:42:42.397  2449  3411 D CCodecConfig: c2 config diff is Dict {
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:42:42.397  2449  3411 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:42:42.397  2449  3411 D CCodecConfig: }
+12-01 11:42:42.397  2449  3411 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:42:42.397  2449  3411 D CCodecConfig: no c2 equivalents for flags
+12-01 11:42:42.397  2449  3411 D CCodecConfig: config failed => CORRUPTED
+12-01 11:42:42.397  2449  3411 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:42:42.397  2449  3411 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:42:42.397  2449  3411 D CCodec  : client requested max input size 174, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:42:42.397  2449  3411 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:42:42.397  2449  3411 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t level = 0
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:42:42.397  2449  3411 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t profile = 2
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:42.397  2449  3411 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:42.397  2449  3411 D CCodec  :   string mime = "audio/raw"
+12-01 11:42:42.397  2449  3411 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:42.397  2449  3411 D CCodec  : }
+12-01 11:42:42.407  2449  3411 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:42:42.407  2449  3411 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:42:42.407  2449  3411 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:42:42.407  2449  3411 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.407  2449  3411 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.407  2449  3411 D CCodecBufferChannel: [c2.android.aac.decoder#834] Created input block pool with allocatorID 16 => poolID 32 - OK (0)
+12-01 11:42:42.413   457   457 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.414   457   457 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.417  2449  3411 I CCodecBufferChannel: [c2.android.aac.decoder#834] Created output block pool with allocatorID 16 => poolID 41 - OK
+12-01 11:42:42.418  2449  3411 D CCodecBufferChannel: [c2.android.aac.decoder#834] Configured output block pool ids 41 => OK
+12-01 11:42:42.418  2449  3411 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.421   457   457 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.421   457  3412 D SimpleC2Component: Using output block pool with poolID 41 => got 41 - 0
+12-01 11:42:42.428  2449  2449 D CompositionPlayer-9: audioDecoderInitialized [eventTime=0.58, mediaPos=4.30, window=0, period=1, c2.android.aac.decoder]
+12-01 11:42:42.428  2449  2449 D CompositionPlayer-9: audioInputFormat [eventTime=0.58, mediaPos=4.30, window=0, period=1, id=1, mimeType=audio/mp4a-latm, container=audio/mp4, bitrate=32267, codecs=mp4a.40.2, channels=1, sample_rate=48000, language=und]
+12-01 11:42:42.432   457  3412 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:42:42.437  2449  2449 D CompositionPlayer-9: loading [eventTime=0.59, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.449   457  3412 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.451  2449  2449 D CompositionPlayer-2: loading [eventTime=0.62, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.452  2449  2449 D CompositionPlayer-5: loading [eventTime=0.61, mediaPos=4.30, window=0, period=0, false]
+12-01 11:42:42.452  2449  2449 D CompositionPlayer-0: rendererReady [eventTime=0.63, mediaPos=4.30, window=0, period=0, rendererIndex=2, image, true]
+12-01 11:42:42.452  2449  2449 D CompositionPlayer-4: loading [eventTime=0.62, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.452  2449  2449 D CompositionPlayer-6: loading [eventTime=0.61, mediaPos=4.30, window=0, period=0, false]
+12-01 11:42:42.452  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:42.467  2449  2449 D CompositionPlayer-6: loading [eventTime=0.62, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:42.467  2449  2449 D CompositionPlayer-7: loading [eventTime=0.62, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.468  2449  2449 D CompositionPlayer-7: loading [eventTime=0.62, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.468  2449  2449 D CompositionPlayer-8: loading [eventTime=0.62, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.486  2449  3411 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:42:42.486  2449  3411 D CCodecBuffers: [c2.android.aac.decoder#834:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:42:42.486  2449  3411 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:42:42.486  2449  3411 D CCodecBuffers: }
+12-01 11:42:42.538  2449  2449 D CompositionPlayer-8: loading [eventTime=0.68, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.544  2449  2449 D CompositionPlayer-9: loading [eventTime=0.70, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.634  2449  2449 D CompositionPlayer-9: loading [eventTime=0.78, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.644  2449  2449 D CompositionPlayer-3: loading [eventTime=0.81, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.666  2449  2449 D CompositionPlayer-1: loading [eventTime=0.84, mediaPos=4.30, window=0, period=2, false]
+12-01 11:42:42.744  2449  2449 D CompositionPlayer-2: loading [eventTime=0.92, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.765  2449  2449 D CompositionPlayer-5: loading [eventTime=0.91, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:42.769  2449  2449 D CompositionPlayer-4: loading [eventTime=0.93, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.777  2449  2449 D CompositionPlayer-6: loading [eventTime=0.94, mediaPos=4.30, window=0, period=0, false]
+12-01 11:42:42.790  2449  2449 D CompositionPlayer-7: loading [eventTime=0.95, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.793  2449  2449 D CompositionPlayer-8: loading [eventTime=0.95, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.809  2449  2449 D CompositionPlayer-9: loading [eventTime=0.95, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.838   355   455 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-01 11:42:42.841   355   455 D AudioFlinger: Client defaulted notificationFrames to 5512 for frameCount 11025
+12-01 11:42:42.841   355   455 D AF::TrackHandle: OpPlayAudio: track:58 usage:1 not muted
+12-01 11:42:42.868   507   645 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-01 11:42:42.868   507   645 I chatty  : uid=1000(system) Binder:507_5 identical 2 lines
+12-01 11:42:42.868   507   645 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-01 11:42:42.908  2449  2449 D CompositionPlayer-1: rendererReady [eventTime=1.08, mediaPos=4.30, window=0, period=2, rendererIndex=0, audio, true]
+12-01 11:42:42.908  2449  2449 D CompositionPlayer-1: rendererReady [eventTime=1.08, mediaPos=4.30, window=0, period=2, rendererIndex=2, image, true]
+12-01 11:42:42.908  2449  2449 D CompositionPlayer-1: loading [eventTime=1.09, mediaPos=4.30, window=0, period=2, true]
+12-01 11:42:42.908  2449  2449 D CompositionPlayer-1: state [eventTime=1.09, mediaPos=4.30, window=0, period=2, READY]
+12-01 11:42:42.908  2449  2449 D CompositionPlayer-1: isPlaying [eventTime=1.09, mediaPos=4.30, window=0, period=2, true]
+12-01 11:42:42.910  2449  2449 D CompositionPlayer-3: rendererReady [eventTime=1.08, mediaPos=4.30, window=0, period=1, rendererIndex=0, audio, true]
+12-01 11:42:42.919  2449  2449 D CompositionPlayer-0: rendererReady [eventTime=1.10, mediaPos=4.30, window=0, period=0, rendererIndex=0, audio, true]
+12-01 11:42:42.920  2449  2449 D CompositionPlayer-0: state [eventTime=1.10, mediaPos=4.30, window=0, period=0, READY]
+12-01 11:42:42.920  2449  2449 D CompositionPlayer-0: isPlaying [eventTime=1.10, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:42.942  2449  2449 D CompositionPlayer-6: rendererReady [eventTime=1.10, mediaPos=4.30, window=0, period=0, rendererIndex=0, audio, true]
+12-01 11:42:42.943  2449  2449 D CompositionPlayer-6: state [eventTime=1.10, mediaPos=4.30, window=0, period=0, READY]
+12-01 11:42:42.943  2449  2449 D CompositionPlayer-6: isPlaying [eventTime=1.10, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:42.943  2449  2449 D CompositionPlayer-2: loading [eventTime=1.11, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.971  2449  2449 D CompositionPlayer-5: rendererReady [eventTime=1.11, mediaPos=4.30, window=0, period=0, rendererIndex=0, audio, true]
+12-01 11:42:42.976  2449  2449 D CompositionPlayer-4: rendererReady [eventTime=1.14, mediaPos=4.30, window=0, period=1, rendererIndex=0, audio, true]
+12-01 11:42:42.977  2449  2449 D CompositionPlayer-7: rendererReady [eventTime=1.13, mediaPos=4.30, window=0, period=1, rendererIndex=0, audio, true]
+12-01 11:42:42.977  2449  2449 D CompositionPlayer-7: loading [eventTime=1.13, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.977  2449  2449 D CompositionPlayer-7: state [eventTime=1.13, mediaPos=4.30, window=0, period=1, READY]
+12-01 11:42:42.977  2449  2449 D CompositionPlayer-7: isPlaying [eventTime=1.13, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.978  2449  2449 D CompositionPlayer-8: rendererReady [eventTime=1.13, mediaPos=4.30, window=0, period=1, rendererIndex=0, audio, true]
+12-01 11:42:42.978  2449  2449 D CompositionPlayer-8: loading [eventTime=1.13, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.979  2449  2449 D CompositionPlayer-8: state [eventTime=1.13, mediaPos=4.30, window=0, period=1, READY]
+12-01 11:42:42.979  2449  2449 D CompositionPlayer-8: isPlaying [eventTime=1.13, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.979  2449  2449 D CompositionPlayer-9: rendererReady [eventTime=1.13, mediaPos=4.30, window=0, period=1, rendererIndex=0, audio, true]
+12-01 11:42:42.979  2449  2449 D CompositionPlayer-9: loading [eventTime=1.13, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.994  2449  2449 D CompositionPlayer-9: state [eventTime=1.13, mediaPos=4.30, window=0, period=1, READY]
+12-01 11:42:42.995  2449  2449 D CompositionPlayer-9: isPlaying [eventTime=1.15, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:42.996  2449  2449 D CompositionPlayer-4: loading [eventTime=1.16, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.996  2449  2449 D CompositionPlayer-3: loading [eventTime=1.16, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.997  2449  2449 D CompositionPlayer-1: loading [eventTime=1.17, mediaPos=4.30, window=0, period=2, false]
+12-01 11:42:42.997  2449  2449 D CompositionPlayer-5: loading [eventTime=1.16, mediaPos=4.30, window=0, period=0, false]
+12-01 11:42:42.998  2449  2461 I rm.cinemastudi: Background concurrent copying GC freed 34889(2704KB) AllocSpace objects, 51(2496KB) LOS objects, 49% free, 13MB/27MB, paused 91us total 154.073ms
+12-01 11:42:42.999  2449  2449 D CompositionPlayer-7: loading [eventTime=1.16, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:42.999  2449  2449 D CompositionPlayer-8: loading [eventTime=1.15, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:43.000  2449  2449 D CompositionPlayer-9: loading [eventTime=1.15, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:43.084  2449  2449 D CompositionPlayer-2: rendererReady [eventTime=1.25, mediaPos=4.30, window=0, period=1, rendererIndex=0, audio, true]
+12-01 11:42:43.084  2449  2449 D CompositionPlayer-2: loading [eventTime=1.25, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:43.105  2449  2449 D CompositionPlayer-4: loading [eventTime=1.27, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:43.114  2449  2449 D CompositionPlayer-3: loading [eventTime=1.28, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:43.586  2449  2449 D CompositionPlayer-3: loading [eventTime=1.75, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:43.586  2449  2449 D CompositionPlayer-2: loading [eventTime=1.76, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:43.587  2449  2449 D CompositionPlayer-4: loading [eventTime=1.75, mediaPos=4.30, window=0, period=1, false]
+12-01 11:42:45.283  2449  2449 D CompositionPlayer-6: audioInputFormat [eventTime=3.44, mediaPos=4.30, window=0, period=1, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:45.582  2449  2449 D CompositionPlayer-9: audioInputFormat [eventTime=3.73, mediaPos=4.30, window=0, period=2, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:45.771  2449  2449 D CompositionPlayer-7: audioInputFormat [eventTime=3.92, mediaPos=4.30, window=0, period=2, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:45.776  2449  2449 D CompositionPlayer-8: audioInputFormat [eventTime=3.93, mediaPos=4.30, window=0, period=2, id=null, mimeType=audio/raw, channels=2, sample_rate=44100]
+12-01 11:42:45.858  2449  3405 D CCodecBufferChannel: [c2.android.aac.decoder#50] MediaCodec discarded an unknown buffer
+12-01 11:42:45.858  2449  3405 I chatty  : uid=10130(com.mallstorm.cinemastudio) MediaCodec_loop identical 1 line
+12-01 11:42:45.858  2449  3405 D CCodecBufferChannel: [c2.android.aac.decoder#50] MediaCodec discarded an unknown buffer
+12-01 11:42:45.860  2449  2449 D CompositionPlayer-7: audioDecoderReleased [eventTime=4.02, mediaPos=4.30, window=0, period=2, c2.android.aac.decoder]
+12-01 11:42:45.861  2449  3409 D CCodecBufferChannel: [c2.android.aac.decoder#347] MediaCodec discarded an unknown buffer
+12-01 11:42:45.861  2449  3409 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:45.861  2449  3409 D CCodecBufferChannel: [c2.android.aac.decoder#347] MediaCodec discarded an unknown buffer
+12-01 11:42:45.863  2449  3411 D CCodecBufferChannel: [c2.android.aac.decoder#834] MediaCodec discarded an unknown buffer
+12-01 11:42:45.863  2449  3411 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:42:45.863  2449  3411 D CCodecBufferChannel: [c2.android.aac.decoder#834] MediaCodec discarded an unknown buffer
+12-01 11:42:45.865  2449  3403 D CCodecBufferChannel: [c2.android.aac.decoder#935] MediaCodec discarded an unknown buffer
+12-01 11:42:45.865  2449  2449 D CompositionPlayer-8: audioDecoderReleased [eventTime=4.02, mediaPos=4.30, window=0, period=2, c2.android.aac.decoder]
+12-01 11:42:45.867  2449  3429 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:42:45.868  2449  2449 D CompositionPlayer-9: audioDecoderReleased [eventTime=4.02, mediaPos=4.30, window=0, period=2, c2.android.aac.decoder]
+12-01 11:42:45.868  2449  2449 D CompositionPlayer-6: audioDecoderReleased [eventTime=4.03, mediaPos=4.30, window=0, period=1, c2.android.aac.decoder]
+12-01 11:42:45.868  2449  3409 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:42:45.869  2449  3430 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:42:45.869   507  2079 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-01 11:42:45.870   507  2079 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-01 11:42:45.877  2449  3405 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:42:45.877   457   951 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:42:45.878   457   951 V C2Store : in ~ComponentModule
+12-01 11:42:45.878   457   951 V C2Store : unloading dll
+12-01 11:42:46.459  2449  2449 D CompositionPlayer-3: rendererReady [eventTime=4.63, mediaPos=4.30, window=0, period=1, rendererIndex=1, video, true]
+12-01 11:42:46.460  2449  2449 D CompositionPlayer-3: state [eventTime=4.63, mediaPos=4.30, window=0, period=1, READY]
+12-01 11:42:46.460  2449  2449 D CompositionPlayer-3: isPlaying [eventTime=4.63, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:46.463  2449  2449 D CompositionPlayer-2: rendererReady [eventTime=4.63, mediaPos=4.30, window=0, period=1, rendererIndex=1, video, true]
+12-01 11:42:46.463  2449  2449 D CompositionPlayer-2: state [eventTime=4.63, mediaPos=4.30, window=0, period=1, READY]
+12-01 11:42:46.463  2449  2449 D CompositionPlayer-2: isPlaying [eventTime=4.63, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:46.464  2449  2449 D CompositionPlayer-4: rendererReady [eventTime=4.63, mediaPos=4.30, window=0, period=1, rendererIndex=1, video, true]
+12-01 11:42:46.464  2449  2449 D CompositionPlayer-4: state [eventTime=4.63, mediaPos=4.30, window=0, period=1, READY]
+12-01 11:42:46.464  2449  2449 D CompositionPlayer-4: isPlaying [eventTime=4.63, mediaPos=4.30, window=0, period=1, true]
+12-01 11:42:46.465  2449  2449 D CompositionPlayer-5: rendererReady [eventTime=4.63, mediaPos=4.30, window=0, period=0, rendererIndex=1, video, true]
+12-01 11:42:46.465  2449  2449 D CompositionPlayer-5: state [eventTime=4.63, mediaPos=4.30, window=0, period=0, READY]
+12-01 11:42:46.466  2449  2449 D CompositionPlayer-5: isPlaying [eventTime=4.63, mediaPos=4.30, window=0, period=0, true]
+12-01 11:42:46.467   355   453 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-01 11:42:46.467   355   453 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-01 11:42:46.469   507  2575 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-01 11:42:46.469   507  2575 I chatty  : uid=1000(system) Binder:507_16 identical 1 line
+12-01 11:42:46.469   507  2575 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-01 11:42:46.471   355   456 D AudioFlinger: mixer(0x74c37e934040) throttle end: throttle time(12)
+12-01 11:42:46.472  2449  2449 D CompositionPlayer: state [eventTime=4.66, mediaPos=4.30, window=0, READY]
+12-01 11:42:46.473  2449  2449 D CompositionPlayer: isPlaying [eventTime=4.66, mediaPos=4.30, window=0, true]
+12-01 11:42:46.473  2449  3370 D AudioTrack: getTimestamp_l(20): device stall time corrected using current time 221931183587
+12-01 11:42:46.479   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f3456000 0x3f347a000]
+12-01 11:42:46.607   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f347a000 0x3f349e000]
+12-01 11:42:46.608  2449  2449 I ExoPlayerImpl: Release 23e22b0 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.611  2449  2449 I ExoPlayerImpl: Release 39630ae [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.613  2449  2449 I ExoPlayerImpl: Release ea5ae5 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.617  2449  3431 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1e6690, tid 3431
+12-01 11:42:46.620  2449  3431 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:42:46.621  2449  3431 D EGL_emulation: eglCreateContext: 0x7ad18b2683f0: maj 3 min 0 rcv 3
+12-01 11:42:46.622  2449  3431 D EGL_emulation: eglMakeCurrent: 0x7ad18b2683f0: ver 3 0 (tinfo 0x7ad12b2456f0) (first time)
+12-01 11:42:46.625  2449  3431 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:46.625  2449  3431 E EGL_emulation: tid 3431: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:46.625  2449  3393 D SurfaceUtils: connecting to surface 0x7ad28b215430, reason connectToSurface
+12-01 11:42:46.625  2449  3393 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507801
+12-01 11:42:46.625  2449  3393 D SurfaceUtils: disconnecting from surface 0x7ad28b215430, reason connectToSurface(reconnect)
+12-01 11:42:46.625  2449  3393 D SurfaceUtils: connecting to surface 0x7ad28b215430, reason connectToSurface(reconnect)
+12-01 11:42:46.625  2449  3393 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:46.625  2449  3394 D SurfaceUtils: disconnecting from surface 0x7ad28b215430, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:46.625  2449  3394 D SurfaceUtils: connecting to surface 0x7ad28b215430, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:46.625  2449  3394 D SurfaceUtils: set up nativeWindow 0x7ad28b215430 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:46.625  2449  3393 D SurfaceUtils: disconnecting from surface 0x7ad28b2021a0, reason disconnectFromSurface
+12-01 11:42:46.627  2449  3393 D SurfaceUtils: disconnecting from surface 0x7ad28b215430, reason disconnectFromSurface
+12-01 11:42:46.629  2449  2449 I ExoPlayerImpl: Release 6ac061 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.639  2449  3432 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1e1290, tid 3432
+12-01 11:42:46.641  2449  3432 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:42:46.642  2449  3432 D EGL_emulation: eglCreateContext: 0x7ad18b264cf0: maj 3 min 0 rcv 3
+12-01 11:42:46.643  2449  3432 D EGL_emulation: eglMakeCurrent: 0x7ad18b264cf0: ver 3 0 (tinfo 0x7ad12b253af0) (first time)
+12-01 11:42:46.645  2449  3432 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:46.645  2449  3432 E EGL_emulation: tid 3432: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:46.645  2449  3388 D SurfaceUtils: connecting to surface 0x7ad28b20ee00, reason connectToSurface
+12-01 11:42:46.645  2449  3388 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507802
+12-01 11:42:46.645  2449  3388 D SurfaceUtils: disconnecting from surface 0x7ad28b20ee00, reason connectToSurface(reconnect)
+12-01 11:42:46.645  2449  3388 D SurfaceUtils: connecting to surface 0x7ad28b20ee00, reason connectToSurface(reconnect)
+12-01 11:42:46.645  2449  3388 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:46.646  2449  3389 D SurfaceUtils: disconnecting from surface 0x7ad28b20ee00, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:46.646  2449  3389 D SurfaceUtils: connecting to surface 0x7ad28b20ee00, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:46.646  2449  3389 D SurfaceUtils: set up nativeWindow 0x7ad28b20ee00 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:46.646  2449  3388 D SurfaceUtils: disconnecting from surface 0x7ad28b1f5540, reason disconnectFromSurface
+12-01 11:42:46.648  2449  3388 D SurfaceUtils: disconnecting from surface 0x7ad28b20ee00, reason disconnectFromSurface
+12-01 11:42:46.650  2449  2449 I ExoPlayerImpl: Release 7226874 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.654  2449  3433 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1de4d0, tid 3433
+12-01 11:42:46.657  2449  3433 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:42:46.658  2449  3433 D EGL_emulation: eglCreateContext: 0x7ad18b2637a0: maj 3 min 0 rcv 3
+12-01 11:42:46.659  2449  3433 D EGL_emulation: eglMakeCurrent: 0x7ad18b2637a0: ver 3 0 (tinfo 0x7ad12b248960) (first time)
+12-01 11:42:46.661  2449  3433 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:46.661  2449  3433 E EGL_emulation: tid 3433: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:46.661  2449  3383 D SurfaceUtils: connecting to surface 0x7ad28b213220, reason connectToSurface
+12-01 11:42:46.661  2449  3383 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507803
+12-01 11:42:46.661  2449  3383 D SurfaceUtils: disconnecting from surface 0x7ad28b213220, reason connectToSurface(reconnect)
+12-01 11:42:46.661  2449  3383 D SurfaceUtils: connecting to surface 0x7ad28b213220, reason connectToSurface(reconnect)
+12-01 11:42:46.661  2449  3383 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:46.662  2449  3384 D SurfaceUtils: disconnecting from surface 0x7ad28b213220, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:46.662  2449  3384 D SurfaceUtils: connecting to surface 0x7ad28b213220, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:46.662  2449  3384 D SurfaceUtils: set up nativeWindow 0x7ad28b213220 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:46.662  2449  3383 D SurfaceUtils: disconnecting from surface 0x7ad28b211010, reason disconnectFromSurface
+12-01 11:42:46.664  2449  3383 D SurfaceUtils: disconnecting from surface 0x7ad28b213220, reason disconnectFromSurface
+12-01 11:42:46.668  2449  2449 I ExoPlayerImpl: Release 7b131e3 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.671  2449  3434 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1e1290, tid 3434
+12-01 11:42:46.676   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:46.711   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:46.729  2449  3434 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:42:46.731  2449  3434 D EGL_emulation: eglCreateContext: 0x7ad18b255830: maj 3 min 0 rcv 3
+12-01 11:42:46.734   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:46.735  2449  3434 D EGL_emulation: eglMakeCurrent: 0x7ad18b255830: ver 3 0 (tinfo 0x7ad12b240a10) (first time)
+12-01 11:42:46.738  2449  3434 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:46.738  2449  3434 E EGL_emulation: tid 3434: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:46.738  2449  3398 D SurfaceUtils: connecting to surface 0x7ad28b20ee00, reason connectToSurface
+12-01 11:42:46.738  2449  3398 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507804
+12-01 11:42:46.738  2449  3398 D SurfaceUtils: disconnecting from surface 0x7ad28b20ee00, reason connectToSurface(reconnect)
+12-01 11:42:46.738  2449  3398 D SurfaceUtils: connecting to surface 0x7ad28b20ee00, reason connectToSurface(reconnect)
+12-01 11:42:46.738  2449  3398 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:46.739  2449  3399 D SurfaceUtils: disconnecting from surface 0x7ad28b20ee00, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:46.739  2449  3399 D SurfaceUtils: connecting to surface 0x7ad28b20ee00, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:46.739  2449  3399 D SurfaceUtils: set up nativeWindow 0x7ad28b20ee00 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:46.739  2449  3398 D SurfaceUtils: disconnecting from surface 0x7ad28b2043b0, reason disconnectFromSurface
+12-01 11:42:46.741  2449  3398 D SurfaceUtils: disconnecting from surface 0x7ad28b20ee00, reason disconnectFromSurface
+12-01 11:42:46.746  2449  2449 I ExoPlayerImpl: Release 3c6215e [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.748  2449  2449 I ExoPlayerImpl: Release d80c755 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.749  2449  2449 I ExoPlayerImpl: Release 9f482f8 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.750  2449  2449 I ExoPlayerImpl: Release 42ae137 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:46.757   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:46.767  2449  2449 D CompositionPlayer-0: audioDisabled [eventTime=4.95, mediaPos=4.44, window=0, period=0]
+12-01 11:42:46.767  2449  2449 D CompositionPlayer-0: rendererReady [eventTime=4.95, mediaPos=4.44, window=0, period=0, rendererIndex=0, audio, false]
+12-01 11:42:46.767  2449  2449 D CompositionPlayer-0: rendererReady [eventTime=4.95, mediaPos=4.44, window=0, period=0, rendererIndex=2, image, false]
+12-01 11:42:46.767  2449  2469 I TestRunner: finished: fixturePreviewShowsFourLayersAtTheSameTime(com.mallstorm.cinemastudio.ControlProjectTest)

@@ -1,0 +1,2408 @@
+# 2026-12-01T11:56:07.309150861Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 46
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "AiAssistantTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "onlyHttpsAddressesAreAccepted"
+    start_time {
+      seconds: 1796125189
+      nanos: 534000000
+    }
+    end_time {
+      seconds: 1796125189
+      nanos: 589000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.AiAssistantTest-onlyHttpsAddressesAreAccepted.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AiAssistantTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "frameTravelsAsAnImagePart"
+    start_time {
+      seconds: 1796125189
+      nanos: 614000000
+    }
+    end_time {
+      seconds: 1796125189
+      nanos: 615000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.AiAssistantTest-frameTravelsAsAnImagePart.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AiAssistantTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "colourProposalIsClampedAndLimitedToKnownFields"
+    start_time {
+      seconds: 1796125189
+      nanos: 618000000
+    }
+    end_time {
+      seconds: 1796125189
+      nanos: 622000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.AiAssistantTest-colourProposalIsClampedAndLimitedToKnownFields.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "AiAssistantTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "keyIsStoredEncryptedAndNeverMovedToAnotherServer"
+    start_time {
+      seconds: 1796125189
+      nanos: 627000000
+    }
+    end_time {
+      seconds: 1796125189
+      nanos: 678000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.AiAssistantTest-keyIsStoredEncryptedAndNeverMovedToAnotherServer.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "CameraRecordingTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "recordButtonOffersSilentCaptureAndRequestsAudioAtThePointOfUse"
+    start_time {
+      seconds: 1796125189
+      nanos: 690000000
+    }
+    end_time {
+      seconds: 1796125223
+      nanos: 192000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.CameraRecordingTest-recordButtonOffersSilentCaptureAndRequestsAudioAtThePointOfUse.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ControlProjectTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "fixtureIsEditableAndExportsAnAudioVideoComposition"
+    start_time {
+      seconds: 1796125223
+      nanos: 194000000
+    }
+    end_time {
+      seconds: 1796125362
+      nanos: 31000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.ControlProjectTest-fixtureIsEditableAndExportsAnAudioVideoComposition.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ControlProjectTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "fixturePreviewShowsFourLayersAtTheSameTime"
+    start_time {
+      seconds: 1796125362
+      nanos: 35000000
+    }
+    end_time {
+      seconds: 1796125367
+      nanos: 12000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.ControlProjectTest-fixturePreviewShowsFourLayersAtTheSameTime.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DeviceReportTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "reportDescribesTheDeviceAndItsCameras"
+    start_time {
+      seconds: 1796125367
+      nanos: 15000000
+    }
+    end_time {
+      seconds: 1796125367
+      nanos: 16000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.DeviceReportTest-reportDescribesTheDeviceAndItsCameras.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DeviceReportTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "verdictNeverPromisesHdrWithoutCameraAndEncoder"
+    start_time {
+      seconds: 1796125367
+      nanos: 24000000
+    }
+    end_time {
+      seconds: 1796125367
+      nanos: 24000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.DeviceReportTest-verdictNeverPromisesHdrWithoutCameraAndEncoder.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ExportLifecycleTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "cancelRunningExportRemovesTemporaryFileAndPreservesSources"
+    start_time {
+      seconds: 1796125367
+      nanos: 32000000
+    }
+    end_time {
+      seconds: 1796125373
+      nanos: 383000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.ExportLifecycleTest-cancelRunningExportRemovesTemporaryFileAndPreservesSources.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ExportRangeTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "exportsPartOfTheGapAsACinemaFrameAtTwentyFourFps"
+    start_time {
+      seconds: 1796125373
+      nanos: 417000000
+    }
+    end_time {
+      seconds: 1796125375
+      nanos: 541000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.ExportRangeTest-exportsPartOfTheGapAsACinemaFrameAtTwentyFourFps.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilmScenarioTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "proxyIsManagedCacheAndExportPlanKeepsOriginalSource"
+    start_time {
+      seconds: 1796125375
+      nanos: 543000000
+    }
+    end_time {
+      seconds: 1796125398
+      nanos: 631000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.FilmScenarioTest-proxyIsManagedCacheAndExportPlanKeepsOriginalSource.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "FilmScenarioTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "threeTakesGoodMarkColorTitleAndTwoAspectsExportOffline"
+    start_time {
+      seconds: 1796125398
+      nanos: 634000000
+    }
+    end_time {
+      seconds: 1796125585
+      nanos: 986000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.FilmScenarioTest-threeTakesGoodMarkColorTitleAndTwoAspectsExportOffline.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "GraphicDurationTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "titleCanOutgrowItsFirstLengthAndSurviveSplitJoinAndUndo"
+    start_time {
+      seconds: 1796125585
+      nanos: 990000000
+    }
+    end_time {
+      seconds: 1796125586
+      nanos: 166000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.GraphicDurationTest-titleCanOutgrowItsFirstLengthAndSurviveSplitJoinAndUndo.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "LightingPersistenceTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "lightControlsSurviveActivityRecreation"
+    start_time {
+      seconds: 1796125586
+      nanos: 168000000
+    }
+    end_time {
+      seconds: 1796125592
+      nanos: 810000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.LightingPersistenceTest-lightControlsSurviveActivityRecreation.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "LongSyncTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "tenMinuteExportKeepsFlashAndToneWithinTwoFramesAtBothEnds"
+    start_time {
+      seconds: 1796125592
+      nanos: 844000000
+    }
+    end_time {
+      seconds: 1796125961
+      nanos: 559000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.LongSyncTest-tenMinuteExportKeepsFlashAndToneWithinTwoFramesAtBothEnds.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "PortraitCaptureTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "portraitCaptureKeepsRecordButtonVisibleAndSavesAnUprightVideo"
+    start_time {
+      seconds: 1796125961
+      nanos: 565000000
+    }
+    end_time {
+      seconds: 1796125974
+      nanos: 59000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.PortraitCaptureTest-portraitCaptureKeepsRecordButtonVisibleAndSavesAnUprightVideo.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "PortraitExportTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "portraitCanvasCropsFullVideoToMatchCameraGuides"
+    start_time {
+      seconds: 1796125974
+      nanos: 72000000
+    }
+    end_time {
+      seconds: 1796125996
+      nanos: 502000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.PortraitExportTest-portraitCanvasCropsFullVideoToMatchCameraGuides.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ProjectDeletionTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "controlProjectCanBeDeletedAndOpenedAgain"
+    start_time {
+      seconds: 1796125996
+      nanos: 504000000
+    }
+    end_time {
+      seconds: 1796125996
+      nanos: 505000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.ProjectDeletionTest-controlProjectCanBeDeletedAndOpenedAgain.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ProjectDeletionTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "deletingAProjectRemovesOnlyItsOwnData"
+    start_time {
+      seconds: 1796125996
+      nanos: 506000000
+    }
+    end_time {
+      seconds: 1796125996
+      nanos: 783000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.ProjectDeletionTest-deletingAProjectRemovesOnlyItsOwnData.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RecordingJournalTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "insertsAndEditsLinkedClipsAndSendsConflictToLibrary"
+    start_time {
+      seconds: 1796125996
+      nanos: 788000000
+    }
+    end_time {
+      seconds: 1796125996
+      nanos: 940000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.RecordingJournalTest-insertsAndEditsLinkedClipsAndSendsConflictToLibrary.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RecordingJournalTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "recoveryRegistersReadableFilesAndDropsEmptyJournalEntries"
+    start_time {
+      seconds: 1796125996
+      nanos: 942000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 18000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.RecordingJournalTest-recoveryRegistersReadableFilesAndDropsEmptyJournalEntries.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RoomMigrationTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "versionSevenKeepsEveryRowAndLeavesABackup"
+    start_time {
+      seconds: 1796125997
+      nanos: 21000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 123000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.RoomMigrationTest-versionSevenKeepsEveryRowAndLeavesABackup.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RoomMigrationTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "freshDatabaseNeedsNoBackup"
+    start_time {
+      seconds: 1796125997
+      nanos: 124000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 150000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.RoomMigrationTest-freshDatabaseNeedsNoBackup.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RoomMigrationTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "versionOneIsCarriedThroughEveryStep"
+    start_time {
+      seconds: 1796125997
+      nanos: 152000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 203000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.RoomMigrationTest-versionOneIsCarriedThroughEveryStep.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StoragePressureTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "realLowSpaceRejectsRecordingAndImportWithoutDeletingSources"
+    start_time {
+      seconds: 1796125997
+      nanos: 205000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 230000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StoragePressureTest-realLowSpaceRejectsRecordingAndImportWithoutDeletingSources.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "abandonedExportCleanupNeverDeletesSourceFiles"
+    start_time {
+      seconds: 1796125997
+      nanos: 232000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 233000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-abandonedExportCleanupNeverDeletesSourceFiles.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "snappingUsesBothEdgesAndExcludesLinkedPartners"
+    start_time {
+      seconds: 1796125997
+      nanos: 260000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 336000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-snappingUsesBothEdgesAndExcludesLinkedPartners.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "gradeResetAndLutAreOneUndoCommand"
+    start_time {
+      seconds: 1796125997
+      nanos: 338000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 489000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-gradeResetAndLutAreOneUndoCommand.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "limiterPreservesStereoBalanceAndPreventsOverload"
+    start_time {
+      seconds: 1796125997
+      nanos: 495000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 495000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-limiterPreservesStereoBalanceAndPreventsOverload.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "fractionalFrameClockDoesNotAccumulateRoundingError"
+    start_time {
+      seconds: 1796125997
+      nanos: 498000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 502000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-fractionalFrameClockDoesNotAccumulateRoundingError.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "interruptedPcmRestoresWaveHeaderAndPlacesOnlyOnce"
+    start_time {
+      seconds: 1796125997
+      nanos: 503000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 529000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-interruptedPcmRestoresWaveHeaderAndPlacesOnlyOnce.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "floatMixerLimitsSummedTracksAfterRestoringHeadroom"
+    start_time {
+      seconds: 1796125997
+      nanos: 533000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 536000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-floatMixerLimitsSummedTracksAfterRestoringHeadroom.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "parametersAndRowsUndoAtomicallyAndLocksRejectChange"
+    start_time {
+      seconds: 1796125997
+      nanos: 539000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 666000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-parametersAndRowsUndoAtomicallyAndLocksRejectChange.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "titlesStayEditableAndUndoKeepsOriginalAssets"
+    start_time {
+      seconds: 1796125997
+      nanos: 667000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 919000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-titlesStayEditableAndUndoKeepsOriginalAssets.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "StudioFeaturesTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "lutAcceptsIdentityCubeAndRejectsTruncatedOrWrongDomain"
+    start_time {
+      seconds: 1796125997
+      nanos: 920000000
+    }
+    end_time {
+      seconds: 1796125997
+      nanos: 921000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.StudioFeaturesTest-lutAcceptsIdentityCubeAndRejectsTruncatedOrWrongDomain.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "TimelineEditTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "duplicateToAnotherTrackCopiesColorAndHistoryHonorsAudioLocks"
+    start_time {
+      seconds: 1796125997
+      nanos: 923000000
+    }
+    end_time {
+      seconds: 1796125998
+      nanos: 74000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.TimelineEditTest-duplicateToAnotherTrackCopiesColorAndHistoryHonorsAudioLocks.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "TimelineEditTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "splitAndJoinKeepLinkedAudioColorAndOuterFadesAndSupportUndoRedo"
+    start_time {
+      seconds: 1796125998
+      nanos: 76000000
+    }
+    end_time {
+      seconds: 1796125998
+      nanos: 303000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.TimelineEditTest-splitAndJoinKeepLinkedAudioColorAndOuterFadesAndSupportUndoRedo.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "TimelineEditTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "filmDefaultsToTwentyFourAndSavedFrameRateIsUsedByPreview"
+    start_time {
+      seconds: 1796125998
+      nanos: 305000000
+    }
+    end_time {
+      seconds: 1796125998
+      nanos: 305000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.TimelineEditTest-filmDefaultsToTwentyFourAndSavedFrameRateIsUsedByPreview.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "TimelineEditTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "newTakesInvalidateOldUndoCommandsWithoutRemovingAnyMedia"
+    start_time {
+      seconds: 1796125998
+      nanos: 307000000
+    }
+    end_time {
+      seconds: 1796125998
+      nanos: 483000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.TimelineEditTest-newTakesInvalidateOldUndoCommandsWithoutRemovingAnyMedia.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "TimelineEditTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "joinRejectsDifferentEffectsInternalFadesGapsAndLockedAudioAtomically"
+    start_time {
+      seconds: 1796125998
+      nanos: 485000000
+    }
+    end_time {
+      seconds: 1796125998
+      nanos: 686000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.TimelineEditTest-joinRejectsDifferentEffectsInternalFadesGapsAndLockedAudioAtomically.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiScreenshotTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "editorPreviewRendersAndPlays"
+    start_time {
+      seconds: 1796125998
+      nanos: 688000000
+    }
+    end_time {
+      seconds: 1796126044
+      nanos: 433000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.UiScreenshotTest-editorPreviewRendersAndPlays.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiScreenshotTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "captureWorkspaces"
+    start_time {
+      seconds: 1796126044
+      nanos: 436000000
+    }
+    end_time {
+      seconds: 1796126126
+      nanos: 120000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.UiScreenshotTest-captureWorkspaces.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiScreenshotTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "looksReachThePausedPreview"
+    start_time {
+      seconds: 1796126126
+      nanos: 121000000
+    }
+    end_time {
+      seconds: 1796126156
+      nanos: 447000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.UiScreenshotTest-looksReachThePausedPreview.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiScreenshotTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "capturePortraitCamera"
+    start_time {
+      seconds: 1796126156
+      nanos: 448000000
+    }
+    end_time {
+      seconds: 1796126165
+      nanos: 812000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.UiScreenshotTest-capturePortraitCamera.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "UiScreenshotTest"
+    test_package: "com.mallstorm.cinemastudio"
+    test_method: "timelineFilmstripDecodesVideoAndStillSources"
+    start_time {
+      seconds: 1796126165
+      nanos: 864000000
+    }
+    end_time {
+      seconds: 1796126165
+      nanos: 865000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/logcat-com.mallstorm.cinemastudio.UiScreenshotTest-timelineFilmstripDecodesVideoAndStillSources.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 11/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

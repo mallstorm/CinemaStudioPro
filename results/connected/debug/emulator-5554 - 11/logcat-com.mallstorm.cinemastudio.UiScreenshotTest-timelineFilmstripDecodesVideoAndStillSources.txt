@@ -1,0 +1,2 @@
+12-01 11:56:05.547  2449  2469 I TestRunner: started: timelineFilmstripDecodesVideoAndStillSources(com.mallstorm.cinemastudio.UiScreenshotTest)
+12-01 11:56:05.580  2449  2469 I TestRunner: finished: timelineFilmstripDecodesVideoAndStillSources(com.mallstorm.cinemastudio.UiScreenshotTest)

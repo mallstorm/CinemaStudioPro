@@ -1,0 +1,2 @@
+12-01 11:53:17.245  2449  2469 I TestRunner: started: limiterPreservesStereoBalanceAndPreventsOverload(com.mallstorm.cinemastudio.StudioFeaturesTest)
+12-01 11:53:17.246  2449  2469 I TestRunner: finished: limiterPreservesStereoBalanceAndPreventsOverload(com.mallstorm.cinemastudio.StudioFeaturesTest)

@@ -1,0 +1,2 @@
+12-01 11:46:25.760  2449  2469 I TestRunner: started: titleCanOutgrowItsFirstLengthAndSurviveSplitJoinAndUndo(com.mallstorm.cinemastudio.GraphicDurationTest)
+12-01 11:46:25.938  2449  2469 I TestRunner: finished: titleCanOutgrowItsFirstLengthAndSurviveSplitJoinAndUndo(com.mallstorm.cinemastudio.GraphicDurationTest)

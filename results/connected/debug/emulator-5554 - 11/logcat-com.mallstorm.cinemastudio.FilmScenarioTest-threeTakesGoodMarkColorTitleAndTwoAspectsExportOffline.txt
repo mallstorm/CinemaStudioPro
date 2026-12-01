@@ -1,0 +1,1597 @@
+12-01 11:43:18.401  2449  2469 I TestRunner: started: threeTakesGoodMarkColorTitleAndTwoAspectsExportOffline(com.mallstorm.cinemastudio.FilmScenarioTest)
+12-01 11:43:18.413  2449  2469 D MPEG4Writer: PreAllocation enabled
+12-01 11:43:18.416   430   486 I SampleTable: There are reordered frames present.
+12-01 11:43:18.421  2449  2469 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
+12-01 11:43:18.421  2449  2469 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
+12-01 11:43:18.421  2449  2469 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
+12-01 11:43:18.421  2449  2469 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-01 11:43:18.421  2449  3698 D MPEG4Writer: kWhatNoIOErrorSoFar
+12-01 11:43:18.422  2449  3699 I MPEG4Writer: setStartTimestampUs: 0
+12-01 11:43:18.423  2449  3699 I MPEG4Writer: Earliest track starting time: 0
+12-01 11:43:18.436  2449  3700 I MPEG4Writer: setStartTimestampUs: 0
+12-01 11:43:18.452  2449  2469 D MPEG4Writer: reset()
+12-01 11:43:18.452  2449  2469 D MPEG4Writer: Video track stopping. Stop source
+12-01 11:43:18.452  2449  2469 D MPEG4Writer: Video track source stopping
+12-01 11:43:18.452  2449  2469 D MPEG4Writer: Video track source stopped
+12-01 11:43:18.452  2449  3699 V MediaWriter: Track event err/info msg:101, trackId:1, type:1000,val:-1011
+12-01 11:43:18.453  2449  3699 I MPEG4Writer: Received total/0-length (180/0) buffers and encoded 180 frames. - Video
+12-01 11:43:18.453  2449  3700 V MediaWriter: Track event err/info msg:101, trackId:2, type:1000,val:-1011
+12-01 11:43:18.453  2449  3700 I MPEG4Writer: Received total/0-length (283/0) buffers and encoded 283 frames. - Audio
+12-01 11:43:18.453  2449  3700 I MPEG4Writer: Audio track drift time: 0 us
+12-01 11:43:18.453  2449  2469 D MPEG4Writer: Video track stopped. Status:0. Stop source
+12-01 11:43:18.453  2449  2469 D MPEG4Writer: Audio track stopping. Stop source
+12-01 11:43:18.453  2449  2469 D MPEG4Writer: Audio track source stopping
+12-01 11:43:18.453  2449  2469 D MPEG4Writer: Audio track source stopped
+12-01 11:43:18.453  2449  2469 D MPEG4Writer: Audio track stopped. Status:0. Stop source
+12-01 11:43:18.453  2449  2469 D MPEG4Writer: Duration from tracks range is [5966966, 6037332] us
+12-01 11:43:18.453  2449  3697 D MPEG4Writer: 0 chunks are written in the last batch
+12-01 11:43:18.453  2449  2469 D MPEG4Writer: WriterThread stopped. Status:0
+12-01 11:43:18.453  2449  2469 I MPEG4Writer: Adjust the moov start time from 0 us -> -100200 us
+12-01 11:43:18.453  2449  2469 I MPEG4Writer: The mp4 file will not be streamable.
+12-01 11:43:18.453  2449  2469 I MPEG4Writer: MOOV atom was written to the file
+12-01 11:43:18.453  2449  2469 D MPEG4Writer: release()
+12-01 11:43:18.453  2449  2469 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:57142 mOffset:55069 mMdatEndOffset:49510 diff:2073
+12-01 11:43:18.455  2449  2469 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
+12-01 11:43:18.455  2449  2469 D MPEG4Writer: Top 5 write durations(microseconds): #1:6 #2:7 #3:17 #4:26 #5:38
+12-01 11:43:18.455  2449  2469 D MPEG4Writer: reset()
+12-01 11:43:18.455  2449  2469 D MPEG4Writer: Video track stopping. Stop source
+12-01 11:43:18.455  2449  2469 E MPEG4Writer: Stop() called but track is not started or stopped
+12-01 11:43:18.455  2449  2469 D MPEG4Writer: Audio track stopping. Stop source
+12-01 11:43:18.455  2449  2469 E MPEG4Writer: Stop() called but track is not started or stopped
+12-01 11:43:18.459   430  2329 I SampleTable: There are reordered frames present.
+12-01 11:43:18.462   430  2329 I SampleTable: There are reordered frames present.
+12-01 11:43:18.466   430   486 I SampleTable: There are reordered frames present.
+12-01 11:43:18.473   430   486 I SampleTable: There are reordered frames present.
+12-01 11:43:18.484  2449  2469 D MPEG4Writer: PreAllocation enabled
+12-01 11:43:18.485   430  2357 I SampleTable: There are reordered frames present.
+12-01 11:43:18.489  2449  2469 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
+12-01 11:43:18.489  2449  2469 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
+12-01 11:43:18.489  2449  2469 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
+12-01 11:43:18.489  2449  2469 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-01 11:43:18.489  2449  3703 D MPEG4Writer: kWhatNoIOErrorSoFar
+12-01 11:43:18.490  2449  3704 I MPEG4Writer: setStartTimestampUs: 0
+12-01 11:43:18.490  2449  3704 I MPEG4Writer: Earliest track starting time: 0
+12-01 11:43:18.503  2449  3705 I MPEG4Writer: setStartTimestampUs: 0
+12-01 11:43:18.519  2449  2469 D MPEG4Writer: reset()
+12-01 11:43:18.519  2449  2469 D MPEG4Writer: Video track stopping. Stop source
+12-01 11:43:18.519  2449  2469 D MPEG4Writer: Video track source stopping
+12-01 11:43:18.519  2449  2469 D MPEG4Writer: Video track source stopped
+12-01 11:43:18.519  2449  3704 V MediaWriter: Track event err/info msg:101, trackId:1, type:1000,val:-1011
+12-01 11:43:18.519  2449  3704 I MPEG4Writer: Received total/0-length (180/0) buffers and encoded 180 frames. - Video
+12-01 11:43:18.520  2449  3705 V MediaWriter: Track event err/info msg:101, trackId:2, type:1000,val:-1011
+12-01 11:43:18.520  2449  3705 I MPEG4Writer: Received total/0-length (283/0) buffers and encoded 283 frames. - Audio
+12-01 11:43:18.520  2449  3705 I MPEG4Writer: Audio track drift time: 0 us
+12-01 11:43:18.520  2449  2469 D MPEG4Writer: Video track stopped. Status:0. Stop source
+12-01 11:43:18.520  2449  2469 D MPEG4Writer: Audio track stopping. Stop source
+12-01 11:43:18.520  2449  2469 D MPEG4Writer: Audio track source stopping
+12-01 11:43:18.520  2449  2469 D MPEG4Writer: Audio track source stopped
+12-01 11:43:18.520  2449  2469 D MPEG4Writer: Audio track stopped. Status:0. Stop source
+12-01 11:43:18.520  2449  2469 D MPEG4Writer: Duration from tracks range is [5966966, 6037332] us
+12-01 11:43:18.520  2449  3702 D MPEG4Writer: 0 chunks are written in the last batch
+12-01 11:43:18.520  2449  2469 D MPEG4Writer: WriterThread stopped. Status:0
+12-01 11:43:18.520  2449  2469 I MPEG4Writer: Adjust the moov start time from 0 us -> -100200 us
+12-01 11:43:18.521  2449  2469 I MPEG4Writer: The mp4 file will not be streamable.
+12-01 11:43:18.521  2449  2469 I MPEG4Writer: MOOV atom was written to the file
+12-01 11:43:18.521  2449  2469 D MPEG4Writer: release()
+12-01 11:43:18.521  2449  2469 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:57142 mOffset:55069 mMdatEndOffset:49510 diff:2073
+12-01 11:43:18.522  2449  2469 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
+12-01 11:43:18.522  2449  2469 D MPEG4Writer: Top 5 write durations(microseconds): #1:7 #2:9 #3:10 #4:60 #5:108
+12-01 11:43:18.522  2449  2469 D MPEG4Writer: reset()
+12-01 11:43:18.522  2449  2469 D MPEG4Writer: Video track stopping. Stop source
+12-01 11:43:18.522  2449  2469 E MPEG4Writer: Stop() called but track is not started or stopped
+12-01 11:43:18.522  2449  2469 D MPEG4Writer: Audio track stopping. Stop source
+12-01 11:43:18.522  2449  2469 E MPEG4Writer: Stop() called but track is not started or stopped
+12-01 11:43:18.525   430   486 I SampleTable: There are reordered frames present.
+12-01 11:43:18.529   430   486 I SampleTable: There are reordered frames present.
+12-01 11:43:18.535   430  2357 I SampleTable: There are reordered frames present.
+12-01 11:43:18.544   430  2357 I SampleTable: There are reordered frames present.
+12-01 11:43:18.554  2449  2469 D MPEG4Writer: PreAllocation enabled
+12-01 11:43:18.556   430  2329 I SampleTable: There are reordered frames present.
+12-01 11:43:18.561  2449  2469 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
+12-01 11:43:18.561  2449  2469 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
+12-01 11:43:18.561  2449  2469 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
+12-01 11:43:18.561  2449  2469 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-01 11:43:18.561  2449  3707 D MPEG4Writer: kWhatNoIOErrorSoFar
+12-01 11:43:18.562  2449  3708 I MPEG4Writer: setStartTimestampUs: 0
+12-01 11:43:18.562  2449  3708 I MPEG4Writer: Earliest track starting time: 0
+12-01 11:43:18.576  2449  3709 I MPEG4Writer: setStartTimestampUs: 0
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: reset()
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: Video track stopping. Stop source
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: Video track source stopping
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: Video track source stopped
+12-01 11:43:18.591  2449  3708 V MediaWriter: Track event err/info msg:101, trackId:1, type:1000,val:-1011
+12-01 11:43:18.591  2449  3708 I MPEG4Writer: Received total/0-length (180/0) buffers and encoded 180 frames. - Video
+12-01 11:43:18.591  2449  3709 V MediaWriter: Track event err/info msg:101, trackId:2, type:1000,val:-1011
+12-01 11:43:18.591  2449  3709 I MPEG4Writer: Received total/0-length (283/0) buffers and encoded 283 frames. - Audio
+12-01 11:43:18.591  2449  3709 I MPEG4Writer: Audio track drift time: 0 us
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: Video track stopped. Status:0. Stop source
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: Audio track stopping. Stop source
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: Audio track source stopping
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: Audio track source stopped
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: Audio track stopped. Status:0. Stop source
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: Duration from tracks range is [5966966, 6037332] us
+12-01 11:43:18.591  2449  3706 D MPEG4Writer: 0 chunks are written in the last batch
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: WriterThread stopped. Status:0
+12-01 11:43:18.591  2449  2469 I MPEG4Writer: Adjust the moov start time from 0 us -> -100200 us
+12-01 11:43:18.591  2449  2469 I MPEG4Writer: The mp4 file will not be streamable.
+12-01 11:43:18.591  2449  2469 I MPEG4Writer: MOOV atom was written to the file
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: release()
+12-01 11:43:18.591  2449  2469 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:57142 mOffset:55069 mMdatEndOffset:49510 diff:2073
+12-01 11:43:18.593  2449  2469 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
+12-01 11:43:18.593  2449  2469 D MPEG4Writer: Top 5 write durations(microseconds): #1:5 #2:7 #3:11 #4:12 #5:35
+12-01 11:43:18.593  2449  2469 D MPEG4Writer: reset()
+12-01 11:43:18.593  2449  2469 D MPEG4Writer: Video track stopping. Stop source
+12-01 11:43:18.593  2449  2469 E MPEG4Writer: Stop() called but track is not started or stopped
+12-01 11:43:18.593  2449  2469 D MPEG4Writer: Audio track stopping. Stop source
+12-01 11:43:18.593  2449  2469 E MPEG4Writer: Stop() called but track is not started or stopped
+12-01 11:43:18.596   430  2329 I SampleTable: There are reordered frames present.
+12-01 11:43:18.598   430  2329 I chatty  : uid=1040(mediaex) Binder:430_4 identical 1 line
+12-01 11:43:18.602   430  2329 I SampleTable: There are reordered frames present.
+12-01 11:43:18.607   430  2259 I SampleTable: There are reordered frames present.
+12-01 11:43:18.838  2449  2449 I TransformerInternal: Init 479a91c [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:43:18.839  2449  2449 I ExoPlayerImpl: Init fbb925 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:43:18.840  2449  2449 I ExoPlayerImpl: Init 5354afa [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:43:18.868  2449  3719 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:43:18.868   457   951 V C2Store : in init
+12-01 11:43:18.868   457   951 V C2Store : loading dll
+12-01 11:43:18.869  2449  3719 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:43:18.870  2449  3719 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:43:18.870  2449  3719 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:43:18.871  2449  3719 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:43:18.871  2449  3719 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:43:18.871  2449  3719 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:43:18.871  2449  3719 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:43:18.871  2449  3719 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:43:18.871  2449  3719 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:43:18.872  2449  3719 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:43:18.872  2449  3719 D CCodecConfig: c2 config diff is Dict {
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:43:18.872  2449  3719 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:43:18.872  2449  3719 D CCodecConfig: }
+12-01 11:43:18.873  2449  3719 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for track-id
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for language
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for codecs-string
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:43:18.873  2449  3719 D CCodecConfig: no c2 equivalents for flags
+12-01 11:43:18.873  2449  3719 D CCodecConfig: config failed => CORRUPTED
+12-01 11:43:18.873  2449  3719 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:43:18.874  2449  3719 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:43:18.874  2449  3719 D CCodec  : client requested max input size 168, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:43:18.874  2449  3719 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:43:18.874  2449  3719 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t channel-count = 1
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t level = 0
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:43:18.874  2449  3719 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t profile = 2
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:43:18.874  2449  3719 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t channel-count = 1
+12-01 11:43:18.874  2449  3719 D CCodec  :   string mime = "audio/raw"
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t encoder-delay = 0
+12-01 11:43:18.874  2449  3719 D CCodec  :   int32_t enc
+12-01 11:43:18.875  2449  3719 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:43:18.875  2449  3719 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:43:18.875  2449  3719 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:43:18.875  2449  3719 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:18.875  2449  3719 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:18.876   457   457 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d2af38 : 0(0 size) total buffers - 0(0 size) used buffers - 6/9 (recycle/alloc) - 3/9 (fetch/transfer)
+12-01 11:43:18.876   457   457 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d2af38 cached: 0/0M, 0/0% in use; allocs: 9, 67% recycled; transfers: 9, 67% unfetched
+12-01 11:43:18.876   457   457 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d259a8 : 0(0 size) total buffers - 0(0 size) used buffers - 14/17 (recycle/alloc) - 3/17 (fetch/transfer)
+12-01 11:43:18.876   457   457 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d259a8 cached: 0/0M, 0/0% in use; allocs: 17, 82% recycled; transfers: 17, 82% unfetched
+12-01 11:43:18.877  2449  3719 D CCodecBufferChannel: [c2.android.aac.decoder#816] Created input block pool with allocatorID 16 => poolID 36 - OK (0)
+12-01 11:43:18.877   457   457 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:18.877   457   457 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:18.878  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb2370a8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/13 (fetch/transfer)
+12-01 11:43:18.879  2449  3721 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1eda10, tid 3721
+12-01 11:43:18.879  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb2370a8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 13, 15% unfetched
+12-01 11:43:18.879  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb212798 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 7/36 (fetch/transfer)
+12-01 11:43:18.879  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb212798 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 36, 81% unfetched
+12-01 11:43:18.879  2449  3719 I CCodecBufferChannel: [c2.android.aac.decoder#816] Created output block pool with allocatorID 16 => poolID 45 - OK
+12-01 11:43:18.879  2449  3719 D CCodecBufferChannel: [c2.android.aac.decoder#816] Configured output block pool ids 45 => OK
+12-01 11:43:18.880   457  3720 D SimpleC2Component: Using output block pool with poolID 45 => got 45 - 0
+12-01 11:43:18.880  2449  3719 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:18.880   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:18.882  2449  3721 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:43:18.883  2449  3721 D EGL_emulation: eglCreateContext: 0x7ad18b242d20: maj 3 min 0 rcv 3
+12-01 11:43:18.886  2449  3721 D EGL_emulation: eglMakeCurrent: 0x7ad18b242d20: ver 3 0 (tinfo 0x7ad12b246500) (first time)
+12-01 11:43:18.889  2449  3721 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:43:18.889  2449  3721 E EGL_emulation: tid 3721: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:43:18.890   457  3720 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:43:18.898  2449  3721 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:43:18.898  2449  3721 E EGL_emulation: tid 3721: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:43:18.901  2449  3721 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:43:18.901  2449  3721 E EGL_emulation: tid 3721: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:43:18.904   457  3720 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:18.904  2449  3723 I OMXClient: IOmx service obtained
+12-01 11:43:18.904   444  3696 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:43:18.904   444  3696 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:43:18.904   444  3696 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:43:18.905   444  3696 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf2984790
+12-01 11:43:18.906  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:18.906  2449  3719 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:43:18.906  2449  3719 D CCodecBuffers: [c2.android.aac.decoder#816:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t encoder-delay = 0
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t encoder-padding = 0
+12-01 11:43:18.906  2449  3719 D CCodecBuffers:   int32_t channel-mask = 4
+12-01 11:43:18.906  2449  3719 D CCodecBuffers: }
+12-01 11:43:18.906  2449  3722 D SurfaceUtils: connecting to surface 0x7ad28b1e66d0, reason connectToSurface
+12-01 11:43:18.906  2449  3722 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507809
+12-01 11:43:18.906  2449  3722 D SurfaceUtils: disconnecting from surface 0x7ad28b1e66d0, reason connectToSurface(reconnect)
+12-01 11:43:18.907  2449  3722 D SurfaceUtils: connecting to surface 0x7ad28b1e66d0, reason connectToSurface(reconnect)
+12-01 11:43:18.907  2449  3722 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:43:18.910   444  3696 W OMXNodeInstance: [0xf34c14a0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:43:18.910  2449  3723 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:43:18.910   444  3696 E OMXNodeInstance: getParameter(0xf34c14a0:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:43:18.910   444  3696 W OMXNodeInstance: [0xf34c14a0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:43:18.910   444  3696 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:43:18.910   444  3696 E OMXNodeInstance: getConfig(0xf34c14a0:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:43:18.910   444  3696 E OMXNodeInstance: getConfig(0xf34c14a0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:43:18.928  2449  3723 D SurfaceUtils: disconnecting from surface 0x7ad28b1e66d0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:43:18.928  2449  3723 D SurfaceUtils: connecting to surface 0x7ad28b1e66d0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:43:18.928  2449  3723 D SurfaceUtils: set up nativeWindow 0x7ad28b1e66d0 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:43:18.929   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:18.929   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d25000 0x3f5d55000]
+12-01 11:43:18.930   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:18.930   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d55000 0x3f5d85000]
+12-01 11:43:18.931   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:18.932   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d85000 0x3f5db5000]
+12-01 11:43:18.933   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:18.933   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c0d000 0x3f5c3d000]
+12-01 11:43:18.935   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:18.935   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c3d000 0x3f5c6d000]
+12-01 11:43:18.936   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:18.936   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5b28000 0x3f5b58000]
+12-01 11:43:18.937   435  2084 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:43:18.939   444  3724 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:43:19.017   444  3724 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:43:19.018   444  2583 E OMXNodeInstance: getConfig(0xf34c14a0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:43:19.021  2449  3721 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:43:19.021  2449  3721 E EGL_emulation: tid 3721: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:43:19.023  2449  3726 D CCodec  : allocate(c2.android.aac.encoder)
+12-01 11:43:19.023   457  3150 V C2Store : in init
+12-01 11:43:19.023   457  3150 V C2Store : loading dll
+12-01 11:43:19.025  2449  3726 I CCodec  : Created component [c2.android.aac.encoder]
+12-01 11:43:19.025  2449  3726 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:43:19.026  2449  3726 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:43:19.026  2449  3726 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:43:19.027  2449  3726 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:43:19.027  2449  3726 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:43:19.027  2449  3726 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:43:19.074  2449  3726 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:43:19.074  2449  3726 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:43:19.075  2449  3726 I CCodecConfig: query failed after returning 9 values (BAD_INDEX)
+12-01 11:43:19.075  2449  3726 D CCodecConfig: c2 config diff is Dict {
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   c2::u32 coding.aac-sbr-mode.value = 3
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2048
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   string output.media-type.value = "audio/mp4a-latm"
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:43:19.075  2449  3726 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:43:19.075  2449  3726 D CCodecConfig: }
+12-01 11:43:19.076  2449  3726 D CCodec  : [c2.android.aac.encoder] buffers are bound to CCodec for this session
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for exo-pcm-encoding-int
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for flags
+12-01 11:43:19.076  2449  3726 D CCodecConfig: no c2 equivalents for encoder
+12-01 11:43:19.077  2449  3726 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 131072
+12-01 11:43:19.077  2449  3726 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-01 11:43:19.078  2449  3726 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:43:19.078  2449  3726 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t aac-sbr-mode = 3
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t channel-count = 1
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t max-input-size = 2048
+12-01 11:43:19.078  2449  3726 D CCodec  :   string mime = "audio/raw"
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t channel-mask = 4
+12-01 11:43:19.078  2449  3726 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t aac-sbr-mode = 3
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t bitrate = 131072
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t channel-count = 1
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t level = 0
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t max-bitrate = 131072
+12-01 11:43:19.078  2449  3726 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t profile = 2
+12-01 11:43:19.078  2449  3726 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:43:19.078  2449  3726 D CCodec  : }
+12-01 11:43:19.079  2449  3726 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:43:19.079  2449  3726 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:43:19.079  2449  3726 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:19.079  2449  3726 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:19.079  2449  3726 D CCodecBufferChannel: [c2.android.aac.encoder#379] Created input block pool with allocatorID 16 => poolID 37 - OK (0)
+12-01 11:43:19.080   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:19.080   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:19.080  2449  3726 I CCodecBufferChannel: [c2.android.aac.encoder#379] Created output block pool with allocatorID 16 => poolID 46 - OK
+12-01 11:43:19.080  2449  3726 D CCodecBufferChannel: [c2.android.aac.encoder#379] Configured output block pool ids 46 => OK
+12-01 11:43:19.110   457  3727 D SimpleC2Component: Using output block pool with poolID 46 => got 46 - 0
+12-01 11:43:19.357   466   466 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+12-01 11:43:19.357   480   480 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+12-01 11:43:19.358   466   466 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-01 11:43:19.358   480   480 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-01 11:43:19.434  2449  3726 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:19.436   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:19.505   457  3727 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:19.505  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:20.907  2449  3730 I OMXClient: IOmx service obtained
+12-01 11:43:20.908   444   472 I OMXMaster: makeComponentInstance(OMX.google.h264.encoder) in android.hardwar process
+12-01 11:43:20.910  2449  3730 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-01 11:43:20.911  2449  3730 I ACodec  : setupAVCEncoderParameters with [profile: Baseline] [level: Level41]
+12-01 11:43:20.911  2449  3730 I ACodec  : [OMX.google.h264.encoder] cannot encode color aspects. Ignoring.
+12-01 11:43:20.911  2449  3730 I ACodec  : [OMX.google.h264.encoder] cannot encode HDR static metadata. Ignoring.
+12-01 11:43:20.911  2449  3730 I ACodec  : setupVideoEncoder succeeded
+12-01 11:43:20.911   444   444 E OMXNodeInstance: setConfig(0xf34c0fd0:google.h264.encoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+12-01 11:43:20.911  2449  3730 I ACodec  : codec does not support config priority (err -2147483648)
+12-01 11:43:20.912  2449  3730 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-01 11:43:20.912   444   444 E OMXNodeInstance: getConfig(0xf34c0fd0:google.h264.encoder, ConfigLatency(0x6f800005)) ERROR: Undefined(0x80001001)
+12-01 11:43:20.912   444   444 E OMXNodeInstance: getConfig(0xf34c0fd0:google.h264.encoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-01 11:43:20.912   444   444 D GraphicBufferSource: setting dataspace: 0x104, acquired=0
+12-01 11:43:20.912   444   444 D GraphicBufferSource: requesting color aspects (R:2(Limited), P:1(BT709_5), M:1(BT709_5), T:3(SMPTE170M))
+12-01 11:43:20.915   435  2084 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:43:20.916   444  3731 D SoftAVCEnc: Params width 128 height 72 level 41 colorFormat 0
+12-01 11:43:20.916   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5fd5000 0x3f5fde000]
+12-01 11:43:21.021   444   444 D GraphicBufferSource: got buffer with new dataSpace #104
+12-01 11:43:21.021  2449  3730 D ACodec  : dataspace changed to 0x10c10000 (R:2(Limited), P:1(BT709_5), M:1(BT709_5), T:3(SMPTE170M)) (R:2(Limited), S:1(BT709), T:3(SMPTE_170M))
+12-01 11:43:21.023   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5fde000 0x3f5fe7000]
+12-01 11:43:23.881  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22fab8 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 11/165 (fetch/transfer)
+12-01 11:43:23.881  2449  2695 D BufferPoolAccessor2.0: evictor expired: 3, evicted: 1
+12-01 11:43:23.881   457   850 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-01 11:43:24.149   457  3720 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d259a8 : 5(10240 size) total buffers - 1(2048 size) used buffers - 156/162 (recycle/alloc) - 6/161 (fetch/transfer)
+12-01 11:43:24.240  2449  3726 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb230d38 : 5(10240 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 7/244 (fetch/transfer)
+12-01 11:43:24.254   457  3727 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 3(18432 size) total buffers - 1(6144 size) used buffers - 119/122 (recycle/alloc) - 3/122 (fetch/transfer)
+12-01 11:43:24.322  2449  2461 I rm.cinemastudi: Background young concurrent copying GC freed 163866(5792KB) AllocSpace objects, 29(3396KB) LOS objects, 32% free, 18MB/27MB, paused 12us total 101.770ms
+12-01 11:43:24.886  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:43:27.415  2449  3711 I ExoPlayerImpl: Release 5354afa [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:43:27.415  2449  3719 D CCodecBufferChannel: [c2.android.aac.decoder#816] MediaCodec discarded an unknown buffer
+12-01 11:43:27.415  2449  3719 I chatty  : uid=10130(com.mallstorm.cinemastudio) MediaCodec_loop identical 1 line
+12-01 11:43:27.415  2449  3719 D CCodecBufferChannel: [c2.android.aac.decoder#816] MediaCodec discarded an unknown buffer
+12-01 11:43:27.417  2449  3711 I ExoPlayerImpl: Init affff86 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:43:27.418  2449  3719 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:43:27.419   457   457 V C2Store : in ~ComponentModule
+12-01 11:43:27.419   457   457 V C2Store : unloading dll
+12-01 11:43:27.460  2449  3846 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:43:27.460   457   457 V C2Store : in init
+12-01 11:43:27.460   457   457 V C2Store : loading dll
+12-01 11:43:27.461  2449  3846 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:43:27.481  2449  3846 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:43:27.481  2449  3846 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:43:27.481  2449  3846 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:43:27.481  2449  3846 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:43:27.481  2449  3846 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:43:27.481  2449  3846 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:43:27.481  2449  3846 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:43:27.481  2449  3846 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:43:27.483  2449  3846 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:43:27.483  2449  3846 D CCodecConfig: c2 config diff is Dict {
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:43:27.483  2449  3846 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:43:27.483  2449  3846 D CCodecConfig: }
+12-01 11:43:27.485  2449  3846 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for track-id
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for language
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for codecs-string
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:43:27.485  2449  3846 D CCodecConfig: no c2 equivalents for flags
+12-01 11:43:27.486  2449  3846 D CCodecConfig: config failed => CORRUPTED
+12-01 11:43:27.486  2449  3846 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:43:27.486  2449  3846 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:43:27.486  2449  3846 D CCodec  : client requested max input size 168, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:43:27.486  2449  3846 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:43:27.486  2449  3846 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t channel-count = 1
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t level = 0
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:43:27.486  2449  3846 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t profile = 2
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:43:27.486  2449  3846 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t channel-count = 1
+12-01 11:43:27.486  2449  3846 D CCodec  :   string mime = "audio/raw"
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t encoder-delay = 0
+12-01 11:43:27.486  2449  3846 D CCodec  :   int32_t enc
+12-01 11:43:27.487  2449  3846 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:43:27.487  2449  3846 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:43:27.487  2449  3846 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:43:27.491  2449  3846 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:27.491  2449  3846 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:27.491  2449  3846 D CCodecBufferChannel: [c2.android.aac.decoder#790] Created input block pool with allocatorID 16 => poolID 38 - OK (0)
+12-01 11:43:27.492   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:27.492   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:27.492  2449  3846 I CCodecBufferChannel: [c2.android.aac.decoder#790] Created output block pool with allocatorID 16 => poolID 47 - OK
+12-01 11:43:27.492  2449  3846 D CCodecBufferChannel: [c2.android.aac.decoder#790] Configured output block pool ids 47 => OK
+12-01 11:43:27.495   457  3847 D SimpleC2Component: Using output block pool with poolID 47 => got 47 - 0
+12-01 11:43:27.496  2449  3846 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:27.496   457  3150 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:27.508   457  3847 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:43:27.525   457  3847 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:27.525  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:27.526  2449  3846 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:43:27.526  2449  3846 D CCodecBuffers: [c2.android.aac.decoder#790:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t encoder-delay = 0
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t encoder-padding = 0
+12-01 11:43:27.526  2449  3846 D CCodecBuffers:   int32_t channel-mask = 4
+12-01 11:43:27.526  2449  3846 D CCodecBuffers: }
+12-01 11:43:28.738   444  3724 I goldfish_avcdec: received EOS, re-create host context
+12-01 11:43:28.758  2449  3711 I ExoPlayerImpl: Release fbb925 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:43:28.758  2449  3722 D SurfaceUtils: connecting to surface 0x7ad28b20cbf0, reason connectToSurface
+12-01 11:43:28.758  2449  3722 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507810
+12-01 11:43:28.758  2449  3722 D SurfaceUtils: disconnecting from surface 0x7ad28b20cbf0, reason connectToSurface(reconnect)
+12-01 11:43:28.758  2449  3722 D SurfaceUtils: connecting to surface 0x7ad28b20cbf0, reason connectToSurface(reconnect)
+12-01 11:43:28.758  2449  3722 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:43:28.758  2449  3723 D SurfaceUtils: disconnecting from surface 0x7ad28b20cbf0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:43:28.758  2449  3723 D SurfaceUtils: connecting to surface 0x7ad28b20cbf0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:43:28.758  2449  3723 D SurfaceUtils: set up nativeWindow 0x7ad28b20cbf0 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:43:28.759  2449  3722 D SurfaceUtils: disconnecting from surface 0x7ad28b1e66d0, reason disconnectFromSurface
+12-01 11:43:28.763  2449  3722 D SurfaceUtils: disconnecting from surface 0x7ad28b20cbf0, reason disconnectFromSurface
+12-01 11:43:31.887   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d259a8 : 0(0 size) total buffers - 0(0 size) used buffers - 274/280 (recycle/alloc) - 7/280 (fetch/transfer)
+12-01 11:43:31.887   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:43:32.419  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22fab8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:43:32.419  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:43:32.887   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d27c58 : 5(10240 size) total buffers - 5(10240 size) used buffers - 6/11 (recycle/alloc) - 5/11 (fetch/transfer)
+12-01 11:43:32.887   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:43:33.419  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb221378 : 6(49152 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 6/15 (fetch/transfer)
+12-01 11:43:33.419  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:43:33.887   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 3(18432 size) total buffers - 3(18432 size) used buffers - 305/310 (recycle/alloc) - 5/310 (fetch/transfer)
+12-01 11:43:33.887   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:43:48.773  2449  3721 W ExtTexMgr: Forcing EOS after missing 4 frames for 20000 ms, with available frame count: 0
+12-01 11:43:48.786  2449  3711 I ExoPlayerImpl: Init fdceea4 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:43:48.819  2449  3887 I OMXClient: IOmx service obtained
+12-01 11:43:48.819   444  3696 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:43:48.819   444  3696 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:43:48.819   444  3696 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:43:48.819   444  3696 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf2984790
+12-01 11:43:48.820  2449  3886 D SurfaceUtils: connecting to surface 0x7ad28b20cbf0, reason connectToSurface
+12-01 11:43:48.820  2449  3886 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507811
+12-01 11:43:48.820  2449  3886 D SurfaceUtils: disconnecting from surface 0x7ad28b20cbf0, reason connectToSurface(reconnect)
+12-01 11:43:48.820  2449  3886 D SurfaceUtils: connecting to surface 0x7ad28b20cbf0, reason connectToSurface(reconnect)
+12-01 11:43:48.820  2449  3886 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:43:48.820   444  3696 W OMXNodeInstance: [0xf34c14a0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:43:48.820  2449  3887 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:43:48.820   444  3696 E OMXNodeInstance: getParameter(0xf34c14a0:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:43:48.820   444  3696 W OMXNodeInstance: [0xf34c14a0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:43:48.821   444  3696 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:43:48.821   444  3696 E OMXNodeInstance: getConfig(0xf34c14a0:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:43:48.821   444  3696 E OMXNodeInstance: getConfig(0xf34c14a0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:43:48.825  2449  3887 D SurfaceUtils: disconnecting from surface 0x7ad28b20cbf0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:43:48.825  2449  3887 D SurfaceUtils: connecting to surface 0x7ad28b20cbf0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:43:48.825  2449  3887 D SurfaceUtils: set up nativeWindow 0x7ad28b20cbf0 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:43:48.825   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:48.825   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d25000 0x3f5d55000]
+12-01 11:43:49.015   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:49.016   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d55000 0x3f5d85000]
+12-01 11:43:49.017   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:49.018   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d85000 0x3f5db5000]
+12-01 11:43:49.018   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:49.019   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c0d000 0x3f5c3d000]
+12-01 11:43:49.020   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:49.020   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c3d000 0x3f5c6d000]
+12-01 11:43:49.021   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:43:49.022   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5b58000 0x3f5b88000]
+12-01 11:43:49.023   435  2084 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:43:49.024   444  3888 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:43:49.130   444  3888 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:43:49.131   444  3696 E OMXNodeInstance: getConfig(0xf34c14a0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:43:49.177   457  3150 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 3(18432 size) total buffers - 0(0 size) used buffers - 305/310 (recycle/alloc) - 5/310 (fetch/transfer)
+12-01 11:43:49.177   457  3150 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d27c58 : 5(10240 size) total buffers - 5(10240 size) used buffers - 6/11 (recycle/alloc) - 5/11 (fetch/transfer)
+12-01 11:43:49.177  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22fab8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:43:49.177  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb22fab8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 282, 96% unfetched
+12-01 11:43:49.178  2449  3726 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb230d38 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 11/621 (fetch/transfer)
+12-01 11:43:49.184   457  3150 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d259a8 : 0(0 size) total buffers - 0(0 size) used buffers - 274/280 (recycle/alloc) - 7/280 (fetch/transfer)
+12-01 11:43:49.184   457  3150 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d259a8 cached: 0/0M, 0/0% in use; allocs: 280, 98% recycled; transfers: 280, 98% unfetched
+12-01 11:43:49.184  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb221378 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 6/15 (fetch/transfer)
+12-01 11:43:53.320  1575  2058 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-01 11:43:53.321  1575  1575 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-01 11:43:53.322  1575  1575 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-01 11:43:53.323  1575  1575 I Dialer  : VvmTaskReceiver - task received
+12-01 11:43:53.323  1575  1575 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-01 11:43:53.323  1575  1575 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-01 11:43:53.323  1575  1575 I Dialer  : RetryPolicy - retry #4 for com.android.voicemail.impl.ActivationTask@1749a0f queued, executing in 5000
+12-01 11:43:53.323  1575  1575 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@1749a0f added
+12-01 11:43:53.323  1575  1575 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-01 11:43:53.323  1575  1575 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-01 11:43:54.186  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:43:54.191   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:43:54.365  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb230d38 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 14/1106 (fetch/transfer)
+12-01 11:43:54.422   457  3727 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 3(18432 size) total buffers - 1(6144 size) used buffers - 551/556 (recycle/alloc) - 5/555 (fetch/transfer)
+12-01 11:43:54.572  2449  3846 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb221378 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 11/142 (fetch/transfer)
+12-01 11:43:54.575   457  3847 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d27c58 : 5(10240 size) total buffers - 1(2048 size) used buffers - 133/138 (recycle/alloc) - 5/137 (fetch/transfer)
+12-01 11:43:56.896   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5fe7000 0x3f5ff0000]
+12-01 11:43:57.233  2449  2461 I rm.cinemastudi: Background concurrent copying GC freed 168414(5616KB) AllocSpace objects, 22(4228KB) LOS objects, 49% free, 8439KB/16MB, paused 21us total 107.300ms
+12-01 11:43:58.141  2449  3711 I ExoPlayerImpl: Release affff86 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:43:58.141  2449  3846 D CCodecBufferChannel: [c2.android.aac.decoder#790] MediaCodec discarded an unknown buffer
+12-01 11:43:58.141  2449  3846 I chatty  : uid=10130(com.mallstorm.cinemastudio) MediaCodec_loop identical 1 line
+12-01 11:43:58.141  2449  3846 D CCodecBufferChannel: [c2.android.aac.decoder#790] MediaCodec discarded an unknown buffer
+12-01 11:43:58.143  2449  3711 I ExoPlayerImpl: Init 1e55c3 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:43:58.144   457   951 V C2Store : in ~ComponentModule
+12-01 11:43:58.144   457   951 V C2Store : unloading dll
+12-01 11:43:58.144  2449  4096 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:43:58.185  2449  4100 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:43:58.185   457   951 V C2Store : in init
+12-01 11:43:58.186   457   951 V C2Store : loading dll
+12-01 11:43:58.186  2449  4100 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:43:58.191  2449  4100 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:43:58.193  2449  4100 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:43:58.193  2449  4100 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:43:58.193  2449  4100 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:43:58.193  2449  4100 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:43:58.194  2449  4100 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:43:58.194  2449  4100 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:43:58.194  2449  4100 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:43:58.196  2449  4100 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:43:58.196  2449  4100 D CCodecConfig: c2 config diff is Dict {
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:43:58.196  2449  4100 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:43:58.196  2449  4100 D CCodecConfig: }
+12-01 11:43:58.202  2449  4100 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for track-id
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for language
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for codecs-string
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:43:58.202  2449  4100 D CCodecConfig: no c2 equivalents for flags
+12-01 11:43:58.202  2449  4100 D CCodecConfig: config failed => CORRUPTED
+12-01 11:43:58.202  2449  4100 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:43:58.202  2449  4100 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:43:58.202  2449  4100 D CCodec  : client requested max input size 168, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:43:58.202  2449  4100 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:43:58.202  2449  4100 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t channel-count = 1
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t level = 0
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:43:58.202  2449  4100 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t profile = 2
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:43:58.202  2449  4100 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t channel-count = 1
+12-01 11:43:58.202  2449  4100 D CCodec  :   string mime = "audio/raw"
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t encoder-delay = 0
+12-01 11:43:58.202  2449  4100 D CCodec  :   int32_t enc
+12-01 11:43:58.210  2449  4100 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:43:58.210  2449  4100 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:43:58.210  2449  4100 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:43:58.210  2449  4100 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:58.210  2449  4100 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:58.211  2449  4100 D CCodecBufferChannel: [c2.android.aac.decoder#627] Created input block pool with allocatorID 16 => poolID 39 - OK (0)
+12-01 11:43:58.211   457   931 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:58.211   457   931 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:58.212  2449  4100 I CCodecBufferChannel: [c2.android.aac.decoder#627] Created output block pool with allocatorID 16 => poolID 48 - OK
+12-01 11:43:58.212  2449  4100 D CCodecBufferChannel: [c2.android.aac.decoder#627] Configured output block pool ids 48 => OK
+12-01 11:43:58.213  2449  4100 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:58.213   457   931 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:58.214   457  4101 D SimpleC2Component: Using output block pool with poolID 48 => got 48 - 0
+12-01 11:43:58.231   457  4101 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:43:58.248   457  4101 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:58.248  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:43:58.252  2449  4100 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:43:58.252  2449  4100 D CCodecBuffers: [c2.android.aac.decoder#627:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t encoder-delay = 0
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t encoder-padding = 0
+12-01 11:43:58.252  2449  4100 D CCodecBuffers:   int32_t channel-mask = 4
+12-01 11:43:58.252  2449  4100 D CCodecBuffers: }
+12-01 11:43:58.362  1575  2058 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@1749a0f
+12-01 11:43:58.363  1575  2058 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+12-01 11:43:58.420  1720  2078 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-01 11:43:58.421  1575  2058 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-01 11:43:58.421  1575  2058 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-01 11:43:58.424  1720  2078 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-01 11:43:58.431  1047  1266 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-01 11:43:58.436  1047  1266 D SmsNumberUtils: destAddr is not formatted.
+12-01 11:43:58.436  1047  1266 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-01 11:43:59.231   444  3888 I goldfish_avcdec: received EOS, re-create host context
+12-01 11:43:59.253  2449  3711 I ExoPlayerImpl: Release fdceea4 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:43:59.253  2449  3886 D SurfaceUtils: connecting to surface 0x7ad28b1eef10, reason connectToSurface
+12-01 11:43:59.253  2449  3886 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507812
+12-01 11:43:59.253  2449  3886 D SurfaceUtils: disconnecting from surface 0x7ad28b1eef10, reason connectToSurface(reconnect)
+12-01 11:43:59.253  2449  3886 D SurfaceUtils: connecting to surface 0x7ad28b1eef10, reason connectToSurface(reconnect)
+12-01 11:43:59.253  2449  3886 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:43:59.253  2449  3887 D SurfaceUtils: disconnecting from surface 0x7ad28b1eef10, reason setNativeWindowSizeFormatAndUsage
+12-01 11:43:59.254  2449  3887 D SurfaceUtils: connecting to surface 0x7ad28b1eef10, reason setNativeWindowSizeFormatAndUsage
+12-01 11:43:59.254  2449  3887 D SurfaceUtils: set up nativeWindow 0x7ad28b1eef10 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:43:59.254  2449  3886 D SurfaceUtils: disconnecting from surface 0x7ad28b20cbf0, reason disconnectFromSurface
+12-01 11:43:59.262  2449  3886 D SurfaceUtils: disconnecting from surface 0x7ad28b1eef10, reason disconnectFromSurface
+12-01 11:44:00.001   720   720 D KeyguardClockSwitch: Updating clock: 1144
+12-01 11:44:03.144  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb221378 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:44:03.144  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:44:03.193   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d27c58 : 0(0 size) total buffers - 0(0 size) used buffers - 275/280 (recycle/alloc) - 7/280 (fetch/transfer)
+12-01 11:44:03.193   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:44:04.144  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 6(49152 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 6/13 (fetch/transfer)
+12-01 11:44:04.144  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:44:04.193   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 3(18432 size) total buffers - 1(6144 size) used buffers - 772/777 (recycle/alloc) - 5/777 (fetch/transfer)
+12-01 11:44:04.193   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d277b8 : 3(6144 size) total buffers - 3(6144 size) used buffers - 6/9 (recycle/alloc) - 3/9 (fetch/transfer)
+12-01 11:44:04.193   457   850 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 2
+12-01 11:44:19.271  2449  3721 W ExtTexMgr: Forcing EOS after missing 4 frames for 20000 ms, with available frame count: 0
+12-01 11:44:19.289  2449  3711 I ExoPlayerImpl: Init fd59770 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:44:19.323  2449  4139 I OMXClient: IOmx service obtained
+12-01 11:44:19.323   444  3696 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:44:19.323   444  3696 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:44:19.323   444  3696 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:44:19.323   444  3696 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf2983450
+12-01 11:44:19.325  2449  4138 D SurfaceUtils: connecting to surface 0x7ad28b1e66d0, reason connectToSurface
+12-01 11:44:19.325  2449  4138 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507813
+12-01 11:44:19.325  2449  4138 D SurfaceUtils: disconnecting from surface 0x7ad28b1e66d0, reason connectToSurface(reconnect)
+12-01 11:44:19.325  2449  4138 D SurfaceUtils: connecting to surface 0x7ad28b1e66d0, reason connectToSurface(reconnect)
+12-01 11:44:19.325  2449  4138 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:44:19.325   444  3696 W OMXNodeInstance: [0xf34c1040:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:44:19.325  2449  4139 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:44:19.325   444  3696 E OMXNodeInstance: getParameter(0xf34c1040:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:44:19.325   444  3696 W OMXNodeInstance: [0xf34c1040:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:44:19.325   444  3696 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:44:19.325   444  3696 E OMXNodeInstance: getConfig(0xf34c1040:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:44:19.325   444  3696 E OMXNodeInstance: getConfig(0xf34c1040:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:44:19.328  2449  4139 D SurfaceUtils: disconnecting from surface 0x7ad28b1e66d0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:44:19.328  2449  4139 D SurfaceUtils: connecting to surface 0x7ad28b1e66d0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:44:19.328  2449  4139 D SurfaceUtils: set up nativeWindow 0x7ad28b1e66d0 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:44:19.328   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:19.329   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5b28000 0x3f5b58000]
+12-01 11:44:19.415   480   480 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+12-01 11:44:19.415   480   480 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-01 11:44:19.416   466   466 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+12-01 11:44:19.416   466   466 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-01 11:44:19.601   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:19.602   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d25000 0x3f5d55000]
+12-01 11:44:19.602   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:19.603   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d55000 0x3f5d85000]
+12-01 11:44:19.604   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:19.604   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d85000 0x3f5db5000]
+12-01 11:44:19.605   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:19.605   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c0d000 0x3f5c3d000]
+12-01 11:44:19.606   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:19.606   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c3d000 0x3f5c6d000]
+12-01 11:44:19.607   435  2084 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:44:19.607   444  4140 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:44:19.724   444  4140 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:44:19.725   444   472 E OMXNodeInstance: getConfig(0xf34c1040:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:44:19.765   457   931 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 1(6144 size) total buffers - 0(0 size) used buffers - 772/777 (recycle/alloc) - 5/777 (fetch/transfer)
+12-01 11:44:19.765   457   931 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d277b8 : 3(6144 size) total buffers - 3(6144 size) used buffers - 6/9 (recycle/alloc) - 3/9 (fetch/transfer)
+12-01 11:44:19.766  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb221378 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:44:19.766  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb221378 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 282, 96% unfetched
+12-01 11:44:19.766  2449  3726 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb230d38 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 18/1555 (fetch/transfer)
+12-01 11:44:19.770  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 6/13 (fetch/transfer)
+12-01 11:44:19.770   457   931 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d27c58 : 0(0 size) total buffers - 0(0 size) used buffers - 275/280 (recycle/alloc) - 7/280 (fetch/transfer)
+12-01 11:44:19.770   457   931 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d27c58 cached: 0/0M, 0/0% in use; allocs: 280, 98% recycled; transfers: 280, 98% unfetched
+12-01 11:44:24.781  2449  4100 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 11/142 (fetch/transfer)
+12-01 11:44:24.794   457  4101 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d277b8 : 4(8192 size) total buffers - 1(2048 size) used buffers - 134/138 (recycle/alloc) - 4/137 (fetch/transfer)
+12-01 11:44:24.823  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:44:24.823   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:44:25.040  2449  3726 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb230d38 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 21/2083 (fetch/transfer)
+12-01 11:44:25.046   457  3727 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 3(18432 size) total buffers - 1(6144 size) used buffers - 1035/1042 (recycle/alloc) - 7/1041 (fetch/transfer)
+12-01 11:44:25.348  2449  2505 D CCodecBuffers: [c2.android.aac.decoder#627:1D-Input.Impl[N]] codec released a buffer owned by client (index 0)
+12-01 11:44:25.364  2449  2505 D CCodecBuffers: [c2.android.aac.decoder#627:1D-Input.Impl[N]] codec released a buffer owned by client (index 1)
+12-01 11:44:28.207  2449  3711 I ExoPlayerImpl: Release 1e55c3 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:44:28.207  2449  4100 D CCodecBufferChannel: [c2.android.aac.decoder#627] MediaCodec discarded an unknown buffer
+12-01 11:44:28.207  2449  4100 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:44:28.207  2449  4100 D CCodecBufferChannel: [c2.android.aac.decoder#627] MediaCodec discarded an unknown buffer
+12-01 11:44:28.208  2449  4100 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:44:28.208   457  3150 V C2Store : in ~ComponentModule
+12-01 11:44:28.208   457  3150 V C2Store : unloading dll
+12-01 11:44:29.551   444  4140 I goldfish_avcdec: received EOS, re-create host context
+12-01 11:44:29.581  2449  3711 I ExoPlayerImpl: Release fd59770 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:44:29.582  2449  4138 D SurfaceUtils: connecting to surface 0x7ad28b20cbf0, reason connectToSurface
+12-01 11:44:29.582  2449  4138 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507814
+12-01 11:44:29.582  2449  4138 D SurfaceUtils: disconnecting from surface 0x7ad28b20cbf0, reason connectToSurface(reconnect)
+12-01 11:44:29.582  2449  4138 D SurfaceUtils: connecting to surface 0x7ad28b20cbf0, reason connectToSurface(reconnect)
+12-01 11:44:29.582  2449  4138 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:44:29.582  2449  4139 D SurfaceUtils: disconnecting from surface 0x7ad28b20cbf0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:44:29.582  2449  4139 D SurfaceUtils: connecting to surface 0x7ad28b20cbf0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:44:29.582  2449  4139 D SurfaceUtils: set up nativeWindow 0x7ad28b20cbf0 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:44:29.582  2449  4138 D SurfaceUtils: disconnecting from surface 0x7ad28b1e66d0, reason disconnectFromSurface
+12-01 11:44:29.586  2449  4138 D SurfaceUtils: disconnecting from surface 0x7ad28b20cbf0, reason disconnectFromSurface
+12-01 11:44:33.210  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:44:33.210  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:44:33.834   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d277b8 : 0(0 size) total buffers - 0(0 size) used buffers - 275/280 (recycle/alloc) - 5/280 (fetch/transfer)
+12-01 11:44:33.834   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:44:34.834   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 3(18432 size) total buffers - 1(6144 size) used buffers - 1239/1246 (recycle/alloc) - 7/1246 (fetch/transfer)
+12-01 11:44:34.834   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:44:49.594  2449  3721 W ExtTexMgr: Forcing EOS after missing 4 frames for 20000 ms, with available frame count: 0
+12-01 11:44:49.925   457   500 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 1(6144 size) total buffers - 0(0 size) used buffers - 1239/1246 (recycle/alloc) - 7/1246 (fetch/transfer)
+12-01 11:44:49.926  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:44:49.926  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb22d808 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 282, 96% unfetched
+12-01 11:44:49.926  2449  3726 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb230d38 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 21/2493 (fetch/transfer)
+12-01 11:44:49.931   457   500 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d277b8 : 0(0 size) total buffers - 0(0 size) used buffers - 275/280 (recycle/alloc) - 5/280 (fetch/transfer)
+12-01 11:44:49.931   457   500 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d277b8 cached: 0/0M, 0/0% in use; allocs: 280, 98% recycled; transfers: 280, 98% unfetched
+12-01 11:44:52.500  2449  3711 I TransformerInternal: Release 479a91c [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:44:52.506   444  3696 W GraphicBufferSource: released unpopulated slots: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+12-01 11:44:52.506  2449  3721 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-01 11:44:52.509  2449  3726 D CCodecBufferChannel: [c2.android.aac.encoder#379] MediaCodec discarded an unknown buffer
+12-01 11:44:52.510  2449  3726 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:44:52.510   457   500 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:44:52.511   457   500 V C2Store : in ~ComponentModule
+12-01 11:44:52.511   457   500 V C2Store : unloading dll
+12-01 11:44:52.535  2449  2449 I TransformerInternal: Init 5528993 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:44:52.536  2449  2449 I ExoPlayerImpl: Init 4c18dd0 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:44:52.538  2449  2449 I ExoPlayerImpl: Init e7ef1c9 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:44:52.565  2449  4490 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:44:52.565   457   500 V C2Store : in init
+12-01 11:44:52.565   457   500 V C2Store : loading dll
+12-01 11:44:52.566  2449  4490 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:44:52.566  2449  4490 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:44:52.566  2449  4490 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:44:52.567  2449  4490 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:44:52.567  2449  4490 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:44:52.568  2449  4490 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:44:52.568  2449  4490 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:44:52.568  2449  4490 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:44:52.568  2449  4490 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:44:52.569  2449  4490 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:44:52.569  2449  4490 D CCodecConfig: c2 config diff is Dict {
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:44:52.569  2449  4490 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:44:52.569  2449  4490 D CCodecConfig: }
+12-01 11:44:52.570  2449  4490 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for track-id
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for language
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for codecs-string
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:44:52.570  2449  4490 D CCodecConfig: no c2 equivalents for flags
+12-01 11:44:52.570  2449  4490 D CCodecConfig: config failed => CORRUPTED
+12-01 11:44:52.570  2449  4490 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:44:52.570  2449  4490 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:44:52.570  2449  4490 D CCodec  : client requested max input size 168, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:44:52.570  2449  4490 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:44:52.570  2449  4490 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t channel-count = 1
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t level = 0
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:44:52.570  2449  4490 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t profile = 2
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:44:52.570  2449  4490 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t channel-count = 1
+12-01 11:44:52.570  2449  4490 D CCodec  :   string mime = "audio/raw"
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t encoder-delay = 0
+12-01 11:44:52.570  2449  4490 D CCodec  :   int32_t enc
+12-01 11:44:52.571  2449  4490 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:44:52.571  2449  4490 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:44:52.571  2449  4490 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:44:52.571  2449  4490 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.571  2449  4490 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.571  2449  4490 D CCodecBufferChannel: [c2.android.aac.decoder#792] Created input block pool with allocatorID 16 => poolID 40 - OK (0)
+12-01 11:44:52.571   457   500 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.571   457   500 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.572  2449  4490 I CCodecBufferChannel: [c2.android.aac.decoder#792] Created output block pool with allocatorID 16 => poolID 49 - OK
+12-01 11:44:52.572  2449  4490 D CCodecBufferChannel: [c2.android.aac.decoder#792] Configured output block pool ids 49 => OK
+12-01 11:44:52.572   457  4491 D SimpleC2Component: Using output block pool with poolID 49 => got 49 - 0
+12-01 11:44:52.572  2449  4490 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.573   457   500 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.580  2449  4492 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1ec450, tid 4492
+12-01 11:44:52.582  2449  4492 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:44:52.583  2449  4492 D EGL_emulation: eglCreateContext: 0x7ad18b2521e0: maj 3 min 0 rcv 3
+12-01 11:44:52.584  2449  4492 D EGL_emulation: eglMakeCurrent: 0x7ad18b2521e0: ver 3 0 (tinfo 0x7ad12b2477c0) (first time)
+12-01 11:44:52.585   457  4491 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:44:52.588  2449  4492 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:44:52.588  2449  4492 E EGL_emulation: tid 4492: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:44:52.593  2449  4492 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:44:52.593  2449  4492 E EGL_emulation: tid 4492: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:44:52.606   457  4491 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.606  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.606  2449  4490 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:44:52.606  2449  4490 D CCodecBuffers: [c2.android.aac.decoder#792:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t encoder-delay = 0
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t encoder-padding = 0
+12-01 11:44:52.606  2449  4490 D CCodecBuffers:   int32_t channel-mask = 4
+12-01 11:44:52.606  2449  4490 D CCodecBuffers: }
+12-01 11:44:52.613  2449  4492 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:44:52.613  2449  4492 E EGL_emulation: tid 4492: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:44:52.632  2449  4492 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:44:52.632  2449  4492 E EGL_emulation: tid 4492: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:44:52.650  2449  4494 D CCodec  : allocate(c2.android.aac.encoder)
+12-01 11:44:52.650   457   500 V C2Store : in init
+12-01 11:44:52.650   457   500 V C2Store : loading dll
+12-01 11:44:52.654  2449  4495 I OMXClient: IOmx service obtained
+12-01 11:44:52.654   444  2583 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:44:52.654   444  2583 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:44:52.654   444  2583 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:44:52.655   444  2583 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf2984790
+12-01 11:44:52.667  2449  4494 I CCodec  : Created component [c2.android.aac.encoder]
+12-01 11:44:52.670  2449  4494 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:44:52.671  2449  4493 D SurfaceUtils: connecting to surface 0x7ad28b213220, reason connectToSurface
+12-01 11:44:52.671  2449  4493 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507815
+12-01 11:44:52.671  2449  4493 D SurfaceUtils: disconnecting from surface 0x7ad28b213220, reason connectToSurface(reconnect)
+12-01 11:44:52.671  2449  4493 D SurfaceUtils: connecting to surface 0x7ad28b213220, reason connectToSurface(reconnect)
+12-01 11:44:52.671  2449  4493 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:44:52.671   444  2583 W OMXNodeInstance: [0xf34c0320:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:44:52.671  2449  4495 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:44:52.671   444  2583 E OMXNodeInstance: getParameter(0xf34c0320:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:44:52.671   444  2583 W OMXNodeInstance: [0xf34c0320:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:44:52.671   444  2583 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:44:52.672   444  2583 E OMXNodeInstance: getConfig(0xf34c0320:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:44:52.672   444  2583 E OMXNodeInstance: getConfig(0xf34c0320:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:44:52.673  2449  4495 D SurfaceUtils: disconnecting from surface 0x7ad28b213220, reason setNativeWindowSizeFormatAndUsage
+12-01 11:44:52.673  2449  4495 D SurfaceUtils: connecting to surface 0x7ad28b213220, reason setNativeWindowSizeFormatAndUsage
+12-01 11:44:52.673  2449  4495 D SurfaceUtils: set up nativeWindow 0x7ad28b213220 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:44:52.673   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:52.674  2449  4494 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:44:52.674  2449  4494 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:44:52.674  2449  4494 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:44:52.674  2449  4494 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:44:52.674  2449  4494 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:44:52.674  2449  4494 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:44:52.674   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d25000 0x3f5d55000]
+12-01 11:44:52.674  2449  4494 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:44:52.675   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:52.675   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d55000 0x3f5d85000]
+12-01 11:44:52.675  2449  4494 I CCodecConfig: query failed after returning 9 values (BAD_INDEX)
+12-01 11:44:52.675  2449  4494 D CCodecConfig: c2 config diff is Dict {
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   c2::u32 coding.aac-sbr-mode.value = 3
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2048
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   string output.media-type.value = "audio/mp4a-latm"
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:44:52.675  2449  4494 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:44:52.675  2449  4494 D CCodecConfig: }
+12-01 11:44:52.676  2449  4494 D CCodec  : [c2.android.aac.encoder] buffers are bound to CCodec for this session
+12-01 11:44:52.676   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for exo-pcm-encoding-int
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for flags
+12-01 11:44:52.676  2449  4494 D CCodecConfig: no c2 equivalents for encoder
+12-01 11:44:52.676  2449  4494 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 131072
+12-01 11:44:52.676  2449  4494 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-01 11:44:52.676   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d85000 0x3f5db5000]
+12-01 11:44:52.676  2449  4494 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:44:52.676  2449  4494 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t aac-sbr-mode = 3
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t channel-count = 1
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t max-input-size = 2048
+12-01 11:44:52.676  2449  4494 D CCodec  :   string mime = "audio/raw"
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t channel-mask = 4
+12-01 11:44:52.676  2449  4494 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t aac-sbr-mode = 3
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t bitrate = 131072
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t channel-count = 1
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t level = 0
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t max-bitrate = 131072
+12-01 11:44:52.676  2449  4494 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t profile = 2
+12-01 11:44:52.676  2449  4494 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:44:52.676  2449  4494 D CCodec  : }
+12-01 11:44:52.677   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:52.677   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c0d000 0x3f5c3d000]
+12-01 11:44:52.678   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:52.678   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c3d000 0x3f5c6d000]
+12-01 11:44:52.679   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:44:52.679  2449  4494 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:44:52.679  2449  4494 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:44:52.680   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5b28000 0x3f5b58000]
+12-01 11:44:52.680  2449  4494 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.680  2449  4494 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.680  2449  4494 D CCodecBufferChannel: [c2.android.aac.encoder#386] Created input block pool with allocatorID 16 => poolID 41 - OK (0)
+12-01 11:44:52.680   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.680   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.680   435  2358 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:44:52.680  2449  4494 I CCodecBufferChannel: [c2.android.aac.encoder#386] Created output block pool with allocatorID 16 => poolID 50 - OK
+12-01 11:44:52.681  2449  4494 D CCodecBufferChannel: [c2.android.aac.encoder#386] Configured output block pool ids 50 => OK
+12-01 11:44:52.687   444  4496 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:44:52.705   457  4498 D SimpleC2Component: Using output block pool with poolID 50 => got 50 - 0
+12-01 11:44:52.950   444  4496 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:44:52.960  2449  4494 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:52.961   444   761 E OMXNodeInstance: getConfig(0xf34c0320:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:44:52.962   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:53.006   457  4498 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:53.006  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:44:54.711  2449  4501 I OMXClient: IOmx service obtained
+12-01 11:44:54.711   444   761 I OMXMaster: makeComponentInstance(OMX.google.h264.encoder) in android.hardwar process
+12-01 11:44:54.713  2449  4501 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-01 11:44:54.714  2449  4501 I ACodec  : setupAVCEncoderParameters with [profile: Baseline] [level: Level41]
+12-01 11:44:54.714  2449  4501 I ACodec  : [OMX.google.h264.encoder] cannot encode color aspects. Ignoring.
+12-01 11:44:54.715  2449  4501 I ACodec  : [OMX.google.h264.encoder] cannot encode HDR static metadata. Ignoring.
+12-01 11:44:54.715  2449  4501 I ACodec  : setupVideoEncoder succeeded
+12-01 11:44:54.715   444   761 E OMXNodeInstance: setConfig(0xf34c0b00:google.h264.encoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+12-01 11:44:54.715  2449  4501 I ACodec  : codec does not support config priority (err -2147483648)
+12-01 11:44:54.715  2449  4501 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-01 11:44:54.715   444   761 E OMXNodeInstance: getConfig(0xf34c0b00:google.h264.encoder, ConfigLatency(0x6f800005)) ERROR: Undefined(0x80001001)
+12-01 11:44:54.715   444   761 E OMXNodeInstance: getConfig(0xf34c0b00:google.h264.encoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-01 11:44:54.716   444   761 D GraphicBufferSource: setting dataspace: 0x104, acquired=0
+12-01 11:44:54.716   444   761 D GraphicBufferSource: requesting color aspects (R:2(Limited), P:1(BT709_5), M:1(BT709_5), T:3(SMPTE170M))
+12-01 11:44:54.718   435  2358 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:44:54.718   444  4502 D SoftAVCEnc: Params width 128 height 54 level 41 colorFormat 0
+12-01 11:44:54.720   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5fd5000 0x3f5fdc000]
+12-01 11:44:54.822   444  2583 D GraphicBufferSource: got buffer with new dataSpace #104
+12-01 11:44:54.822  2449  4501 D ACodec  : dataspace changed to 0x10c10000 (R:2(Limited), P:1(BT709_5), M:1(BT709_5), T:3(SMPTE170M)) (R:2(Limited), S:1(BT709), T:3(SMPTE_170M))
+12-01 11:44:54.823   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5fdc000 0x3f5fe3000]
+12-01 11:44:54.944  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:44:54.944   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:44:57.114  2449  2505 D CCodecBuffers: [c2.android.aac.decoder#792:1D-Input.Impl[N]] codec released a buffer owned by client (index 0)
+12-01 11:44:57.722  2449  4490 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb227498 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 12/166 (fetch/transfer)
+12-01 11:44:57.727   457  4491 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d26538 : 5(10240 size) total buffers - 1(2048 size) used buffers - 155/162 (recycle/alloc) - 8/161 (fetch/transfer)
+12-01 11:44:57.945  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb230d38 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 24/2816 (fetch/transfer)
+12-01 11:44:57.945  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 5(10240 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 7/250 (fetch/transfer)
+12-01 11:44:57.945  2449  2695 D BufferPoolAccessor2.0: evictor expired: 3, evicted: 3
+12-01 11:44:57.945   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 0(0 size) total buffers - 0(0 size) used buffers - 1398/1407 (recycle/alloc) - 9/1407 (fetch/transfer)
+12-01 11:44:57.945   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:44:58.039   457  4498 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d31e38 : 4(24576 size) total buffers - 1(6144 size) used buffers - 122/126 (recycle/alloc) - 4/125 (fetch/transfer)
+12-01 11:44:58.480  1575  2058 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-01 11:44:58.484  1575  1575 I Dialer  : RetryPolicy - Retry limit for com.android.voicemail.impl.ActivationTask@1749a0f reached
+12-01 11:44:58.484  1575  1575 I Dialer  : RetryPolicy - committing deferred status: configuration_state=4
+12-01 11:44:58.576  1720  2078 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-01 11:44:58.577  1575  1575 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-01 11:45:00.001   720   720 D KeyguardClockSwitch: Updating clock: 1145
+12-01 11:45:01.003  2449  4482 I ExoPlayerImpl: Release e7ef1c9 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:45:01.004  2449  4490 D CCodecBufferChannel: [c2.android.aac.decoder#792] MediaCodec discarded an unknown buffer
+12-01 11:45:01.004  2449  4490 I chatty  : uid=10130(com.mallstorm.cinemastudio) MediaCodec_loop identical 1 line
+12-01 11:45:01.004  2449  4490 D CCodecBufferChannel: [c2.android.aac.decoder#792] MediaCodec discarded an unknown buffer
+12-01 11:45:01.005  2449  4490 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:45:01.006   457   951 V C2Store : in ~ComponentModule
+12-01 11:45:01.006   457   951 V C2Store : unloading dll
+12-01 11:45:01.006  2449  4482 I ExoPlayerImpl: Init 6311b45 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:45:01.037  2449  4617 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:45:01.038   457   951 V C2Store : in init
+12-01 11:45:01.038   457   951 V C2Store : loading dll
+12-01 11:45:01.044  2449  4617 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:45:01.048  2449  4617 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:45:01.048  2449  4617 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:45:01.048  2449  4617 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:45:01.048  2449  4617 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:45:01.048  2449  4617 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:45:01.049  2449  4617 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:45:01.049  2449  4617 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:45:01.049  2449  4617 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:45:01.050  2449  4617 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:45:01.050  2449  4617 D CCodecConfig: c2 config diff is Dict {
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:45:01.050  2449  4617 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:45:01.050  2449  4617 D CCodecConfig: }
+12-01 11:45:01.050  2449  4617 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for track-id
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for language
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for codecs-string
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:45:01.050  2449  4617 D CCodecConfig: no c2 equivalents for flags
+12-01 11:45:01.050  2449  4617 D CCodecConfig: config failed => CORRUPTED
+12-01 11:45:01.051  2449  4617 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:45:01.051  2449  4617 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:45:01.051  2449  4617 D CCodec  : client requested max input size 168, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:45:01.051  2449  4617 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:45:01.051  2449  4617 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t channel-count = 1
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t level = 0
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:45:01.051  2449  4617 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t profile = 2
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:45:01.051  2449  4617 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t channel-count = 1
+12-01 11:45:01.051  2449  4617 D CCodec  :   string mime = "audio/raw"
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t encoder-delay = 0
+12-01 11:45:01.051  2449  4617 D CCodec  :   int32_t enc
+12-01 11:45:01.058  2449  4617 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:45:01.058  2449  4617 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:45:01.058  2449  4617 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:45:01.059  2449  4617 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:01.059  2449  4617 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:01.059  2449  4617 D CCodecBufferChannel: [c2.android.aac.decoder#19] Created input block pool with allocatorID 16 => poolID 42 - OK (0)
+12-01 11:45:01.059   457   500 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d24bc8 cached: 0/0M, 0/0% in use; allocs: 1407, 99% recycled; transfers: 1407, 99% unfetched
+12-01 11:45:01.059   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:01.059   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:01.059  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb230d38 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 2816, 99% unfetched
+12-01 11:45:01.059  2449  4617 I CCodecBufferChannel: [c2.android.aac.decoder#19] Created output block pool with allocatorID 16 => poolID 51 - OK
+12-01 11:45:01.059  2449  4617 D CCodecBufferChannel: [c2.android.aac.decoder#19] Configured output block pool ids 51 => OK
+12-01 11:45:01.060  2449  4617 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:01.060   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:01.066   457  4618 D SimpleC2Component: Using output block pool with poolID 51 => got 51 - 0
+12-01 11:45:01.075   457  4618 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:45:01.096   457  4618 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:01.096  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:01.102  2449  4617 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:45:01.102  2449  4617 D CCodecBuffers: [c2.android.aac.decoder#19:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t encoder-delay = 0
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t encoder-padding = 0
+12-01 11:45:01.102  2449  4617 D CCodecBuffers:   int32_t channel-mask = 4
+12-01 11:45:01.102  2449  4617 D CCodecBuffers: }
+12-01 11:45:02.303   444  4496 I goldfish_avcdec: received EOS, re-create host context
+12-01 11:45:02.326  2449  4482 I ExoPlayerImpl: Release 4c18dd0 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:45:02.326  2449  4493 D SurfaceUtils: connecting to surface 0x7ad28b1e66d0, reason connectToSurface
+12-01 11:45:02.326  2449  4493 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507816
+12-01 11:45:02.326  2449  4493 D SurfaceUtils: disconnecting from surface 0x7ad28b1e66d0, reason connectToSurface(reconnect)
+12-01 11:45:02.326  2449  4493 D SurfaceUtils: connecting to surface 0x7ad28b1e66d0, reason connectToSurface(reconnect)
+12-01 11:45:02.326  2449  4493 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:45:02.327  2449  4495 D SurfaceUtils: disconnecting from surface 0x7ad28b1e66d0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:45:02.327  2449  4495 D SurfaceUtils: connecting to surface 0x7ad28b1e66d0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:45:02.327  2449  4495 D SurfaceUtils: set up nativeWindow 0x7ad28b1e66d0 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:45:02.327  2449  4493 D SurfaceUtils: disconnecting from surface 0x7ad28b213220, reason disconnectFromSurface
+12-01 11:45:02.329  2449  4493 D SurfaceUtils: disconnecting from surface 0x7ad28b1e66d0, reason disconnectFromSurface
+12-01 11:45:03.616  1575  1575 I Dialer  : VvmTaskExecutor - Stopping service
+12-01 11:45:03.617  1575  1575 I Dialer  : VvmTaskExecutor - finishing Job
+12-01 11:45:03.617  1575  1575 I Dialer  : TaskSchedulerJobService - finishing job
+12-01 11:45:03.619  1575  1575 I Dialer  : JobFinishedPoller.run - Job finished
+12-01 11:45:03.619  1575  1575 I Dialer  : VvmTaskExecutor - terminated
+12-01 11:45:05.949   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d26538 : 0(0 size) total buffers - 0(0 size) used buffers - 273/280 (recycle/alloc) - 10/280 (fetch/transfer)
+12-01 11:45:05.950   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:45:06.007  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb227498 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 12/282 (fetch/transfer)
+12-01 11:45:06.007  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:45:06.950   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 4(8192 size) total buffers - 4(8192 size) used buffers - 6/10 (recycle/alloc) - 4/10 (fetch/transfer)
+12-01 11:45:06.950   457   850 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+12-01 11:45:07.007  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb21a918 : 6(49152 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 6/14 (fetch/transfer)
+12-01 11:45:07.007  2449  2695 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+12-01 11:45:07.950   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d31e38 : 3(18432 size) total buffers - 3(18432 size) used buffers - 304/310 (recycle/alloc) - 6/310 (fetch/transfer)
+12-01 11:45:07.950   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:45:19.461   466   466 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+12-01 11:45:19.461   466   466 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-01 11:45:19.473   480   480 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+12-01 11:45:19.473   480   480 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-01 11:45:22.336  2449  4492 W ExtTexMgr: Forcing EOS after missing 4 frames for 20000 ms, with available frame count: 0
+12-01 11:45:22.353  2449  4482 I ExoPlayerImpl: Init 20839bb [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:45:22.384  2449  4658 I OMXClient: IOmx service obtained
+12-01 11:45:22.384   444   444 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:45:22.384   444   444 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:45:22.384   444   444 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:45:22.384   444   444 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf2983450
+12-01 11:45:22.385  2449  4657 D SurfaceUtils: connecting to surface 0x7ad28b1eef10, reason connectToSurface
+12-01 11:45:22.385  2449  4657 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507817
+12-01 11:45:22.385  2449  4657 D SurfaceUtils: disconnecting from surface 0x7ad28b1eef10, reason connectToSurface(reconnect)
+12-01 11:45:22.386  2449  4657 D SurfaceUtils: connecting to surface 0x7ad28b1eef10, reason connectToSurface(reconnect)
+12-01 11:45:22.386  2449  4657 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:45:22.386   444   444 W OMXNodeInstance: [0xf34c0e80:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:45:22.386  2449  4658 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:45:22.386   444   444 E OMXNodeInstance: getParameter(0xf34c0e80:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:45:22.387   444   444 W OMXNodeInstance: [0xf34c0e80:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:45:22.388   444   444 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:45:22.388   444   444 E OMXNodeInstance: getConfig(0xf34c0e80:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:45:22.388   444   444 E OMXNodeInstance: getConfig(0xf34c0e80:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:45:22.391  2449  4658 D SurfaceUtils: disconnecting from surface 0x7ad28b1eef10, reason setNativeWindowSizeFormatAndUsage
+12-01 11:45:22.391  2449  4658 D SurfaceUtils: connecting to surface 0x7ad28b1eef10, reason setNativeWindowSizeFormatAndUsage
+12-01 11:45:22.391  2449  4658 D SurfaceUtils: set up nativeWindow 0x7ad28b1eef10 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:45:22.391   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:22.391   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d25000 0x3f5d55000]
+12-01 11:45:22.699   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:22.700   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d55000 0x3f5d85000]
+12-01 11:45:22.701   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:22.701   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d85000 0x3f5db5000]
+12-01 11:45:22.702   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:22.703   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c0d000 0x3f5c3d000]
+12-01 11:45:22.703   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:22.704   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c3d000 0x3f5c6d000]
+12-01 11:45:22.705   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:22.705   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5b58000 0x3f5b88000]
+12-01 11:45:22.707   435  2358 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:45:22.708   444  4659 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:45:22.815   444  4659 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:45:22.816   444   444 E OMXNodeInstance: getConfig(0xf34c0e80:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:45:22.869   457   931 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d31e38 : 3(18432 size) total buffers - 0(0 size) used buffers - 304/310 (recycle/alloc) - 6/310 (fetch/transfer)
+12-01 11:45:22.869   457   931 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 4(8192 size) total buffers - 4(8192 size) used buffers - 6/10 (recycle/alloc) - 4/10 (fetch/transfer)
+12-01 11:45:22.870  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb227498 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 12/282 (fetch/transfer)
+12-01 11:45:22.870  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb227498 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 282, 96% unfetched
+12-01 11:45:22.870  2449  4494 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 11/621 (fetch/transfer)
+12-01 11:45:22.875  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb21a918 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 6/14 (fetch/transfer)
+12-01 11:45:22.875   457   931 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d26538 : 0(0 size) total buffers - 0(0 size) used buffers - 273/280 (recycle/alloc) - 10/280 (fetch/transfer)
+12-01 11:45:22.875   457   931 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d26538 cached: 0/0M, 0/0% in use; allocs: 280, 98% recycled; transfers: 280, 96% unfetched
+12-01 11:45:27.938   457  4498 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d31e38 : 4(24576 size) total buffers - 1(6144 size) used buffers - 560/567 (recycle/alloc) - 7/566 (fetch/transfer)
+12-01 11:45:27.971   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:45:27.976  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:45:28.065   457  4618 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 5(10240 size) total buffers - 1(2048 size) used buffers - 148/153 (recycle/alloc) - 6/152 (fetch/transfer)
+12-01 11:45:28.292  2449  4494 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 14/1165 (fetch/transfer)
+12-01 11:45:28.397  2449  4617 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb21a918 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 11/165 (fetch/transfer)
+12-01 11:45:28.996  2449  2505 D CCodecBuffers: [c2.android.aac.decoder#19:1D-Input.Impl[N]] codec released a buffer owned by client (index 0)
+12-01 11:45:31.287  2449  4482 I ExoPlayerImpl: Release 6311b45 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:45:31.287  2449  4617 D CCodecBufferChannel: [c2.android.aac.decoder#19] MediaCodec discarded an unknown buffer
+12-01 11:45:31.288  2449  4617 I chatty  : uid=10130(com.mallstorm.cinemastudio) MediaCodec_loop identical 1 line
+12-01 11:45:31.288  2449  4617 D CCodecBufferChannel: [c2.android.aac.decoder#19] MediaCodec discarded an unknown buffer
+12-01 11:45:31.289  2449  4482 I ExoPlayerImpl: Init a0d27c6 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:45:31.290  2449  4617 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:45:31.291   457   951 V C2Store : in ~ComponentModule
+12-01 11:45:31.291   457   951 V C2Store : unloading dll
+12-01 11:45:31.351  2449  4870 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:45:31.351   457   931 V C2Store : in init
+12-01 11:45:31.351   457   931 V C2Store : loading dll
+12-01 11:45:31.352  2449  4870 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:45:31.352  2449  4870 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:45:31.352  2449  4870 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:45:31.352  2449  4870 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:45:31.352  2449  4870 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:45:31.352  2449  4870 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:45:31.352  2449  4870 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:45:31.353  2449  4870 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:45:31.353  2449  4870 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:45:31.353  2449  4870 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:45:31.353  2449  4870 D CCodecConfig: c2 config diff is Dict {
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:45:31.353  2449  4870 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:45:31.353  2449  4870 D CCodecConfig: }
+12-01 11:45:31.357  2449  4870 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for track-id
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for language
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for codecs-string
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:45:31.358  2449  4870 D CCodecConfig: no c2 equivalents for flags
+12-01 11:45:31.358  2449  4870 D CCodecConfig: config failed => CORRUPTED
+12-01 11:45:31.358  2449  4870 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:45:31.358  2449  4870 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:45:31.358  2449  4870 D CCodec  : client requested max input size 168, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:45:31.358  2449  4870 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:45:31.358  2449  4870 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t channel-count = 1
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t level = 0
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:45:31.358  2449  4870 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t profile = 2
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:45:31.358  2449  4870 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t channel-count = 1
+12-01 11:45:31.358  2449  4870 D CCodec  :   string mime = "audio/raw"
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t encoder-delay = 0
+12-01 11:45:31.358  2449  4870 D CCodec  :   int32_t enc
+12-01 11:45:31.364  2449  4870 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:45:31.364  2449  4870 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:45:31.364  2449  4870 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:45:31.364  2449  4870 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:31.364  2449  4870 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:31.364  2449  4870 D CCodecBufferChannel: [c2.android.aac.decoder#533] Created input block pool with allocatorID 16 => poolID 43 - OK (0)
+12-01 11:45:31.364   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:31.364   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:31.364  2449  4870 I CCodecBufferChannel: [c2.android.aac.decoder#533] Created output block pool with allocatorID 16 => poolID 52 - OK
+12-01 11:45:31.364  2449  4870 D CCodecBufferChannel: [c2.android.aac.decoder#533] Configured output block pool ids 52 => OK
+12-01 11:45:31.365  2449  4870 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:31.365   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:31.365   457  4871 D SimpleC2Component: Using output block pool with poolID 52 => got 52 - 0
+12-01 11:45:31.375   457  4871 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:45:31.397   457  4871 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:31.397  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:45:31.397  2449  4870 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:45:31.397  2449  4870 D CCodecBuffers: [c2.android.aac.decoder#533:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t encoder-delay = 0
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t encoder-padding = 0
+12-01 11:45:31.397  2449  4870 D CCodecBuffers:   int32_t channel-mask = 4
+12-01 11:45:31.397  2449  4870 D CCodecBuffers: }
+12-01 11:45:32.396   444  4659 I goldfish_avcdec: received EOS, re-create host context
+12-01 11:45:32.419  2449  4482 I ExoPlayerImpl: Release 20839bb [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:45:32.419  2449  4657 D SurfaceUtils: connecting to surface 0x7ad28b211010, reason connectToSurface
+12-01 11:45:32.419  2449  4657 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507818
+12-01 11:45:32.419  2449  4657 D SurfaceUtils: disconnecting from surface 0x7ad28b211010, reason connectToSurface(reconnect)
+12-01 11:45:32.419  2449  4657 D SurfaceUtils: connecting to surface 0x7ad28b211010, reason connectToSurface(reconnect)
+12-01 11:45:32.419  2449  4657 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:45:32.419  2449  4658 D SurfaceUtils: disconnecting from surface 0x7ad28b211010, reason setNativeWindowSizeFormatAndUsage
+12-01 11:45:32.419  2449  4658 D SurfaceUtils: connecting to surface 0x7ad28b211010, reason setNativeWindowSizeFormatAndUsage
+12-01 11:45:32.419  2449  4658 D SurfaceUtils: set up nativeWindow 0x7ad28b211010 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:45:32.419  2449  4657 D SurfaceUtils: disconnecting from surface 0x7ad28b1eef10, reason disconnectFromSurface
+12-01 11:45:32.421  2449  4657 D SurfaceUtils: disconnecting from surface 0x7ad28b211010, reason disconnectFromSurface
+12-01 11:45:36.291  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb21a918 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:45:36.291  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:45:36.973   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d2d1e8 : 4(8192 size) total buffers - 4(8192 size) used buffers - 6/10 (recycle/alloc) - 4/10 (fetch/transfer)
+12-01 11:45:36.973   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 0(0 size) total buffers - 0(0 size) used buffers - 275/280 (recycle/alloc) - 7/280 (fetch/transfer)
+12-01 11:45:36.973   457   850 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 2
+12-01 11:45:37.292  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb2292a8 : 6(49152 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 6/14 (fetch/transfer)
+12-01 11:45:37.292  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:45:37.973   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d31e38 : 3(18432 size) total buffers - 3(18432 size) used buffers - 772/779 (recycle/alloc) - 7/779 (fetch/transfer)
+12-01 11:45:37.973   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:45:52.441  2449  4492 W ExtTexMgr: Forcing EOS after missing 4 frames for 20000 ms, with available frame count: 0
+12-01 11:45:52.452  2449  4482 I ExoPlayerImpl: Init 3e34c77 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:45:52.481  2449  4910 I OMXClient: IOmx service obtained
+12-01 11:45:52.481   444   444 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:45:52.481   444   444 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:45:52.481   444   444 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:45:52.481   444   444 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf2983450
+12-01 11:45:52.482  2449  4909 D SurfaceUtils: connecting to surface 0x7ad28b1eef10, reason connectToSurface
+12-01 11:45:52.482  2449  4909 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507819
+12-01 11:45:52.482  2449  4909 D SurfaceUtils: disconnecting from surface 0x7ad28b1eef10, reason connectToSurface(reconnect)
+12-01 11:45:52.482  2449  4909 D SurfaceUtils: connecting to surface 0x7ad28b1eef10, reason connectToSurface(reconnect)
+12-01 11:45:52.482  2449  4909 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:45:52.482   444   444 W OMXNodeInstance: [0xf34c1120:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:45:52.483  2449  4910 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:45:52.483   444   444 E OMXNodeInstance: getParameter(0xf34c1120:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:45:52.483   444   444 W OMXNodeInstance: [0xf34c1120:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:45:52.483   444   444 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:45:52.483   444   444 E OMXNodeInstance: getConfig(0xf34c1120:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:45:52.483   444   444 E OMXNodeInstance: getConfig(0xf34c1120:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:45:52.485  2449  4910 D SurfaceUtils: disconnecting from surface 0x7ad28b1eef10, reason setNativeWindowSizeFormatAndUsage
+12-01 11:45:52.485  2449  4910 D SurfaceUtils: connecting to surface 0x7ad28b1eef10, reason setNativeWindowSizeFormatAndUsage
+12-01 11:45:52.485  2449  4910 D SurfaceUtils: set up nativeWindow 0x7ad28b1eef10 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:45:52.485   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:52.485   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d25000 0x3f5d55000]
+12-01 11:45:52.707   298   298 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:52.707   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d85000 0x3f5db5000]
+12-01 11:45:52.708   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:52.708   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c0d000 0x3f5c3d000]
+12-01 11:45:52.710   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:52.710   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c3d000 0x3f5c6d000]
+12-01 11:45:52.711   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:52.712   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5b28000 0x3f5b58000]
+12-01 11:45:52.713   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:45:52.714   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5b58000 0x3f5b88000]
+12-01 11:45:52.716   435  2358 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:45:52.716   444  4911 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:45:52.771   444  4911 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:45:52.773   444   444 E OMXNodeInstance: getConfig(0xf34c1120:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:45:52.927   457   951 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d31e38 : 3(18432 size) total buffers - 0(0 size) used buffers - 772/779 (recycle/alloc) - 7/779 (fetch/transfer)
+12-01 11:45:52.927   457   951 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d2d1e8 : 4(8192 size) total buffers - 4(8192 size) used buffers - 6/10 (recycle/alloc) - 4/10 (fetch/transfer)
+12-01 11:45:52.927  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb21a918 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:45:52.927  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb21a918 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 282, 96% unfetched
+12-01 11:45:52.928  2449  4494 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 18/1559 (fetch/transfer)
+12-01 11:45:52.934  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb2292a8 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 6/14 (fetch/transfer)
+12-01 11:45:52.935   457   931 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 0(0 size) total buffers - 0(0 size) used buffers - 275/280 (recycle/alloc) - 7/280 (fetch/transfer)
+12-01 11:45:52.935   457   931 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d24bc8 cached: 0/0M, 0/0% in use; allocs: 280, 98% recycled; transfers: 280, 98% unfetched
+12-01 11:45:57.933  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:45:57.988   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-01 11:45:58.106  2449  4870 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb2292a8 : 5(40960 size) total buffers - 5(40960 size) used buffers - 1/7 (recycle/alloc) - 11/141 (fetch/transfer)
+12-01 11:45:58.232  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 21/2074 (fetch/transfer)
+12-01 11:45:58.272   457  4871 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d2d1e8 : 5(10240 size) total buffers - 2(4096 size) used buffers - 142/147 (recycle/alloc) - 5/146 (fetch/transfer)
+12-01 11:45:58.474   457  4498 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d31e38 : 4(24576 size) total buffers - 1(6144 size) used buffers - 1034/1042 (recycle/alloc) - 8/1041 (fetch/transfer)
+12-01 11:46:00.001   720   720 D KeyguardClockSwitch: Updating clock: 1146
+12-01 11:46:01.751  2449  4482 I ExoPlayerImpl: Release a0d27c6 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:46:01.752  2449  4870 D CCodecBufferChannel: [c2.android.aac.decoder#533] MediaCodec discarded an unknown buffer
+12-01 11:46:01.752  2449  4870 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:46:01.752  2449  4870 D CCodecBufferChannel: [c2.android.aac.decoder#533] MediaCodec discarded an unknown buffer
+12-01 11:46:01.754   457   931 V C2Store : in ~ComponentModule
+12-01 11:46:01.754   457   931 V C2Store : unloading dll
+12-01 11:46:01.754  2449  5119 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:46:03.118   444  4911 I goldfish_avcdec: received EOS, re-create host context
+12-01 11:46:03.137  2449  4482 I ExoPlayerImpl: Release 3e34c77 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:46:03.138  2449  4909 D SurfaceUtils: connecting to surface 0x7ad28b211010, reason connectToSurface
+12-01 11:46:03.138  2449  4909 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507820
+12-01 11:46:03.138  2449  4909 D SurfaceUtils: disconnecting from surface 0x7ad28b211010, reason connectToSurface(reconnect)
+12-01 11:46:03.138  2449  4909 D SurfaceUtils: connecting to surface 0x7ad28b211010, reason connectToSurface(reconnect)
+12-01 11:46:03.138  2449  4909 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:46:03.138  2449  4910 D SurfaceUtils: disconnecting from surface 0x7ad28b211010, reason setNativeWindowSizeFormatAndUsage
+12-01 11:46:03.138  2449  4910 D SurfaceUtils: connecting to surface 0x7ad28b211010, reason setNativeWindowSizeFormatAndUsage
+12-01 11:46:03.138  2449  4910 D SurfaceUtils: set up nativeWindow 0x7ad28b211010 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:46:03.138  2449  4909 D SurfaceUtils: disconnecting from surface 0x7ad28b1eef10, reason disconnectFromSurface
+12-01 11:46:03.142  2449  4909 D SurfaceUtils: disconnecting from surface 0x7ad28b211010, reason disconnectFromSurface
+12-01 11:46:06.754  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb2292a8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:46:06.754  2449  2695 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:46:06.996   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d2d1e8 : 0(0 size) total buffers - 0(0 size) used buffers - 275/280 (recycle/alloc) - 6/280 (fetch/transfer)
+12-01 11:46:06.996   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:46:07.996   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d31e38 : 4(24576 size) total buffers - 3(18432 size) used buffers - 1240/1248 (recycle/alloc) - 9/1248 (fetch/transfer)
+12-01 11:46:07.996   457   850 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-01 11:46:19.492   466   466 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+12-01 11:46:19.492   466   466 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-01 11:46:19.531   480   480 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+12-01 11:46:19.531   480   480 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-01 11:46:23.152  2449  4492 W ExtTexMgr: Forcing EOS after missing 4 frames for 20000 ms, with available frame count: 0
+12-01 11:46:23.470   457   931 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d31e38 : 3(18432 size) total buffers - 0(0 size) used buffers - 1240/1248 (recycle/alloc) - 9/1248 (fetch/transfer)
+12-01 11:46:23.471  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb2292a8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 11/282 (fetch/transfer)
+12-01 11:46:23.471  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb2292a8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 282, 96% unfetched
+12-01 11:46:23.471  2449  4494 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb22d808 : 4(8192 size) total buffers - 4(8192 size) used buffers - 0/5 (recycle/alloc) - 21/2497 (fetch/transfer)
+12-01 11:46:23.478   457   931 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d2d1e8 : 0(0 size) total buffers - 0(0 size) used buffers - 275/280 (recycle/alloc) - 6/280 (fetch/transfer)
+12-01 11:46:23.478   457   931 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d2d1e8 cached: 0/0M, 0/0% in use; allocs: 280, 98% recycled; transfers: 280, 98% unfetched
+12-01 11:46:25.743  2449  4482 I TransformerInternal: Release 5528993 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:46:25.750   444   444 W GraphicBufferSource: released unpopulated slots: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+12-01 11:46:25.750  2449  4492 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-01 11:46:25.753  2449  4494 D CCodecBufferChannel: [c2.android.aac.encoder#386] MediaCodec discarded an unknown buffer
+12-01 11:46:25.754  2449  4494 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:46:25.754   457   951 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:46:25.755   457   951 V C2Store : in ~ComponentModule
+12-01 11:46:25.755   457   951 V C2Store : unloading dll
+12-01 11:46:25.759  2449  2469 I TestRunner: finished: threeTakesGoodMarkColorTitleAndTwoAspectsExportOffline(com.mallstorm.cinemastudio.FilmScenarioTest)

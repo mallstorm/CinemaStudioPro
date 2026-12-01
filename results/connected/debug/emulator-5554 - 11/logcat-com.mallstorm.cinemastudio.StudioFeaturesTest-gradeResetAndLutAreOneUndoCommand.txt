@@ -1,0 +1,2 @@
+12-01 11:53:17.093  2449  2469 I TestRunner: started: gradeResetAndLutAreOneUndoCommand(com.mallstorm.cinemastudio.StudioFeaturesTest)
+12-01 11:53:17.243  2449  2469 I TestRunner: finished: gradeResetAndLutAreOneUndoCommand(com.mallstorm.cinemastudio.StudioFeaturesTest)

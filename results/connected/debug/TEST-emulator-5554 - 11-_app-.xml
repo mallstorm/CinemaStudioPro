@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.mallstorm.cinemastudio.AiAssistantTest" tests="46" failures="0" errors="0" skipped="0" time="977.621" timestamp="2026-12-01T11:56:07" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="onlyHttpsAddressesAreAccepted" classname="com.mallstorm.cinemastudio.AiAssistantTest" time="0.021" />
+  <testcase name="frameTravelsAsAnImagePart" classname="com.mallstorm.cinemastudio.AiAssistantTest" time="0.001" />
+  <testcase name="colourProposalIsClampedAndLimitedToKnownFields" classname="com.mallstorm.cinemastudio.AiAssistantTest" time="0.0" />
+  <testcase name="keyIsStoredEncryptedAndNeverMovedToAnotherServer" classname="com.mallstorm.cinemastudio.AiAssistantTest" time="0.062" />
+  <testcase name="recordButtonOffersSilentCaptureAndRequestsAudioAtThePointOfUse" classname="com.mallstorm.cinemastudio.CameraRecordingTest" time="33.502" />
+  <testcase name="fixtureIsEditableAndExportsAnAudioVideoComposition" classname="com.mallstorm.cinemastudio.ControlProjectTest" time="138.838" />
+  <testcase name="fixturePreviewShowsFourLayersAtTheSameTime" classname="com.mallstorm.cinemastudio.ControlProjectTest" time="4.985" />
+  <testcase name="reportDescribesTheDeviceAndItsCameras" classname="com.mallstorm.cinemastudio.DeviceReportTest" time="0.008" />
+  <testcase name="verdictNeverPromisesHdrWithoutCameraAndEncoder" classname="com.mallstorm.cinemastudio.DeviceReportTest" time="0.003" />
+  <testcase name="cancelRunningExportRemovesTemporaryFileAndPreservesSources" classname="com.mallstorm.cinemastudio.ExportLifecycleTest" time="6.339" />
+  <testcase name="exportsPartOfTheGapAsACinemaFrameAtTwentyFourFps" classname="com.mallstorm.cinemastudio.ExportRangeTest" time="2.123" />
+  <testcase name="proxyIsManagedCacheAndExportPlanKeepsOriginalSource" classname="com.mallstorm.cinemastudio.FilmScenarioTest" time="23.09" />
+  <testcase name="threeTakesGoodMarkColorTitleAndTwoAspectsExportOffline" classname="com.mallstorm.cinemastudio.FilmScenarioTest" time="187.355" />
+  <testcase name="titleCanOutgrowItsFirstLengthAndSurviveSplitJoinAndUndo" classname="com.mallstorm.cinemastudio.GraphicDurationTest" time="0.176" />
+  <testcase name="lightControlsSurviveActivityRecreation" classname="com.mallstorm.cinemastudio.LightingPersistenceTest" time="6.653" />
+  <testcase name="tenMinuteExportKeepsFlashAndToneWithinTwoFramesAtBothEnds" classname="com.mallstorm.cinemastudio.LongSyncTest" time="368.718" />
+  <testcase name="portraitCaptureKeepsRecordButtonVisibleAndSavesAnUprightVideo" classname="com.mallstorm.cinemastudio.PortraitCaptureTest" time="12.511" />
+  <testcase name="portraitCanvasCropsFullVideoToMatchCameraGuides" classname="com.mallstorm.cinemastudio.PortraitExportTest" time="22.427" />
+  <testcase name="controlProjectCanBeDeletedAndOpenedAgain" classname="com.mallstorm.cinemastudio.ProjectDeletionTest" time="0.001" />
+  <testcase name="deletingAProjectRemovesOnlyItsOwnData" classname="com.mallstorm.cinemastudio.ProjectDeletionTest" time="0.283" />
+  <testcase name="insertsAndEditsLinkedClipsAndSendsConflictToLibrary" classname="com.mallstorm.cinemastudio.RecordingJournalTest" time="0.15" />
+  <testcase name="recoveryRegistersReadableFilesAndDropsEmptyJournalEntries" classname="com.mallstorm.cinemastudio.RecordingJournalTest" time="0.078" />
+  <testcase name="versionSevenKeepsEveryRowAndLeavesABackup" classname="com.mallstorm.cinemastudio.RoomMigrationTest" time="0.103" />
+  <testcase name="freshDatabaseNeedsNoBackup" classname="com.mallstorm.cinemastudio.RoomMigrationTest" time="0.026" />
+  <testcase name="versionOneIsCarriedThroughEveryStep" classname="com.mallstorm.cinemastudio.RoomMigrationTest" time="0.053" />
+  <testcase name="realLowSpaceRejectsRecordingAndImportWithoutDeletingSources" classname="com.mallstorm.cinemastudio.StoragePressureTest" time="0.03" />
+  <testcase name="abandonedExportCleanupNeverDeletesSourceFiles" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.001" />
+  <testcase name="snappingUsesBothEdgesAndExcludesLinkedPartners" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.077" />
+  <testcase name="gradeResetAndLutAreOneUndoCommand" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.161" />
+  <testcase name="limiterPreservesStereoBalanceAndPreventsOverload" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.002" />
+  <testcase name="fractionalFrameClockDoesNotAccumulateRoundingError" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.0" />
+  <testcase name="interruptedPcmRestoresWaveHeaderAndPlacesOnlyOnce" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.027" />
+  <testcase name="floatMixerLimitsSummedTracksAfterRestoringHeadroom" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.002" />
+  <testcase name="parametersAndRowsUndoAtomicallyAndLocksRejectChange" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.128" />
+  <testcase name="titlesStayEditableAndUndoKeepsOriginalAssets" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.252" />
+  <testcase name="lutAcceptsIdentityCubeAndRejectsTruncatedOrWrongDomain" classname="com.mallstorm.cinemastudio.StudioFeaturesTest" time="0.0" />
+  <testcase name="duplicateToAnotherTrackCopiesColorAndHistoryHonorsAudioLocks" classname="com.mallstorm.cinemastudio.TimelineEditTest" time="0.152" />
+  <testcase name="splitAndJoinKeepLinkedAudioColorAndOuterFadesAndSupportUndoRedo" classname="com.mallstorm.cinemastudio.TimelineEditTest" time="0.229" />
+  <testcase name="filmDefaultsToTwentyFourAndSavedFrameRateIsUsedByPreview" classname="com.mallstorm.cinemastudio.TimelineEditTest" time="0.001" />
+  <testcase name="newTakesInvalidateOldUndoCommandsWithoutRemovingAnyMedia" classname="com.mallstorm.cinemastudio.TimelineEditTest" time="0.178" />
+  <testcase name="joinRejectsDifferentEffectsInternalFadesGapsAndLockedAudioAtomically" classname="com.mallstorm.cinemastudio.TimelineEditTest" time="0.207" />
+  <testcase name="editorPreviewRendersAndPlays" classname="com.mallstorm.cinemastudio.UiScreenshotTest" time="45.74" />
+  <testcase name="captureWorkspaces" classname="com.mallstorm.cinemastudio.UiScreenshotTest" time="81.685" />
+  <testcase name="looksReachThePausedPreview" classname="com.mallstorm.cinemastudio.UiScreenshotTest" time="30.332" />
+  <testcase name="capturePortraitCamera" classname="com.mallstorm.cinemastudio.UiScreenshotTest" time="9.358" />
+  <testcase name="timelineFilmstripDecodesVideoAndStillSources" classname="com.mallstorm.cinemastudio.UiScreenshotTest" time="0.002" />
+</testsuite>

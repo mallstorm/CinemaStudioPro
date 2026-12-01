@@ -1,0 +1,2 @@
+12-01 11:53:16.891  2449  2469 I TestRunner: started: freshDatabaseNeedsNoBackup(com.mallstorm.cinemastudio.RoomMigrationTest)
+12-01 11:53:16.907  2449  2469 I TestRunner: finished: freshDatabaseNeedsNoBackup(com.mallstorm.cinemastudio.RoomMigrationTest)

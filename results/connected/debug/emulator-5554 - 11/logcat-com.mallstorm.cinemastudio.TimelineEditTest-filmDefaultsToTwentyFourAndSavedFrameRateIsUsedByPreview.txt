@@ -1,0 +1,2 @@
+12-01 11:53:18.057  2449  2469 I TestRunner: started: filmDefaultsToTwentyFourAndSavedFrameRateIsUsedByPreview(com.mallstorm.cinemastudio.TimelineEditTest)
+12-01 11:53:18.072  2449  2469 I TestRunner: finished: filmDefaultsToTwentyFourAndSavedFrameRateIsUsedByPreview(com.mallstorm.cinemastudio.TimelineEditTest)

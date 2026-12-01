@@ -1,0 +1,2 @@
+12-01 11:39:49.351  2449  2469 I TestRunner: started: frameTravelsAsAnImagePart(com.mallstorm.cinemastudio.AiAssistantTest)
+12-01 11:39:49.356  2449  2469 I TestRunner: finished: frameTravelsAsAnImagePart(com.mallstorm.cinemastudio.AiAssistantTest)

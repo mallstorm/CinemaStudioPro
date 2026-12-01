@@ -1,0 +1,2 @@
+12-01 11:53:16.964  2449  2469 I TestRunner: started: realLowSpaceRejectsRecordingAndImportWithoutDeletingSources(com.mallstorm.cinemastudio.StoragePressureTest)
+12-01 11:53:16.988  2449  2469 I TestRunner: finished: realLowSpaceRejectsRecordingAndImportWithoutDeletingSources(com.mallstorm.cinemastudio.StoragePressureTest)

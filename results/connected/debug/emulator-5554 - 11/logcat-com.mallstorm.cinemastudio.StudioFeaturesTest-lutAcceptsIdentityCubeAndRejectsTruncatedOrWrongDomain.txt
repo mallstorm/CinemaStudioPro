@@ -1,0 +1,2 @@
+12-01 11:53:17.677  2449  2469 I TestRunner: started: lutAcceptsIdentityCubeAndRejectsTruncatedOrWrongDomain(com.mallstorm.cinemastudio.StudioFeaturesTest)
+12-01 11:53:17.682  2449  2469 I TestRunner: finished: lutAcceptsIdentityCubeAndRejectsTruncatedOrWrongDomain(com.mallstorm.cinemastudio.StudioFeaturesTest)

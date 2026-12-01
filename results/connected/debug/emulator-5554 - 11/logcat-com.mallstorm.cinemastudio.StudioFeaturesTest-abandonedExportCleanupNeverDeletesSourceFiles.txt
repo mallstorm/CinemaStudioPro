@@ -1,0 +1,2 @@
+12-01 11:53:16.990  2449  2469 I TestRunner: started: abandonedExportCleanupNeverDeletesSourceFiles(com.mallstorm.cinemastudio.StudioFeaturesTest)
+12-01 11:53:17.005  2449  2469 I TestRunner: finished: abandonedExportCleanupNeverDeletesSourceFiles(com.mallstorm.cinemastudio.StudioFeaturesTest)

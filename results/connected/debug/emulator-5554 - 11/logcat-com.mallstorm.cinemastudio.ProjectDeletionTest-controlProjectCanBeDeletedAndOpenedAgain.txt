@@ -1,0 +1,2 @@
+12-01 11:53:16.251  2449  2469 I TestRunner: started: controlProjectCanBeDeletedAndOpenedAgain(com.mallstorm.cinemastudio.ProjectDeletionTest)
+12-01 11:53:16.271  2449  2469 I TestRunner: finished: controlProjectCanBeDeletedAndOpenedAgain(com.mallstorm.cinemastudio.ProjectDeletionTest)

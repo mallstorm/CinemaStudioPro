@@ -1,0 +1,2 @@
+12-01 11:39:49.303  2449  2469 I TestRunner: started: onlyHttpsAddressesAreAccepted(com.mallstorm.cinemastudio.AiAssistantTest)
+12-01 11:39:49.349  2449  2469 I TestRunner: finished: onlyHttpsAddressesAreAccepted(com.mallstorm.cinemastudio.AiAssistantTest)

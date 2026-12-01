@@ -1,0 +1,2 @@
+12-01 11:53:17.247  2449  2469 I TestRunner: started: fractionalFrameClockDoesNotAccumulateRoundingError(com.mallstorm.cinemastudio.StudioFeaturesTest)
+12-01 11:53:17.248  2449  2469 I TestRunner: finished: fractionalFrameClockDoesNotAccumulateRoundingError(com.mallstorm.cinemastudio.StudioFeaturesTest)

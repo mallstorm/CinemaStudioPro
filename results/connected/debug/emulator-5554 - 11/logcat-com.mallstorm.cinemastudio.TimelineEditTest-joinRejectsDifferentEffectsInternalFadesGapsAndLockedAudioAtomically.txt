@@ -1,0 +1,44 @@
+12-01 11:53:18.255  2449  2469 I TestRunner: started: joinRejectsDifferentEffectsInternalFadesGapsAndLockedAudioAtomically(com.mallstorm.cinemastudio.TimelineEditTest)
+12-01 11:53:18.265  2449  2469 D MPEG4Writer: PreAllocation enabled
+12-01 11:53:18.267   430  2357 I SampleTable: There are reordered frames present.
+12-01 11:53:18.270  2449  2469 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
+12-01 11:53:18.271  2449  2469 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
+12-01 11:53:18.271  2449  2469 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
+12-01 11:53:18.271  2449  2469 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-01 11:53:18.271  2449 26032 D MPEG4Writer: kWhatNoIOErrorSoFar
+12-01 11:53:18.272  2449 26033 I MPEG4Writer: setStartTimestampUs: 0
+12-01 11:53:18.272  2449 26033 I MPEG4Writer: Earliest track starting time: 0
+12-01 11:53:18.285  2449 26034 I MPEG4Writer: setStartTimestampUs: 0
+12-01 11:53:18.306  2449  2469 D MPEG4Writer: reset()
+12-01 11:53:18.306  2449  2469 D MPEG4Writer: Video track stopping. Stop source
+12-01 11:53:18.306  2449  2469 D MPEG4Writer: Video track source stopping
+12-01 11:53:18.306  2449  2469 D MPEG4Writer: Video track source stopped
+12-01 11:53:18.306  2449 26033 V MediaWriter: Track event err/info msg:101, trackId:1, type:1000,val:-1011
+12-01 11:53:18.307  2449 26033 I MPEG4Writer: Received total/0-length (180/0) buffers and encoded 180 frames. - Video
+12-01 11:53:18.307  2449 26034 V MediaWriter: Track event err/info msg:101, trackId:2, type:1000,val:-1011
+12-01 11:53:18.307  2449  2469 D MPEG4Writer: Video track stopped. Status:0. Stop source
+12-01 11:53:18.307  2449 26034 I MPEG4Writer: Received total/0-length (283/0) buffers and encoded 283 frames. - Audio
+12-01 11:53:18.307  2449 26034 I MPEG4Writer: Audio track drift time: 0 us
+12-01 11:53:18.308  2449  2469 D MPEG4Writer: Audio track stopping. Stop source
+12-01 11:53:18.308  2449  2469 D MPEG4Writer: Audio track source stopping
+12-01 11:53:18.308  2449  2469 D MPEG4Writer: Audio track source stopped
+12-01 11:53:18.308  2449  2469 D MPEG4Writer: Audio track stopped. Status:0. Stop source
+12-01 11:53:18.308  2449  2469 D MPEG4Writer: Duration from tracks range is [5966966, 6037332] us
+12-01 11:53:18.308  2449 26031 D MPEG4Writer: 0 chunks are written in the last batch
+12-01 11:53:18.308  2449  2469 D MPEG4Writer: WriterThread stopped. Status:0
+12-01 11:53:18.308  2449  2469 I MPEG4Writer: Adjust the moov start time from 0 us -> -100200 us
+12-01 11:53:18.309  2449  2469 I MPEG4Writer: The mp4 file will not be streamable.
+12-01 11:53:18.309  2449  2469 I MPEG4Writer: MOOV atom was written to the file
+12-01 11:53:18.309  2449  2469 D MPEG4Writer: release()
+12-01 11:53:18.309  2449  2469 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:57142 mOffset:55069 mMdatEndOffset:49510 diff:2073
+12-01 11:53:18.310  2449  2469 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
+12-01 11:53:18.310  2449  2469 D MPEG4Writer: Top 5 write durations(microseconds): #1:9 #2:13 #3:50 #4:251 #5:365
+12-01 11:53:18.310  2449  2469 D MPEG4Writer: reset()
+12-01 11:53:18.310  2449  2469 D MPEG4Writer: Video track stopping. Stop source
+12-01 11:53:18.310  2449  2469 E MPEG4Writer: Stop() called but track is not started or stopped
+12-01 11:53:18.310  2449  2469 D MPEG4Writer: Audio track stopping. Stop source
+12-01 11:53:18.310  2449  2469 E MPEG4Writer: Stop() called but track is not started or stopped
+12-01 11:53:18.315   430   486 I SampleTable: There are reordered frames present.
+12-01 11:53:18.325   430   486 I chatty  : uid=1040(mediaex) Binder:430_1 identical 2 lines
+12-01 11:53:18.335   430   486 I SampleTable: There are reordered frames present.
+12-01 11:53:18.444  2449  2469 I TestRunner: finished: joinRejectsDifferentEffectsInternalFadesGapsAndLockedAudioAtomically(com.mallstorm.cinemastudio.TimelineEditTest)

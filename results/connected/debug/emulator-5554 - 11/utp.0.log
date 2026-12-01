@@ -1,0 +1,84 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "com.mallstorm.cinemastudio"
+    test_package: "com.mallstorm.cinemastudio.test"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/com.mallstorm.cinemastudio/additional_test_output"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/apk/debug/app-debug.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/apk/debug/app-debug.apk] on device emulator-5554.
+INFO: Installing [/home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/com.mallstorm.cinemastudio/additional_test_output to /home/runner/work/CinemaStudioPro/CinemaStudioPro/app/build/outputs/connected_android_test_additional_output/debugAndroidTest/connected/emulator-5554 - 11
+INFO: Stop logcat streaming.
+INFO: Uninstalling com.mallstorm.cinemastudio for device emulator-5554.
+INFO: Uninstalling com.mallstorm.cinemastudio.test for device emulator-5554.
+INFO: Execute com.mallstorm.cinemastudio.AiAssistantTest.onlyHttpsAddressesAreAccepted: PASSED
+INFO: Execute com.mallstorm.cinemastudio.AiAssistantTest.frameTravelsAsAnImagePart: PASSED
+INFO: Execute com.mallstorm.cinemastudio.AiAssistantTest.colourProposalIsClampedAndLimitedToKnownFields: PASSED
+INFO: Execute com.mallstorm.cinemastudio.AiAssistantTest.keyIsStoredEncryptedAndNeverMovedToAnotherServer: PASSED
+INFO: Execute com.mallstorm.cinemastudio.CameraRecordingTest.recordButtonOffersSilentCaptureAndRequestsAudioAtThePointOfUse: PASSED
+INFO: Execute com.mallstorm.cinemastudio.ControlProjectTest.fixtureIsEditableAndExportsAnAudioVideoComposition: PASSED
+INFO: Execute com.mallstorm.cinemastudio.ControlProjectTest.fixturePreviewShowsFourLayersAtTheSameTime: PASSED
+INFO: Execute com.mallstorm.cinemastudio.DeviceReportTest.reportDescribesTheDeviceAndItsCameras: PASSED
+INFO: Execute com.mallstorm.cinemastudio.DeviceReportTest.verdictNeverPromisesHdrWithoutCameraAndEncoder: PASSED
+INFO: Execute com.mallstorm.cinemastudio.ExportLifecycleTest.cancelRunningExportRemovesTemporaryFileAndPreservesSources: PASSED
+INFO: Execute com.mallstorm.cinemastudio.ExportRangeTest.exportsPartOfTheGapAsACinemaFrameAtTwentyFourFps: PASSED
+INFO: Execute com.mallstorm.cinemastudio.FilmScenarioTest.proxyIsManagedCacheAndExportPlanKeepsOriginalSource: PASSED
+INFO: Execute com.mallstorm.cinemastudio.FilmScenarioTest.threeTakesGoodMarkColorTitleAndTwoAspectsExportOffline: PASSED
+INFO: Execute com.mallstorm.cinemastudio.GraphicDurationTest.titleCanOutgrowItsFirstLengthAndSurviveSplitJoinAndUndo: PASSED
+INFO: Execute com.mallstorm.cinemastudio.LightingPersistenceTest.lightControlsSurviveActivityRecreation: PASSED
+INFO: Execute com.mallstorm.cinemastudio.LongSyncTest.tenMinuteExportKeepsFlashAndToneWithinTwoFramesAtBothEnds: PASSED
+INFO: Execute com.mallstorm.cinemastudio.PortraitCaptureTest.portraitCaptureKeepsRecordButtonVisibleAndSavesAnUprightVideo: PASSED
+INFO: Execute com.mallstorm.cinemastudio.PortraitExportTest.portraitCanvasCropsFullVideoToMatchCameraGuides: PASSED
+INFO: Execute com.mallstorm.cinemastudio.ProjectDeletionTest.controlProjectCanBeDeletedAndOpenedAgain: PASSED
+INFO: Execute com.mallstorm.cinemastudio.ProjectDeletionTest.deletingAProjectRemovesOnlyItsOwnData: PASSED
+INFO: Execute com.mallstorm.cinemastudio.RecordingJournalTest.insertsAndEditsLinkedClipsAndSendsConflictToLibrary: PASSED
+INFO: Execute com.mallstorm.cinemastudio.RecordingJournalTest.recoveryRegistersReadableFilesAndDropsEmptyJournalEntries: PASSED
+INFO: Execute com.mallstorm.cinemastudio.RoomMigrationTest.versionSevenKeepsEveryRowAndLeavesABackup: PASSED
+INFO: Execute com.mallstorm.cinemastudio.RoomMigrationTest.freshDatabaseNeedsNoBackup: PASSED
+INFO: Execute com.mallstorm.cinemastudio.RoomMigrationTest.versionOneIsCarriedThroughEveryStep: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StoragePressureTest.realLowSpaceRejectsRecordingAndImportWithoutDeletingSources: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.abandonedExportCleanupNeverDeletesSourceFiles: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.snappingUsesBothEdgesAndExcludesLinkedPartners: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.gradeResetAndLutAreOneUndoCommand: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.limiterPreservesStereoBalanceAndPreventsOverload: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.fractionalFrameClockDoesNotAccumulateRoundingError: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.interruptedPcmRestoresWaveHeaderAndPlacesOnlyOnce: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.floatMixerLimitsSummedTracksAfterRestoringHeadroom: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.parametersAndRowsUndoAtomicallyAndLocksRejectChange: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.titlesStayEditableAndUndoKeepsOriginalAssets: PASSED
+INFO: Execute com.mallstorm.cinemastudio.StudioFeaturesTest.lutAcceptsIdentityCubeAndRejectsTruncatedOrWrongDomain: PASSED
+INFO: Execute com.mallstorm.cinemastudio.TimelineEditTest.duplicateToAnotherTrackCopiesColorAndHistoryHonorsAudioLocks: PASSED
+INFO: Execute com.mallstorm.cinemastudio.TimelineEditTest.splitAndJoinKeepLinkedAudioColorAndOuterFadesAndSupportUndoRedo: PASSED
+INFO: Execute com.mallstorm.cinemastudio.TimelineEditTest.filmDefaultsToTwentyFourAndSavedFrameRateIsUsedByPreview: PASSED
+INFO: Execute com.mallstorm.cinemastudio.TimelineEditTest.newTakesInvalidateOldUndoCommandsWithoutRemovingAnyMedia: PASSED
+INFO: Execute com.mallstorm.cinemastudio.TimelineEditTest.joinRejectsDifferentEffectsInternalFadesGapsAndLockedAudioAtomically: PASSED
+INFO: Execute com.mallstorm.cinemastudio.UiScreenshotTest.editorPreviewRendersAndPlays: PASSED
+INFO: Execute com.mallstorm.cinemastudio.UiScreenshotTest.captureWorkspaces: PASSED
+INFO: Execute com.mallstorm.cinemastudio.UiScreenshotTest.looksReachThePausedPreview: PASSED
+INFO: Execute com.mallstorm.cinemastudio.UiScreenshotTest.capturePortraitCamera: PASSED
+INFO: Execute com.mallstorm.cinemastudio.UiScreenshotTest.timelineFilmstripDecodesVideoAndStillSources: PASSED

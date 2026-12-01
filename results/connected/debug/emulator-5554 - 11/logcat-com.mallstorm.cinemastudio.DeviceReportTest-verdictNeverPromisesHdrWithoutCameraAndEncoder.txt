@@ -1,0 +1,2 @@
+12-01 11:42:46.774  2449  2469 I TestRunner: started: verdictNeverPromisesHdrWithoutCameraAndEncoder(com.mallstorm.cinemastudio.DeviceReportTest)
+12-01 11:42:46.775  2449  2469 I TestRunner: finished: verdictNeverPromisesHdrWithoutCameraAndEncoder(com.mallstorm.cinemastudio.DeviceReportTest)

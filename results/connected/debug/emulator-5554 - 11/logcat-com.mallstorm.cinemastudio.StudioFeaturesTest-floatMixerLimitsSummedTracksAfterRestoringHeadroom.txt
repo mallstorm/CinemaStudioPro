@@ -1,0 +1,2 @@
+12-01 11:53:17.290  2449  2469 I TestRunner: started: floatMixerLimitsSummedTracksAfterRestoringHeadroom(com.mallstorm.cinemastudio.StudioFeaturesTest)
+12-01 11:53:17.291  2449  2469 I TestRunner: finished: floatMixerLimitsSummedTracksAfterRestoringHeadroom(com.mallstorm.cinemastudio.StudioFeaturesTest)

@@ -1,0 +1,6 @@
+12-01 11:39:49.367  2449  2469 I TestRunner: started: keyIsStoredEncryptedAndNeverMovedToAnotherServer(com.mallstorm.cinemastudio.AiAssistantTest)
+12-01 11:39:49.377   429   429 I keystore: del USRPKEY_cinema_ai_connection 10130
+12-01 11:39:49.378   429   429 I keystore: del USRSKEY_cinema_ai_connection 10130
+12-01 11:39:49.378   429   429 I keystore: del USRCERT_cinema_ai_connection 10130
+12-01 11:39:49.379   429   429 I keystore: del CACERT_cinema_ai_connection 10130
+12-01 11:39:49.431  2449  2469 I TestRunner: finished: keyIsStoredEncryptedAndNeverMovedToAnotherServer(com.mallstorm.cinemastudio.AiAssistantTest)

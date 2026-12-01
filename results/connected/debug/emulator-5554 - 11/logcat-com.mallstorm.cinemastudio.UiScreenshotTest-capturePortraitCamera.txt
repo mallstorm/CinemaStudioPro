@@ -1,0 +1,781 @@
+12-01 11:55:56.199  2449  2469 I TestRunner: started: capturePortraitCamera(com.mallstorm.cinemastudio.UiScreenshotTest)
+12-01 11:55:56.233  2449  2449 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+12-01 11:55:56.249  2449  2449 D ClipPreview: videoDisabled [eventTime=6.25, mediaPos=0.00, window=0, period=0]
+12-01 11:55:56.250  2449  2449 D ClipPreview: rendererReady [eventTime=6.25, mediaPos=0.00, window=0, period=0, rendererIndex=0, video, false]
+12-01 11:55:56.251   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1ffe000 0x3f29e2000]
+12-01 11:55:56.295  2449  2449 D ClipPreview: videoDecoderReleased [eventTime=6.27, mediaPos=0.00, window=0, period=0, OMX.android.goldfish.h264.decoder]
+12-01 11:55:56.343  2449  2469 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-01 11:55:56.344   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1fb1000 0x3f1fb8000]
+12-01 11:55:56.345   507   540 D EventSequenceValidator: Transition from ACTIVITY_CANCELLED to INTENT_STARTED
+12-01 11:55:56.350   507   540 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   507   623 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:56.352   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1fb8000 0x3f1fbf000]
+12-01 11:55:56.359   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1fbf000 0x3f1fc6000]
+12-01 11:55:56.364  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@378c473 in: PRE_ON_CREATE
+12-01 11:55:56.364  2449  2449 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-01 11:55:56.369  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@378c473 in: CREATED
+12-01 11:55:56.369  2449  2449 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.mallstorm.cinemastudio.MainActivity@378c473
+12-01 11:55:56.370  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@378c473 in: STARTED
+12-01 11:55:56.370  2449  2449 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.mallstorm.cinemastudio.MainActivity@378c473
+12-01 11:55:56.404   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1692000 0x3f171e000]
+12-01 11:55:56.427   720  1165 I OpenGLRenderer: Davey! duration=798ms; Flags=1, IntendedVsync=1011086116331, Vsync=1011169449661, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1011184801730, AnimationStart=1011184802812, PerformTraversalsStart=1011184803193, DrawStart=1011268980452, SyncQueued=1011849262429, SyncStart=1011850210049, IssueDrawCommandsStart=1011850289787, SwapBuffers=1011852719516, FrameCompleted=1011885372861, DequeueBufferDuration=25197760, QueueBufferDuration=156081, GpuCompleted=3834029160418063669,
+12-01 11:55:56.437   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1eb3000 0x3f1ef9000]
+12-01 11:55:56.512   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f4bbe000 0x3f55a2000]
+12-01 11:55:56.576   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3fb161000 0x3fbb45000]
+12-01 11:55:56.637   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:55:56.665  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@378c473 in: RESUMED
+12-01 11:55:56.669  2449  2449 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.mallstorm.cinemastudio.MainActivity@378c473
+12-01 11:55:56.803   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1ef9000 0x3f1f3f000]
+12-01 11:55:56.840   720  1165 I OpenGLRenderer: Davey! duration=1022ms; Flags=1, IntendedVsync=1011086116331, Vsync=1011169449661, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1011184801730, AnimationStart=1011184802812, PerformTraversalsStart=1011184803193, DrawStart=1011893788895, SyncQueued=1011905074331, SyncStart=1012094716066, IssueDrawCommandsStart=1012095739182, SwapBuffers=1012207043957, FrameCompleted=1012298473727, DequeueBufferDuration=36790260, QueueBufferDuration=3080855, GpuCompleted=0,
+12-01 11:55:56.848   720   720 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+12-01 11:55:56.893   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f89e4000]
+12-01 11:55:56.938   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f89e4000 0x3f93c8000]
+12-01 11:55:56.962   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f93c8000 0x3f9dac000]
+12-01 11:55:57.001   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1d8c000 0x3f1e18000]
+12-01 11:55:57.013   507   541 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+12-01 11:55:57.036   720  1165 I OpenGLRenderer: Davey! duration=1075ms; Flags=0, IntendedVsync=1011269489419, Vsync=1012302822711, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1012306028578, AnimationStart=1012306029419, PerformTraversalsStart=1012306575035, DrawStart=1012306626982, SyncQueued=1012306684209, SyncStart=1012455641868, IssueDrawCommandsStart=1012456067180, SwapBuffers=1012457934899, FrameCompleted=1012494222402, DequeueBufferDuration=2901163, QueueBufferDuration=127939, GpuCompleted=3907211537637455924,
+12-01 11:55:57.091   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1f3f000 0x3f1f85000]
+12-01 11:55:57.092   720  1165 I OpenGLRenderer: Davey! duration=1238ms; Flags=0, IntendedVsync=1011269489419, Vsync=1012302822711, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1012306028578, AnimationStart=1012306029419, PerformTraversalsStart=1012306575035, DrawStart=1012455942027, SyncQueued=1012456052062, SyncStart=1012498909381, IssueDrawCommandsStart=1012499328923, SwapBuffers=1012545496735, FrameCompleted=1012550648214, DequeueBufferDuration=2617821, QueueBufferDuration=152524, GpuCompleted=0,
+12-01 11:55:57.118   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.141   507   540 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:57.162  2449  2473 W MessageQueue: Handler (android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate) {e4236d5} sending message to a Handler on a dead thread
+12-01 11:55:57.162  2449  2473 W MessageQueue: java.lang.IllegalStateException: Handler (android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate) {e4236d5} sending message to a Handler on a dead thread
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.os.Handler.enqueueMessage(Handler.java:778)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.os.Handler.sendMessageAtTime(Handler.java:727)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.os.Handler.sendMessageDelayed(Handler.java:697)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.os.Handler.sendMessage(Handler.java:635)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate.sendDisplayEvent(DisplayManagerGlobal.java:722)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal.handleDisplayEvent(DisplayManagerGlobal.java:351)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal.access$200(DisplayManagerGlobal.java:55)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal$DisplayManagerCallback.onDisplayEvent(DisplayManagerGlobal.java:708)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.hardware.display.IDisplayManagerCallback$Stub.onTransact(IDisplayManagerCallback.java:84)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.os.Binder.execTransactInternal(Binder.java:1159)
+12-01 11:55:57.162  2449  2473 W MessageQueue: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-01 11:55:57.162   507   540 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+12-01 11:55:57.162   507   600 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.162   507   600 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1350x2400, orientation 1, mode 1, display id 0
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.162   507   600 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:57.171   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3efb45000 0x3f0529000]
+12-01 11:55:57.213   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1e18000 0x3f1ea4000]
+12-01 11:55:57.218   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1fc6000 0x3f1fcd000]
+12-01 11:55:57.221   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1fcd000 0x3f1fd4000]
+12-01 11:55:57.232   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1fd4000 0x3f1fdb000]
+12-01 11:55:57.234   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1fdb000 0x3f1fe2000]
+12-01 11:55:57.280   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f142e000 0x3f14ba000]
+12-01 11:55:57.281  2449  2482 I OpenGLRenderer: Davey! duration=902ms; Flags=1, IntendedVsync=1011836254754, Vsync=1012119588076, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1012135671567, AnimationStart=1012135672528, PerformTraversalsStart=1012135672889, DrawStart=1012649486158, SyncQueued=1012695963008, SyncStart=1012696598724, IssueDrawCommandsStart=1012696647045, SwapBuffers=1012729654779, FrameCompleted=1012739020663, DequeueBufferDuration=25237, QueueBufferDuration=87322, GpuCompleted=12884901895,
+12-01 11:55:57.288  2449  2449 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-01 11:55:57.292   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:55:57.356   507   545 D ArtManagerInternalImpl: /data/misc/iorapd/com.mallstorm.cinemastudio/4/com.mallstorm.cinemastudio.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-01 11:55:57.360   720   916 D EglHelper: createEglContext start
+12-01 11:55:57.362   507   540 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+12-01 11:55:57.363   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f142e000 0x3f14ba000]
+12-01 11:55:57.374   720   916 D EGL_emulation: eglCreateContext: 0x7ad18b1f8450: maj 3 min 0 rcv 3
+12-01 11:55:57.374   720   916 D EglHelper: createEglContext done
+12-01 11:55:57.374   720   916 D EglHelper: createEglSurface start
+12-01 11:55:57.375   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f0529000 0x3f0a04000]
+12-01 11:55:57.381   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f55a2000 0x3f5f86000]
+12-01 11:55:57.418   507   545 I ActivityTaskManager: Displayed com.mallstorm.cinemastudio/.MainActivity: +1s9ms
+12-01 11:55:57.420   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3fb161000 0x3fbb45000]
+12-01 11:55:57.428   347   347 E Layer   : [Surface(name=9043617 NavigationBar0)/@0x8814eb5 - animation-leash#1] No local sync point found
+12-01 11:55:57.432   720   916 D EglHelper: createEglSurface done
+12-01 11:55:57.472   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f14ba000 0x3f1546000]
+12-01 11:55:57.484   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f89e4000]
+12-01 11:55:57.562   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:55:57.595  2449  2469 D UiDevice: Waiting 20000ms for SearchCondition[findObject=BySelector [TEXT='\QCAM\E']].
+12-01 11:55:57.595  2449  2469 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QCAM\E'].
+12-01 11:55:57.605   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1e18000 0x3f1eb3000]
+12-01 11:55:57.665   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f89e4000 0x3f93c8000]
+12-01 11:55:57.712   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f1546000 0x3f15e1000]
+12-01 11:55:57.796   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f15e1000 0x3f167c000]
+12-01 11:55:58.045   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f0a04000 0x3f0edf000]
+12-01 11:55:58.062   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f167c000 0x3f1708000]
+12-01 11:55:58.074   720  1165 I OpenGLRenderer: Davey! duration=707ms; Flags=1, IntendedVsync=1012819747509, Vsync=1013203080827, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1013211185841, AnimationStart=1013211187053, PerformTraversalsStart=1013211195850, DrawStart=1013510097963, SyncQueued=1013510301922, SyncStart=1013515055075, IssueDrawCommandsStart=1013515099388, SwapBuffers=1013516089632, FrameCompleted=1013531948298, DequeueBufferDuration=10337422, QueueBufferDuration=98252, GpuCompleted=3760844562599523377,
+12-01 11:55:58.321  2449  2469 D UiObject2: Clicking on (952, 46).
+12-01 11:55:58.321  2449  2469 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@5bf28; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(922, 15 - 982, 77); packageName: com.mallstorm.cinemastudio; className: android.widget.TextView; text: CAM; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-01 11:55:58.397  2449  2469 W GestureController: Gestures took longer than expected (76ms >> 16ms), device might be in a busy state.
+12-01 11:55:58.398  2449  2469 D UiDevice: Waiting 30000ms for SearchCondition[findObject=BySelector [DESC='\QНачать запись\E', ENABLED='true']].
+12-01 11:55:58.398  2449  2469 D UiDevice: Retrieving node with selector: BySelector [DESC='\QНачать запись\E', ENABLED='true'].
+12-01 11:55:58.512   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3efb45000 0x3f0529000]
+12-01 11:55:58.541   507   991 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-01 11:55:58.574   507   991 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.574   507   991 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.574   507   991 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.574   507   991 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.574   507   991 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.574   507   991 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.574   507   991 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.575   507   991 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.575   507   991 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.575   507   991 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.588  2449  2474 W MessageQueue: Handler (android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate) {e4236d5} sending message to a Handler on a dead thread
+12-01 11:55:58.588  2449  2474 W MessageQueue: java.lang.IllegalStateException: Handler (android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate) {e4236d5} sending message to a Handler on a dead thread
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.os.Handler.enqueueMessage(Handler.java:778)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.os.Handler.sendMessageAtTime(Handler.java:727)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.os.Handler.sendMessageDelayed(Handler.java:697)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.os.Handler.sendMessage(Handler.java:635)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate.sendDisplayEvent(DisplayManagerGlobal.java:722)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal.handleDisplayEvent(DisplayManagerGlobal.java:351)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal.access$200(DisplayManagerGlobal.java:55)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal$DisplayManagerCallback.onDisplayEvent(DisplayManagerGlobal.java:708)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.hardware.display.IDisplayManagerCallback$Stub.onTransact(IDisplayManagerCallback.java:84)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.os.Binder.execTransactInternal(Binder.java:1159)
+12-01 11:55:58.588  2449  2474 W MessageQueue: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-01 11:55:58.589   507   540 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+12-01 11:55:58.592   507   600 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.592   507   600 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1350x2400, orientation 0, mode 1, display id 0
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.592   507   600 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.595   507   540 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:55:58.599  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:58.599  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:55:58.613  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:58.613  2449  2449 D QualitySelector: supportedQualities = [ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}]
+12-01 11:55:58.613  2449  2449 D VideoCapture: Found selectedQualities [ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}] by QualitySelector{preferredQualities=[ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=-1, name=NONE, typicalSizes=[]}, fallbackRule=0}}
+12-01 11:55:58.613  2449  2449 D VideoCapture: Set custom ordered resolutions = [1280x720]
+12-01 11:55:58.614  2449  2449 D DynamicRangeResolver: Resolved dynamic range for use case androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733 to no compatible HDR dynamic ranges.
+12-01 11:55:58.614  2449  2449 D DynamicRangeResolver: DynamicRange@c0d8b24{encoding=UNSPECIFIED, bitDepth=0}
+12-01 11:55:58.614  2449  2449 D DynamicRangeResolver: ->
+12-01 11:55:58.614  2449  2449 D DynamicRangeResolver: DynamicRange@18d97b7{encoding=SDR, bitDepth=8}
+12-01 11:55:58.616  2449  2449 D CameraQuirks: camera2 CameraQuirks =
+12-01 11:55:58.617  2449  2449 D CameraQuirks: camera2 CameraQuirks =
+12-01 11:55:58.618  2449  2449 D DeferrableSurface: Surface created[total_surfaces=1, used_surfaces=0](androidx.camera.core.processing.SurfaceEdge$SettableSurface@7df2a6b}
+12-01 11:55:58.619  2449  2449 D DeferrableSurface: Surface created[total_surfaces=2, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@ac40247}
+12-01 11:55:58.619  2449  2449 D DeferrableSurface: New surface in use[total_surfaces=2, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@ac40247}
+12-01 11:55:58.619  2449  2449 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@ac40247
+12-01 11:55:58.621  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:58.621  2449  2449 D QualitySelector: supportedQualities = [ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}]
+12-01 11:55:58.621  2449  2449 D VideoCapture: Found selectedQualities [ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}] by QualitySelector{preferredQualities=[ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=-1, name=NONE, typicalSizes=[]}, fallbackRule=0}}
+12-01 11:55:58.621  2449  2449 D VideoCapture: Set custom ordered resolutions = [1280x720]
+12-01 11:55:58.622  2449  2449 D VideoCapture: onSuggestedStreamSpecUpdated: StreamSpec{resolution=1280x720, dynamicRange=DynamicRange@18d97b7{encoding=SDR, bitDepth=8}, expectedFrameRateRange=[30, 30], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@aaa19e0, zslDisabled=true}
+12-01 11:55:58.622  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733186341455 ACTIVE
+12-01 11:55:58.622  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:58.632  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636 INACTIVE
+12-01 11:55:58.632  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:58.632  2449  2449 D VideoCapture: VideoCapture#onStateAttached: cameraID = 1
+12-01 11:55:58.633  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:58.636  2449  2449 D CapabilitiesByQuality: Using supported quality of ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]} for size 1280x720
+12-01 11:55:58.636  2449  2449 D VideoConfigUtil: MediaSpec video mime matches EncoderProfiles. Using EncoderProfiles to derive VIDEO settings [mime type: video/avc]
+12-01 11:55:58.636  2449  2449 D VidEncVdPrflRslvr: Resolved frame rate 30fps [Video profile frame rate: 30fps, Expected operating range: <UNSPECIFIED>]
+12-01 11:55:58.636  2449  2449 D VidEncVdPrflRslvr: Resolved VIDEO frame rate: 30fps
+12-01 11:55:58.636  2449  2449 D VidEncVdPrflRslvr: Using resolved VIDEO bitrate from EncoderProfiles
+12-01 11:55:58.636  2449  2449 D VideoConfigUtil: Base Bitrate(12000000bps) * Bit Depth Ratio (8 / 8) * Frame Rate Ratio(30 / 30) * Width Ratio(1280 / 1280) * Height Ratio(720 / 720) = 12000000
+12-01 11:55:58.636  2449  2449 W VideoConfigUtil: Unsupported mime type video/avc or profile level -1. Data space is unspecified.
+12-01 11:55:58.637  2449  2449 D VideoCapture: camera timebase = REALTIME, processing timebase = UPTIME
+12-01 11:55:58.637  2449  2449 D DeferrableSurface: Surface created[total_surfaces=3, used_surfaces=1](androidx.camera.core.processing.SurfaceEdge$SettableSurface@18f7499}
+12-01 11:55:58.637  2449  2449 D DeferrableSurface: Surface created[total_surfaces=4, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@559c155}
+12-01 11:55:58.638  2449  2449 D DeferrableSurface: New surface in use[total_surfaces=4, used_surfaces=2](androidx.camera.core.SurfaceRequest$2@559c155}
+12-01 11:55:58.638  2449  2449 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@559c155
+12-01 11:55:58.638  2449  2449 D Recorder: Surface is requested in state: CONFIGURING, Current surface: 0
+12-01 11:55:58.638  2449  2508 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:58.638  2449  2508 D Recorder: Using supported quality of ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]} for surface size 1280x720
+12-01 11:55:58.638  2449  2508 D Recorder: Try to safely release video encoder: null
+12-01 11:55:58.638  2449  2508 D VideoEncoderSession: Create VideoEncoderSession: VideoEncoderSession@266506294 for androidx.camera.core.SurfaceRequest@9c6f40c
+12-01 11:55:58.638  2449  2508 D VideoConfigUtil: MediaSpec video mime matches EncoderProfiles. Using EncoderProfiles to derive VIDEO settings [mime type: video/avc]
+12-01 11:55:58.638  2449  2508 D VidEncVdPrflRslvr: Resolved frame rate 30fps [Video profile frame rate: 30fps, Expected operating range: <UNSPECIFIED>]
+12-01 11:55:58.638  2449  2508 D VidEncVdPrflRslvr: Resolved VIDEO frame rate: 30fps
+12-01 11:55:58.638  2449  2508 D VidEncVdPrflRslvr: Using resolved VIDEO bitrate from EncoderProfiles
+12-01 11:55:58.638  2449  2508 D VideoConfigUtil: Base Bitrate(12000000bps) * Bit Depth Ratio (8 / 8) * Frame Rate Ratio(30 / 30) * Width Ratio(1280 / 1280) * Height Ratio(720 / 720) = 12000000
+12-01 11:55:58.638  2449  2508 W VideoConfigUtil: Unsupported mime type video/avc or profile level -1. Data space is unspecified.
+12-01 11:55:58.670  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636 ACTIVE
+12-01 11:55:58.670  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:58.671  2449 26893 I OMXClient: IOmx service obtained
+12-01 11:55:58.673   444   761 I OMXMaster: makeComponentInstance(OMX.google.h264.encoder) in android.hardwar process
+12-01 11:55:58.674  2449  2508 D VideoEncoder: mInputTimebase = UPTIME
+12-01 11:55:58.674  2449  2508 D VideoEncoder: mMediaFormat = {color-format=2130708361, i-frame-interval=1, mime=video/avc, width=1280, bitrate=12000000, frame-rate=30, height=720}
+12-01 11:55:58.675  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use cases [androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733186341455, androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636] now ATTACHED
+12-01 11:55:58.675  2449  2500 D Camera2CameraControlImp: setActive: isActive = true
+12-01 11:55:58.675   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:55:58.675  2449  2500 D UseCaseAttachState: All use case: [androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733186341455, androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636] for camera: 1
+12-01 11:55:58.683  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:58.690  2449  2500 D Camera2CameraImpl: No need to remove a previous mMeteringRepeating, SessionConfig Surfaces: 2, CaptureConfig Surfaces: 1
+12-01 11:55:58.691  2449  2500 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733186341455, androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636] for camera: 1
+12-01 11:55:58.693  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Resetting Capture Session
+12-01 11:55:58.693  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Skipping Capture Session state check due to current camera state: INITIALIZED and previous session status: false
+12-01 11:55:58.694  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Releasing session in state INITIALIZED
+12-01 11:55:58.694  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Attempting to force open the camera.
+12-01 11:55:58.694  2449  2500 D CameraStateRegistry: tryOpenCamera(Camera@e78dad[id=1]) [Available Cameras: 1, Already Open: false (Previous state: CLOSED)] --> SUCCESS
+12-01 11:55:58.694  2449  2500 D CameraStateRegistry: Recalculating open cameras:
+12-01 11:55:58.694  2449  2500 D CameraStateRegistry: Camera                                       State
+12-01 11:55:58.694  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:58.694  2449  2500 D CameraStateRegistry: Camera@e78dad[id=1]                          OPENING
+12-01 11:55:58.694  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:58.694  2449  2500 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-01 11:55:58.694  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Opening camera.
+12-01 11:55:58.695  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Transitioning camera internal state: INITIALIZED --> OPENING
+12-01 11:55:58.695  2449  2500 D CameraStateMachine: New public camera state CameraState{type=OPENING, error=null} from OPENING and null
+12-01 11:55:58.695  2449  2500 D CameraStateMachine: Publishing new public camera state CameraState{type=OPENING, error=null}
+12-01 11:55:58.696  2449  2500 D UseCaseAttachState: All use case: [androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733186341455, androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636] for camera: 1
+12-01 11:55:58.700  2449 26893 I OMXClient: IOmx service obtained
+12-01 11:55:58.700   444   761 I OMXMaster: makeComponentInstance(OMX.google.h264.encoder) in android.hardwar process
+12-01 11:55:58.725   417  1659 I CameraService: CameraService::connect call (PID -1 "com.mallstorm.cinemastudio", camera ID 1) for HAL version default and Camera API version 2
+12-01 11:55:58.725   417  1659 I Camera2ClientBase: Camera 1: Opened. Client: com.mallstorm.cinemastudio (PID 2449, UID 10130)
+12-01 11:55:58.726   417  1659 I CameraDeviceClient: CameraDeviceClient 1: Opened
+12-01 11:55:58.733  2449 26892 I MediaCodec: MediaCodec will operate in async mode
+12-01 11:55:58.733  2449  2449 D PreviewView: Surface requested by Preview.
+12-01 11:55:58.735   417  1659 I CameraService: onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+12-01 11:55:58.735   291  2518 E libc    : Access denied finding property "persist.camera.profiler.open_close"
+12-01 11:55:58.742  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@378c473 in: PAUSED
+12-01 11:55:58.742  2449  2449 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.mallstorm.cinemastudio.MainActivity@378c473
+12-01 11:55:58.742  2449  2449 D VideoCapture: VideoCapture#onStateDetached
+12-01 11:55:58.743  2449  2449 D VideoCapture: SourceStreamRequirementObserver#close: mIsSourceStreamRequired = false
+12-01 11:55:58.743  2449  2449 D VideoCapture: VideoCapture is detached from the camera. Surface update cancelled.
+12-01 11:55:58.743  2449  2449 D DeferrableSurface: surface closed,  useCount=1 closed=true androidx.camera.core.SurfaceRequest$2@559c155
+12-01 11:55:58.743  2449  2449 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.processing.SurfaceEdge$SettableSurface@18f7499
+12-01 11:55:58.743  2449  2449 D DeferrableSurface: Surface terminated[total_surfaces=3, used_surfaces=2](androidx.camera.core.processing.SurfaceEdge$SettableSurface@18f7499}
+12-01 11:55:58.743  2449  2449 D DeferrableSurface: use count-1,  useCount=0 closed=true androidx.camera.core.SurfaceRequest$2@559c155
+12-01 11:55:58.743  2449  2449 D DeferrableSurface: Surface no longer in use[total_surfaces=3, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@559c155}
+12-01 11:55:58.743  2449  2449 D DeferrableSurface: Surface terminated[total_surfaces=2, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@559c155}
+12-01 11:55:58.759   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f1708000 0x3f1794000]
+12-01 11:55:58.787   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1fe2000 0x3f1fe9000]
+12-01 11:55:58.728   291   291 W HwBinder:291_3: type=1400 audit(0.0:71): avc: denied { read } for name="u:object_r:default_prop:s0" dev="tmpfs" ino=8292 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+12-01 11:55:58.800  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@378c473 in: STOPPED
+12-01 11:55:58.800  2449  2449 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.mallstorm.cinemastudio.MainActivity@378c473
+12-01 11:55:58.802  2449 26893 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-01 11:55:58.803  2449 26893 I ACodec  : setupAVCEncoderParameters with [profile: Baseline] [level: Level41]
+12-01 11:55:58.803  2449 26893 I ACodec  : [OMX.google.h264.encoder] cannot encode color aspects. Ignoring.
+12-01 11:55:58.803   507   553 E JavaBinder: *** Uncaught remote exception!  (Exceptions are not yet supported across processes.)
+12-01 11:55:58.803   507   553 E JavaBinder: java.lang.RuntimeException: android.os.RemoteException: Couldn't get ApplicationInfo for package android.frameworks.sensorservice@1.0::ISensorManager
+12-01 11:55:58.803   507   553 E JavaBinder: 	at android.os.Parcel.writeException(Parcel.java:2158)
+12-01 11:55:58.803   507   553 E JavaBinder: 	at android.os.Binder.execTransactInternal(Binder.java:1178)
+12-01 11:55:58.803   507   553 E JavaBinder: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-01 11:55:58.803   507   553 E JavaBinder: Caused by: android.os.RemoteException: Couldn't get ApplicationInfo for package android.frameworks.sensorservice@1.0::ISensorManager
+12-01 11:55:58.803   507   553 E JavaBinder: 	at com.android.server.pm.PackageManagerService$PackageManagerNative.getTargetSdkVersionForPackage(PackageManagerService.java:23980)
+12-01 11:55:58.803   507   553 E JavaBinder: 	at android.content.pm.IPackageManagerNative$Stub.onTransact(IPackageManagerNative.java:255)
+12-01 11:55:58.803   507   553 E JavaBinder: 	at android.os.Binder.execTransactInternal(Binder.java:1159)
+12-01 11:55:58.803   507   553 E JavaBinder: 	... 1 more
+12-01 11:55:58.803  2449 26893 I ACodec  : [OMX.google.h264.encoder] cannot encode HDR static metadata. Ignoring.
+12-01 11:55:58.803  2449 26893 I ACodec  : setupVideoEncoder succeeded
+12-01 11:55:58.804  2449 26893 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-01 11:55:58.804   444   761 E OMXNodeInstance: getConfig(0xf34c08d0:google.h264.encoder, ConfigLatency(0x6f800005)) ERROR: Undefined(0x80001001)
+12-01 11:55:58.804   444   761 E OMXNodeInstance: getConfig(0xf34c08d0:google.h264.encoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-01 11:55:58.805  2449  2449 D DeferrableSurface: surface closed,  useCount=1 closed=true androidx.camera.core.SurfaceRequest$2@ac40247
+12-01 11:55:58.805  2449  2449 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.processing.SurfaceEdge$SettableSurface@7df2a6b
+12-01 11:55:58.805  2449  2449 D DeferrableSurface: Surface terminated[total_surfaces=1, used_surfaces=1](androidx.camera.core.processing.SurfaceEdge$SettableSurface@7df2a6b}
+12-01 11:55:58.805  2449  2449 D DeferrableSurface: use count-1,  useCount=0 closed=true androidx.camera.core.SurfaceRequest$2@ac40247
+12-01 11:55:58.805  2449  2449 D DeferrableSurface: Surface no longer in use[total_surfaces=1, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@ac40247}
+12-01 11:55:58.805  2449  2449 D DeferrableSurface: Surface terminated[total_surfaces=0, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@ac40247}
+12-01 11:55:58.806  2449  2508 I OMXClient: IOmx service obtained
+12-01 11:55:58.806   444  2583 D GraphicBufferSource: setting dataspace: 0x104, acquired=0
+12-01 11:55:58.807   444 26261 D GraphicBufferSource: requesting color aspects (R:2(Limited), P:1(BT709_5), M:1(BT709_5), T:3(SMPTE170M))
+12-01 11:55:58.807   291  2518 W EmulatedRequestState: InitializeControlDefaults: No available post RAW boost! Setting default!
+12-01 11:55:58.807  2449  2508 D VideoEncoder: Transitioning encoder internal state: null --> CONFIGURED
+12-01 11:55:58.807  2449  2508 D Recorder: Video source has transitioned to state: ACTIVE_NON_STREAMING
+12-01 11:55:58.807  2449  2508 D Recorder: Video source has transitioned to state: INACTIVE
+12-01 11:55:58.807  2449  2508 D Recorder: Transitioning audio state: INITIALIZING --> INITIALIZING
+12-01 11:55:58.807  2449  2508 D VideoEncoderSession: Not provide surface, androidx.camera.core.SurfaceRequest@9c6f40c is already serviced.
+12-01 11:55:58.807  2449  2508 D VideoEncoderSession: VideoEncoder is releasing: androidx.camera.video.internal.encoder.EncoderImpl@dc68e35
+12-01 11:55:58.807  2449  2508 D Recorder: VideoEncoder is created. null
+12-01 11:55:58.809   417  1659 I CameraProviderManager: Camera device device@3.5/internal/1 torch status is now NOT_AVAILABLE
+12-01 11:55:58.809   417  1659 I CameraService: onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+12-01 11:55:58.810   158   158 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-01 11:55:58.811   291  2518 D HostConnection: createUnique: call
+12-01 11:55:58.819  2449  2508 I BpBinder: onLastStrongRef automatically unlinking death recipients: android.media.IResourceManagerService
+12-01 11:55:58.819  2449  2508 D VideoEncoder: Transitioning encoder internal state: CONFIGURED --> RELEASED
+12-01 11:55:58.820   291  2518 D HostConnection: HostConnection::get() New Host Connection established 0x7adbbf5a7850, tid 2518
+12-01 11:55:58.820   291  2518 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-01 11:55:58.820   291  2518 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3edffc000 size 0x2000
+12-01 11:55:58.830   291  2518 D GCH_CameraDeviceSession: FindLibraryPaths: Unable to open directory /vendor/lib64/camera/capture_sessions/ (No such file or directory)
+12-01 11:55:58.830   291  2518 I GCH_CameraDeviceSession: Create: Created a device session for camera 1 with 0 physical cameras
+12-01 11:55:58.830   291  2518 E FMQ     : grantorIdx must be less than 3
+12-01 11:55:58.830   291  2518 E FMQ     : grantorIdx must be less than 3
+12-01 11:55:58.833   158   158 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-01 11:55:58.833   291  2518 D HostConnection: createUnique: call
+12-01 11:55:58.834   291  2518 D HostConnection: HostConnection::get() New Host Connection established 0x7adbbf5a8bd0, tid 2518
+12-01 11:55:58.834   291  2518 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-01 11:55:58.834   291  2518 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3edffc000 size 0x2000
+12-01 11:55:58.841   158   158 E SELinux : avc:  denied  { find } for interface=android.hardware.thermal::IThermal sid=u:r:hal_camera_default:s0 pid=291 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:hal_thermal_hwservice:s0 tclass=hwservice_manager permissive=0
+12-01 11:55:58.841   291  2518 E GCH_HidlCameraDeviceSession: Initialize: Getting thermal failed.
+12-01 11:55:58.841   291  2518 E GCH_HidlCameraDeviceSession: RegisterThermalChangedCallback: thermal was not initialized.
+12-01 11:55:58.841   291  2518 W GCH_CameraDeviceSession: SetSessionCallback: Registering thermal callback failed: No such device(-19)
+12-01 11:55:58.842   417  1659 E FMQ     : grantorIdx must be less than 3
+12-01 11:55:58.842   417  1659 E FMQ     : grantorIdx must be less than 3
+12-01 11:55:58.846  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733186341455 ACTIVE
+12-01 11:55:58.847  2449  2500 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733186341455, androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636] for camera: 1
+12-01 11:55:58.848  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636 ACTIVE
+12-01 11:55:58.849  2449  2500 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733186341455, androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636] for camera: 1
+12-01 11:55:58.852   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1fe9000 0x3f1ff0000]
+12-01 11:55:58.852  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use cases [androidx.camera.core.Preview-88625273-8189-43f7-92bd-c07399412733186341455, androidx.camera.video.VideoCapture-72f8f647-5d00-4e82-96d2-7aa44423401c195484636] now DETACHED for camera
+12-01 11:55:58.852  2449  2500 D UseCaseAttachState: All use case: [] for camera: 1
+12-01 11:55:58.852  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Resetting Capture Session
+12-01 11:55:58.857  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Skipping Capture Session state check due to current camera state: OPENING and previous session status: false
+12-01 11:55:58.857   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1ff0000 0x3f1ff7000]
+12-01 11:55:58.857  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Releasing session in state OPENING
+12-01 11:55:58.857  2449  2500 D Camera2CameraControlImp: setActive: isActive = false
+12-01 11:55:58.857  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:58.858  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:58.859  2449  2500 D VideoUsageControl: resetDirectly: mVideoUsage reset!
+12-01 11:55:58.859  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Closing camera.
+12-01 11:55:58.859  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@378c473 in: DESTROYED
+12-01 11:55:58.859  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Transitioning camera internal state: OPENING --> CLOSING
+12-01 11:55:58.859  2449  2449 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-01 11:55:58.859  2449  2500 D CameraStateRegistry: Recalculating open cameras:
+12-01 11:55:58.859  2449  2500 D CameraStateRegistry: Camera                                       State
+12-01 11:55:58.859  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:58.859  2449  2500 D CameraStateRegistry: Camera@e78dad[id=1]                          CLOSING
+12-01 11:55:58.859  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:58.859  2449  2500 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-01 11:55:58.860  2449  2500 D CameraStateMachine: New public camera state CameraState{type=CLOSING, error=null} from CLOSING and null
+12-01 11:55:58.860  2449  2500 D CameraStateMachine: Publishing new public camera state CameraState{type=CLOSING, error=null}
+12-01 11:55:58.860  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} CameraDevice.onOpened()
+12-01 11:55:58.871   417  1659 I Camera3-Device: disconnectImpl: E
+12-01 11:55:58.871   417  1659 I CameraProviderManager: Camera device device@3.5/internal/1 torch status is now AVAILABLE_OFF
+12-01 11:55:58.871   417  1659 I CameraService: onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=1
+12-01 11:55:58.876   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1ff7000 0x3f1ffe000]
+12-01 11:55:58.898  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@d09c49c in: PRE_ON_CREATE
+12-01 11:55:58.898  2449  2449 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was DESTROYED
+12-01 11:55:58.912  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@d09c49c in: CREATED
+12-01 11:55:58.916  2449  2449 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.mallstorm.cinemastudio.MainActivity@d09c49c
+12-01 11:55:58.917  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@d09c49c in: STARTED
+12-01 11:55:58.917  2449  2449 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.mallstorm.cinemastudio.MainActivity@d09c49c
+12-01 11:55:58.918  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@d09c49c in: RESUMED
+12-01 11:55:58.918  2449  2449 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.mallstorm.cinemastudio.MainActivity@d09c49c
+12-01 11:55:58.930   417  1659 I Camera3-Device: disconnectImpl: X
+12-01 11:55:58.935   417  1659 I CameraService: disconnect: Disconnected client for camera 1 for PID 2449
+12-01 11:55:58.937  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:58.937  2449  2500 I chatty  : uid=10130(com.mallstorm.cinemastudio) CameraX-core_ca identical 1 line
+12-01 11:55:58.938  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:58.939  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} CameraDevice.onClosed()
+12-01 11:55:58.939  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Transitioning camera internal state: CLOSING --> INITIALIZED
+12-01 11:55:58.944  2449  2500 D CameraStateRegistry: Recalculating open cameras:
+12-01 11:55:58.944  2449  2500 D CameraStateRegistry: Camera                                       State
+12-01 11:55:58.944  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:58.944  2449  2500 D CameraStateRegistry: Camera@e78dad[id=1]                          CLOSED
+12-01 11:55:58.944  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:58.944  2449  2500 D CameraStateRegistry: Open count: 0 (Max allowed: 1)
+12-01 11:55:58.944  2449  2500 D CameraStateMachine: New public camera state CameraState{type=CLOSED, error=null} from CLOSED and null
+12-01 11:55:58.980   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1794000 0x3f1820000]
+12-01 11:55:58.992   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:55:58.999   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1f3f000 0x3f1f85000]
+12-01 11:55:59.027   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1e18000 0x3f1e5e000]
+12-01 11:55:59.047   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1e5e000 0x3f1eea000]
+12-01 11:55:59.061   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f4bbe000 0x3f55a2000]
+12-01 11:55:59.074   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f55a2000 0x3f5f86000]
+12-01 11:55:59.093   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fb161000 0x3fbb45000]
+12-01 11:55:59.103   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1820000 0x3f1866000]
+12-01 11:55:59.188  2449  2449 D PreviewView: Preview transformation info updated. TransformationInfo{getCropRect=Rect(0, 0 - 1280, 720), getRotationDegrees=90, getTargetRotation=-1, hasCameraTransform=true, getSensorToBufferTransform=Matrix{[0.6896551, 0.0, -0.0][0.0, 0.6896551, -119.99999][0.0, 0.0, 1.0]}, isMirroring=false}
+12-01 11:55:59.189  2449  2449 D PreviewTransform: Transformation info set: TransformationInfo{getCropRect=Rect(0, 0 - 1280, 720), getRotationDegrees=90, getTargetRotation=-1, hasCameraTransform=true, getSensorToBufferTransform=Matrix{[0.6896551, 0.0, -0.0][0.0, 0.6896551, -119.99999][0.0, 0.0, 1.0]}, isMirroring=false} 1280x720 false
+12-01 11:55:59.196  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:59.196  2449  2449 I chatty  : uid=10130(com.mallstorm.cinemastudio) identical 1 line
+12-01 11:55:59.203  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:59.203  2449  2449 D QualitySelector: supportedQualities = [ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}]
+12-01 11:55:59.203  2449  2449 D VideoCapture: Found selectedQualities [ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}] by QualitySelector{preferredQualities=[ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=-1, name=NONE, typicalSizes=[]}, fallbackRule=0}}
+12-01 11:55:59.204  2449  2449 D VideoCapture: Set custom ordered resolutions = [1280x720]
+12-01 11:55:59.206  2449  2449 D DynamicRangeResolver: Resolved dynamic range for use case androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e8173 to no compatible HDR dynamic ranges.
+12-01 11:55:59.206  2449  2449 D DynamicRangeResolver: DynamicRange@c0d8b24{encoding=UNSPECIFIED, bitDepth=0}
+12-01 11:55:59.206  2449  2449 D DynamicRangeResolver: ->
+12-01 11:55:59.206  2449  2449 D DynamicRangeResolver: DynamicRange@18d97b7{encoding=SDR, bitDepth=8}
+12-01 11:55:59.207  2449  2449 D CameraQuirks: camera2 CameraQuirks =
+12-01 11:55:59.207  2449  2449 D CameraQuirks: camera2 CameraQuirks =
+12-01 11:55:59.209  2449  2449 D DeferrableSurface: Surface created[total_surfaces=1, used_surfaces=0](androidx.camera.core.processing.SurfaceEdge$SettableSurface@3d06ba8}
+12-01 11:55:59.209  2449  2449 D DeferrableSurface: Surface created[total_surfaces=2, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@2949a54}
+12-01 11:55:59.210  2449  2449 D DeferrableSurface: New surface in use[total_surfaces=2, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@2949a54}
+12-01 11:55:59.210  2449  2449 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@2949a54
+12-01 11:55:59.212  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:59.212  2449  2449 D QualitySelector: supportedQualities = [ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}]
+12-01 11:55:59.212  2449  2449 D VideoCapture: Found selectedQualities [ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}] by QualitySelector{preferredQualities=[ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]}], fallbackStrategy=RuleStrategy{fallbackQuality=ConstantQuality{value=-1, name=NONE, typicalSizes=[]}, fallbackRule=0}}
+12-01 11:55:59.213  2449  2449 D VideoCapture: Set custom ordered resolutions = [1280x720]
+12-01 11:55:59.213  2449  2449 D VideoCapture: onSuggestedStreamSpecUpdated: StreamSpec{resolution=1280x720, dynamicRange=DynamicRange@18d97b7{encoding=SDR, bitDepth=8}, expectedFrameRateRange=[30, 30], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@14efcf9, zslDisabled=true}
+12-01 11:55:59.214  2449  2449 D VideoCapture: VideoCapture#onStateAttached: cameraID = 1
+12-01 11:55:59.214  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:59.214  2449  2449 D CapabilitiesByQuality: Using supported quality of ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]} for size 1280x720
+12-01 11:55:59.214  2449  2449 D VideoConfigUtil: MediaSpec video mime matches EncoderProfiles. Using EncoderProfiles to derive VIDEO settings [mime type: video/avc]
+12-01 11:55:59.214  2449  2449 D VidEncVdPrflRslvr: Resolved frame rate 30fps [Video profile frame rate: 30fps, Expected operating range: <UNSPECIFIED>]
+12-01 11:55:59.214  2449  2449 D VidEncVdPrflRslvr: Resolved VIDEO frame rate: 30fps
+12-01 11:55:59.214  2449  2449 D VidEncVdPrflRslvr: Using resolved VIDEO bitrate from EncoderProfiles
+12-01 11:55:59.214  2449  2449 D VideoConfigUtil: Base Bitrate(12000000bps) * Bit Depth Ratio (8 / 8) * Frame Rate Ratio(30 / 30) * Width Ratio(1280 / 1280) * Height Ratio(720 / 720) = 12000000
+12-01 11:55:59.214  2449  2449 W VideoConfigUtil: Unsupported mime type video/avc or profile level -1. Data space is unspecified.
+12-01 11:55:59.215  2449  2449 D VideoCapture: camera timebase = REALTIME, processing timebase = UPTIME
+12-01 11:55:59.215  2449  2449 D DeferrableSurface: Surface created[total_surfaces=3, used_surfaces=1](androidx.camera.core.processing.SurfaceEdge$SettableSurface@14bc43e}
+12-01 11:55:59.215  2449  2449 D DeferrableSurface: Surface created[total_surfaces=4, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@3be64a}
+12-01 11:55:59.215  2449  2449 D DeferrableSurface: New surface in use[total_surfaces=4, used_surfaces=2](androidx.camera.core.SurfaceRequest$2@3be64a}
+12-01 11:55:59.215  2449  2449 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@3be64a
+12-01 11:55:59.215  2449  2449 D Recorder: Surface is requested in state: CONFIGURING, Current surface: 0
+12-01 11:55:59.218  2449  2449 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:59.227  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460 ACTIVE
+12-01 11:55:59.227  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:59.228  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805 INACTIVE
+12-01 11:55:59.228  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:59.231   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f8959000]
+12-01 11:55:59.253  2449  2508 D CapabilitiesByQuality: profiles = ImmutableEncoderProfilesProxy{defaultDurationSeconds=60, recommendedFileFormat=2, audioProfiles=[AudioProfileProxy{codec=1, mediaType=audio/3gpp, bitrate=12200, sampleRate=8000, channels=1, profile=-1}], videoProfiles=[VideoProfileProxy{codec=2, mediaType=video/avc, bitrate=12000000, frameRate=30, width=1280, height=720, profile=-1, bitDepth=8, chromaSubsampling=0, hdrFormat=0}]}
+12-01 11:55:59.253  2449  2508 D Recorder: Using supported quality of ConstantQuality{value=5, name=HD, typicalSizes=[1280x720]} for surface size 1280x720
+12-01 11:55:59.253  2449  2508 D Recorder: Try to safely release video encoder: null
+12-01 11:55:59.253  2449  2508 D Recorder: Video source has transitioned to state: ACTIVE_NON_STREAMING
+12-01 11:55:59.253  2449  2508 D VideoEncoderSession: Create VideoEncoderSession: VideoEncoderSession@262002812 for androidx.camera.core.SurfaceRequest@7f96fb5
+12-01 11:55:59.254  2449  2508 D VideoConfigUtil: MediaSpec video mime matches EncoderProfiles. Using EncoderProfiles to derive VIDEO settings [mime type: video/avc]
+12-01 11:55:59.254  2449  2508 D VidEncVdPrflRslvr: Resolved frame rate 30fps [Video profile frame rate: 30fps, Expected operating range: <UNSPECIFIED>]
+12-01 11:55:59.254  2449  2508 D VidEncVdPrflRslvr: Resolved VIDEO frame rate: 30fps
+12-01 11:55:59.254  2449  2508 D VidEncVdPrflRslvr: Using resolved VIDEO bitrate from EncoderProfiles
+12-01 11:55:59.254  2449  2508 D VideoConfigUtil: Base Bitrate(12000000bps) * Bit Depth Ratio (8 / 8) * Frame Rate Ratio(30 / 30) * Width Ratio(1280 / 1280) * Height Ratio(720 / 720) = 12000000
+12-01 11:55:59.254  2449  2508 W VideoConfigUtil: Unsupported mime type video/avc or profile level -1. Data space is unspecified.
+12-01 11:55:59.256  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805 ACTIVE
+12-01 11:55:59.256  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:55:59.257  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use cases [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] now ATTACHED
+12-01 11:55:59.257  2449  2500 D Camera2CameraControlImp: setActive: isActive = true
+12-01 11:55:59.258  2449  2500 D UseCaseAttachState: All use case: [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] for camera: 1
+12-01 11:55:59.258  2449  2500 D Camera2CameraImpl: No need to remove a previous mMeteringRepeating, SessionConfig Surfaces: 2, CaptureConfig Surfaces: 1
+12-01 11:55:59.258  2449  2500 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] for camera: 1
+12-01 11:55:59.259  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Resetting Capture Session
+12-01 11:55:59.259  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Skipping Capture Session state check due to current camera state: INITIALIZED and previous session status: false
+12-01 11:55:59.260  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Releasing session in state INITIALIZED
+12-01 11:55:59.260  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Attempting to force open the camera.
+12-01 11:55:59.260  2449  2500 D CameraStateRegistry: tryOpenCamera(Camera@e78dad[id=1]) [Available Cameras: 1, Already Open: false (Previous state: CLOSED)] --> SUCCESS
+12-01 11:55:59.260  2449  2500 D CameraStateRegistry: Recalculating open cameras:
+12-01 11:55:59.260  2449  2500 D CameraStateRegistry: Camera                                       State
+12-01 11:55:59.260  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:59.260  2449  2500 D CameraStateRegistry: Camera@e78dad[id=1]                          OPENING
+12-01 11:55:59.260  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:59.260  2449  2500 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-01 11:55:59.260  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Opening camera.
+12-01 11:55:59.260  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Transitioning camera internal state: INITIALIZED --> OPENING
+12-01 11:55:59.260  2449  2500 D CameraStateMachine: New public camera state CameraState{type=OPENING, error=null} from OPENING and null
+12-01 11:55:59.261  2449  2500 D CameraStateMachine: Publishing new public camera state CameraState{type=OPENING, error=null}
+12-01 11:55:59.261  2449  2500 D UseCaseAttachState: All use case: [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] for camera: 1
+12-01 11:55:59.278  2449  2449 D PreviewView: Surface requested by Preview.
+12-01 11:55:59.279  2449  2449 D VideoCapture: Stream info update: old: StreamInfo{id=0, streamState=INACTIVE, inProgressTransformationInfo=null} new: StreamInfo{id=0, streamState=INACTIVE, inProgressTransformationInfo=null}
+12-01 11:55:59.319  2449  2449 D TextureViewImpl: SurfaceTexture available. Size: 1280x720
+12-01 11:55:59.319  2449  2449 D TextureViewImpl: Surface set on Preview.
+12-01 11:55:59.321  2449  2449 D PreviewView: Preview transformation info updated. TransformationInfo{getCropRect=Rect(0, 0 - 1280, 720), getRotationDegrees=90, getTargetRotation=-1, hasCameraTransform=true, getSensorToBufferTransform=Matrix{[0.6896551, 0.0, -0.0][0.0, 0.6896551, -119.99999][0.0, 0.0, 1.0]}, isMirroring=false}
+12-01 11:55:59.321  2449  2449 D PreviewTransform: Transformation info set: TransformationInfo{getCropRect=Rect(0, 0 - 1280, 720), getRotationDegrees=90, getTargetRotation=-1, hasCameraTransform=true, getSensorToBufferTransform=Matrix{[0.6896551, 0.0, -0.0][0.0, 0.6896551, -119.99999][0.0, 0.0, 1.0]}, isMirroring=false} 1280x720 false
+12-01 11:55:59.324   507   541 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-01 11:55:59.334  2449 26906 I OMXClient: IOmx service obtained
+12-01 11:55:59.334   444 26261 I OMXMaster: makeComponentInstance(OMX.google.h264.encoder) in android.hardwar process
+12-01 11:55:59.340  2449  2508 D VideoEncoder: mInputTimebase = UPTIME
+12-01 11:55:59.340  2449  2508 D VideoEncoder: mMediaFormat = {color-format=2130708361, i-frame-interval=1, mime=video/avc, width=1280, bitrate=12000000, frame-rate=30, height=720}
+12-01 11:55:59.340   417  1659 I CameraService: CameraService::connect call (PID -1 "com.mallstorm.cinemastudio", camera ID 1) for HAL version default and Camera API version 2
+12-01 11:55:59.341   417  1659 I Camera2ClientBase: Camera 1: Opened. Client: com.mallstorm.cinemastudio (PID 2449, UID 10130)
+12-01 11:55:59.341   417  1659 I CameraDeviceClient: CameraDeviceClient 1: Opened
+12-01 11:55:59.341   417  1659 I CameraService: onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+12-01 11:55:59.341   291 26478 E libc    : Access denied finding property "persist.camera.profiler.open_close"
+12-01 11:55:59.441   507   929 E JavaBinder: *** Uncaught remote exception!  (Exceptions are not yet supported across processes.)
+12-01 11:55:59.441   507   929 E JavaBinder: java.lang.RuntimeException: android.os.RemoteException: Couldn't get ApplicationInfo for package android.frameworks.sensorservice@1.0::ISensorManager
+12-01 11:55:59.441   507   929 E JavaBinder: 	at android.os.Parcel.writeException(Parcel.java:2158)
+12-01 11:55:59.441   507   929 E JavaBinder: 	at android.os.Binder.execTransactInternal(Binder.java:1178)
+12-01 11:55:59.441   507   929 E JavaBinder: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-01 11:55:59.441   507   929 E JavaBinder: Caused by: android.os.RemoteException: Couldn't get ApplicationInfo for package android.frameworks.sensorservice@1.0::ISensorManager
+12-01 11:55:59.441   507   929 E JavaBinder: 	at com.android.server.pm.PackageManagerService$PackageManagerNative.getTargetSdkVersionForPackage(PackageManagerService.java:23980)
+12-01 11:55:59.441   507   929 E JavaBinder: 	at android.content.pm.IPackageManagerNative$Stub.onTransact(IPackageManagerNative.java:255)
+12-01 11:55:59.441   507   929 E JavaBinder: 	at android.os.Binder.execTransactInternal(Binder.java:1159)
+12-01 11:55:59.441   507   929 E JavaBinder: 	... 1 more
+12-01 11:55:59.442   291 26478 W EmulatedRequestState: InitializeControlDefaults: No available post RAW boost! Setting default!
+12-01 11:55:59.442   417  1659 I CameraProviderManager: Camera device device@3.5/internal/1 torch status is now NOT_AVAILABLE
+12-01 11:55:59.442   417  1659 I CameraService: onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+12-01 11:55:59.442   158   158 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-01 11:55:59.443   291 26478 D HostConnection: createUnique: call
+12-01 11:55:59.443   291 26478 D HostConnection: HostConnection::get() New Host Connection established 0x7adbbf5a8bd0, tid 26478
+12-01 11:55:59.443   291 26478 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-01 11:55:59.446   291 26478 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3edffc000 size 0x2000
+12-01 11:55:59.446  2449 26906 I OMXClient: IOmx service obtained
+12-01 11:55:59.447   444   761 I OMXMaster: makeComponentInstance(OMX.google.h264.encoder) in android.hardwar process
+12-01 11:55:59.459  2449 26905 I MediaCodec: MediaCodec will operate in async mode
+12-01 11:55:59.460  2449 26906 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-01 11:55:59.460  2449 26906 I ACodec  : setupAVCEncoderParameters with [profile: Baseline] [level: Level41]
+12-01 11:55:59.461  2449 26906 I ACodec  : [OMX.google.h264.encoder] cannot encode color aspects. Ignoring.
+12-01 11:55:59.461  2449 26906 I ACodec  : [OMX.google.h264.encoder] cannot encode HDR static metadata. Ignoring.
+12-01 11:55:59.461  2449 26906 I ACodec  : setupVideoEncoder succeeded
+12-01 11:55:59.461  2449 26906 W OMXUtils: do not know color format 0x7f000789 = 2130708361
+12-01 11:55:59.461   444   761 E OMXNodeInstance: getConfig(0xf34c1740:google.h264.encoder, ConfigLatency(0x6f800005)) ERROR: Undefined(0x80001001)
+12-01 11:55:59.461   444   761 E OMXNodeInstance: getConfig(0xf34c1740:google.h264.encoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-01 11:55:59.462   291 26478 D GCH_CameraDeviceSession: FindLibraryPaths: Unable to open directory /vendor/lib64/camera/capture_sessions/ (No such file or directory)
+12-01 11:55:59.462   291 26478 I GCH_CameraDeviceSession: Create: Created a device session for camera 1 with 0 physical cameras
+12-01 11:55:59.462   291 26478 E FMQ     : grantorIdx must be less than 3
+12-01 11:55:59.462   291 26478 E FMQ     : grantorIdx must be less than 3
+12-01 11:55:59.336   291   291 W HwBinder:291_5: type=1400 audit(0.0:72): avc: denied { read } for name="u:object_r:default_prop:s0" dev="tmpfs" ino=8292 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+12-01 11:55:59.462  2449  2508 I OMXClient: IOmx service obtained
+12-01 11:55:59.463   158   158 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-01 11:55:59.464   444   761 D GraphicBufferSource: setting dataspace: 0x104, acquired=0
+12-01 11:55:59.464   444   761 D GraphicBufferSource: requesting color aspects (R:2(Limited), P:1(BT709_5), M:1(BT709_5), T:3(SMPTE170M))
+12-01 11:55:59.464   291 26478 D HostConnection: createUnique: call
+12-01 11:55:59.464   291 26478 D HostConnection: HostConnection::get() New Host Connection established 0x7adbbf5a91d0, tid 26478
+12-01 11:55:59.465  2449  2508 D VideoEncoder: Transitioning encoder internal state: null --> CONFIGURED
+12-01 11:55:59.465   291 26478 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-01 11:55:59.465   291 26478 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3edffc000 size 0x2000
+12-01 11:55:59.465  2449  2508 D VideoEncoderSession: provide surface: Surface(name=null)/@0x7ea865f
+12-01 11:55:59.471  2449  2508 D Recorder: VideoEncoder is created. androidx.camera.video.internal.encoder.EncoderImpl@e005975
+12-01 11:55:59.472  2449  2508 D Recorder: Transitioning streamId: 0 --> 132810335
+12-01 11:55:59.473  2449  2449 D VideoCapture: Stream info update: old: StreamInfo{id=0, streamState=INACTIVE, inProgressTransformationInfo=null} new: StreamInfo{id=132810335, streamState=INACTIVE, inProgressTransformationInfo=null}
+12-01 11:55:59.473   158   158 E SELinux : avc:  denied  { find } for interface=android.hardware.thermal::IThermal sid=u:r:hal_camera_default:s0 pid=291 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:hal_thermal_hwservice:s0 tclass=hwservice_manager permissive=0
+12-01 11:55:59.474  2449  2508 D Recorder: Transitioning Recorder internal state: CONFIGURING --> IDLING
+12-01 11:55:59.476   291 26478 E GCH_HidlCameraDeviceSession: Initialize: Getting thermal failed.
+12-01 11:55:59.476   291 26478 E GCH_HidlCameraDeviceSession: RegisterThermalChangedCallback: thermal was not initialized.
+12-01 11:55:59.476   291 26478 W GCH_CameraDeviceSession: SetSessionCallback: Registering thermal callback failed: No such device(-19)
+12-01 11:55:59.477   417  1659 E FMQ     : grantorIdx must be less than 3
+12-01 11:55:59.477   417  1659 E FMQ     : grantorIdx must be less than 3
+12-01 11:55:59.482  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460 ACTIVE
+12-01 11:55:59.482  2449  2500 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] for camera: 1
+12-01 11:55:59.485  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use case androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805 ACTIVE
+12-01 11:55:59.485  2449  2500 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] for camera: 1
+12-01 11:55:59.488  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} CameraDevice.onOpened()
+12-01 11:55:59.488  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Transitioning camera internal state: OPENING --> OPENED
+12-01 11:55:59.488  2449  2500 D CameraStateRegistry: Recalculating open cameras:
+12-01 11:55:59.488  2449  2500 D CameraStateRegistry: Camera                                       State
+12-01 11:55:59.488  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:59.488  2449  2500 D CameraStateRegistry: Camera@e78dad[id=1]                          OPEN
+12-01 11:55:59.488  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:55:59.488  2449  2500 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-01 11:55:59.488  2449  2500 D CameraStateMachine: New public camera state CameraState{type=OPEN, error=null} from OPEN and null
+12-01 11:55:59.489  2449  2500 D CameraStateMachine: Publishing new public camera state CameraState{type=OPEN, error=null}
+12-01 11:55:59.489  2449  2500 D UseCaseAttachState: All use case: [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] for camera: 1
+12-01 11:55:59.496  2449  2500 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] for camera: 1
+12-01 11:55:59.499  2449  2500 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] for camera: 1
+12-01 11:55:59.502  2449  2500 D SyncCaptureSessionBase: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@1e744dc] getSurface done with results: [Surface(name=android.graphics.SurfaceTexture@716bb14)/@0x360d9b2, Surface(name=null)/@0x7ea865f]
+12-01 11:55:59.502  2449  2500 D CaptureSession: Opening capture session.
+12-01 11:55:59.507  2449  2500 D Camera2CaptureRequestBuilder: template type = 3
+12-01 11:55:59.508  2449  2500 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@1e744dc] start openCaptureSession
+12-01 11:55:59.508  2449  2500 D DeferrableSurface: use count+1, useCount=2 androidx.camera.core.SurfaceRequest$2@2949a54
+12-01 11:55:59.508  2449  2500 D DeferrableSurface: use count+1, useCount=2 androidx.camera.core.SurfaceRequest$2@3be64a
+12-01 11:55:59.509   417  1659 W CameraDeviceClient: createSurfaceFromGbp: Camera 1 with consumer usage flag: 256: Forcing asynchronous mode for stream
+12-01 11:55:59.510   417  1659 W CameraDeviceClient: createSurfaceFromGbp: Camera 1: Overriding format 0x1 to IMPLEMENTATION_DEFINED
+12-01 11:55:59.510   417  1659 W H2BGraphicBufferProducer: getConsumerUsage is not fully supported
+12-01 11:55:59.511   417  1659 W H2BGraphicBufferProducer: getConsumerUsage is not fully supported
+12-01 11:55:59.511   291 26478 I GCH_HalUtils: ======== App stream configuration ========
+12-01 11:55:59.511   291 26478 I GCH_HalUtils: == stream num: 2, operation_mode:0
+12-01 11:55:59.511   291 26478 I GCH_HalUtils: ==== [0]stream_id 0, format 34, res 1280x720, usage 256, is_phy 0, phy_cam_id 0
+12-01 11:55:59.511   291 26478 I GCH_HalUtils: ==== [1]stream_id 1, format 34, res 1280x720, usage 65539, is_phy 0, phy_cam_id 0
+12-01 11:55:59.511   291 26478 I GCH_HalUtils: ======== App stream configuration ========
+12-01 11:55:59.511   291 26478 E libc    : Access denied finding property "persist.camera.hdrplus.disable"
+12-01 11:55:59.511   291 26478 W GCH_HalUtils: IsStreamHdrplusCompatible: Getting kHdrplusPayloadFrames failed or number <= 0
+12-01 11:55:59.511   291 26478 D GCH_RgbirdCaptureSession: IsStreamConfigurationSupported: RgbirdCaptureSession doesn't support 0 physical cameras
+12-01 11:55:59.511   291 26478 D GCH_DualIrCaptureSession: IsStreamConfigurationSupported: Only support two IR cameras but there are 0 cameras.
+12-01 11:55:59.511   291 26478 D GCH_BasicCaptureSession: IsStreamConfigurationSupported: BasicCaptureSession supports the stream config
+12-01 11:55:59.511   291 26478 D GCH_BasicCaptureSession: IsStreamConfigurationSupported: BasicCaptureSession supports the stream config
+12-01 11:55:59.520   417  1659 W H2BGraphicBufferProducer: getConsumerUsage is not fully supported
+12-01 11:55:59.520   417  1659 I chatty  : uid=1047(cameraserver) Binder:417_5 identical 2 lines
+12-01 11:55:59.520   417  1659 W H2BGraphicBufferProducer: getConsumerUsage is not fully supported
+12-01 11:55:59.520   417  1659 D Camera3-Device: Set real time priority for request queue thread (tid 26915)
+12-01 11:55:59.521  2449  2500 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@1e744dc] Session onConfigured()
+12-01 11:55:59.521  2449  2500 D CaptureSession: Attempting to send capture request onConfigured
+12-01 11:55:59.521  2449  2500 D CaptureSession: Issuing request for session.
+12-01 11:55:59.521  2449  2500 D Camera2CaptureRequestBuilder: createCaptureRequest
+12-01 11:55:59.524  2449  2500 D CaptureSession: CameraCaptureSession.onConfigured() mState=OPENED
+12-01 11:55:59.524   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f142e000 0x3f1580000]
+12-01 11:55:59.508   291   291 W HwBinder:291_5: type=1400 audit(0.0:73): avc: denied { read } for name="u:object_r:default_prop:s0" dev="tmpfs" ino=8292 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+12-01 11:55:59.526  2449  2500 D CaptureSession: CameraCaptureSession.onReady() OPENED
+12-01 11:55:59.532   291 26478 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:55:59.532   158   158 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-01 11:55:59.533   291 26478 D HostConnection: createUnique: call
+12-01 11:55:59.533   291 26478 D HostConnection: HostConnection::get() New Host Connection established 0x7adbbf5a9590, tid 26478
+12-01 11:55:59.533   291 26478 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-01 11:55:59.533   291 26478 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3edffc000 size 0x2000
+12-01 11:55:59.562   291 26478 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:55:59.568   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f1580000 0x3f16d2000]
+12-01 11:55:59.574   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f0a04000 0x3f0b56000]
+12-01 11:55:59.589   417  1659 I Camera3-Device: disconnectImpl: E
+12-01 11:55:59.589   417  1659 I Camera2ClientBase: Closed Camera 1. Client was: com.mallstorm.cinemastudio (PID 2449, UID 10130)
+12-01 11:55:59.589   417  1659 I Camera3-Device: disconnectImpl: E
+12-01 11:55:59.590   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f0b56000 0x3f0ca8000]
+12-01 11:55:59.600  2449  2463 W System  : A resource failed to call release.
+12-01 11:55:59.600  2449  2463 I chatty  : uid=10130(com.mallstorm.cinemastudio) FinalizerDaemon identical 1 line
+12-01 11:55:59.600  2449  2463 W System  : A resource failed to call release.
+12-01 11:55:59.608   347  1202 E SurfaceFlinger: setDesiredDisplayConfigSpecs: failed to call setDesiredDisplayConfigSpecs: -22
+12-01 11:55:59.608   507   540 E SurfaceFlinger: setDesiredDisplayConfigSpecs failed to transact: -22
+12-01 11:55:59.731  2449  2500 D VideoCapture: cameraCaptureResult timestampNs = 1015094999412, current system uptimeMs = 1015189, current system realtimeMs = 1015189
+12-01 11:55:59.746  2449  2449 D StreamStateObserver: Update Preview stream state to STREAMING
+12-01 11:55:59.789   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f0ca8000 0x3f0dfa000]
+12-01 11:55:59.812   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f0dfa000 0x3f0f4c000]
+12-01 11:56:00.031   406   406 I perfetto: probes_producer.cc:329  Producer stop (id=15)
+12-01 11:56:00.032   720   720 D KeyguardClockSwitch: Updating clock: 1156
+12-01 11:56:00.034   415   415 I perfetto: ng_service_impl.cc:1948 Tracing session 15 ended, total sessions:0
+12-01 11:56:00.035   406   406 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-01 11:56:00.147  2449  2469 E AccessibilityInteractionClient: Duplicate node.
+12-01 11:56:01.557   507   540 I system_server: Explicit concurrent copying GC freed 99302(4124KB) AllocSpace objects, 24(880KB) LOS objects, 49% free, 9140KB/17MB, paused 35us total 33.664ms
+12-01 11:56:01.620  2449 26917 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1ef2d0, tid 26917
+12-01 11:56:01.624  2449 26917 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:56:01.694  2449 26778 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1f1310, tid 26778
+12-01 11:56:01.699  2449 26778 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:56:02.361  2449 26906 W AMessage: failed to deliver message as target handler 397 is gone.
+12-01 11:56:03.902   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3efb45000 0x3f0529000]
+12-01 11:56:04.074  1408  1437 I MediaProvider: Using lower FS for /storage/emulated/0/Download/CinemaShots/13-camera-portrait.png
+12-01 11:56:04.555  2449  2469 D UiDevice: Waiting 5000ms for SearchCondition[findObject=BySelector [TEXT='\QCAM\E']].
+12-01 11:56:04.555  2449  2469 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QCAM\E'].
+12-01 11:56:04.573  2449  2469 E AccessibilityInteractionClient: Duplicate node.
+12-01 11:56:04.576  2449  2469 D UiDevice: Waiting 5000ms for SearchCondition[findObject=BySelector [TEXT='\QМОНТАЖ\E']].
+12-01 11:56:04.576  2449  2469 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QМОНТАЖ\E'].
+12-01 11:56:04.587  2449  2469 E AccessibilityInteractionClient: Duplicate node.
+12-01 11:56:04.590  2449  2469 D UiDevice: Waiting 5000ms for SearchCondition[findObject=BySelector [TEXT='\QЭКСПОРТ\E']].
+12-01 11:56:04.590  2449  2469 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QЭКСПОРТ\E'].
+12-01 11:56:04.620  2449  2469 E AccessibilityInteractionClient: Duplicate node.
+12-01 11:56:04.640   507   540 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+12-01 11:56:04.689   415   415 I perfetto: ing_service_impl.cc:758 Configured tracing session 16, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-01 11:56:04.690   406   406 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=16)
+12-01 11:56:04.691  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@d09c49c in: PAUSED
+12-01 11:56:04.691  2449  2449 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.mallstorm.cinemastudio.MainActivity@d09c49c
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.692   507   991 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:04.714   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3edffe000 0x3ee9e2000]
+12-01 11:56:04.732   507   540 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-01 11:56:04.749   406   406 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-01 11:56:04.919   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3ee9e2000 0x3ef3c6000]
+12-01 11:56:04.959   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f29e2000 0x3f33c6000]
+12-01 11:56:04.961   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f33c6000 0x3f3daa000]
+12-01 11:56:05.040   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f3daa000 0x3f478e000]
+12-01 11:56:05.081   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3fa77d000 0x3fb161000]
+12-01 11:56:05.089   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f89e4000]
+12-01 11:56:05.204   507   540 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_CANCELLED
+12-01 11:56:05.223   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f29e2000 0x3f33c6000]
+12-01 11:56:05.228   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f55a2000 0x3f5f86000]
+12-01 11:56:05.285   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f3daa000 0x3f478e000]
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.291   507   991 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:56:05.294  2449  2449 D VideoCapture: VideoCapture#onStateDetached
+12-01 11:56:05.295  2449  2449 D VideoCapture: SourceStreamRequirementObserver#close: mIsSourceStreamRequired = false
+12-01 11:56:05.306  2449  2449 D DeferrableSurface: surface closed,  useCount=2 closed=true androidx.camera.core.SurfaceRequest$2@3be64a
+12-01 11:56:05.306  2449  2541 D Recorder: Video source has transitioned to state: INACTIVE
+12-01 11:56:05.311  2449  2449 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.processing.SurfaceEdge$SettableSurface@14bc43e
+12-01 11:56:05.311  2449  2449 D DeferrableSurface: Surface terminated[total_surfaces=3, used_surfaces=2](androidx.camera.core.processing.SurfaceEdge$SettableSurface@14bc43e}
+12-01 11:56:05.311  2449  2449 D DeferrableSurface: use count-1,  useCount=1 closed=true androidx.camera.core.SurfaceRequest$2@3be64a
+12-01 11:56:05.315  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Use cases [androidx.camera.core.Preview-4a7d780e-8158-448c-b659-ceb5186e817366326460, androidx.camera.video.VideoCapture-eacbfb71-382d-4eae-b2c0-6c64f8f75e9752308805] now DETACHED for camera
+12-01 11:56:05.316  2449  2500 D UseCaseAttachState: All use case: [] for camera: 1
+12-01 11:56:05.316  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Resetting Capture Session
+12-01 11:56:05.316  2449  2500 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@1e744dc] Session call close()
+12-01 11:56:05.316  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Releasing session in state OPENED
+12-01 11:56:05.316  2449  2500 D Camera2CameraControlImp: setActive: isActive = false
+12-01 11:56:05.316  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:56:05.317  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:56:05.317  2449  2500 D VideoUsageControl: resetDirectly: mVideoUsage reset!
+12-01 11:56:05.317  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Closing camera.
+12-01 11:56:05.318  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Transitioning camera internal state: OPENED --> CLOSING
+12-01 11:56:05.318  2449  2500 D CameraStateRegistry: Recalculating open cameras:
+12-01 11:56:05.318  2449  2500 D CameraStateRegistry: Camera                                       State
+12-01 11:56:05.318  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:56:05.318  2449  2500 D CameraStateRegistry: Camera@e78dad[id=1]                          CLOSING
+12-01 11:56:05.318  2449  2500 D CameraStateRegistry: -------------------------------------------------------------------
+12-01 11:56:05.318  2449  2500 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-01 11:56:05.318  2449  2500 D CameraStateMachine: New public camera state CameraState{type=CLOSING, error=null} from CLOSING and null
+12-01 11:56:05.318  2449  2500 D CameraStateMachine: Publishing new public camera state CameraState{type=CLOSING, error=null}
+12-01 11:56:05.318  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Resetting Capture Session
+12-01 11:56:05.318  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Skipping Capture Session state check due to current camera state: CLOSING and previous session status: false
+12-01 11:56:05.318  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} Releasing session in state CLOSING
+12-01 11:56:05.318  2449  2500 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@1e744dc] Session call super.close()
+12-01 11:56:05.321  2449  2500 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-01 11:56:05.322  2449  2500 D CaptureSession: onSessionFinished()
+12-01 11:56:05.322  2449  2500 D Camera2CameraImpl: {Camera@e78dad[id=1]} closing camera
+12-01 11:56:05.326   291   326 E libc    : Access denied finding property "persist.camera.profiler.open_close"
+12-01 11:56:05.344   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3ee9e2000 0x3ef3c6000]
+12-01 11:56:05.352   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f89e4000 0x3f93c8000]
+12-01 11:56:05.356   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f93c8000 0x3f9dac000]
+12-01 11:56:05.390   720   733 I ndroid.systemu: NativeAlloc concurrent copying GC freed 3337(227KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 7360KB/14MB, paused 17us total 112.121ms
+12-01 11:56:05.415  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@d09c49c in: STOPPED
+12-01 11:56:05.415  2449  2449 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.mallstorm.cinemastudio.MainActivity@d09c49c
+12-01 11:56:05.416   291  2518 I GCH_CameraDeviceSession: NotifyErrorMessage: [sbc] Request 141 with stream (-1), return error code (2)
+12-01 11:56:05.416   291  2518 I GCH_CameraDeviceSession: NotifyBufferError: [sbc] Return Buffer Error Status for frame 141
+12-01 11:56:05.320   291   291 W HwBinder:291_1: type=1400 audit(0.0:74): avc: denied { read } for name="u:object_r:default_prop:s0" dev="tmpfs" ino=8292 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0
+12-01 11:56:05.418  2449  2449 D DeferrableSurface: surface closed,  useCount=2 closed=true androidx.camera.core.SurfaceRequest$2@2949a54
+12-01 11:56:05.418  2449  2449 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.processing.SurfaceEdge$SettableSurface@3d06ba8
+12-01 11:56:05.418  2449  2449 D DeferrableSurface: Surface terminated[total_surfaces=2, used_surfaces=2](androidx.camera.core.processing.SurfaceEdge$SettableSurface@3d06ba8}
+12-01 11:56:05.418  2449  2449 D DeferrableSurface: use count-1,  useCount=1 closed=true androidx.camera.core.SurfaceRequest$2@2949a54
+12-01 11:56:05.427   720   916 D EglHelper: createEglContext start
+12-01 11:56:05.436   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3edffe000 0x3ee9e2000]
+12-01 11:56:05.443   720   916 D EGL_emulation: eglCreateContext: 0x7ad18b21cf70: maj 3 min 0 rcv 3
+12-01 11:56:05.443   720   916 D EglHelper: createEglContext done
+12-01 11:56:05.443   720   916 D EglHelper: createEglSurface start
+12-01 11:56:05.466   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3ef3c6000 0x3ef8a1000]
+12-01 11:56:05.490   507  2532 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1dea10, tid 2532
+12-01 11:56:05.491  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@d09c49c in: DESTROYED
+12-01 11:56:05.491  2449  2449 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-01 11:56:05.491   417  1659 I Camera3-Device: disconnectImpl: E
+12-01 11:56:05.491   417  1659 I CameraLatencyHistogram: ProcessCaptureRequest latency histogram (142) samples:
+12-01 11:56:05.491   417  1659 I CameraLatencyHistogram:        40     80    120    160    200    240    280    320    360    inf (max ms)
+12-01 11:56:05.491   417  1659 I CameraLatencyHistogram:      95.77   4.23   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 (%)
+12-01 11:56:05.491   417  1659 I CameraProviderManager: Camera device device@3.5/internal/1 torch status is now AVAILABLE_OFF
+12-01 11:56:05.491   417  1659 I CameraService: onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=1
+12-01 11:56:05.493   507  2532 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:56:05.494   507  2532 D EGL_emulation: eglCreateContext: 0x7ad18b265270: maj 3 min 0 rcv 3
+12-01 11:56:05.497   507  2532 D EGL_emulation: eglMakeCurrent: 0x7ad18b265270: ver 3 0 (tinfo 0x7ad12b2f34b0) (first time)
+12-01 11:56:05.505  2449  2449 D StreamStateObserver: Update Preview stream state to IDLE
+12-01 11:56:05.518   347   347 E Layer   : [Surface(name=Task=1)/@0xedbf52a - animation-leash#0] No local sync point found
+12-01 11:56:05.518   347   347 E Layer   : [Surface(name=Task=1)/@0xedbf52a - animation-leash#0] No local sync point found
+12-01 11:56:05.518   347   347 E Layer   : [Surface(name=Task=24)/@0x171032a - animation-leash#0] No local sync point found
+12-01 11:56:05.518   347   347 E Layer   : [Surface(name=Task=24)/@0x171032a - animation-leash#0] No local sync point found
+12-01 11:56:05.546  2449  2469 I TestRunner: finished: capturePortraitCamera(com.mallstorm.cinemastudio.UiScreenshotTest)

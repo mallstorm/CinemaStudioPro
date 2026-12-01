@@ -1,0 +1,585 @@
+12-01 11:42:46.776  2449  2469 I TestRunner: started: cancelRunningExportRemovesTemporaryFileAndPreservesSources(com.mallstorm.cinemastudio.ExportLifecycleTest)
+12-01 11:42:46.776   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:46.778   355   451 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-01 11:42:46.778   355   451 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-01 11:42:46.778   507  2079 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-01 11:42:46.780  2449  2449 D CompositionPlayer-9: audioDisabled [eventTime=4.93, mediaPos=4.60, window=0, period=1]
+12-01 11:42:46.780  2449  2449 D CompositionPlayer-9: rendererReady [eventTime=4.93, mediaPos=4.60, window=0, period=2, rendererIndex=0, audio, false]
+12-01 11:42:46.784   457   850 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d2af38 : 0(0 size) total buffers - 0(0 size) used buffers - 550/562 (recycle/alloc) - 14/562 (fetch/transfer)
+12-01 11:42:46.784   457   850 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+12-01 11:42:46.789  2449  2469 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-01 11:42:46.791   507   540 D EventSequenceValidator: Transition from INTENT_FAILED to INTENT_STARTED
+12-01 11:42:46.791  2449  2695 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb236518 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 28/1126 (fetch/transfer)
+12-01 11:42:46.791  2449  2695 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+12-01 11:42:46.792   415   415 I perfetto: ing_service_impl.cc:758 Configured tracing session 7, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-01 11:42:46.792   406   406 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=7)
+12-01 11:42:46.801   406   406 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-01 11:42:46.803   507   540 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-01 11:42:46.804   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.805   507  2079 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:46.829  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@f8c0dc7 in: PRE_ON_CREATE
+12-01 11:42:46.829  2449  2449 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-01 11:42:46.834   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:46.835  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@f8c0dc7 in: CREATED
+12-01 11:42:46.835  2449  2449 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.mallstorm.cinemastudio.MainActivity@f8c0dc7
+12-01 11:42:46.841  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@f8c0dc7 in: STARTED
+12-01 11:42:46.841  2449  2449 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.mallstorm.cinemastudio.MainActivity@f8c0dc7
+12-01 11:42:46.842  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@f8c0dc7 in: RESUMED
+12-01 11:42:46.842  2449  2449 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.mallstorm.cinemastudio.MainActivity@f8c0dc7
+12-01 11:42:46.849   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:46.871   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f1ffe000 0x3f29e2000]
+12-01 11:42:47.161   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f33c6000 0x3f3daa000]
+12-01 11:42:47.226   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f3daa000 0x3f478e000]
+12-01 11:42:47.261   298  1440 D goldfish-address-space: claimShared: Ask to claim region [0x3f478e000 0x3f5172000]
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.275   507   540 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:47.312   507   540 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+12-01 11:42:47.314  2449  2472 W MessageQueue: Handler (android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate) {e4236d5} sending message to a Handler on a dead thread
+12-01 11:42:47.314  2449  2472 W MessageQueue: java.lang.IllegalStateException: Handler (android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate) {e4236d5} sending message to a Handler on a dead thread
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.os.Handler.enqueueMessage(Handler.java:778)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.os.Handler.sendMessageAtTime(Handler.java:727)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.os.Handler.sendMessageDelayed(Handler.java:697)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.os.Handler.sendMessage(Handler.java:635)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate.sendDisplayEvent(DisplayManagerGlobal.java:722)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal.handleDisplayEvent(DisplayManagerGlobal.java:351)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal.access$200(DisplayManagerGlobal.java:55)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal$DisplayManagerCallback.onDisplayEvent(DisplayManagerGlobal.java:708)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.hardware.display.IDisplayManagerCallback$Stub.onTransact(IDisplayManagerCallback.java:84)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.os.Binder.execTransactInternal(Binder.java:1159)
+12-01 11:42:47.314  2449  2472 W MessageQueue: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-01 11:42:47.317   507   600 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.317   507   600 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1350x2400, orientation 1, mode 1, display id 0
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.317   507   600 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:47.324   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f89e4000 0x3f93c8000]
+12-01 11:42:47.328   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.376   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.382   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f93c8000 0x3f9dac000]
+12-01 11:42:47.390   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:42:47.393  2449  2449 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-01 11:42:47.415   507   545 D ArtManagerInternalImpl: /data/misc/iorapd/com.mallstorm.cinemastudio/4/com.mallstorm.cinemastudio.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-01 11:42:47.417   507   540 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+12-01 11:42:47.421   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.435   287  2533 I chatty  : uid=1041(audioserver) HwBinder:287_1 identical 1 line
+12-01 11:42:47.450   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.450   507   545 I ActivityTaskManager: Displayed com.mallstorm.cinemastudio/.MainActivity: +623ms
+12-01 11:42:47.452   720   916 D EglHelper: createEglContext start
+12-01 11:42:47.499   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.518   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f33c6000 0x3f3daa000]
+12-01 11:42:47.538   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.539   347   347 E Layer   : [Surface(name=9043617 NavigationBar0)/@0x8814eb5 - animation-leash#1] No local sync point found
+12-01 11:42:47.543   720   916 D EGL_emulation: eglCreateContext: 0x7ad18b218d70: maj 3 min 0 rcv 3
+12-01 11:42:47.543   720   916 D EglHelper: createEglContext done
+12-01 11:42:47.543   720   916 D EglHelper: createEglSurface start
+12-01 11:42:47.555   298   298 D goldfish-address-space: claimShared: Ask to claim region [0x3f5172000 0x3f564d000]
+12-01 11:42:47.598   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5966000 0x3f59f2000]
+12-01 11:42:47.614   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.624   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f3daa000 0x3f478e000]
+12-01 11:42:47.684   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.711   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.742  2449  2469 D UiDevice: Waiting 20000ms for SearchCondition[findObject=BySelector [TEXT='\QЭКСПОРТ\E']].
+12-01 11:42:47.742  2449  2469 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QЭКСПОРТ\E'].
+12-01 11:42:47.748   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.764   347   347 E Layer   : [Surface(name=9043617 NavigationBar0)/@0x8814eb5 - animation-leash#1] No local sync point found
+12-01 11:42:47.776   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.797   720   916 D EglHelper: createEglSurface done
+12-01 11:42:47.799   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f478e000 0x3f5172000]
+12-01 11:42:47.819   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5bf1000 0x3f5bf8000]
+12-01 11:42:47.819   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.826   720  1390 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1ffdd0, tid 1390
+12-01 11:42:47.829   720  1390 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:42:47.830   720  1390 D EGL_emulation: eglCreateContext: 0x7ad18b2a9b00: maj 3 min 0 rcv 3
+12-01 11:42:47.834   720  1390 D EGL_emulation: eglMakeCurrent: 0x7ad18b2a9b00: ver 3 0 (tinfo 0x7ad12b23e6d0) (first time)
+12-01 11:42:47.848   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.858   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5bf8000 0x3f5bff000]
+12-01 11:42:47.862   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:47.870   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5bff000 0x3f5c06000]
+12-01 11:42:47.910   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.036   287  2533 I chatty  : uid=1041(audioserver) HwBinder:287_1 identical 4 lines
+12-01 11:42:48.062   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.069  1575  2058 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-01 11:42:48.087   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.101  1575  1575 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-01 11:42:48.102   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f1ffe000 0x3f24d9000]
+12-01 11:42:48.110  1575  1575 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-01 11:42:48.110  1575  1575 I Dialer  : VvmTaskReceiver - task received
+12-01 11:42:48.110  1575  1575 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-01 11:42:48.110  1575  1575 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-01 11:42:48.110  1575  1575 I Dialer  : RetryPolicy - retry #3 for com.android.voicemail.impl.ActivationTask@a83c722 queued, executing in 5000
+12-01 11:42:48.110  1575  1575 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@a83c722 added
+12-01 11:42:48.111  1575  1575 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-01 11:42:48.111  1575  1575 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-01 11:42:48.122   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c06000 0x3f5c0d000]
+12-01 11:42:48.129   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.138   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5a07000 0x3f5a93000]
+12-01 11:42:48.139   720  1165 I OpenGLRenderer: Davey! duration=826ms; Flags=1, IntendedVsync=222769769022, Vsync=222903102350, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=222906867408, AnimationStart=222906868840, PerformTraversalsStart=222906968477, DrawStart=223266087710, SyncQueued=223591383938, SyncStart=223592431982, IssueDrawCommandsStart=223592514445, SwapBuffers=223594621560, FrameCompleted=223597002845, DequeueBufferDuration=1320488, QueueBufferDuration=265254, GpuCompleted=3471206824466069558,
+12-01 11:42:48.145   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:42:48.158   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.160   720   720 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+12-01 11:42:48.173   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5a07000 0x3f5a93000]
+12-01 11:42:48.179   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c0d000 0x3f5c99000]
+12-01 11:42:48.186   720  1165 I OpenGLRenderer: Davey! duration=740ms; Flags=1, IntendedVsync=222903116223, Vsync=223603116195, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=223618608272, AnimationStart=223618609004, PerformTraversalsStart=223618615606, DrawStart=223634541995, SyncQueued=223634711039, SyncStart=223635273114, IssueDrawCommandsStart=223635306647, SwapBuffers=223636016639, FrameCompleted=223644274559, DequeueBufferDuration=6766522, QueueBufferDuration=88505, GpuCompleted=3328208718812885299,
+12-01 11:42:48.199   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.199   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c99000 0x3f5d34000]
+12-01 11:42:48.225   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5d34000 0x3f5dcf000]
+12-01 11:42:48.228   720  1165 I OpenGLRenderer: Davey! duration=782ms; Flags=1, IntendedVsync=222903116223, Vsync=223603116195, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=223618608272, AnimationStart=223618609004, PerformTraversalsStart=223618615606, DrawStart=223667550835, SyncQueued=223667891620, SyncStart=223668511631, IssueDrawCommandsStart=223668574659, SwapBuffers=223681877758, FrameCompleted=223686456052, DequeueBufferDuration=1584731, QueueBufferDuration=216624, GpuCompleted=0,
+12-01 11:42:48.241   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5dcf000 0x3f5e6a000]
+12-01 11:42:48.241   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.245   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5966000 0x3f59f2000]
+12-01 11:42:48.271   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.894   287  2533 I chatty  : uid=1041(audioserver) HwBinder:287_1 identical 21 lines
+12-01 11:42:48.931   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.954  2449  2469 D UiObject2: Clicking on (1558, 46).
+12-01 11:42:48.954  2449  2469 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1677a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1496, 15 - 1620, 77); packageName: com.mallstorm.cinemastudio; className: android.widget.TextView; text: ЭКСПОРТ; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-01 11:42:48.975   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:48.988  2449  2469 W GestureController: Gestures took longer than expected (33ms >> 16ms), device might be in a busy state.
+12-01 11:42:48.990  2449  2469 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QЭкспорт MP4\E'].
+12-01 11:42:49.001   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:49.613   287  2533 I chatty  : uid=1041(audioserver) HwBinder:287_1 identical 19 lines
+12-01 11:42:49.654   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:49.657  2449  2469 D UiObject2: Clicking on (919, 488).
+12-01 11:42:49.657  2449  2469 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@16c90; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(823, 457 - 1016, 519); packageName: com.mallstorm.cinemastudio; className: android.widget.TextView; text: Экспорт MP4; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-01 11:42:49.672   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:49.725   287  2533 I chatty  : uid=1041(audioserver) HwBinder:287_1 identical 2 lines
+12-01 11:42:49.764   287  2533 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-01 11:42:49.776   507   645 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-01 11:42:49.799   430  2259 I SampleTable: There are reordered frames present.
+12-01 11:42:49.803   430  2259 I chatty  : uid=1040(mediaex) Binder:430_3 identical 2 lines
+12-01 11:42:49.808   430  2259 I SampleTable: There are reordered frames present.
+12-01 11:42:49.882  2449  2449 I TransformerInternal: Init b46a4ea [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:49.886  2449  2449 I ExoPlayerImpl: Init a4fb3db [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:49.888  2449  2449 I ExoPlayerImpl: Init 31e7e78 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:49.912  2449  2469 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QОтменить\E'].
+12-01 11:42:49.962  2449  3457 D CCodec  : allocate(c2.android.aac.decoder)
+12-01 11:42:49.962   457   500 V C2Store : in init
+12-01 11:42:49.962   457   500 V C2Store : loading dll
+12-01 11:42:49.966  2449  3457 I CCodec  : Created component [c2.android.aac.decoder]
+12-01 11:42:49.966  2449  3457 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:42:49.967  2449  3457 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:42:49.967  2449  3457 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:42:49.967  2449  3457 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:42:49.967  2449  3457 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:42:49.967  2449  3457 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:42:49.968  2449  3457 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:42:49.968  2449  3457 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:42:49.969  2449  3457 I CCodecConfig: query failed after returning 19 values (BAD_INDEX)
+12-01 11:42:49.969  2449  3457 D CCodecConfig: c2 config diff is Dict {
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-01 11:42:49.969  2449  3457 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:42:49.969  2449  3457 D CCodecConfig: }
+12-01 11:42:49.971  2449  3457 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for track-id
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for language
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for codecs-string
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:42:49.971  2449  3457 D CCodecConfig: no c2 equivalents for flags
+12-01 11:42:49.973  2449  3457 D CCodecConfig: config failed => CORRUPTED
+12-01 11:42:49.973  2449  3457 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-01 11:42:49.975  2449  3457 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:42:49.975  2449  3457 D CCodec  : client requested max input size 168, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-01 11:42:49.975  2449  3457 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-01 11:42:49.975  2449  3457 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t level = 0
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t max-input-size = 8192
+12-01 11:42:49.975  2449  3457 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t profile = 2
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:49.975  2449  3457 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-heavy-compression = 3
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t aac-target-ref-level = 64
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:49.975  2449  3457 D CCodec  :   string mime = "audio/raw"
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t encoder-delay = 1024
+12-01 11:42:49.975  2449  3457 D CCodec  :   int32_t
+12-01 11:42:49.978  2449  3457 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:42:49.978  2449  3457 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:42:49.978  2449  3457 W Codec2Client: query -- param skipped: index = 1610614798.
+12-01 11:42:49.980  2449  3457 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:49.980  2449  3457 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:49.980  2449  3457 D CCodecBufferChannel: [c2.android.aac.decoder#854] Created input block pool with allocatorID 16 => poolID 33 - OK (0)
+12-01 11:42:49.981  2449  3459 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1f5150, tid 3459
+12-01 11:42:49.992   457  3150 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d2af38 cached: 0/0M, 0/0% in use; allocs: 562, 98% recycled; transfers: 562, 98% unfetched
+12-01 11:42:49.995  2449  3459 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:42:49.998   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:49.998   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:50.018  2449  3457 I CCodecBufferChannel: [c2.android.aac.decoder#854] Created output block pool with allocatorID 16 => poolID 42 - OK
+12-01 11:42:50.024  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb236518 cached: 0/0M, 0/0% in use; allocs: 5, 0% recycled; transfers: 1126, 98% unfetched
+12-01 11:42:50.026  2449  3457 D CCodecBufferChannel: [c2.android.aac.decoder#854] Configured output block pool ids 42 => OK
+12-01 11:42:50.033   457  3458 D SimpleC2Component: Using output block pool with poolID 42 => got 42 - 0
+12-01 11:42:50.039  2449  3457 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:50.039   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:50.045  2449  3459 D EGL_emulation: eglCreateContext: 0x7ad18b24dfe0: maj 3 min 0 rcv 3
+12-01 11:42:50.064  2449  3459 D EGL_emulation: eglMakeCurrent: 0x7ad18b24dfe0: ver 3 0 (tinfo 0x7ad12b2173a0) (first time)
+12-01 11:42:50.080  2449  3459 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:50.080  2449  3459 E EGL_emulation: tid 3459: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:50.082   457  3458 I C2SoftAacDec: Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-01 11:42:50.090  2449  3459 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:50.090  2449  3459 E EGL_emulation: tid 3459: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:50.091  2449  3454 W rm.cinemastudi: Long monitor contention with owner pool-21-thread-1 (3451) at androidx.media3.transformer.SampleConsumer androidx.media3.transformer.TransformerInternal$SequenceAssetLoaderListener.onOutputFormat(androidx.media3.common.Format)(TransformerInternal.java:695) waiters=0 in androidx.media3.transformer.SampleConsumer androidx.media3.transformer.TransformerInternal$SequenceAssetLoaderListener.onOutputFormat(androidx.media3.common.Format) for 115ms
+12-01 11:42:50.102   457  3458 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:50.102  2449  2505 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:50.102  2449  3457 D CCodecConfig: c2 config diff is   c2::i32 coding.drc.compression-mode.value = 1
+12-01 11:42:50.102  2449  3457 D CCodecBuffers: [c2.android.aac.decoder#854:Output[N]] popFromStashAndRegister: output format changed to AMessage(what = 0x00000000) = {
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t aac-drc-heavy-compression = 1
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t channel-count = 1
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   string mime = "audio/raw"
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t sample-rate = 48000
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t encoder-delay = 1024
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t encoder-padding = 0
+12-01 11:42:50.102  2449  3457 D CCodecBuffers:   int32_t channel-mask = 4
+12-01 11:42:50.102  2449  3457 D CCodecBuffers: }
+12-01 11:42:50.108  2449  3459 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:50.108  2449  3459 E EGL_emulation: tid 3459: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:50.414  2449  3459 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:50.414  2449  3459 E EGL_emulation: tid 3459: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:50.435  2449  2469 D UiObject2: Clicking on (892, 606).
+12-01 11:42:50.435  2449  2469 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@17241; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(821, 575 - 963, 637); packageName: com.mallstorm.cinemastudio; className: android.widget.TextView; text: Отменить; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]
+12-01 11:42:50.554  2449  2469 W GestureController: Gestures took longer than expected (119ms >> 16ms), device might be in a busy state.
+12-01 11:42:50.566  2449  3459 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:50.566  2449  3459 E EGL_emulation: tid 3459: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:51.160  2449  3459 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:51.160  2449  3459 E EGL_emulation: tid 3459: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:51.534  2449  3459 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-01 11:42:51.534  2449  3459 E EGL_emulation: tid 3459: eglQueryContext(2019): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-01 11:42:51.538  2449  3461 D CCodec  : allocate(c2.android.aac.encoder)
+12-01 11:42:51.538   457   951 V C2Store : in init
+12-01 11:42:51.538   457   951 V C2Store : loading dll
+12-01 11:42:51.539  2449  3461 I CCodec  : Created component [c2.android.aac.encoder]
+12-01 11:42:51.540  2449  3461 D CCodecConfig: read media type: audio/mp4a-latm
+12-01 11:42:51.540  2449  3461 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-01 11:42:51.540  2449  3461 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-01 11:42:51.541  2449  3461 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-01 11:42:51.541  2449  3461 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-01 11:42:51.541  2449  3461 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-01 11:42:51.541  2449  3461 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-01 11:42:51.541  2449  3461 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-01 11:42:51.541  2449  3462 I OMXClient: IOmx service obtained
+12-01 11:42:51.541   444  2794 I OMXMaster: makeComponentInstance(OMX.android.goldfish.h264.decoder) in android.hardwar process
+12-01 11:42:51.541   444  2794 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.h264.decoder'
+12-01 11:42:51.541   444  2794 I GoldfishOMXPlugin: Using goldfish codec for 'avcdec'
+12-01 11:42:51.541   444  2794 I goldfish_avcdec: created GoldfishAVCDec 96 object 0xf29818d0
+12-01 11:42:51.542  2449  3461 I CCodecConfig: query failed after returning 9 values (BAD_INDEX)
+12-01 11:42:51.542  2449  3461 D CCodecConfig: c2 config diff is Dict {
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   c2::u32 coding.aac-sbr-mode.value = 3
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2048
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   string output.media-type.value = "audio/mp4a-latm"
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-01 11:42:51.542  2449  3461 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-01 11:42:51.542  2449  3461 D CCodecConfig: }
+12-01 11:42:51.543  2449  3461 D CCodec  : [c2.android.aac.encoder] buffers are bound to CCodec for this session
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for exo-pixel-width-height-ratio-float
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for is-forced-subtitle
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for exo-pcm-encoding-int
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for channel-mask
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for encoder-delay
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for is-autoselect
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for is-default
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for encoder-padding
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for flags
+12-01 11:42:51.543  2449  3461 D CCodecConfig: no c2 equivalents for encoder
+12-01 11:42:51.543  2449  3461 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 131072
+12-01 11:42:51.543  2449  3461 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-01 11:42:51.544  2449  3461 W Codec2Client: query -- param skipped: index = 1107298332.
+12-01 11:42:51.544  2449  3461 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t aac-sbr-mode = 3
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t max-input-size = 2048
+12-01 11:42:51.544  2449  3461 D CCodec  :   string mime = "audio/raw"
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t channel-mask = 4
+12-01 11:42:51.544  2449  3461 D CCodec  : } and output: AMessage(what = 0x00000000) = {
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t aac-sbr-mode = 3
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t bitrate = 131072
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t channel-count = 1
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t level = 0
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t max-bitrate = 131072
+12-01 11:42:51.544  2449  3461 D CCodec  :   string mime = "audio/mp4a-latm"
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t profile = 2
+12-01 11:42:51.544  2449  3461 D CCodec  :   int32_t sample-rate = 48000
+12-01 11:42:51.544  2449  3461 D CCodec  : }
+12-01 11:42:51.545  2449  3460 D SurfaceUtils: connecting to surface 0x7ad28b1e44c0, reason connectToSurface
+12-01 11:42:51.545  2449  3460 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507805
+12-01 11:42:51.545  2449  3460 D SurfaceUtils: disconnecting from surface 0x7ad28b1e44c0, reason connectToSurface(reconnect)
+12-01 11:42:51.545  2449  3460 D SurfaceUtils: connecting to surface 0x7ad28b1e44c0, reason connectToSurface(reconnect)
+12-01 11:42:51.545  2449  3460 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:51.545   444  2794 W OMXNodeInstance: [0xf34c0fd0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:51.545  2449  3462 E ACodec  : [OMX.android.goldfish.h264.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-01 11:42:51.545   444  2794 E OMXNodeInstance: getParameter(0xf34c0fd0:android.goldfish.h264.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:51.545   444  2794 W OMXNodeInstance: [0xf34c0fd0:android.goldfish.h264.decoder] component does not support metadata mode; using fallback
+12-01 11:42:51.545   444  2794 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:51.545   444  2794 E OMXNodeInstance: getConfig(0xf34c0fd0:android.goldfish.h264.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-01 11:42:51.546   444  2794 E OMXNodeInstance: getConfig(0xf34c0fd0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:51.546  2449  3461 W Codec2Client: query -- param skipped: index = 1342179345.
+12-01 11:42:51.546  2449  3461 W Codec2Client: query -- param skipped: index = 2415921170.
+12-01 11:42:51.546  2449  3461 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:51.546  2449  3461 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:51.546   457   951 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d29378 : 0(0 size) total buffers - 0(0 size) used buffers - 28/33 (recycle/alloc) - 6/33 (fetch/transfer)
+12-01 11:42:51.547   457   951 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d29378 cached: 0/0M, 0/0% in use; allocs: 33, 85% recycled; transfers: 33, 82% unfetched
+12-01 11:42:51.547   457   951 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d259a8 : 0(0 size) total buffers - 0(0 size) used buffers - 28/33 (recycle/alloc) - 5/33 (fetch/transfer)
+12-01 11:42:51.547   457   951 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d259a8 cached: 0/0M, 0/0% in use; allocs: 33, 85% recycled; transfers: 33, 85% unfetched
+12-01 11:42:51.548   457   951 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d24bc8 : 0(0 size) total buffers - 0(0 size) used buffers - 29/33 (recycle/alloc) - 6/33 (fetch/transfer)
+12-01 11:42:51.548   457   951 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d24bc8 cached: 0/0M, 0/0% in use; allocs: 33, 88% recycled; transfers: 33, 82% unfetched
+12-01 11:42:51.548  2449  3462 D SurfaceUtils: disconnecting from surface 0x7ad28b1e44c0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:51.548  2449  3462 D SurfaceUtils: connecting to surface 0x7ad28b1e44c0, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:51.548  2449  3462 D SurfaceUtils: set up nativeWindow 0x7ad28b1e44c0 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:51.548   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:51.549   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5e6a000 0x3f5e9a000]
+12-01 11:42:51.550   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:51.550   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5e9a000 0x3f5eca000]
+12-01 11:42:51.551   457   951 D BufferPoolAccessor2.0: bufferpool2 0x72dbf1d2a158 : 0(0 size) total buffers - 0(0 size) used buffers - 29/33 (recycle/alloc) - 4/33 (fetch/transfer)
+12-01 11:42:51.551   457   951 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x72dbf1d2a158 cached: 0/0M, 0/0% in use; allocs: 33, 88% recycled; transfers: 33, 88% unfetched
+12-01 11:42:51.551  2449  3461 D CCodecBufferChannel: [c2.android.aac.encoder#880] Created input block pool with allocatorID 16 => poolID 34 - OK (0)
+12-01 11:42:51.551   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:51.551   457   951 E FMQ     : grantorIdx must be less than 3
+12-01 11:42:51.552  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb2336d8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 10/35 (fetch/transfer)
+12-01 11:42:51.552  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb2336d8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 35, 71% unfetched
+12-01 11:42:51.552  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb21d2b8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 10/35 (fetch/transfer)
+12-01 11:42:51.552  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb21d2b8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 35, 71% unfetched
+12-01 11:42:51.552  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb20b648 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 10/35 (fetch/transfer)
+12-01 11:42:51.552  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb20b648 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 35, 71% unfetched
+12-01 11:42:51.552  2449  2505 D BufferPoolAccessor2.0: bufferpool2 0x7ad1eb20e238 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/35 (fetch/transfer)
+12-01 11:42:51.552  2449  2505 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7ad1eb20e238 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 35, 83% unfetched
+12-01 11:42:51.552  2449  3461 I CCodecBufferChannel: [c2.android.aac.encoder#880] Created output block pool with allocatorID 16 => poolID 43 - OK
+12-01 11:42:51.552  2449  3461 D CCodecBufferChannel: [c2.android.aac.encoder#880] Configured output block pool ids 43 => OK
+12-01 11:42:51.586   457  3463 D SimpleC2Component: Using output block pool with poolID 43 => got 43 - 0
+12-01 11:42:51.597  2449  3446 I ExoPlayerImpl: Init cbaf35a [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30]
+12-01 11:42:51.607   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:51.608   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5eca000 0x3f5efa000]
+12-01 11:42:51.609   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:51.609   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5efa000 0x3f5f2a000]
+12-01 11:42:51.610   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:51.610   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5f2a000 0x3f5f5a000]
+12-01 11:42:51.611   298   322 W android.hardware.graphics.allocator@3.0-service: gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given YCbCr_420_888, taking experimental path. usage=1000900
+12-01 11:42:51.611   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5f5a000 0x3f5f8a000]
+12-01 11:42:51.613   435  2084 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-01 11:42:51.618   444  3464 I goldfish_avcdec: GoldfishAVC decoder version 1.0
+12-01 11:42:51.691   444  3464 D GoldfishVideoDecoderOMXComponent: Color Aspects preference: 1
+12-01 11:42:51.692   444   444 E OMXNodeInstance: getConfig(0xf34c0fd0:android.goldfish.h264.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-01 11:42:51.700  2449  3446 I TransformerInternal: Release b46a4ea [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:51.707  2449  3446 I ExoPlayerImpl: Release cbaf35a [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:51.709  2449  3446 I ExoPlayerImpl: Release a4fb3db [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:51.709  2449  3460 D SurfaceUtils: connecting to surface 0x7ad28b213220, reason connectToSurface
+12-01 11:42:51.709  2449  3460 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2507806
+12-01 11:42:51.709  2449  3460 D SurfaceUtils: disconnecting from surface 0x7ad28b213220, reason connectToSurface(reconnect)
+12-01 11:42:51.709  2449  3460 D SurfaceUtils: connecting to surface 0x7ad28b213220, reason connectToSurface(reconnect)
+12-01 11:42:51.709  2449  3460 D SurfaceUtils: legacy buffer drop disabled: target sdk (35)
+12-01 11:42:51.709  2449  3462 D SurfaceUtils: disconnecting from surface 0x7ad28b213220, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:51.709  2449  3462 D SurfaceUtils: connecting to surface 0x7ad28b213220, reason setNativeWindowSizeFormatAndUsage
+12-01 11:42:51.709  2449  3462 D SurfaceUtils: set up nativeWindow 0x7ad28b213220 for 480x270, color 0x13, rotation 0, usage 0x1002900
+12-01 11:42:51.709  2449  3460 D SurfaceUtils: disconnecting from surface 0x7ad28b1e44c0, reason disconnectFromSurface
+12-01 11:42:51.711  2449  3460 D SurfaceUtils: disconnecting from surface 0x7ad28b213220, reason disconnectFromSurface
+12-01 11:42:51.712  2449  3446 I ExoPlayerImpl: Release 31e7e78 [AndroidXMedia3/1.9.4] [generic_x86_64, Android SDK built for x86_64, unknown, 30] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect, media3.transformer]
+12-01 11:42:51.712  2449  3457 D CCodecBufferChannel: [c2.android.aac.decoder#854] MediaCodec discarded an unknown buffer
+12-01 11:42:51.712  2449  3457 I chatty  : uid=10130(com.mallstorm.cinemastudio) MediaCodec_loop identical 4 lines
+12-01 11:42:51.712  2449  3457 D CCodecBufferChannel: [c2.android.aac.decoder#854] MediaCodec discarded an unknown buffer
+12-01 11:42:51.715  2449  3446 W ExoPlayerImplInternal: Ignoring messages sent after release.
+12-01 11:42:51.718  2449  2505 D PipelineWatcher: onInputBufferReleased: frameIndex not found (11); ignored
+12-01 11:42:51.722  2449  2449 I Choreographer: Skipped 70 frames!  The application may be doing too much work on its main thread.
+12-01 11:42:51.743  2449  3457 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-01 11:42:51.744   457   500 V C2Store : in ~ComponentModule
+12-01 11:42:51.744   457   500 V C2Store : unloading dll
+12-01 11:42:51.796   406   406 I perfetto: probes_producer.cc:329  Producer stop (id=7)
+12-01 11:42:51.798   406   406 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-01 11:42:51.799   415   415 I perfetto: ng_service_impl.cc:1948 Tracing session 7 ended, total sessions:0
+12-01 11:42:51.814  2449  2482 I OpenGLRenderer: Davey! duration=1269ms; Flags=0, IntendedVsync=226003346201, Vsync=227170012821, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=227180362788, AnimationStart=227180363689, PerformTraversalsStart=227203700163, DrawStart=227203773820, SyncQueued=227216643088, SyncStart=227216770870, IssueDrawCommandsStart=227216888299, SwapBuffers=227268768133, FrameCompleted=227272652297, DequeueBufferDuration=34905, QueueBufferDuration=159287, GpuCompleted=0,
+12-01 11:42:51.819   507   540 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+12-01 11:42:51.824  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@f8c0dc7 in: PAUSED
+12-01 11:42:51.825  2449  2449 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.mallstorm.cinemastudio.MainActivity@f8c0dc7
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.826   507  1149 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:51.861   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f1ffe000 0x3f29e2000]
+12-01 11:42:51.874   507   540 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-01 11:42:51.965   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f89e4000]
+12-01 11:42:52.016   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f89e4000 0x3f93c8000]
+12-01 11:42:52.036   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f93c8000 0x3f9dac000]
+12-01 11:42:52.072   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fd945000 0x3fe329000]
+12-01 11:42:52.108   507   540 W system_server: Long monitor contention with owner android.anim (541) at void com.android.server.wm.TaskChangeNotificationController.forAllLocalListeners(com.android.server.wm.TaskChangeNotificationController$TaskStackConsumer, android.os.Message)(TaskChangeNotificationController.java:351) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 138ms
+12-01 11:42:52.115   507  2532 D HostConnection: HostConnection::get() New Host Connection established 0x7ad19b1d5b90, tid 2532
+12-01 11:42:52.452   507  2532 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.464   507  1211 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.475   507  2532 D EGL_emulation: eglCreateContext: 0x7ad18b25ae20: maj 3 min 0 rcv 3
+12-01 11:42:52.480   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f3daa000 0x3f478e000]
+12-01 11:42:52.491   507  2532 D EGL_emulation: eglMakeCurrent: 0x7ad18b25ae20: ver 3 0 (tinfo 0x7ad12b2f34b0) (first time)
+12-01 11:42:52.518   507  1211 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-01 11:42:52.582   507  1211 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.582   507  1211 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.582   507  1211 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.582   507  1211 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.582   507  1211 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.582   507  1211 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.582   507  1211 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.582   507  1211 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.583   507  1211 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.583   507  1211 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.589   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:42:52.594   507   540 W system_server: Long monitor contention with owner Binder:507_B (1211) at void com.android.server.wm.PinnedStackController.notifyMovementBoundsChanged(boolean)(PinnedStackController.java:304) waiters=2 in void com.android.server.wm.AccessibilityController$WindowsForAccessibilityObserver.computeChangedWindows(boolean) for 457ms
+12-01 11:42:52.615  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@f8c0dc7 in: STOPPED
+12-01 11:42:52.615  2449  2449 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.mallstorm.cinemastudio.MainActivity@f8c0dc7
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.623   507   540 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-01 11:42:52.627  2449  2466 W MessageQueue: Handler (android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate) {e4236d5} sending message to a Handler on a dead thread
+12-01 11:42:52.627  2449  2466 W MessageQueue: java.lang.IllegalStateException: Handler (android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate) {e4236d5} sending message to a Handler on a dead thread
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:560)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.os.Handler.enqueueMessage(Handler.java:778)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.os.Handler.sendMessageAtTime(Handler.java:727)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.os.Handler.sendMessageDelayed(Handler.java:697)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.os.Handler.sendMessage(Handler.java:635)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate.sendDisplayEvent(DisplayManagerGlobal.java:722)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal.handleDisplayEvent(DisplayManagerGlobal.java:351)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal.access$200(DisplayManagerGlobal.java:55)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.hardware.display.DisplayManagerGlobal$DisplayManagerCallback.onDisplayEvent(DisplayManagerGlobal.java:708)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.hardware.display.IDisplayManagerCallback$Stub.onTransact(IDisplayManagerCallback.java:84)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.os.Binder.execTransactInternal(Binder.java:1159)
+12-01 11:42:52.627  2449  2466 W MessageQueue: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-01 11:42:52.650   507   540 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+12-01 11:42:52.650   507   600 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO |
+12-01 11:42:52.650   507   600 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.650   507   600 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.650   507   600 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.650   507   600 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.650   507   600 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.650   507   600 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.650   507   600 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.650   507   600 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1350x2400, orientation 0, mode 1, display id 0
+12-01 11:42:52.651   507   600 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.651   507   600 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.651   507   600 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-01 11:42:52.681   507   540 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_CANCELLED
+12-01 11:42:52.701   720   733 I ndroid.systemu: NativeAlloc concurrent copying GC freed 14896(715KB) AllocSpace objects, 2(40KB) LOS objects, 49% free, 7613KB/14MB, paused 18us total 241.348ms
+12-01 11:42:52.743   937   969 I droid.launcher: Waiting for a blocking GC ProfileSaver
+12-01 11:42:52.779   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f1ffe000 0x3f29e2000]
+12-01 11:42:52.822   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f478e000 0x3f5172000]
+12-01 11:42:52.954  2449  2449 D LifecycleMonitor: Lifecycle status change: com.mallstorm.cinemastudio.MainActivity@f8c0dc7 in: DESTROYED
+12-01 11:42:52.954  2449  2449 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-01 11:42:52.968   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f33c6000 0x3f3daa000]
+12-01 11:42:53.030   720   720 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-01 11:42:53.036  2449  2449 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-01 11:42:53.047   937   958 I droid.launcher: NativeAlloc concurrent copying GC freed 14585(702KB) AllocSpace objects, 2(104KB) LOS objects, 49% free, 3789KB/7579KB, paused 21us total 439.940ms
+12-01 11:42:53.048   937   969 I droid.launcher: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 304.495ms
+12-01 11:42:53.057   298   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f5dcf000 0x3f5e15000]
+12-01 11:42:53.147  2449  2469 I TestRunner: finished: cancelRunningExportRemovesTemporaryFileAndPreservesSources(com.mallstorm.cinemastudio.ExportLifecycleTest)
