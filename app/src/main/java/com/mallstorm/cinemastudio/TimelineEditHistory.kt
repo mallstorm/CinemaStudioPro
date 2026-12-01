@@ -2,7 +2,7 @@ package com.mallstorm.cinemastudio
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.database.sqlite.SQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 internal val CLIP_COLOR_PARAMETERS get()=CLIP_PARAMETER_DEFAULTS.keys.toList()
 
@@ -35,17 +35,15 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
     @Synchronized
     fun forget(project:String) { projects.remove(project) }
 
-    @Synchronized
-    fun command(id:String,operation:SQLiteDatabase.()->String?):String? {
+    fun command(id:String,operation:SupportSQLiteDatabase.()->String?):String? = locked {
         val project=store.readableDatabase.rawQuery("SELECT t.project FROM clip c JOIN track t ON t.id=c.track WHERE c.id=?",arrayOf(id)).use {
             require(it.moveToFirst()) {uiText(R.string.ui_64eb8e73645c)}
             it.getString(0)
         }
-        return projectCommand(project,id,operation)
+        projectCommand(project,id,operation)
     }
 
-    @Synchronized
-    fun projectCommand(project:String,selection:String?,operation:SQLiteDatabase.()->String?):String? {
+    fun projectCommand(project:String,selection:String?,operation:SupportSQLiteDatabase.()->String?):String? = locked {
         var edit:Edit?=null
         val selected=store.writableDatabase.writeTransaction {
             val before=snapshot(project)
@@ -61,34 +59,35 @@ internal class TimelineEditHistory(private val store: ProjectStore, private val 
             history.redo.clear()
             history.undo.add(command)
         }
-        return selected
+        selected
     }
 
-    @Synchronized
-    fun state(project: String): TimelineHistoryState {
+    fun state(project: String): TimelineHistoryState = locked {
         val history = currentCommands(project)
-        return TimelineHistoryState(history.undo.isNotEmpty(), history.redo.isNotEmpty())
+        TimelineHistoryState(history.undo.isNotEmpty(), history.redo.isNotEmpty())
     }
 
-    @Synchronized
-    fun undo(project: String): String? {
+    fun undo(project: String): String? = locked {
         val history = currentCommands(project)
         val edit = history.undo.lastOrNull() ?: error(uiText(R.string.ui_e44ce76a76a4))
         restore(project, edit.after, edit.before)
         history.undo.removeAt(history.undo.lastIndex)
         history.redo.add(edit)
-        return edit.beforeSelection
+        edit.beforeSelection
     }
 
-    @Synchronized
-    fun redo(project: String): String? {
+    fun redo(project: String): String? = locked {
         val history = currentCommands(project)
         val edit = history.redo.lastOrNull() ?: error(uiText(R.string.ui_843f271c3d06))
         restore(project, edit.before, edit.after)
         history.redo.removeAt(history.redo.lastIndex)
         history.undo.add(edit)
-        return edit.afterSelection
+        edit.afterSelection
     }
+
+    /** The database is always taken before the history, so two threads cannot wait on each other. */
+    private fun <T> locked(action: () -> T): T =
+        store.writableDatabase.writeTransaction { synchronized(this@TimelineEditHistory) { action() } }
 
     private fun currentCommands(project: String): Commands {
         val history = projects.getOrPut(project) { Commands() }

@@ -1,6 +1,6 @@
 package com.mallstorm.cinemastudio
 
-import android.database.sqlite.SQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 import java.util.UUID
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
@@ -11,7 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-internal fun createMarkers(db:SQLiteDatabase){db.execSQL("CREATE TABLE marker(id TEXT PRIMARY KEY,project TEXT NOT NULL,timeUs INTEGER NOT NULL,name TEXT NOT NULL)")}
+internal fun createMarkers(db:SupportSQLiteDatabase){db.execSQL("CREATE TABLE marker(id TEXT PRIMARY KEY,project TEXT NOT NULL,timeUs INTEGER NOT NULL,name TEXT NOT NULL)")}
 internal data class StudioMarker(val id:String,val timeUs:Long,val name:String)
 internal fun ProjectStore.markers(project:String):List<StudioMarker> = readableDatabase.rawQuery("SELECT id,timeUs,name FROM marker WHERE project=? ORDER BY timeUs,rowid",arrayOf(project)).use {rows->buildList {
     while(rows.moveToNext())add(StudioMarker(rows.getString(0),rows.getLong(1),rows.getString(2)))

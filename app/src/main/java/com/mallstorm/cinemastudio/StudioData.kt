@@ -1,10 +1,10 @@
 package com.mallstorm.cinemastudio
 
-import android.database.sqlite.SQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 import org.json.JSONObject
 import java.util.UUID
 
-internal fun createStudioFeatures(db:SQLiteDatabase) {
+internal fun createStudioFeatures(db:SupportSQLiteDatabase) {
     db.execSQL("ALTER TABLE track ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0")
     db.execSQL("ALTER TABLE track ADD COLUMN sortIndex INTEGER NOT NULL DEFAULT 0")
     db.execSQL("ALTER TABLE pending_take ADD COLUMN info TEXT NOT NULL DEFAULT '{}'")

@@ -2,20 +2,20 @@ package com.mallstorm.cinemastudio
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.database.sqlite.SQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 import android.os.Handler
 import android.os.Looper
 import org.json.JSONArray
 import java.util.concurrent.ConcurrentHashMap
 
 internal object StudioTransactions {
-    val database=ThreadLocal<SQLiteDatabase?>()
+    val database=ThreadLocal<SupportSQLiteDatabase?>()
     val notifications=ThreadLocal<MutableList<()->Unit>?>()
 }
 internal object StudioSettings {
     private val projects=ConcurrentHashMap<String,SharedPreferences>()
     @Volatile private var helper:ProjectStore?=null
-    private fun database(context:Context):SQLiteDatabase {
+    private fun database(context:Context):SupportSQLiteDatabase {
         StudioTransactions.database.get()?.let {return it}
         if(helper==null) synchronized(this){if(helper==null) helper=ProjectStore(context.applicationContext)}
         return requireNotNull(helper).writableDatabase

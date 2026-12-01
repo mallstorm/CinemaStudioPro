@@ -1,13 +1,13 @@
 package com.mallstorm.cinemastudio
 
-import android.database.sqlite.SQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.ConcurrentHashMap
 
-internal fun createPcmJournal(db:SQLiteDatabase) {
+internal fun createPcmJournal(db:SupportSQLiteDatabase) {
     db.execSQL("CREATE TABLE pending_pcm(id TEXT PRIMARY KEY,project TEXT NOT NULL,path TEXT NOT NULL,cursorUs INTEGER NOT NULL)")
 }
 internal data class PendingPcm(val id:String,val project:String,val file:File,val cursor:Long)

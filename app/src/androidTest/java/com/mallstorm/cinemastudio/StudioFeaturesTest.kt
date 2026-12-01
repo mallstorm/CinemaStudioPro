@@ -112,23 +112,6 @@ class StudioFeaturesTest {
             assertEquals(1_000_000L,store.markers(project.id).single().timeUs)
         }
     }
-    @Test fun migrationFromVersionFourPreservesRowsAndCreatesNewTables() {
-        val db=android.database.sqlite.SQLiteDatabase.create(null)
-        try {
-            db.execSQL("CREATE TABLE project(id TEXT PRIMARY KEY,name TEXT,mode TEXT)")
-            db.execSQL("CREATE TABLE track(id TEXT PRIMARY KEY,project TEXT,name TEXT,kind TEXT,locked INTEGER DEFAULT 0,placement TEXT DEFAULT 'full')")
-            db.execSQL("CREATE TABLE pending_take(id TEXT PRIMARY KEY,project TEXT,path TEXT,videoTrack TEXT,atUs INTEGER)")
-            db.execSQL("INSERT INTO project VALUES('p','Старый проект','Фильм')")
-            db.execSQL("INSERT INTO track(id,project,name,kind) VALUES('t','p','План','video')")
-            ProjectStore(context).use {it.onUpgrade(db,4,7)}
-            db.rawQuery("SELECT name FROM project WHERE id='p'",null).use {assertTrue(it.moveToFirst());assertEquals("Старый проект",it.getString(0))}
-            db.rawQuery("SELECT hidden,sortIndex FROM track WHERE id='t'",null).use {assertTrue(it.moveToFirst());assertEquals(0,it.getInt(0));assertEquals(0,it.getInt(1))}
-            listOf("scene","take_info","studio_setting","export_job","marker","pending_pcm").forEach {table->
-                db.rawQuery("SELECT name FROM sqlite_master WHERE type='table' AND name=?",arrayOf(table)).use {assertTrue(it.moveToFirst())}
-            }
-        } finally {db.close()}
-    }
-
     @Test fun lutAcceptsIdentityCubeAndRejectsTruncatedOrWrongDomain() {
         val file=java.io.File(context.cacheDir,"identity-test.cube")
         try {

@@ -2,7 +2,7 @@ package com.mallstorm.cinemastudio
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
-import android.database.sqlite.SQLiteOpenHelper
+import androidx.sqlite.db.SupportSQLiteDatabase
 import android.content.ContentValues
 import android.media.MediaExtractor
 import android.media.MediaFormat
@@ -11,43 +11,17 @@ import java.util.UUID
 
 data class Project(val id:String,val name:String,val mode:String)
 data class Take(val id:String,val path:String,val durationUs:Long)
-class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studio.db",null,7) {
+class ProjectStore(internal val context:Context,private val databaseName:String="studio.db"):java.io.Closeable {
  private val editHistory by lazy { TimelineEditHistory(this, context) }
+ internal val writableDatabase:SupportSQLiteDatabase get()=StudioDatabase.get(context,databaseName).openHelper.writableDatabase
+ internal val readableDatabase:SupportSQLiteDatabase get()=writableDatabase
+
+ /** The connection belongs to the process and is shared by every store. */
+ override fun close() = Unit
 
  internal fun historyState(project: String) = editHistory.state(project)
  internal fun undoEdit(project: String) = editHistory.undo(project)
  internal fun redoEdit(project: String) = editHistory.redo(project)
- override fun onCreate(db:SQLiteDatabase) {
-  db.execSQL("CREATE TABLE project(id TEXT PRIMARY KEY,name TEXT NOT NULL,mode TEXT NOT NULL)")
-  db.execSQL("CREATE TABLE track(id TEXT PRIMARY KEY,project TEXT NOT NULL,name TEXT NOT NULL,kind TEXT NOT NULL,locked INTEGER NOT NULL DEFAULT 0,placement TEXT NOT NULL DEFAULT 'full')")
-  db.execSQL("CREATE TABLE source(id TEXT PRIMARY KEY,project TEXT NOT NULL,path TEXT NOT NULL,duration INTEGER NOT NULL,audioDuration INTEGER NOT NULL DEFAULT 0)")
-  db.execSQL("CREATE TABLE clip(id TEXT PRIMARY KEY,source TEXT NOT NULL,track TEXT NOT NULL,start INTEGER NOT NULL,duration INTEGER NOT NULL,offset INTEGER NOT NULL DEFAULT 0,fadeIn INTEGER NOT NULL DEFAULT 0,fadeOut INTEGER NOT NULL DEFAULT 0,linkGroup TEXT,embeddedAudio INTEGER NOT NULL DEFAULT 1)")
-  createPendingTable(db)
-  createStudioFeatures(db)
-  createMarkers(db)
-  createPcmJournal(db)
- }
- override fun onUpgrade(db:SQLiteDatabase,oldVersion:Int,newVersion:Int) {
-  if(oldVersion<2) db.execSQL("ALTER TABLE clip ADD COLUMN offset INTEGER NOT NULL DEFAULT 0")
-  if(oldVersion<3) {
-   db.execSQL("ALTER TABLE track ADD COLUMN placement TEXT NOT NULL DEFAULT 'full'")
-   db.execSQL("ALTER TABLE clip ADD COLUMN fadeIn INTEGER NOT NULL DEFAULT 0")
-   db.execSQL("ALTER TABLE clip ADD COLUMN fadeOut INTEGER NOT NULL DEFAULT 0")
-  }
-  if(oldVersion<4) {
-   db.execSQL("ALTER TABLE source ADD COLUMN audioDuration INTEGER NOT NULL DEFAULT 0")
-   db.execSQL("ALTER TABLE clip ADD COLUMN linkGroup TEXT")
-   db.execSQL("ALTER TABLE clip ADD COLUMN embeddedAudio INTEGER NOT NULL DEFAULT 1")
-   createPendingTable(db)
-  }
-  if(oldVersion<5) createStudioFeatures(db)
-  if(oldVersion<6) createMarkers(db)
-  if(oldVersion<7) createPcmJournal(db)
- }
-
- private fun createPendingTable(db:SQLiteDatabase) {
-  db.execSQL("CREATE TABLE pending_take(id TEXT PRIMARY KEY,project TEXT NOT NULL,path TEXT NOT NULL,videoTrack TEXT,atUs INTEGER)")
- }
 
  fun create(name:String,mode:String):Project {
   require(name.isNotBlank())
@@ -161,7 +135,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
   db.beginTransaction()
   try {
    val values=ContentValues().apply { put("id",id);put("project",project);put("path",file.absolutePath);put("duration",duration) }
-   val inserted=db.insertWithOnConflict("source",null,values,SQLiteDatabase.CONFLICT_IGNORE)
+   val inserted=db.insert("source",SQLiteDatabase.CONFLICT_IGNORE,values)
    if(inserted!=-1L && track!=null) {
     val valid=db.rawQuery("SELECT id FROM track WHERE id=? AND project=? AND kind=? AND locked=0",arrayOf(track,project,kind)).use { it.moveToFirst() }
     if(valid) {
@@ -300,7 +274,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
     check(edit.commit())
     id
  }
- internal fun projectCommand(project:String,selection:String?,operation:SQLiteDatabase.()->String?) =
+ internal fun projectCommand(project:String,selection:String?,operation:SupportSQLiteDatabase.()->String?) =
     editHistory.projectCommand(project,selection,operation)
 
  private data class EditableClip(
@@ -309,7 +283,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
     val link:String?,val embeddedAudio:Boolean,
  )
 
- private fun SQLiteDatabase.editableGroup(id:String):List<EditableClip> {
+ private fun SupportSQLiteDatabase.editableGroup(id:String):List<EditableClip> {
     val group = rawQuery(
         """SELECT c.id,c.source,c.track,t.project,t.kind,t.locked,
             CASE WHEN t.kind='graphic' THEN 9223372036854775807 WHEN t.kind='audio' AND s.audioDuration>0 THEN s.audioDuration ELSE s.duration END,c.start,c.duration,c.offset,
@@ -331,7 +305,7 @@ class ProjectStore(internal val context:Context):SQLiteOpenHelper(context,"studi
     return group
  }
 
- private fun SQLiteDatabase.insertClip(clip:EditableClip) {
+ private fun SupportSQLiteDatabase.insertClip(clip:EditableClip) {
     execSQL(
         "INSERT INTO clip(id,source,track,start,duration,offset,fadeIn,fadeOut,linkGroup,embeddedAudio) VALUES(?,?,?,?,?,?,?,?,?,?)",
         arrayOf(clip.id,clip.source,clip.track,clip.start,clip.duration,clip.offset,clip.fadeIn,clip.fadeOut,clip.link,

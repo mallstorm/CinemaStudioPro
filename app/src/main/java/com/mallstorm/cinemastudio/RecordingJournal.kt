@@ -1,6 +1,6 @@
 package com.mallstorm.cinemastudio
 
-import android.database.sqlite.SQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import java.io.File
@@ -123,7 +123,7 @@ internal fun ProjectStore.placeSavedTake(project: String, takeId: String, destin
         insertRecordedClip(project, destination, audioDuration, take)
     }
 
-private fun SQLiteDatabase.insertRecordedClip(
+private fun SupportSQLiteDatabase.insertRecordedClip(
     project: String, destination: TakeDestination, audioDurationUs: Long, take: Take,
 ): TakePlacement {
     val target = destination.trackId ?: return TakePlacement.LIBRARY
@@ -151,7 +151,7 @@ private fun SQLiteDatabase.insertRecordedClip(
     return TakePlacement.TIMELINE
 }
 
-private fun SQLiteDatabase.cameraAudioTrack(project: String, start: Long, duration: Long): String {
+private fun SupportSQLiteDatabase.cameraAudioTrack(project: String, start: Long, duration: Long): String {
     val tracks = rawQuery(
         "SELECT id FROM track WHERE project=? AND kind='audio' AND locked=0 ORDER BY (name='Звук камеры') DESC,rowid",
         arrayOf(project),
@@ -162,17 +162,17 @@ private fun SQLiteDatabase.cameraAudioTrack(project: String, start: Long, durati
     }
 }
 
-internal fun SQLiteDatabase.isUnlockedTrack(id: String, project: String, kind: String): Boolean =
+internal fun SupportSQLiteDatabase.isUnlockedTrack(id: String, project: String, kind: String): Boolean =
     rawQuery("SELECT 1 FROM track WHERE id=? AND project=? AND kind=? AND locked=0", arrayOf(id, project, kind))
         .use { it.moveToFirst() }
 
-internal fun SQLiteDatabase.intervalIsFree(track: String, start: Long, duration: Long, except: String = ""): Boolean =
+internal fun SupportSQLiteDatabase.intervalIsFree(track: String, start: Long, duration: Long, except: String = ""): Boolean =
     rawQuery(
         "SELECT 1 FROM clip WHERE track=? AND id<>? AND start<CAST(? AS INTEGER) AND start+duration>CAST(? AS INTEGER) LIMIT 1",
         arrayOf(track, except, (start + duration).toString(), start.toString()),
     ).use { !it.moveToFirst() }
 
-internal fun <T> SQLiteDatabase.writeTransaction(action: SQLiteDatabase.() -> T): T {
+internal fun <T> SupportSQLiteDatabase.writeTransaction(action: SupportSQLiteDatabase.() -> T): T {
     val previous=StudioTransactions.database.get()
     val outer=StudioTransactions.notifications.get()==null
     if(outer) StudioTransactions.notifications.set(mutableListOf())

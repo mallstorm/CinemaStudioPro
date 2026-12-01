@@ -1,6 +1,6 @@
-plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
+plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose"); id("com.google.devtools.ksp") }
 android { namespace = "com.mallstorm.cinemastudio"; compileSdk = 35
- defaultConfig { applicationId = "com.mallstorm.cinemastudio"; minSdk = 26; targetSdk = 35; versionCode = 3; versionName = "0.3.0-alpha"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+ defaultConfig { applicationId = "com.mallstorm.cinemastudio"; minSdk = 26; targetSdk = 35; versionCode = 4; versionName = "0.4.0-alpha"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
  buildFeatures { compose = true }
  signingConfigs {
   create("qa") {
@@ -45,4 +45,10 @@ dependencies {
  androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
  testImplementation("junit:junit:4.13.2")
  androidTestImplementation("junit:junit:4.13.2")
+}
+
+dependencies {
+ // Room owns the project database schema and migrations.
+ implementation("androidx.room:room-runtime:2.6.1")
+ ksp("androidx.room:room-compiler:2.6.1")
 }
